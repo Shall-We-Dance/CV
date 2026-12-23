@@ -175,16 +175,6 @@ const SOFTWARE = [
     ]
   },
   {
-    name: 'circRNA_smk',
-    desc: 'Snakemake pipeline for analyzing circular RNA from paired-end ribo-depleted RNA-seq.',
-    lang: 'Python · Snakemake',
-    tag: 'RNA',
-    dot: '#6d28d9',
-    links: [
-      { label: 'GitHub ↗', href: 'https://github.com/Shall-We-Dance/circRNA_smk' }
-    ]
-  },
-  {
     name: 'NodePeek',
     desc: 'Lightweight Linux server monitor with per-user metrics and hardware visualization.',
     lang: 'Python',
