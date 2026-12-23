@@ -361,6 +361,21 @@ const SKILLS = [
   }
 ];
 
+const LINKS = [
+  {
+    name: "Eamon's Blog",
+    url: 'https://www.fanyiming.life/',
+    host: 'fanyiming.life',
+    desc: 'Biology research notes & essays'
+  },
+  {
+    name: "Warren's Blog",
+    url: 'https://wz.anoms.top/',
+    host: 'wz.anoms.top',
+    desc: 'Tech notes & projects'
+  }
+];
+
 /* ==========================================================================
    Rendering & Interactions
    ========================================================================== */
@@ -623,6 +638,21 @@ function renderSkills() {
   `).join('');
 }
 
+function renderLinks() {
+  const el = document.getElementById('links-grid');
+  if (!el) return;
+  el.innerHTML = LINKS.map((item) => `
+    <a class="link-card" href="${item.url}" target="_blank" rel="noopener">
+      <div class="link-card-top">
+        <span class="link-card-name">${item.name}</span>
+        <span class="link-card-arrow mono" aria-hidden="true">↗</span>
+      </div>
+      <span class="link-card-host mono">${item.host}</span>
+      ${item.desc ? `<span class="link-card-desc">${item.desc}</span>` : ''}
+    </a>
+  `).join('');
+}
+
 function setupControls() {
   // Theme toggle
   const toggleBtn = document.getElementById('theme-toggle');
@@ -691,4 +721,5 @@ renderCompactRows('awards-list', AWARDS);
 renderCompactRows('teaching-list', TEACHING);
 renderCompactRows('conference-list', CONFERENCES);
 renderSkills();
+renderLinks();
 setupControls();
