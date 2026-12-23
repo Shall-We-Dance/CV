@@ -134,6 +134,16 @@ const SOFTWARE = [
     ]
   },
   {
+    name: 'RxivNow',
+    desc: 'Preprint statistics dashboard tracking bioRxiv, medRxiv, arXiv, Zenodo, and ChemRxiv activity, subjects, versions, and API status.',
+    lang: 'TypeScript · Python',
+    tag: 'Preprints',
+    dot: '#0e7490',
+    links: [
+      { label: 'Website ↗', href: 'https://rxivnow.com', accent: true }
+    ]
+  },
+  {
     name: 'CUTRUN_smk',
     desc: 'Reproducible Snakemake workflow for analyzing CUT&RUN and ChIP-seq datasets.',
     lang: 'Python · Snakemake',
@@ -162,16 +172,6 @@ const SOFTWARE = [
     dot: '#0f766e',
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/Shall-We-Dance/Micro-C_smk' }
-    ]
-  },
-  {
-    name: 'circRNA_smk',
-    desc: 'Snakemake pipeline for analyzing circular RNA from paired-end ribo-depleted RNA-seq.',
-    lang: 'Python · Snakemake',
-    tag: 'RNA',
-    dot: '#6d28d9',
-    links: [
-      { label: 'GitHub ↗', href: 'https://github.com/Shall-We-Dance/circRNA_smk' }
     ]
   },
   {
@@ -248,7 +248,7 @@ const EDUCATION = [
     logoAlt: 'Cornell University seal',
     org: 'Cornell University',
     period: '2024 – Present',
-    role: 'Ph.D. Candidate, Biochemistry, Molecular & Cell Biology',
+    role: 'Ph.D. Candidate, Graduate Field of Biochemistry, Molecular & Cell Biology',
     detail: 'Ithaca, NY · Advisor: <a href="https://jongminkimlab.org" target="_blank" rel="noopener">Prof. Jongmin J. Kim</a>'
   },
   {
@@ -358,6 +358,21 @@ const SKILLS = [
   {
     category: 'Infra & Everyday Tools',
     items: 'VS Code, RStudio, iTerm2, NGINX, Cloudflare, Netdata, Overleaf, BioRender, Adobe Illustrator, Jellyfin'
+  }
+];
+
+const LINKS = [
+  {
+    name: "Eamon's Blog",
+    url: 'https://www.fanyiming.life/',
+    host: 'fanyiming.life',
+    desc: 'Biology research notes & essays'
+  },
+  {
+    name: "Warren's Blog",
+    url: 'https://wz.anoms.top/',
+    host: 'wz.anoms.top',
+    desc: 'Tech notes & projects'
   }
 ];
 
@@ -623,6 +638,21 @@ function renderSkills() {
   `).join('');
 }
 
+function renderLinks() {
+  const el = document.getElementById('links-grid');
+  if (!el) return;
+  el.innerHTML = LINKS.map((item) => `
+    <a class="link-card" href="${item.url}" target="_blank" rel="noopener">
+      <div class="link-card-top">
+        <span class="link-card-name">${item.name}</span>
+        <span class="link-card-arrow mono" aria-hidden="true">↗</span>
+      </div>
+      <span class="link-card-host mono">${item.host}</span>
+      ${item.desc ? `<span class="link-card-desc">${item.desc}</span>` : ''}
+    </a>
+  `).join('');
+}
+
 function setupControls() {
   // Theme toggle
   const toggleBtn = document.getElementById('theme-toggle');
@@ -691,4 +721,5 @@ renderCompactRows('awards-list', AWARDS);
 renderCompactRows('teaching-list', TEACHING);
 renderCompactRows('conference-list', CONFERENCES);
 renderSkills();
+renderLinks();
 setupControls();
