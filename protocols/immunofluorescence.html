@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Immunofluorescence — Hongjiang Liu</title>
+  <meta name="description" content="Wholemount and cell immunofluorescence protocol with fixation, permeabilization, blocking, antibody incubation, and mounting." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="protocol.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#about" class="nav-link">About</a>
+          <a href="../index.html#publications" class="nav-link">Publications</a>
+          <a href="../index.html#software" class="nav-link">Software</a>
+          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
+          <a href="../index.html#experience" class="nav-link">Background</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Cell Culture &amp; Imaging</span>
+        <span>/</span>
+        <span>Immunofluorescence</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Cells &amp; Microscopy · Imaging</p>
+            <h1 class="proto-title">Immunofluorescence</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.8</span>
+              <span class="proto-meta-pill">Updated Aug 27, 2026</span>
+              <span class="proto-meta-pill">OVERALL TIMING 2–4 d</span>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <button type="button" class="btn-secondary" data-print-btn>Print</button>
+            <a class="btn-primary" href="../files/protocols/Immunofluorescence.pdf" download="Immunofluorescence.pdf">Download PDF</a>
+          </div>
+        </div>
+
+        <nav class="proto-jump" aria-label="Jump to section">
+          <a href="#reagents">Reagents</a>
+          <a href="#buffers">IF Buffers</a>
+          <a href="#fixation">I. Fix &amp; Block</a>
+          <a href="#primary">II. Primary Ab</a>
+          <a href="#secondary">III. Secondary Ab</a>
+          <a href="#mounting">IV. Mounting</a>
+          <a href="#references">References</a>
+        </nav>
+      </header>
+
+      <!-- General Reagents -->
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Consumables</h2>
+        </div>
+        <ul class="reagent-list">
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Formaldehyde" />
+            <div class="reagent-text">
+              <strong>Formaldehyde (FMA, 16% aq)</strong> <span class="opt-badge warn">fume hood</span>
+              <span class="cat-no mono">Once opened, store at 4 °C up to 6 mo · Polymerizes over time (effective concentration decreases)</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="10x PBS" />
+            <div class="reagent-text">
+              <strong>10× PBS (pH 7.4)</strong> &amp; <strong>1× PBSTx (0.05% Triton X-100)</strong>
+              <span class="cat-no mono">Store at R.T. · Triton X-100: Thermo Fisher, cat. no. 85111 · <a href="buffers.html#pbs">See PBS</a> / <a href="buffers.html#pbstx">PBSTx recipes →</a></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.9" />
+            <div class="reagent-text">
+              <strong>Tris-HCl pH 7.9 (1 M)</strong>
+              <span class="cat-no mono">For quenching formaldehyde · <a href="buffers.html#tris-hcl">See recipe in Buffers →</a></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="NaDOC" />
+            <div class="reagent-text">
+              <strong>NaDOC (Sodium Deoxycholate)</strong> <span class="opt-badge">optional</span>
+              <span class="cat-no mono">Invitrogen, cat. no. 89904 · Prepare 10% (w/v) stock, store at −20 °C</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="BSA" />
+            <div class="reagent-text">
+              <strong>BSA (Bovine Serum Albumin)</strong>
+              <span class="cat-no mono">MilliporeSigma, cat. no. 12659-100GM · Store at 4 °C (10% w/v stock at −20 °C)</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Hoechst or DAPI" />
+            <div class="reagent-text">
+              <strong>Hoechst 33342 (Bisbenzimide)</strong> or <strong>DAPI</strong>
+              <span class="cat-no mono">Hoechst: Invitrogen, cat. no. H3570 · DAPI: Invitrogen, cat. no. 62248</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Mounting medium" />
+            <div class="reagent-text">
+              <strong>Antifade Mounting Medium</strong> &amp; <strong>Nail Polish</strong>
+              <span class="cat-no mono">Vector Laboratories, cat. no. H-1900 (4 °C) · Clear nail polish (R.T.)</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th>Antibody</th>
+                <th>Dilution (in Blocking Buffer)</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1st Antibody</strong></td>
+                <td class="mono">1:1,000 – 1:10,000</td>
+                <td>Typical 1:1,000; dilute further to reduce background</td>
+              </tr>
+              <tr>
+                <td><strong>2nd Antibody</strong></td>
+                <td class="mono">1:1,000 (4 °C O/N) · 1:500 (RT 2 h)</td>
+                <td>Protect from light after addition</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- IF-Specific Buffers -->
+      <section class="recipe-card" id="buffers" data-scale-group data-base-vol="1">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Buffer P <span class="recipe-sub">Permeabilization</span></h2>
+            <div class="recipe-tags mono"><span>Prepare fresh each time</span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-target-vol="1">1 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="5">5 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="10">10 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>1 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
+                <td>Triton X-100 (aq)</td>
+                <td class="mono">0.2% (v/v)</td>
+                <td class="mono">10% (v/v)</td>
+                <td class="col-num" data-amt="20" data-unit="µL">20 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaDOC" /></td>
+                <td>NaDOC (aq) <span class="opt-badge">optional</span></td>
+                <td class="mono">0.5% (w/v)</td>
+                <td class="mono">10% (w/v)</td>
+                <td class="col-num" data-amt="50" data-unit="µL">50 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x PBS" /></td>
+                <td>1× PBS</td>
+                <td class="mono">1×</td>
+                <td class="mono">1×</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recipe-card" data-scale-group data-base-vol="100">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Blocking Buffer <span class="recipe-sub">3% BSA in 1× PBSTx</span></h2>
+            <div class="recipe-tags mono">
+              <span>Prepare fresh</span>
+              <span>·</span>
+              <span>Filter-sterilize (0.22 µm)</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="20">20 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="100">100 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>100 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x PBSTx" /></td>
+                <td>1× PBSTx</td>
+                <td class="mono">1×</td>
+                <td class="mono">1×</td>
+                <td class="col-num" data-kind="to-vol" data-unit="mL">100 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="BSA powder" /></td>
+                <td>BSA (s)</td>
+                <td class="mono">3% (w/v)</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="3" data-unit="g">3 g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li>Aliquot into 20 mL portions at −20 °C; after thawing, re-aliquot into 1.6 mL single-use tubes.</li>
+          <li><strong>Alternative:</strong> Keep a 10% (w/v) BSA stock at −20 °C and mix fresh before blocking (e.g., <strong>60 µL</strong> 10% BSA + <strong>140 µL</strong> 1× PBSTx for 200 µL).</li>
+        </ul>
+      </section>
+
+      <!-- Steps I–IV -->
+      <section class="recipe-card" id="fixation">
+        <div class="proto-section-heading">
+          <h2>I. Sample Fixation, Permeabilization &amp; Blocking</h2>
+          <span class="timing-label">TIMING ~2.5h or 2h + O/N</span>
+        </div>
+        <ol class="steps-list">
+          <li>
+            <strong>Crosslinking:</strong> Resuspend cells/tissue in <strong>500 µL 1× PBS</strong> in a 1.5 mL tube.
+            Add <strong>167 µL of 16% formaldehyde</strong> (final conc. <strong>4%</strong>). Vortex briefly, spin down,
+            and fix on a rotator at <strong>RT for 15 min</strong>.
+            <p class="step-note">Use ≥10× the tissue volume of fixative (~667 µL here; scale up to 1 mL if needed). Fixation is temperature-sensitive — 4% FMA for 15 min is optimized for RT.</p>
+          </li>
+          <li>
+            Spin down. Carefully remove <strong>500 µL</strong> fixative (leaving ~167 µL in the tube) and quench by
+            adding <strong>500 µL of 1 M Tris-HCl pH 7.9</strong> at <strong>RT for 5 min</strong>.
+            <p class="step-note">Let tissue sediment naturally before removing liquid (only spin very lightly if tissue sticks to the cap). Most antibodies tolerate skipping quenching, though quenching is recommended.</p>
+          </li>
+          <li>
+            Remove liquid and wash <strong>2 × 2 min</strong> in <strong>500 µL 1× PBS</strong> at RT.
+            <div class="pause-box"><strong>Pause Point</strong>Tissue can be stored in 1× PBS at <strong>4 °C</strong> for a few hours.</div>
+          </li>
+          <li>
+            <strong>Permeabilization:</strong> Remove liquid, add <strong>500 µL Buffer P</strong>, and incubate on a rotator
+            at <strong>RT for 30 min</strong>. Perform a quick wash (buffer exchange) with <strong>500 µL 1× PBSTx</strong>.
+          </li>
+          <li>
+            <strong>Blocking:</strong> Remove liquid and block at <strong>RT for 30 min</strong> or <strong>4 °C O/N</strong>
+            in <strong>&gt;200 µL Blocking Buffer</strong> (e.g., 60 µL 10% BSA + 140 µL 1× PBSTx).
+            <div class="pause-box"><strong>Pause Point</strong>Tissue can be stored in Blocking Buffer at <strong>4 °C</strong> for a few days.</div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="recipe-card" id="primary">
+        <div class="proto-section-heading">
+          <h2>II. Primary Antibody</h2>
+          <span class="timing-label">TIMING O/N + 30 min</span>
+        </div>
+        <ol class="steps-list" start="6">
+          <li>
+            Replace Blocking Buffer with <strong>≥200 µL primary antibody</strong> diluted in Blocking Buffer
+            (typical <strong>1:1,000</strong>; up to <strong>1:10,000</strong> to reduce background). Gently tap to mix,
+            spin down, and incubate at <strong>4 °C O/N</strong>.
+            <p class="step-note">Longer incubation generally improves penetration for wholemount tissues.</p>
+            <div class="pause-box"><strong>Pause Point</strong>Samples can remain in primary antibody solution at <strong>4 °C</strong> for 2–3 days.</div>
+          </li>
+          <li>
+            Spin down. Wash <strong>4 × 5 min</strong> in <strong>1 mL 1× PBSTx</strong> on a rotator at RT.
+            <p class="step-note">Quick washes are fine. Spin down each time to collect residual buffer from the cap.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="recipe-card" id="secondary">
+        <div class="proto-section-heading">
+          <h2>III. Secondary Antibody</h2>
+          <span class="timing-label">TIMING ~3h or O/N + 1h</span>
+        </div>
+        <ol class="steps-list" start="8">
+          <li>
+            Add <strong>≥200 µL secondary antibody</strong> diluted in Blocking Buffer. Gently tap to mix and incubate
+            on a rotator for <strong>2 h at RT (1:500)</strong> or <strong>O/N at 4 °C (1:1,000)</strong>.
+            <p class="step-note" style="color:var(--accent);">▲ Avoid strong light after adding secondary antibodies.</p>
+          </li>
+          <li>
+            Wash at RT on a rotator:
+            <ul class="proto-notes" style="margin-top:6px;">
+              <li><strong>9.1</strong> · 1 × 2 min in <strong>1 mL 1× PBSTx</strong></li>
+              <li><strong>9.2</strong> · 1 × 5 min in <strong>1 mL 1× PBSTx w/ Hoechst 33342 (or DAPI), 1:10,000</strong></li>
+              <li><strong>9.3</strong> · 2 × 10 min in <strong>1 mL 1× PBSTx</strong></li>
+            </ul>
+            <p class="step-note">Staining DNA during the wash yields much cleaner nuclear signal than DAPI-containing mounting media.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="recipe-card" id="mounting">
+        <div class="proto-section-heading">
+          <h2>IV. Mounting &amp; Imaging</h2>
+          <span class="timing-label">TIMING ~20 min</span>
+        </div>
+        <ol class="steps-list" start="10">
+          <li>
+            Transfer tissue onto a <strong>Superfrost Plus slide</strong> using wide-bore tips (avoid burrs if using cut tips)
+            and arrange so pieces do not overlap. Wick away residual buffer completely to reduce haze.
+          </li>
+          <li>
+            Add <strong>10–20 µL mounting medium</strong>, place an <strong>18×18 mm</strong> or <strong>22×22 mm No. 1.5 coverslip</strong>,
+            and seal with <strong>nail polish</strong> (fix two opposite corners with small dots first, then seal all edges evenly).
+          </li>
+          <li>
+            Image samples.
+            <div class="pause-box"><strong>Pause Point</strong>Sealed slides can be stored at <strong>4 °C</strong> or <strong>−20 °C</strong> long-term.</div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Kim Lab Fly IF Wholemount Protocol: <a href="https://github.com/jongminkimlab/Protocol/blob/main/Fly_IF_Wholemount.md" target="_blank" rel="noopener">github.com/jongminkimlab/Protocol</a></li>
+          <li>Protocol and guidance from Dr. Jongmin Kim (Cornell University).</li>
+          <li>BD Biosciences Immunofluorescence Guide: <a href="https://www.bdbiosciences.com/en-us/learn/applications/immunofluorescence" target="_blank" rel="noopener">bdbiosciences.com</a></li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="gibson-assembly.html">← Enhanced Gibson Assembly</a>
+        <a href="../index.html#protocols">All Protocols →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.8</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">cv.greysea.cc</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js"></script>
+</body>
+</html>

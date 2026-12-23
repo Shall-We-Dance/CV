@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enhanced Gibson Assembly — Hongjiang Liu</title>
+  <meta name="description" content="Enhanced Gibson Assembly protocol with 5× IRM, 2× Gibson Assembly Mix (w/ ET SSB), batch scalers, and reaction calculator." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="protocol.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#about" class="nav-link">About</a>
+          <a href="../index.html#publications" class="nav-link">Publications</a>
+          <a href="../index.html#software" class="nav-link">Software</a>
+          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
+          <a href="../index.html#experience" class="nav-link">Background</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Cloning &amp; Perturbation</span>
+        <span>/</span>
+        <span>Enhanced Gibson Assembly</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Molecular Engineering · Cloning</p>
+            <h1 class="proto-title">Enhanced Gibson Assembly</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.5</span>
+              <span class="proto-meta-pill">Updated Aug 3, 2025</span>
+              <span class="proto-meta-pill">TIMING ~1 h</span>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <button type="button" class="btn-secondary" data-print-btn>Print</button>
+            <a class="btn-primary" href="../files/protocols/Enhanced_Gibson_Assembly.pdf" download="Enhanced_Gibson_Assembly.pdf">Download PDF</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- 5x IRM -->
+      <section class="recipe-card" id="irm" data-scale-group data-base-vol="5">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">5× IRM <span class="recipe-sub">Isothermal Reaction Mix</span></h2>
+            <div class="recipe-tags mono"><span>Store aliquots at −80 °C</span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="1">1 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="5">5 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="10">10 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>5 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.5" /></td>
+                <td>
+                  Tris-HCl pH 7.5
+                  <span class="cat-no mono">Invitrogen, cat. no. 15567027 · R.T.</span>
+                </td>
+                <td class="mono">0.5 M</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="2.5" data-unit="mL">2.5 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MgCl2" /></td>
+                <td>
+                  MgCl₂
+                  <span class="cat-no mono">Invitrogen, cat. no. AM9530G · R.T.</span>
+                </td>
+                <td class="mono">50 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="250" data-unit="µL">250 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="dNTP" /></td>
+                <td>dNTP mix</td>
+                <td class="mono">1 mM</td>
+                <td class="mono">10 mM</td>
+                <td class="col-num" data-amt="500" data-unit="µL">500 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="DTT" /></td>
+                <td>
+                  DTT (Dithiothreitol)
+                  <span class="cat-no mono">Thermo Scientific, cat. no. R0861 · 1 M = 0.154 g/mL in NF water (fume hood) · −20 °C</span>
+                </td>
+                <td class="mono">50 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="250" data-unit="µL">250 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NAD+" /></td>
+                <td>
+                  NAD⁺
+                  <span class="cat-no mono">NEB, cat. no. B9007 · Liquid −20 °C; powder 4 °C</span>
+                </td>
+                <td class="mono">5 mM</td>
+                <td class="mono">100 mM</td>
+                <td class="col-num" data-amt="250" data-unit="µL">250 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="PEG8000" /></td>
+                <td>
+                  PEG 8000
+                  <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. 043443.22 · R.T.</span>
+                </td>
+                <td class="mono">50 mg/mL</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="250" data-unit="mg">250 mg</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 5 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li>Liquid additions sum to 3.75 mL per 5 mL batch (~1.25 mL ddH₂O; adjust to final volume accounting for PEG 8000).</li>
+        </ul>
+      </section>
+
+      <!-- 2x Gibson Assembly Mix -->
+      <section class="recipe-card" id="master-mix" data-scale-group data-base-vol="1.5">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">2× Gibson Assembly Mix <span class="recipe-sub">Enhanced w/ ET SSB</span></h2>
+            <div class="recipe-tags mono"><span>Store aliquots at −20 °C</span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="0.5">0.5 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1.5">1.5 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="3">3 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>1.5 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="5x IRM" /></td>
+                <td>5× IRM</td>
+                <td class="mono">2×</td>
+                <td class="mono">5×</td>
+                <td class="col-num" data-amt="600" data-unit="µL">600 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Phusion HF" /></td>
+                <td>
+                  Phusion HF <span class="opt-badge warn print-hide">corrected</span>
+                  <span class="cat-no mono">NEB, cat. no. M0530 · −20 °C</span>
+                </td>
+                <td class="mono">50 U/mL</td>
+                <td class="mono">2,000 U/mL</td>
+                <td class="col-num" data-amt="37.5" data-unit="µL">37.5 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="T5 Exonuclease" /></td>
+                <td>
+                  T5 Exonuclease
+                  <span class="cat-no mono">NEB, cat. no. M0663 · −20 °C</span>
+                </td>
+                <td class="mono">30 U/mL</td>
+                <td class="mono">10,000 U/mL</td>
+                <td class="col-num" data-amt="4.5" data-unit="µL">4.5 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Taq DNA Ligase" /></td>
+                <td>
+                  Taq DNA Ligase
+                  <span class="cat-no mono">NEB, cat. no. M0208 · −20 °C</span>
+                </td>
+                <td class="mono">8,000 U/mL</td>
+                <td class="mono">40,000 U/mL</td>
+                <td class="col-num" data-amt="300" data-unit="µL">300 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ET SSB" /></td>
+                <td>
+                  ET SSB <span class="opt-badge">Extreme Thermostable SSB</span>
+                  <span class="cat-no mono">NEB, cat. no. M2401 · −20 °C</span>
+                </td>
+                <td class="mono">6.25 µg/mL</td>
+                <td class="mono">500 µg/mL</td>
+                <td class="col-num" data-amt="18.75" data-unit="µL">18.75 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-amt="539.25" data-unit="µL">539.25 µL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reaction Setup + Guidelines -->
+      <section class="recipe-card" id="reaction">
+        <div class="proto-section-heading">
+          <h2>Reaction Setup &amp; Incubation</h2>
+          <span class="timing-label">TIMING ~1 h</span>
+        </div>
+
+        <div class="calc-bar">
+          <div class="calc-input-group">
+            <label for="gibson-vec">Vector</label>
+            <input id="gibson-vec" class="calc-input" type="number" min="0" step="0.1" value="1.5" style="width:66px;" />
+            <span class="mono">µL</span>
+          </div>
+          <div class="calc-input-group">
+            <label for="gibson-ins">Insert(s)</label>
+            <input id="gibson-ins" class="calc-input" type="number" min="0" step="0.1" value="2.0" style="width:66px;" />
+            <span class="mono">µL</span>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-gibson-total="10">10 µL rxn</button>
+            <button type="button" class="scale-btn" data-gibson-total="20">20 µL rxn</button>
+          </div>
+        </div>
+
+        <div class="two-col-mini">
+          <div class="table-wrap">
+            <table class="proto-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th class="col-num">Volume (µL)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Vector DNA</td><td class="col-num" id="gibson-out-vec">1.5 µL</td></tr>
+                <tr><td>Insert DNA</td><td class="col-num" id="gibson-out-ins">2 µL</td></tr>
+                <tr><td>2× Gibson Assembly Mix</td><td class="col-num" id="gibson-out-mix">5 µL</td></tr>
+                <tr><td>ddH₂O</td><td class="col-num" id="gibson-out-h2o">1.5 µL</td></tr>
+                <tr><td><strong>Total reaction volume</strong></td><td class="col-num" id="gibson-out-total">10 µL</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table class="proto-table">
+              <thead>
+                <tr>
+                  <th>Temp</th>
+                  <th>Time</th>
+                  <th>Cycles</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">50 °C</td>
+                  <td class="mono">50 min</td>
+                  <td class="mono">1</td>
+                  <td>Assembly</td>
+                </tr>
+                <tr>
+                  <td class="mono">4 °C</td>
+                  <td class="mono">Hold</td>
+                  <td class="mono">1</td>
+                  <td>Hold</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th>Recommended Input</th>
+                <th class="col-num">1–2 Inserts</th>
+                <th class="col-num">3–4 Inserts</th>
+                <th class="col-num">Insert &gt;4 kb</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Molar ratio</strong> (vector : insert)</td>
+                <td class="col-num">1 : 3</td>
+                <td class="col-num">1 : 2</td>
+                <td class="col-num">1 : 2</td>
+              </tr>
+              <tr>
+                <td><strong>Total DNA amount</strong> (fmol)</td>
+                <td class="col-num">30–200</td>
+                <td class="col-num">200–500</td>
+                <td class="col-num">30–200</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pause-box">
+          <strong>Calculation</strong>
+          1 kb dsDNA: <strong>10 fmol = 6.5 ng</strong> ·
+          <a href="https://docs.greysea.cc/molecular-weight-calculator/" target="_blank" rel="noopener">docs.greysea.cc/molecular-weight-calculator ↗</a>
+        </div>
+      </section>
+
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Protocol and guidance from Dr. Marcos Navarro and Alexandra Hoff (Cornell University).</li>
+          <li>NEBuilder Assembly Tool: <a href="https://nebuilder.neb.com/" target="_blank" rel="noopener">nebuilder.neb.com</a></li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="western-blot.html">← Western Blot</a>
+        <a href="immunofluorescence.html">Immunofluorescence →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.5</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">cv.greysea.cc</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js"></script>
+</body>
+</html>
