@@ -81,8 +81,9 @@
         </div>
       </header>
 
-      <!-- Recipe Card with live scaling -->
-      <section class="recipe-card" id="recipe" data-scale-group data-base-vol="250">
+      <!-- Recipe & Procedure synced via shared scale group -->
+      <div data-scale-group data-base-vol="250">
+      <section class="recipe-card" id="recipe">
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">Reagents &amp; Composition</h2>
@@ -162,7 +163,7 @@
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
-                <td>ddH₂O <span class="opt-badge warn print-hide">adjusted</span></td>
+                <td>ddH₂O</td>
                 <td>—</td>
                 <td>—</td>
                 <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 250 mL</td>
@@ -173,44 +174,45 @@
         <ul class="proto-notes">
           <li><strong>Volume note:</strong> For <span data-vol-label>250 mL</span>, bringing to volume requires <strong data-amt="147.5" data-unit="mL">147.5 mL</strong> ddH₂O when including optional Tris-HCl (<span data-amt="2.5" data-unit="mL">2.5 mL</span>) and EDTA (<span data-amt="25" data-unit="mL">25 mL</span>), or <strong data-amt="175" data-unit="mL">175 mL</strong> if omitting both.</li>
         </ul>
-
-        <!-- Procedure synced with same scale group -->
-        <div class="proto-section" style="margin-top:26px;margin-bottom:0;">
-          <div class="proto-section-heading">
-            <h2>Procedure</h2>
-            <span class="timing-label">Stir O/N · bottle-top filter</span>
-          </div>
-          <ol class="steps-list">
-            <li>
-              Dissolve <strong data-amt="625" data-unit="mg">625 mg</strong> of <strong>Bromophenol Blue</strong>
-              (and optional <strong data-amt="625" data-unit="mg">625 mg</strong> of <strong>Xylene Cyanol FF</strong>)
-              in approximately <strong data-amt="100" data-unit="mL">100 mL</strong> ddH₂O. Mix thoroughly.
-            </li>
-            <li>
-              Add <strong data-amt="75" data-unit="mL">75 mL</strong> of <strong>Glycerol</strong>
-              (and optional <strong data-amt="2.5" data-unit="mL">2.5 mL</strong> of 1 M Tris-HCl pH 7.5 and
-              <strong data-amt="25" data-unit="mL">25 mL</strong> of 0.5 M EDTA). Bring the final volume
-              <strong data-kind="to-vol" data-prefix="to " data-unit="mL">to 250 mL</strong> with ddH₂O.
-            </li>
-            <li>
-              Stir the mixture <strong>O/N</strong>. Sterile-filter using a <strong>bottle-top filter</strong>.
-            </li>
-            <li>
-              Aliquot. Ready for use and stable at <strong>R.T.</strong> for several months.
-            </li>
-          </ol>
-
-          <div class="pause-box">
-            <strong>Pause Point</strong>
-            Store at <strong>4 °C</strong> for up to 12 months, or at <strong>−20 °C</strong> for long-term storage.
-          </div>
-
-          <ul class="proto-notes">
-            <li>In agarose gels, <strong>Bromophenol Blue</strong> migrates near <strong>300–500 bp</strong> dsDNA fragments.</li>
-            <li><strong>Xylene Cyanol FF</strong> migrates near <strong>3–5 kb</strong> dsDNA fragments.</li>
-          </ul>
-        </div>
       </section>
+
+      <!-- Procedure synced with same scale group -->
+      <section class="recipe-card" id="procedure">
+        <div class="proto-section-heading">
+          <h2>Procedure</h2>
+          <span class="timing-label">Stir O/N · bottle-top filter</span>
+        </div>
+        <ol class="steps-list">
+          <li>
+            Dissolve <strong data-amt="625" data-unit="mg">625 mg</strong> of <strong>Bromophenol Blue</strong>
+            (and optional <strong data-amt="625" data-unit="mg">625 mg</strong> of <strong>Xylene Cyanol FF</strong>)
+            in approximately <strong data-amt="100" data-unit="mL">100 mL</strong> ddH₂O. Mix thoroughly.
+          </li>
+          <li>
+            Add <strong data-amt="75" data-unit="mL">75 mL</strong> of <strong>Glycerol</strong>
+            (and optional <strong data-amt="2.5" data-unit="mL">2.5 mL</strong> of 1 M Tris-HCl pH 7.5 and
+            <strong data-amt="25" data-unit="mL">25 mL</strong> of 0.5 M EDTA). Bring the final volume
+            <strong data-kind="to-vol" data-prefix="to " data-unit="mL">to 250 mL</strong> with ddH₂O.
+          </li>
+          <li>
+            Stir the mixture <strong>O/N</strong>. Sterile-filter using a <strong>bottle-top filter</strong>.
+          </li>
+          <li>
+            Aliquot. Ready for use and stable at <strong>R.T.</strong> for several months.
+          </li>
+        </ol>
+
+        <div class="pause-box">
+          <strong>Pause Point</strong>
+          Store at <strong>4 °C</strong> for up to 12 months, or at <strong>−20 °C</strong> for long-term storage.
+        </div>
+
+        <ul class="proto-notes">
+          <li>In agarose gels, <strong>Bromophenol Blue</strong> migrates near <strong>300–500 bp</strong> dsDNA fragments.</li>
+          <li><strong>Xylene Cyanol FF</strong> migrates near <strong>3–5 kb</strong> dsDNA fragments.</li>
+        </ul>
+      </section>
+      </div>
 
       <nav class="proto-footer-nav" aria-label="Protocol navigation">
         <a href="buffers.html">← Buffers &amp; Stock Recipes</a>

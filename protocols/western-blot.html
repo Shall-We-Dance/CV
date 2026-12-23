@@ -85,9 +85,16 @@
           <a href="#lysis-buffers">Lysis Buffers</a>
           <a href="#wb-buffers">WB Buffers</a>
           <a href="#sds-page">SDS-PAGE Gels</a>
-          <a href="#lysis">I–II. Lysis &amp; DC</a>
-          <a href="#run-transfer">III–VI. Run &amp; Transfer</a>
-          <a href="#blotting">VII–IX. Blot &amp; Image</a>
+          <a href="#preliminary">Calculations</a>
+          <a href="#lysis">I. Lysis</a>
+          <a href="#quantitate">II. DC Assay</a>
+          <a href="#sample-prep">III. Sample Prep</a>
+          <a href="#electrophoresis">IV. Gel Run</a>
+          <a href="#tce-staining">V. TCE</a>
+          <a href="#transfer">VI. Transfer</a>
+          <a href="#ponceau">VII. Ponceau S</a>
+          <a href="#blotting">VIII. Blotting</a>
+          <a href="#imaging">IX. Imaging</a>
           <a href="#references">References</a>
         </nav>
       </header>
@@ -189,22 +196,22 @@
               </tr>
               <tr>
                 <td><strong>RIPA (Original)</strong></td>
-                <td class="mono" style="font-size:11.5px;">10 mM Tris pH 8.0 (500 µL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 0.5% NaDOC (<strong>0.25 g</strong> <span class="opt-badge warn print-hide">corrected</span>) · 0.05% SDS (250 µL of 10%) · ddH₂O to 50 mL</td>
+                <td class="mono" style="font-size:11.5px;">10 mM Tris pH 8.0 (500 µL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 0.5% NaDOC (<strong>0.25 g</strong>) · 0.05% SDS (250 µL of 10%) · ddH₂O to 50 mL</td>
                 <td>“Total cell lysate” without releasing most histones</td>
               </tr>
               <tr>
                 <td><strong>RIPA (Strong)</strong></td>
-                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 7.4 (2.5 mL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 1% NaDOC (<strong>0.5 g</strong> <span class="opt-badge warn print-hide">corrected</span>) · 0.1% SDS (500 µL of 10%) · 1 mM EDTA (100 µL of <strong>0.5 M</strong> <span class="opt-badge warn print-hide">corrected</span>) · ddH₂O to 50 mL</td>
+                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 7.4 (2.5 mL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 1% NaDOC (<strong>0.5 g</strong>) · 0.1% SDS (500 µL of 10%) · 1 mM EDTA (100 µL of <strong>0.5 M</strong>) · ddH₂O to 50 mL</td>
                 <td>Membrane, nuclear &amp; tightly bound proteins</td>
               </tr>
               <tr>
                 <td><strong>RIPA (Weak, no SDS)</strong></td>
-                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 7.4 (2.5 mL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 0.25% NaDOC (<strong>0.125 g</strong> <span class="opt-badge warn print-hide">corrected</span>) · 1 mM EDTA (100 µL of <strong>0.5 M</strong> <span class="opt-badge warn print-hide">corrected</span>) · ddH₂O to 50 mL</td>
+                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 7.4 (2.5 mL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 0.25% NaDOC (<strong>0.125 g</strong>) · 1 mM EDTA (100 µL of <strong>0.5 M</strong>) · ddH₂O to 50 mL</td>
                 <td>Gentler extraction preserving weaker interactions</td>
               </tr>
               <tr>
                 <td><strong>SDS Lysis</strong></td>
-                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 8.0 (2.5 mL) · 10 mM EDTA (1.0 mL of <strong>0.5 M</strong> <span class="opt-badge warn print-hide">corrected</span>) · 1% SDS (5.0 mL of 10%) · ddH₂O to 50 mL</td>
+                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 8.0 (2.5 mL) · 10 mM EDTA (1.0 mL of <strong>0.5 M</strong>) · 1% SDS (5.0 mL of 10%) · ddH₂O to 50 mL</td>
                 <td>All cellular proteins (SDS may precipitate if too cold)</td>
               </tr>
             </tbody>
@@ -262,7 +269,7 @@
               </tr>
               <tr>
                 <td><strong>Blocking Buffer</strong><br /><span class="cat-no mono">50 mL</span></td>
-                <td class="mono" style="font-size:11.5px;">5% Non-Fat Milk (2.5 g) <em>or</em> 5% BSA (<strong>2.5 g powder</strong> <span class="opt-badge warn print-hide">corrected</span>) in 1× TBSTw to 50 mL. <span style="font-family:var(--font-sans);">Most antibodies work best with milk; only a few require BSA.</span></td>
+                <td class="mono" style="font-size:11.5px;">5% Non-Fat Milk (2.5 g) <em>or</em> 5% BSA (<strong>2.5 g powder</strong>) in 1× TBSTw to 50 mL. <span style="font-family:var(--font-sans);">Most antibodies work best with milk; only a few require BSA.</span></td>
               </tr>
               <tr>
                 <td><strong>1× Running Buffer</strong><br /><span class="cat-no mono">1 L · pH 8.3 (25 °C)</span></td>
@@ -274,7 +281,7 @@
               </tr>
               <tr>
                 <td><strong>1× Transfer Buffer</strong><br /><span class="cat-no mono">1 L · Wet or Semi-Dry</span></td>
-                <td class="mono" style="font-size:11.5px;">100 mL 10× Transfer Buffer · <strong>MeOH or EtOH: 200 mL (20%, PVDF) or 100 mL (10%, nylon/other)</strong> <span class="opt-badge warn print-hide">corrected</span> · optional 0.1% SDS (1.00 g for &gt;80 kDa) · dH₂O to 1 L</td>
+                <td class="mono" style="font-size:11.5px;">100 mL 10× Transfer Buffer · <strong>MeOH or EtOH: 200 mL (20%, PVDF) or 100 mL (10%, nylon/other)</strong> · optional 0.1% SDS (1.00 g for &gt;80 kDa) · dH₂O to 1 L</td>
               </tr>
               <tr>
                 <td><strong>Stripping (Mild, 2nd Ab)</strong><br /><span class="cat-no mono">1 L · pH 2.2</span></td>
@@ -282,7 +289,7 @@
               </tr>
               <tr>
                 <td><strong>Stripping (Strong, 1st Ab)</strong><br /><span class="cat-no mono">1 L · pH 6.8</span></td>
-                <td class="mono" style="font-size:11.5px;">62.5 mM Tris-HCl pH 6.8 (<strong>62.5 mL</strong> of 1 M <span class="opt-badge warn print-hide">corrected</span>) · 1% Tween-20 (10 mL) · 2% SDS (20.0 g) · BME (TBD) · ddH₂O to 1 L</td>
+                <td class="mono" style="font-size:11.5px;">62.5 mM Tris-HCl pH 6.8 (<strong>62.5 mL</strong> of 1 M) · 1% Tween-20 (10 mL) · 2% SDS (20.0 g) · BME (TBD) · ddH₂O to 1 L</td>
               </tr>
               <tr>
                 <td><strong>0.5% TCE</strong><br /><span class="cat-no mono">15 mL · flammable cab.</span></td>
@@ -339,7 +346,7 @@
                 <tr><td>Tris-HCl pH 8.8 (1.5 M)</td><td class="mono">375 mM</td><td class="col-num" id="gel-out-tris">2.5 mL</td></tr>
                 <tr><td>SDS (10% w/v)</td><td class="mono">0.1%</td><td class="col-num" id="gel-out-sds">100 µL</td></tr>
                 <tr><td>APS (10% w/v, fresh)</td><td class="mono">0.1%</td><td class="col-num" id="gel-out-aps">100 µL</td></tr>
-                <tr><td>TEMED (100%) <span class="opt-badge warn print-hide">corrected</span></td><td class="mono">0.05% (v/v)</td><td class="col-num" id="gel-out-temed">5 µL</td></tr>
+                <tr><td>TEMED (100%)</td><td class="mono">0.05% (v/v)</td><td class="col-num" id="gel-out-temed">5 µL</td></tr>
                 <tr><td>ddH₂O</td><td>—</td><td class="col-num" id="gel-out-h2o">3.97 mL</td></tr>
               </tbody>
             </table>
@@ -365,18 +372,29 @@
         <p class="step-note" style="margin-top:8px;">▲ Add APS and TEMED last; mix quickly yet gently before pouring. Bio-Rad Prestained Ladders reference: <a href="https://www.bio-rad.com/en-us/category/protein-ladders-standards-markers" target="_blank" rel="noopener">bio-rad.com ↗</a></p>
       </section>
 
-      <!-- I. Lysis & II. Quantitation -->
-      <section class="recipe-card" id="lysis">
+      <!-- Preliminary Calculations -->
+      <section class="recipe-card" id="preliminary">
         <div class="proto-section-heading">
-          <h2>Preliminary Calculations &amp; I. Cell / Tissue Lysis</h2>
-          <span class="timing-label">TIMING ~45 min</span>
+          <h2>Preliminary Calculations</h2>
+          <span class="timing-label">Prepare an ice box</span>
         </div>
         <ol class="steps-list">
           <li>
-            Prepare an ice box and choose a Lysis Buffer (NP-40, RIPA, or SDS) supplemented with protease inhibitors.
-            Rule of thumb: <strong>10⁷ cells / 600 µL Lysis Buffer → ~6 µg/µL protein</strong> (ideal range: <strong>1.5–6.0 µg/µL</strong>).
+            Determine the desired Lysis Buffer (NP-40, RIPA, or SDS) and add protease inhibitors.
+            Calculate the volume needed based on: <strong>10⁷ cells / 600 µL Lysis Buffer → ~6 µg/µL protein</strong>
+            (ideal range: <strong>1.5–6.0 µg/µL</strong>).
             <div class="pause-box"><strong>Buffer Storage</strong>Prepare fresh and keep on ice. Excess buffer can be stored briefly at <strong>−20 °C</strong> with minimal freeze–thaw.</div>
           </li>
+        </ol>
+      </section>
+
+      <!-- I. Cell / Tissue Lysis -->
+      <section class="recipe-card" id="lysis">
+        <div class="proto-section-heading">
+          <h2>I. Cell / Tissue Lysis</h2>
+          <span class="timing-label">TIMING ~45 min</span>
+        </div>
+        <ol class="steps-list" start="2">
           <li>
             For flash-frozen cell pellets, add cold Lysis Buffer (w/ PI) immediately after removing from the freezer — <strong>do not pre-thaw</strong>.
           </li>
@@ -393,8 +411,11 @@
             <div class="pause-box"><strong>Pause Point</strong>Store extracted proteins at <strong>−80 °C</strong>.</div>
           </li>
         </ol>
+      </section>
 
-        <div class="proto-section-heading" style="margin-top:22px;">
+      <!-- II. Quantitate Protein Concentration -->
+      <section class="recipe-card" id="quantitate">
+        <div class="proto-section-heading">
           <h2>II. Quantitate Protein Concentration <span class="opt-badge">optional · Bio-Rad DC Assay</span></h2>
           <span class="timing-label">TIMING ~1 h</span>
         </div>
@@ -425,11 +446,11 @@
         </ol>
       </section>
 
-      <!-- III–VI. Sample Prep, Run, Transfer -->
-      <section class="recipe-card" id="run-transfer">
+      <!-- III. Sample Preparation -->
+      <section class="recipe-card" id="sample-prep">
         <div class="proto-section-heading">
-          <h2>III. Sample Prep · IV. Electrophoresis · V. TCE Staining</h2>
-          <span class="timing-label">~45 min + ~2 h</span>
+          <h2>III. Sample Preparation</h2>
+          <span class="timing-label">TIMING ~45 min</span>
         </div>
         <ol class="steps-list" start="5">
           <li>Load <strong>10–100 µg protein per well</strong> depending on abundance and antibody efficiency.</li>
@@ -437,11 +458,34 @@
           <li>Boil at <strong>95 °C for 10 min</strong> <em>(skip boiling for membrane proteins)</em>.</li>
           <li>Set up gel tank (shorter plate inward), fill inner chamber with <strong>1× Running Buffer</strong> to check for leaks, then fill outer chamber.</li>
           <li>Quick-spin samples and load with <strong>2–5 µL Bio-Rad Marker</strong>.</li>
-          <li>Run at constant voltage <strong>100–150 V</strong> (e.g., 100 kDa: <strong>120 V for 90 min</strong> or <strong>150 V for 60 min</strong>). Running too hot causes “smiling.”</li>
-          <li><em>[Optional] TCE Staining:</em> Incubate gel in <strong>0.5% TCE</strong> for <strong>10 min at RT</strong>, rinse in ddH₂O, image under <strong>365 nm UV</strong>, then wash <strong>2 × 5 min</strong> in ddH₂O before transfer. <em>(Alt: 0.1–0.5% TCE in resolving gel.)</em></li>
         </ol>
+      </section>
 
-        <div class="proto-section-heading" style="margin-top:22px;">
+      <!-- IV. Electrophoresis -->
+      <section class="recipe-card" id="electrophoresis">
+        <div class="proto-section-heading">
+          <h2>IV. Electrophoresis</h2>
+          <span class="timing-label">TIMING ~2 h</span>
+        </div>
+        <ol class="steps-list" start="10">
+          <li>Run at constant voltage <strong>100–150 V</strong> (e.g., 100 kDa: <strong>120 V for 90 min</strong> or <strong>150 V for 60 min</strong>). Running too hot causes “smiling.”</li>
+        </ol>
+      </section>
+
+      <!-- V. Post-electrophoresis Staining (TCE) -->
+      <section class="recipe-card" id="tce-staining">
+        <div class="proto-section-heading">
+          <h2>V. Post-electrophoresis Staining <span class="opt-badge">optional · TCE</span></h2>
+          <span class="timing-label">TIMING ~20 min</span>
+        </div>
+        <ol class="steps-list" start="11">
+          <li>Incubate gel in <strong>0.5% TCE</strong> for <strong>10 min at RT</strong>, rinse in ddH₂O, image under <strong>365 nm UV</strong>, then wash <strong>2 × 5 min</strong> in ddH₂O before transfer. <em>(Alt: 0.1–0.5% TCE in resolving gel.)</em></li>
+        </ol>
+      </section>
+
+      <!-- VI. Transfer (Wet & Semi-Dry) -->
+      <section class="recipe-card" id="transfer">
+        <div class="proto-section-heading">
           <h2>VI. Transfer (Wet &amp; Semi-Dry)</h2>
           <span class="timing-label">Wet: ~2h / O/N · Semi-Dry: ~40 min</span>
         </div>
@@ -483,20 +527,29 @@
         </div>
       </section>
 
-      <!-- VII–IX. Blotting & Imaging -->
-      <section class="recipe-card" id="blotting">
+      <!-- VII. Post-transfer Staining (Ponceau S) -->
+      <section class="recipe-card" id="ponceau">
         <div class="proto-section-heading">
-          <h2>VII. Ponceau S · VIII. Blotting · IX. Imaging</h2>
-          <span class="timing-label">~2–4 h or O/N</span>
+          <h2>VII. Post-transfer Staining <span class="opt-badge">optional · Ponceau S</span></h2>
+          <span class="timing-label">TIMING ~10 min</span>
         </div>
         <ol class="steps-list" start="15">
-          <li><em>[Optional] Ponceau S:</em> Rinse membrane in dH₂O, stain in <strong>Ponceau S Staining Buffer</strong> for a few minutes until bands appear, destain briefly in dH₂O, image, then wash completely with <strong>1× TBSTw</strong>.</li>
+          <li>Rinse membrane in dH₂O, stain in <strong>Ponceau S Staining Buffer</strong> for a few minutes until bands appear, destain briefly in dH₂O, image, then wash completely with <strong>1× TBSTw</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- VIII. Blotting -->
+      <section class="recipe-card" id="blotting">
+        <div class="proto-section-heading">
+          <h2>VIII. Blotting</h2>
+          <span class="timing-label">TIMING ~2h or O/N</span>
+        </div>
+        <ol class="steps-list" start="16">
           <li><strong>Block</strong> membrane in <strong>Blocking Buffer</strong> (never let it dry out!) for <strong>20–60 min at RT</strong> or <strong>4 °C O/N</strong>. <em>(Optional brief rinse in 1× TBS/PBS/ddH₂O.)</em></li>
           <li><strong>Primary antibody:</strong> Incubate <strong>4 h at RT</strong> (min 1 h) or <strong>4 °C O/N</strong> (recommended for phospho-antibodies). Wash <strong>3 × ≥5 min</strong> in <strong>1× TBSTw</strong>.
             <div class="pause-box"><strong>Buffer Storage</strong>Diluted primary antibody can be stored at <strong>4 °C</strong> for months with <strong>NaN₃</strong> and reused.</div>
           </li>
           <li><strong>Secondary antibody:</strong> Match primary species. Wash <strong>3 × ≥10 min</strong> in <strong>1× TBSTw</strong>.</li>
-          <li><strong>Imaging:</strong> Chemiluminescence (HRP/AP) via film or <strong>Bio-Rad ChemiDoc</strong>.</li>
         </ol>
 
         <div class="table-wrap" style="margin-top:14px;">
@@ -517,6 +570,17 @@
             </tbody>
           </table>
         </div>
+      </section>
+
+      <!-- IX. Imaging / Development -->
+      <section class="recipe-card" id="imaging">
+        <div class="proto-section-heading">
+          <h2>IX. Imaging / Development</h2>
+          <span class="timing-label">Chemiluminescence</span>
+        </div>
+        <ol class="steps-list" start="19">
+          <li>Image chemiluminescence (HRP/AP) via film development or <strong>Bio-Rad ChemiDoc</strong>.</li>
+        </ol>
       </section>
 
       <section class="recipe-card ref-card" id="references">
