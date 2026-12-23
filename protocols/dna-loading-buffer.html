@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6× DNA Loading Buffer (Glycerol-Based) — Hongjiang Liu</title>
+  <meta name="description" content="6× glycerol-based DNA loading buffer recipe with bromophenol blue and optional xylene cyanol FF, Tris-HCl, and EDTA." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="protocol.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#about" class="nav-link">About</a>
+          <a href="../index.html#publications" class="nav-link">Publications</a>
+          <a href="../index.html#software" class="nav-link">Software</a>
+          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
+          <a href="../index.html#experience" class="nav-link">Background</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Buffers &amp; Recipes</span>
+        <span>/</span>
+        <span>6× DNA Loading Buffer</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Solutions &amp; Reagents</p>
+            <h1 class="proto-title">6× DNA Loading Buffer (Glycerol-Based)</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.3</span>
+              <span class="proto-meta-pill">Updated Oct 29, 2026</span>
+              <span class="proto-meta-pill">Store at R.T. / 4°C / −20°C</span>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <button type="button" class="btn-secondary" data-print-btn>Print</button>
+            <a class="btn-primary" href="../files/protocols/6x_DNA_Loading_Buffer.pdf" download="6x_DNA_Loading_Buffer.pdf">Download PDF</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Recipe Card with live scaling -->
+      <section class="recipe-card" id="recipe" data-scale-group data-base-vol="250">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Reagents &amp; Composition</h2>
+            <div class="recipe-tags mono">
+              <span>All stock reagents stored at R.T.</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="250">250 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>250 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Bromophenol Blue" /></td>
+                <td>
+                  Bromophenol Blue
+                  <span class="cat-no mono">Thermo Scientific, cat. no. A18469</span>
+                </td>
+                <td class="mono">0.25%</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="625" data-unit="mg">625 mg</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Xylene Cyanol FF" /></td>
+                <td>
+                  Xylene Cyanol FF <span class="opt-badge">optional</span>
+                  <span class="cat-no mono">Thermo Scientific, cat. no. 422690050</span>
+                </td>
+                <td class="mono">0.25%</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="625" data-unit="mg">625 mg</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.5" /></td>
+                <td>
+                  Tris-HCl pH 7.5 <span class="opt-badge">optional</span>
+                  <span class="cat-no mono">Invitrogen, cat. no. 15567027</span>
+                </td>
+                <td class="mono">10 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="2.5" data-unit="mL">2.5 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA 0.5M" /></td>
+                <td>
+                  EDTA pH 8.0 <span class="opt-badge">optional</span>
+                  <span class="cat-no mono">Invitrogen, cat. no. 15575020</span>
+                </td>
+                <td class="mono">50 mM</td>
+                <td class="mono">0.5 M</td>
+                <td class="col-num" data-amt="25" data-unit="mL">25 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycerol" /></td>
+                <td>
+                  Glycerol
+                  <span class="cat-no mono">Invitrogen, cat. no. 15514011</span>
+                </td>
+                <td class="mono">30%</td>
+                <td class="mono">100%</td>
+                <td class="col-num" data-amt="75" data-unit="mL">75 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O <span class="opt-badge warn print-hide">adjusted</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 250 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Volume note:</strong> For <span data-vol-label>250 mL</span>, bringing to volume requires <strong data-amt="147.5" data-unit="mL">147.5 mL</strong> ddH₂O when including optional Tris-HCl (<span data-amt="2.5" data-unit="mL">2.5 mL</span>) and EDTA (<span data-amt="25" data-unit="mL">25 mL</span>), or <strong data-amt="175" data-unit="mL">175 mL</strong> if omitting both.</li>
+        </ul>
+
+        <!-- Procedure synced with same scale group -->
+        <div class="proto-section" style="margin-top:26px;margin-bottom:0;">
+          <div class="proto-section-heading">
+            <h2>Procedure</h2>
+            <span class="timing-label">Stir O/N · bottle-top filter</span>
+          </div>
+          <ol class="steps-list">
+            <li>
+              Dissolve <strong data-amt="625" data-unit="mg">625 mg</strong> of <strong>Bromophenol Blue</strong>
+              (and optional <strong data-amt="625" data-unit="mg">625 mg</strong> of <strong>Xylene Cyanol FF</strong>)
+              in approximately <strong data-amt="100" data-unit="mL">100 mL</strong> ddH₂O. Mix thoroughly.
+            </li>
+            <li>
+              Add <strong data-amt="75" data-unit="mL">75 mL</strong> of <strong>Glycerol</strong>
+              (and optional <strong data-amt="2.5" data-unit="mL">2.5 mL</strong> of 1 M Tris-HCl pH 7.5 and
+              <strong data-amt="25" data-unit="mL">25 mL</strong> of 0.5 M EDTA). Bring the final volume
+              <strong data-kind="to-vol" data-prefix="to " data-unit="mL">to 250 mL</strong> with ddH₂O.
+            </li>
+            <li>
+              Stir the mixture <strong>O/N</strong>. Sterile-filter using a <strong>bottle-top filter</strong>.
+            </li>
+            <li>
+              Aliquot. Ready for use and stable at <strong>R.T.</strong> for several months.
+            </li>
+          </ol>
+
+          <div class="pause-box">
+            <strong>Pause Point</strong>
+            Store at <strong>4 °C</strong> for up to 12 months, or at <strong>−20 °C</strong> for long-term storage.
+          </div>
+
+          <ul class="proto-notes">
+            <li>In agarose gels, <strong>Bromophenol Blue</strong> migrates near <strong>300–500 bp</strong> dsDNA fragments.</li>
+            <li><strong>Xylene Cyanol FF</strong> migrates near <strong>3–5 kb</strong> dsDNA fragments.</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="buffers.html">← Buffers &amp; Stock Recipes</a>
+        <a href="phenol-chloroform.html">Phenol-Chloroform DNA Extraction →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.3</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">cv.greysea.cc</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js"></script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buffers &amp; Stock Recipes — Hongjiang Liu</title>
+  <meta name="description" content="Common wet-lab buffer recipes: 10× PBS, PBSTx, 10× TBST, 1 M Tris-HCl pH 7.9, 1× TE Buffer, and 50× TAE." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="protocol.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#about" class="nav-link">About</a>
+          <a href="../index.html#publications" class="nav-link">Publications</a>
+          <a href="../index.html#software" class="nav-link">Software</a>
+          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
+          <a href="../index.html#experience" class="nav-link">Background</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Buffers &amp; Recipes</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Solutions &amp; Reagents</p>
+            <h1 class="proto-title">Buffers &amp; Stock Recipes</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.2</span>
+              <span class="proto-meta-pill">Updated Oct 29, 2026</span>
+              <span class="proto-meta-pill">Stock &amp; 1× concentrations shown</span>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <button type="button" class="btn-secondary" data-print-btn>Print</button>
+            <a class="btn-primary" href="../files/protocols/Buffers_Stock_Recipes.pdf" download="Buffers_Stock_Recipes.pdf">Download PDF</a>
+          </div>
+        </div>
+
+        <nav class="proto-jump" aria-label="Jump to buffer recipe">
+          <a href="#pbs">10× PBS</a>
+          <a href="#pbstx">PBSTx</a>
+          <a href="#tbst">10× TBST</a>
+          <a href="#tbst-alt">10× TBST (Alt)</a>
+          <a href="#tris-hcl">1 M Tris-HCl</a>
+          <a href="#te">1× TE</a>
+          <a href="#tae">50× TAE</a>
+        </nav>
+      </header>
+
+      <!-- 1. 10x PBS -->
+      <section class="recipe-card" id="pbs" data-scale-group data-base-vol="1000">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">10× PBS <span class="recipe-sub">Phosphate-Buffered Saline</span></h2>
+            <div class="recipe-tags mono">
+              <span>pH 7.4 (R.T.)</span>
+              <span>·</span>
+              <span>Store at R.T.</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+            <button type="button" class="scale-btn" data-target-vol="2000">2 L</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="pbs" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Stock (10×)</th>
+                <th>Working (1×)</th>
+                <th>Source</th>
+                <th class="col-num">for <span data-vol-label>1000 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td>
+                <td>NaCl (s)</td>
+                <td class="mono">1.37 M</td>
+                <td class="mono">137 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="80" data-unit="g">80 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KCl" /></td>
+                <td>KCl (s)</td>
+                <td class="mono">27 mM</td>
+                <td class="mono">2.7 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="2" data-unit="g">2 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Na2HPO4·2H2O" /></td>
+                <td>Na₂HPO₄·2H₂O (s) <span class="opt-badge warn print-hide">corrected</span></td>
+                <td class="mono">100 mM</td>
+                <td class="mono">10 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="17.8" data-unit="g">17.8 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KH2PO4" /></td>
+                <td>KH₂PO₄ (s)</td>
+                <td class="mono">18 mM</td>
+                <td class="mono">1.8 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="2.4" data-unit="g">2.4 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1000 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Note:</strong> Use <strong>17.8 g/L</strong> for the dihydrate (Na₂HPO₄·2H₂O, MW 177.99), or <strong>14.4 g/L</strong> if substituting anhydrous Na₂HPO₄ (MW 141.96).</li>
+          <li>Dilute to 1× with ddH₂O and check pH 7.4 at R.T. before use.</li>
+        </ul>
+      </section>
+
+      <!-- 2. PBSTx -->
+      <section class="recipe-card" id="pbstx" data-scale-group data-base-vol="50">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">PBSTx <span class="recipe-sub">1× PBS + 0.05% Triton X-100</span></h2>
+            <div class="recipe-tags mono">
+              <span>Store at R.T.</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="pbstx" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>50 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x PBS" /></td>
+                <td>1× PBS</td>
+                <td class="mono">1×</td>
+                <td class="mono">1×</td>
+                <td class="col-num" data-kind="to-vol" data-unit="mL">50 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
+                <td>
+                  Triton X-100 (aq)
+                  <span class="cat-no mono">Thermo Fisher, cat. no. 85111</span>
+                </td>
+                <td class="mono">0.05% (v/v)</td>
+                <td class="mono">10% (v/v)</td>
+                <td class="col-num" data-amt="250" data-unit="µL">250 µL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li>Prepare a <strong>10% (v/v)</strong> Triton X-100 intermediate stock solution before use (store at R.T.).</li>
+        </ul>
+      </section>
+
+      <!-- 3. 10x TBST -->
+      <section class="recipe-card" id="tbst" data-scale-group data-base-vol="1000">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">10× TBST Buffer</h2>
+            <div class="recipe-tags mono">
+              <span>pH 7.4–8.0 (25°C)</span>
+              <span>·</span>
+              <span>Store at R.T.</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+            <button type="button" class="scale-btn" data-target-vol="2000">2 L</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="tbst" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Stock (10×)</th>
+                <th>Working (1×)</th>
+                <th>Source</th>
+                <th class="col-num">for <span data-vol-label>1000 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris Base" /></td>
+                <td>Tris Base (s)</td>
+                <td class="mono">250 mM</td>
+                <td class="mono">25 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="30.3" data-unit="g">30.3 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td>
+                <td>NaCl (s)</td>
+                <td class="mono">1.5 M</td>
+                <td class="mono">150 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="87.7" data-unit="g">87.7 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KCl" /></td>
+                <td>KCl (s)</td>
+                <td class="mono">25 mM</td>
+                <td class="mono">2.5 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="1.9" data-unit="g">1.9 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="HCl 5M" /></td>
+                <td>HCl (aq) <span class="opt-badge">for pH</span></td>
+                <td class="mono">~175 mM</td>
+                <td class="mono">~17.5 mM</td>
+                <td>5 M</td>
+                <td class="col-num" data-prefix="~" data-amt="35" data-unit="mL">~35 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1000 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tween-20" /></td>
+                <td>Tween-20 (l) <span class="opt-badge warn">add last</span></td>
+                <td class="mono">0.5% (v/v)</td>
+                <td class="mono">0.05% (v/v)</td>
+                <td>10% (v/v)</td>
+                <td class="col-num" data-amt="50" data-unit="mL">50 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li>Dissolve Tris Base, NaCl, KCl, and HCl first in ~950 mL ddH₂O (per 1 L batch) to prepare TBS, then adjust volume and add <strong>Tween-20 last</strong> to avoid excessive foaming.</li>
+          <li>Adjusting to pH 7.4–8.0 typically requires 29–41 mL of 5 M HCl per liter (I usually use ~35 mL). Dilute to 1× with ddH₂O before use.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 10x TBST Alternative -->
+      <section class="recipe-card" id="tbst-alt" data-scale-group data-base-vol="1000">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">10× TBST Buffer <span class="recipe-sub">Alternative Recipe (no HCl titration)</span></h2>
+            <div class="recipe-tags mono">
+              <span>pH 7.4–8.0 (25°C)</span>
+              <span>·</span>
+              <span>Store at R.T.</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="tbst-alt" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Stock (10×)</th>
+                <th>Working (1×)</th>
+                <th>Source</th>
+                <th class="col-num">for <span data-vol-label>1000 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris Base" /></td>
+                <td>Tris Base (s)</td>
+                <td class="mono">48 mM</td>
+                <td class="mono">4.8 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="5.8" data-unit="g">5.8 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl" /></td>
+                <td>Tris-HCl (s)</td>
+                <td class="mono">152 mM</td>
+                <td class="mono">15.2 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="24" data-unit="g">24 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td>
+                <td>NaCl (s)</td>
+                <td class="mono">1.5 M</td>
+                <td class="mono">150 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="87.7" data-unit="g">87.7 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KCl" /></td>
+                <td>KCl (s)</td>
+                <td class="mono">25 mM</td>
+                <td class="mono">2.5 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="1.9" data-unit="g">1.9 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1000 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tween-20" /></td>
+                <td>Tween-20 (l) <span class="opt-badge warn">add last</span></td>
+                <td class="mono">0.5% (v/v)</td>
+                <td class="mono">0.05% (v/v)</td>
+                <td>10% (v/v)</td>
+                <td class="col-num" data-amt="50" data-unit="mL">50 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Tris-HCl pH 7.9 (1M) -->
+      <section class="recipe-card" id="tris-hcl" data-scale-group data-base-vol="50">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Tris-HCl pH 7.9 <span class="recipe-sub">1 M Stock</span></h2>
+            <div class="recipe-tags mono">
+              <span>Store at R.T.</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="tris-hcl" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>50 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris Base" /></td>
+                <td>Tris Base (s)</td>
+                <td class="mono">1 M</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="6.06" data-unit="g">6.06 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="HCl 37%" /></td>
+                <td>HCl (aq)</td>
+                <td class="mono">1.85% (v/v)</td>
+                <td>37% (conc.)</td>
+                <td class="col-num" data-amt="2.5" data-unit="mL">2.5 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li>Verify pH 7.9 at room temperature after cooling (Tris pH is temperature-sensitive).</li>
+        </ul>
+      </section>
+
+      <!-- 6. TE Buffer -->
+      <section class="recipe-card" id="te" data-scale-group data-base-vol="50">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">1× TE Buffer <span class="recipe-sub">Tris-EDTA</span></h2>
+            <div class="recipe-tags mono">
+              <span>Store at R.T.</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="te" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>50 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
+                <td>Tris-HCl pH 8.0 (aq)</td>
+                <td class="mono">10 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="500" data-unit="µL">500 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA pH 8.0" /></td>
+                <td>EDTA pH 8.0 (aq)</td>
+                <td class="mono">1 mM</td>
+                <td class="mono">0.5 M</td>
+                <td class="col-num" data-amt="100" data-unit="µL">100 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. 50x TAE -->
+      <section class="recipe-card" id="tae" data-scale-group data-base-vol="1000">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">50× TAE <span class="recipe-sub">Tris-Acetate-EDTA</span></h2>
+            <div class="recipe-tags mono">
+              <span>pH 8.5 (R.T.)</span>
+              <span>·</span>
+              <span>Store at R.T.</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+            <button type="button" class="scale-btn" data-target-vol="2000">2 L</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="tae" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Stock (50×)</th>
+                <th>Working (1×)</th>
+                <th>Source</th>
+                <th class="col-num">for <span data-vol-label>1000 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris Base" /></td>
+                <td>Tris Base (s)</td>
+                <td class="mono">2 M</td>
+                <td class="mono">40 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="242" data-unit="g">242 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glacial Acetic Acid" /></td>
+                <td>Glacial Acetic Acid (l)</td>
+                <td class="mono">1 M</td>
+                <td class="mono">20 mM</td>
+                <td>Liquid</td>
+                <td class="col-num" data-amt="57.1" data-unit="mL">57.1 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA pH 8.0" /></td>
+                <td>EDTA pH 8.0 (aq) <span class="opt-badge warn print-hide">corrected</span></td>
+                <td class="mono">50 mM</td>
+                <td class="mono">1 mM</td>
+                <td>0.5 M</td>
+                <td class="col-num" data-amt="100" data-unit="mL">100 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1000 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="../index.html#protocols">← All Protocols</a>
+        <a href="dna-loading-buffer.html">6× DNA Loading Buffer →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.2</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">cv.greysea.cc</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js"></script>
+</body>
+</html>

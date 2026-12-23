@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phenol-Chloroform DNA Extraction — Hongjiang Liu</title>
+  <meta name="description" content="Phenol-chloroform DNA extraction protocol with optional chloroform back extraction, ethanol precipitation calculator, and homemade phase-lock tubes DLC." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="protocol.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#about" class="nav-link">About</a>
+          <a href="../index.html#publications" class="nav-link">Publications</a>
+          <a href="../index.html#software" class="nav-link">Software</a>
+          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
+          <a href="../index.html#experience" class="nav-link">Background</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Nucleic Acid &amp; Protein</span>
+        <span>/</span>
+        <span>Phenol-Chloroform</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Core Benchwork · Nucleic Acid &amp; Protein</p>
+            <h1 class="proto-title">Phenol-Chloroform DNA Extraction</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.8</span>
+              <span class="proto-meta-pill">Updated Nov 24, 2026</span>
+              <span class="proto-meta-pill">TIMING ~2h or O/N + 1h</span>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <button type="button" class="btn-secondary" data-print-btn>Print</button>
+            <a class="btn-primary" href="../files/protocols/Phenol_Chloroform_DNA_Extraction.pdf" download="Phenol_Chloroform_DNA_Extraction.pdf">Download PDF</a>
+          </div>
+        </div>
+
+        <nav class="proto-jump" aria-label="Jump to section">
+          <a href="#reagents">Reagents</a>
+          <a href="#extraction">I. Extraction</a>
+          <a href="#back-extraction">II. Back Extraction</a>
+          <a href="#precipitation">III. Ethanol Precip.</a>
+          <a href="#phase-lock">DLC: Phase-Lock Tubes</a>
+          <a href="#references">References</a>
+        </nav>
+      </header>
+
+      <!-- Reagents -->
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents</h2>
+        </div>
+        <ul class="reagent-list">
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Phenol:Chloroform:Isoamyl" />
+            <div class="reagent-text">
+              <strong>Phenol:Chloroform:Isoamyl Alcohol (25:24:1, v/v)</strong>, pH 7.8–8.2
+              <span class="cat-no mono">Thermo Fisher, cat. no. 15593031 · Store at 4 °C</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="GlycoBlue or Glycogen" />
+            <div class="reagent-text">
+              <strong>GlycoBlue (aq)</strong>, 15 mg/mL
+              <span class="cat-no mono">Thermo Fisher, cat. no. AM9515 · Store at −20 °C</span>
+              <span class="cat-no mono">or <strong>Glycogen (aq)</strong>, 20 mg/mL · Thermo Fisher, cat. no. 7012L · Store at −20 °C</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="NH4OAc or NaOAc" />
+            <div class="reagent-text">
+              <strong>NH₄OAc (Ammonium Acetate)</strong>, 7.5 M
+              <span class="cat-no mono">MilliporeSigma, cat. no. A2706-100ML · Store at 4 °C</span>
+              <span class="cat-no mono">or <strong>NaOAc (Sodium Acetate)</strong>, 3 M · Invitrogen, cat. no. AM9740 · Store at R.T.</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Ethanol 100%" />
+            <div class="reagent-text">
+              <strong>Ethanol (100%)</strong>
+              <span class="cat-no mono">Thermo Fisher, cat. no. T038181000 · Store at R.T. · Also prepare fresh 80% (v/v) EtOH with ddH₂O</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Chloroform:Isoamyl" />
+            <div class="reagent-text">
+              <strong>Chloroform:Isoamyl Alcohol (24:1, v/v)</strong> <span class="opt-badge">optional</span>
+              <span class="cat-no mono">MilliporeSigma, cat. no. C0549-1PT · Store at 4 °C</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="1x TE Buffer" />
+            <div class="reagent-text">
+              <strong>1× TE Buffer (Tris-EDTA)</strong> <span class="opt-badge">optional</span>
+              <span class="cat-no mono">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · Store at R.T. · <a href="buffers.html#te">See recipe in Buffers →</a></span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Step I & II -->
+      <section class="recipe-card" id="extraction">
+        <div class="proto-section-heading">
+          <h2>I. Phenol-Chloroform Extraction</h2>
+          <span class="timing-label">TIMING ~10 min</span>
+        </div>
+        <ol class="steps-list">
+          <li>
+            Add <strong>one volume</strong> of <strong>Phenol:Chloroform:Isoamyl Alcohol (25:24:1)</strong> to the sample.
+            Vortex thoroughly for <strong>20 sec</strong>.
+            <p class="step-note">For high-molecular-weight DNA (&gt;50 kb), invert/rotate gently instead of vortexing.</p>
+          </li>
+          <li>
+            Centrifuge at <strong>16,000 rcf, 5 min, RT</strong>. Carefully collect the <strong>upper aqueous phase</strong>
+            and transfer it to a fresh tube.
+            <p class="step-note">Avoid carrying over any phenol/organic layer. For cleaner separation, use <a href="#phase-lock">homemade phase-lock tubes</a>.</p>
+          </li>
+        </ol>
+
+        <div class="proto-section-heading" id="back-extraction" style="margin-top:26px;">
+          <h2>II. Chloroform Back Extraction <span class="opt-badge">optional · higher quality</span></h2>
+          <span class="timing-label">TIMING ~10 min</span>
+        </div>
+        <ol class="steps-list" start="3">
+          <li>
+            Add <strong>one volume</strong> of <strong>Chloroform:Isoamyl Alcohol (24:1)</strong> to the aqueous phase.
+            Repeat Steps 1 and 2 to remove residual phenol.
+          </li>
+        </ol>
+      </section>
+
+      <!-- Step III + Live Calculator -->
+      <section class="recipe-card" id="precipitation">
+        <div class="proto-section-heading">
+          <h2>III. Ethanol Precipitation</h2>
+          <span class="timing-label">TIMING ~2h or O/N + 1h</span>
+        </div>
+
+        <ol class="steps-list" start="4">
+          <li>
+            To the aqueous phase, add reagents in the listed order and vortex thoroughly.
+            <p class="step-note">Glycogen can replace GlycoBlue. 0.1× volume of 3 M NaOAc can replace 0.5× volume of 7.5 M NH₄OAc (leaves more residual salt).</p>
+
+            <!-- Live Volume Calculator -->
+            <div class="calc-bar" style="margin-top:12px;">
+              <label class="calc-input-group" for="eth-sample-vol">
+                <span>Sample volume</span>
+                <input id="eth-sample-vol" class="calc-input" type="number" min="1" step="1" value="90" />
+                <span class="mono">µL</span>
+              </label>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn active" data-eth-preset="90">90 µL</button>
+                <button type="button" class="scale-btn" data-eth-preset="190">190 µL</button>
+                <button type="button" class="scale-btn" data-eth-preset="200">200 µL</button>
+                <button type="button" class="scale-btn" data-eth-preset="500">500 µL</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Formula</th>
+                    <th class="col-num">Calculated Volume</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Aqueous sample</td>
+                    <td class="mono">1× V</td>
+                    <td class="col-num" id="eth-out-sample">90 µL</td>
+                  </tr>
+                  <tr>
+                    <td>GlycoBlue (15 mg/mL)</td>
+                    <td class="mono">fixed</td>
+                    <td class="col-num">1 µL</td>
+                  </tr>
+                  <tr>
+                    <td>NH₄OAc (7.5 M)</td>
+                    <td class="mono">0.5× V</td>
+                    <td class="col-num" id="eth-out-nh4">45 µL</td>
+                  </tr>
+                  <tr>
+                    <td>100% EtOH</td>
+                    <td class="mono">2.5× (V + NH₄OAc)</td>
+                    <td class="col-num" id="eth-out-etoh">337.5 µL</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Total reaction volume</strong></td>
+                    <td class="mono">1 µL + 5.25× V</td>
+                    <td class="col-num">
+                      <span id="eth-out-total">473.5 µL</span>
+                      <span class="cat-no mono" id="eth-out-total-note">(~472.5 µL excl. GlycoBlue)</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>
+            Place the tube at <strong>−20 °C O/N</strong> (or on dry ice / at <strong>−80 °C for &gt;1 h</strong>) to precipitate DNA.
+          </li>
+          <li>
+            Centrifuge at <strong>16,000 g, 20–30 min, 4 °C</strong>. Aspirate supernatant carefully without disturbing the pellet.
+            <p class="step-note">The pellet appears as a small blue dot with GlycoBlue, or a small white pellet with Glycogen.</p>
+          </li>
+          <li>
+            Add <strong>150 µL</strong> of ice-cold, freshly prepared <strong>80% EtOH</strong>. Centrifuge at <strong>16,000 g, 5 min, 4 °C</strong>.
+            Carefully remove the supernatant, then <strong>repeat once</strong> to remove residual salt.
+          </li>
+          <li>
+            Remove remaining EtOH droplets and <strong>air-dry</strong> the pellet at RT (or 37 °C) for <strong>5–10 min</strong>.
+          </li>
+          <li>
+            Resuspend the pellet in an appropriate volume of <strong>10 mM Tris-HCl pH 8.0</strong>, <strong>ddH₂O</strong>, or <strong>TE Buffer</strong>.
+            <p class="step-note">10 mM Tris-HCl pH 8.0 stabilizes DNA (especially long fragments). EDTA in TE may inhibit downstream enzymes — dilute to 0.1× TE if needed.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- DLC: Homemade Phase-Lock Tubes -->
+      <section class="proto-section" id="phase-lock">
+        <details class="dlc-details" open>
+          <summary>
+            <span><span class="dlc-badge">DLC</span>Homemade Phase-Lock Tubes</span>
+            <span class="dlc-chevron">~10 min prep</span>
+          </summary>
+          <div class="dlc-body">
+            <h3 class="proto-eyebrow mono" style="margin-top:18px;">Materials</h3>
+            <ul class="reagent-list" style="margin-bottom:18px;">
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Eppendorf tubes" />
+                <div class="reagent-text"><strong>Eppendorf tubes</strong> (DNA LoBind recommended)</div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Dow Corning Vacuum Lubricant" />
+                <div class="reagent-text"><strong>Dow Corning Vacuum Lubricant</strong> (5.3 oz tube)</div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Syringe" />
+                <div class="reagent-text"><strong>Syringe</strong> (for dispensing grease)</div>
+              </li>
+            </ul>
+
+            <div class="proto-section-heading">
+              <h2>I. Prepare Phase-Lock Tubes</h2>
+              <span class="timing-label">TIMING ~10 min</span>
+            </div>
+            <ol class="steps-list">
+              <li>
+                Fill a syringe with vacuum grease and <strong>autoclave</strong> (Dry mode, <strong>30′ / 30′</strong>).
+              </li>
+              <li>
+                Dispense <strong>~50 µL</strong> of grease into each DNA LoBind Eppendorf tube. Centrifuge at
+                <strong>16,000 rcf, 2 min, RT</strong> to pellet the grease at the bottom.
+              </li>
+            </ol>
+
+            <div class="pause-box">
+              <strong>Pause Point</strong>
+              Homemade phase-lock tubes can be stored at <strong>RT for up to 12 months</strong>.
+            </div>
+
+            <div class="proto-section-heading" style="margin-top:22px;">
+              <h2>II. Using in PCI Extraction</h2>
+              <span class="timing-label">TIMING ~10 min</span>
+            </div>
+            <ol class="steps-list" start="3">
+              <li>
+                Transfer the vortexed extraction mixture into a prepared phase-lock tube. Centrifuge at
+                <strong>16,000 rcf, 5 min, RT</strong>. The grease barrier separates the upper aqueous phase cleanly
+                from the organic layer for easy pipetting.
+              </li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- References -->
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">References</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Thermo Fisher Protocol: <a href="https://www.thermofisher.com/us/en/home/references/protocols/nucleic-acid-purification-and-analysis/dna-extraction-protocols/phenol-chloroform-extraction.html" target="_blank" rel="noopener">Phenol-Chloroform Extraction</a></li>
+          <li>PacBio Shared Protocol: <a href="https://www.pacb.com/wp-content/uploads/2015/09/SharedProtocol-Extracting-DNA-usinig-Phenol-Chloroform.pdf" target="_blank" rel="noopener">Extracting DNA using Phenol-Chloroform (PDF)</a></li>
+          <li>Front Line Genomics: <a href="https://frontlinegenomics.com/what-are-the-different-types-of-nucleic-acid-extraction/" target="_blank" rel="noopener">Types of Nucleic Acid Extraction</a></li>
+          <li>Homemade Phase-Lock Tubes (r/labrats): <a href="https://www.reddit.com/r/labrats/comments/4z2tas/fyi_dont_waste_money_on_phaselock_tubes_for/" target="_blank" rel="noopener">reddit.com/r/labrats/comments/4z2tas</a></li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="dna-loading-buffer.html">← 6× DNA Loading Buffer</a>
+        <a href="western-blot.html">Western Blot →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.8</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">cv.greysea.cc</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js"></script>
+</body>
+</html>
