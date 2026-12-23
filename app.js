@@ -322,7 +322,7 @@ const AWARDS = [
 
 const TEACHING = [
   { date: '2026 FA', title: 'Undergraduate Mentor', sub: 'Faye Hsu · Cornell University' },
-  { date: '2026 SP', title: 'Teaching Assistant — BIOMG 3350', sub: 'Principles of Biochemistry: Proteins, Metabolism & Molecular Biology · Cornell' },
+  { date: '2026 SP', title: 'Teaching Assistant — BIOMG 3350', sub: 'Principles of Biochemistry: Proteins, Metabolism & Molecular Biology · Cornell University' },
   { date: '2025 FA', title: 'Graduate Rotation Advisor', sub: 'Julia Picker · Cornell University' },
   { date: '2024–26', title: 'Research Mentor', sub: 'Igor Soares Canuto (Virginia Tech) · Remote' }
 ];
