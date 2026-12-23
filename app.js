@@ -134,6 +134,16 @@ const SOFTWARE = [
     ]
   },
   {
+    name: 'RxivNow',
+    desc: 'Preprint statistics dashboard tracking bioRxiv, medRxiv, arXiv, Zenodo, and ChemRxiv activity, subjects, versions, and API status.',
+    lang: 'TypeScript · Python',
+    tag: 'Preprints',
+    dot: '#0e7490',
+    links: [
+      { label: 'Website ↗', href: 'https://rxivnow.org', accent: true }
+    ]
+  },
+  {
     name: 'CUTRUN_smk',
     desc: 'Reproducible Snakemake workflow for analyzing CUT&RUN and ChIP-seq datasets.',
     lang: 'Python · Snakemake',
@@ -248,7 +258,7 @@ const EDUCATION = [
     logoAlt: 'Cornell University seal',
     org: 'Cornell University',
     period: '2024 – Present',
-    role: 'Ph.D. Candidate, Biochemistry, Molecular & Cell Biology',
+    role: 'Ph.D. Candidate, Graduate Field of Biochemistry, Molecular & Cell Biology',
     detail: 'Ithaca, NY · Advisor: <a href="https://jongminkimlab.org" target="_blank" rel="noopener">Prof. Jongmin J. Kim</a>'
   },
   {
