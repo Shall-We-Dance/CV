@@ -140,7 +140,7 @@ const SOFTWARE = [
     tag: 'Preprints',
     dot: '#0e7490',
     links: [
-      { label: 'Website ↗', href: 'https://rxivnow.org', accent: true }
+      { label: 'Website ↗', href: 'https://rxivnow.com', accent: true }
     ]
   },
   {
