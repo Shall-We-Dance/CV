@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Western Blot — Hongjiang Liu</title>
+  <meta name="description" content="Complete Western Blot protocol with lysis buffer recipes, comparison matrix, SDS-PAGE gel calculator, wet and semi-dry transfer guides, and antibody tables." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="protocol.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#about" class="nav-link">About</a>
+          <a href="../index.html#publications" class="nav-link">Publications</a>
+          <a href="../index.html#software" class="nav-link">Software</a>
+          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
+          <a href="../index.html#experience" class="nav-link">Background</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Nucleic Acid &amp; Protein</span>
+        <span>/</span>
+        <span>Western Blot</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Core Benchwork · Protein</p>
+            <h1 class="proto-title">Western Blot</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.10</span>
+              <span class="proto-meta-pill">Updated Mar 12, 2026</span>
+              <span class="proto-meta-pill">OVERALL TIMING 1–3 d</span>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <button type="button" class="btn-secondary" data-print-btn>Print</button>
+            <a class="btn-primary" href="../files/protocols/Western_Blot.pdf" download="Western_Blot.pdf">Download PDF</a>
+          </div>
+        </div>
+
+        <nav class="proto-jump" aria-label="Jump to section">
+          <a href="#reagents">Reagents</a>
+          <a href="#lysis-buffers">Lysis Buffers</a>
+          <a href="#wb-buffers">WB Buffers</a>
+          <a href="#sds-page">SDS-PAGE Gels</a>
+          <a href="#lysis">I–II. Lysis &amp; DC</a>
+          <a href="#run-transfer">III–VI. Run &amp; Transfer</a>
+          <a href="#blotting">VII–IX. Blot &amp; Image</a>
+          <a href="#references">References</a>
+        </nav>
+      </header>
+
+      <!-- Reagents & Materials -->
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents, Materials &amp; Secondary Antibodies</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent / Material</th>
+                <th>Catalog Info &amp; Storage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris" /></td>
+                <td><strong>Tris-HCl pH 8.0 (1 M)</strong> · <strong>Tris Base (s)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen 15568025 · Thermo J65594.A7 · R.T.</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl and KCl" /></td>
+                <td><strong>NaCl (5 M / s)</strong> · <strong>KCl (s)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen AM9760G · Thermo 194090010 / J64189.A1 · R.T.</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS and EDTA" /></td>
+                <td><strong>SDS (s / 10% w/v)</strong> · <strong>EDTA (0.5 M)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen 15525017 / 15553027 / 15575020 · R.T.</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NP-40" /></td>
+                <td><strong>NP-40 (10% w/v)</strong> or <strong>IGEPAL CA-630</strong></td>
+                <td class="mono" style="font-size:11.5px;">Thermo 85124 / J61055.AE · R.T.</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycerol and Tween-20" /></td>
+                <td><strong>Glycerol (l)</strong> · <strong>Tween-20 (l)</strong> · <strong>Bromophenol Blue</strong></td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen 15514011 · Thermo J20605.AP / A18469.09 · R.T.</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="DTT or BME" /></td>
+                <td><strong>DTT (s)</strong> or <strong>BME (l)</strong> <span class="opt-badge warn">fume hood</span></td>
+                <td class="mono" style="font-size:11.5px;">DTT: Thermo R0861 (−20 °C; 1 M = 0.154 g/mL) · BME: J66742.30 (4 °C)</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Milk or BSA" /></td>
+                <td><strong>Non-Fat Milk (s)</strong> or <strong>BSA (s)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Milk: R.T. · BSA: −20 °C</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MeOH or EtOH" /></td>
+                <td><strong>Methanol (l)</strong> or <strong>Ethanol (l)</strong> · <strong>Protein Ladders</strong></td>
+                <td class="mono" style="font-size:11.5px;">MeOH: Thermo L13255.AU · Bio-Rad Prestained Marker (4 °C / −20 °C)</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Filter paper and membrane" /></td>
+                <td><strong>Filter Paper (12×14 cm)</strong> · <strong>PVDF</strong> or <strong>NC Membrane</strong></td>
+                <td class="mono" style="font-size:11.5px;">Whatman 3030-6132 · PVDF: Thermo 88518 · NC: 88025 (better for small proteins)</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="HRP Secondary" /></td>
+                <td><strong>Mouse Anti-Rabbit IgG-HRP</strong></td>
+                <td class="mono" style="font-size:11.5px;">Santa Cruz sc-2357 (−20 °C aliquots; 4 °C for a few weeks)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>MeOH vs. EtOH:</strong> Ethanol is safer/less toxic, while methanol is theoretically more effective for transfer and gives 1× Transfer Buffer a longer shelf life.</li>
+        </ul>
+      </section>
+
+      <!-- Lysis Buffers + Comparison Matrix -->
+      <section class="recipe-card" id="lysis-buffers">
+        <div class="proto-section-heading">
+          <h2>Lysis Buffers <span class="opt-badge warn">add PI before use</span></h2>
+          <span class="timing-label">for 50 mL each · store aliquots at −20 °C</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th>Buffer</th>
+                <th>Composition (Final Conc. · Volume / Mass for 50 mL)</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>NP-40</strong></td>
+                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 8.0 (2.5 mL) · 100 mM NaCl (1.0 mL) · 1 mM EDTA (100 µL of 0.5 M) · 0.1% NP-40 (500 µL of 10%) · 5% Glycerol (2.5 mL) · ddH₂O to 50 mL</td>
+                <td>Soluble proteins &amp; gentle IPs (IGEPAL / Triton X-100 can replace NP-40)</td>
+              </tr>
+              <tr>
+                <td><strong>RIPA (Original)</strong></td>
+                <td class="mono" style="font-size:11.5px;">10 mM Tris pH 8.0 (500 µL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 0.5% NaDOC (<strong>0.25 g</strong> <span class="opt-badge warn print-hide">corrected</span>) · 0.05% SDS (250 µL of 10%) · ddH₂O to 50 mL</td>
+                <td>“Total cell lysate” without releasing most histones</td>
+              </tr>
+              <tr>
+                <td><strong>RIPA (Strong)</strong></td>
+                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 7.4 (2.5 mL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 1% NaDOC (<strong>0.5 g</strong> <span class="opt-badge warn print-hide">corrected</span>) · 0.1% SDS (500 µL of 10%) · 1 mM EDTA (100 µL of <strong>0.5 M</strong> <span class="opt-badge warn print-hide">corrected</span>) · ddH₂O to 50 mL</td>
+                <td>Membrane, nuclear &amp; tightly bound proteins</td>
+              </tr>
+              <tr>
+                <td><strong>RIPA (Weak, no SDS)</strong></td>
+                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 7.4 (2.5 mL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 0.25% NaDOC (<strong>0.125 g</strong> <span class="opt-badge warn print-hide">corrected</span>) · 1 mM EDTA (100 µL of <strong>0.5 M</strong> <span class="opt-badge warn print-hide">corrected</span>) · ddH₂O to 50 mL</td>
+                <td>Gentler extraction preserving weaker interactions</td>
+              </tr>
+              <tr>
+                <td><strong>SDS Lysis</strong></td>
+                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 8.0 (2.5 mL) · 10 mM EDTA (1.0 mL of <strong>0.5 M</strong> <span class="opt-badge warn print-hide">corrected</span>) · 1% SDS (5.0 mL of 10%) · ddH₂O to 50 mL</td>
+                <td>All cellular proteins (SDS may precipitate if too cold)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="step-note" style="margin-top:8px;">NaDOC (Sodium Deoxycholate): Thermo Scientific, cat. no. 89905 (R.T.).</p>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="proto-table star-matrix">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th class="col-num">RIPA Orig.</th>
+                <th class="col-num">RIPA Strong</th>
+                <th class="col-num">RIPA Weak</th>
+                <th class="col-num">NP-40</th>
+                <th class="col-num">SDS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lysis Strength</td><td class="col-num">☆☆</td><td class="col-num">★★★</td><td class="col-num">☆</td><td class="col-num">☆</td><td class="col-num">★★★</td></tr>
+              <tr><td>Membrane Protein</td><td class="col-num">☆☆</td><td class="col-num">★★★</td><td class="col-num">☆</td><td class="col-num">☆</td><td class="col-num">★★★</td></tr>
+              <tr><td>Cytoplasmic Protein</td><td class="col-num">★★★</td><td class="col-num">★★★</td><td class="col-num">★★★</td><td class="col-num">★★★</td><td class="col-num">★★★</td></tr>
+              <tr><td>Nuclear Protein</td><td class="col-num">☆☆</td><td class="col-num">★★★</td><td class="col-num">☆☆</td><td class="col-num">☆☆</td><td class="col-num">★★★</td></tr>
+              <tr><td>Phosphoproteins (Cyt.)</td><td class="col-num">★★★</td><td class="col-num">★★★</td><td class="col-num">★★★</td><td class="col-num">★★★</td><td class="col-num">★★★</td></tr>
+              <tr><td>Transcription Factors</td><td class="col-num">★★★</td><td class="col-num">★★★</td><td class="col-num">★★★</td><td class="col-num">★★★</td><td class="col-num">★★★</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="proto-notes">
+          <li><strong>Protease / Phosphatase Inhibitors:</strong> Use <strong>Roche cOmplete PI Tablets</strong> (cat. no. 11836153001) or custom mix: AEBSF (0.4 mM), Benzamidine HCl (0.5 mM), Aprotinin (5 µg/mL), Leupeptin (5 µg/mL); optional Pepstatin A (5 µg/mL), NaF (10 mM), Na₃VO₄ (0.1 mM), β-glycerophosphate (50 mM).</li>
+        </ul>
+      </section>
+
+      <!-- WB Working Buffers -->
+      <section class="recipe-card" id="wb-buffers">
+        <div class="proto-section-heading">
+          <h2>Running, Transfer, Blocking &amp; Staining Buffers</h2>
+          <span class="timing-label">10× TBSTw: <a href="buffers.html#tbst">see Buffers →</a></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th>Buffer (Batch)</th>
+                <th>Recipe &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>5× Sample Loading</strong><br /><span class="cat-no mono">10 mL · −20 °C</span></td>
+                <td class="mono" style="font-size:11.5px;">300 mM Tris pH 8.0 (3 mL 1 M) · 10% SDS (1.0 g) · 50% Glycerol (5 mL) · 0.1% Bromophenol Blue (10 mg) · 100 mM DTT (1 mL 1 M) <em>or</em> 10% BME (1 mL) · ddH₂O to 10 mL</td>
+              </tr>
+              <tr>
+                <td><strong>Blocking Buffer</strong><br /><span class="cat-no mono">50 mL</span></td>
+                <td class="mono" style="font-size:11.5px;">5% Non-Fat Milk (2.5 g) <em>or</em> 5% BSA (<strong>2.5 g powder</strong> <span class="opt-badge warn print-hide">corrected</span>) in 1× TBSTw to 50 mL. <span style="font-family:var(--font-sans);">Most antibodies work best with milk; only a few require BSA.</span></td>
+              </tr>
+              <tr>
+                <td><strong>1× Running Buffer</strong><br /><span class="cat-no mono">1 L · pH 8.3 (25 °C)</span></td>
+                <td class="mono" style="font-size:11.5px;">25 mM Tris Base (3.03 g) · 192 mM Glycine (14.4 g) · 0.1% SDS (1.00 g) · ~1.2 mL 5 M HCl · dH₂O to 1 L. <span style="font-family:var(--font-sans);">Can pre-weigh dry components into bags.</span></td>
+              </tr>
+              <tr>
+                <td><strong>10× Transfer Buffer [−]</strong><br /><span class="cat-no mono">1 L · pH 8.3 (25 °C)</span></td>
+                <td class="mono" style="font-size:11.5px;">250 mM Tris Base (30.3 g) · 1.92 M Glycine (144 g) · ~15 mL 5 M HCl · ddH₂O to 1 L</td>
+              </tr>
+              <tr>
+                <td><strong>1× Transfer Buffer</strong><br /><span class="cat-no mono">1 L · Wet or Semi-Dry</span></td>
+                <td class="mono" style="font-size:11.5px;">100 mL 10× Transfer Buffer · <strong>MeOH or EtOH: 200 mL (20%, PVDF) or 100 mL (10%, nylon/other)</strong> <span class="opt-badge warn print-hide">corrected</span> · optional 0.1% SDS (1.00 g for &gt;80 kDa) · dH₂O to 1 L</td>
+              </tr>
+              <tr>
+                <td><strong>Stripping (Mild, 2nd Ab)</strong><br /><span class="cat-no mono">1 L · pH 2.2</span></td>
+                <td class="mono" style="font-size:11.5px;">200 mM Glycine (15.0 g) · 1% Tween-20 (10 mL) · 0.1% SDS (1.0 g) · ddH₂O to 1 L (lasts a few weeks; SDS precipitates)</td>
+              </tr>
+              <tr>
+                <td><strong>Stripping (Strong, 1st Ab)</strong><br /><span class="cat-no mono">1 L · pH 6.8</span></td>
+                <td class="mono" style="font-size:11.5px;">62.5 mM Tris-HCl pH 6.8 (<strong>62.5 mL</strong> of 1 M <span class="opt-badge warn print-hide">corrected</span>) · 1% Tween-20 (10 mL) · 2% SDS (20.0 g) · BME (TBD) · ddH₂O to 1 L</td>
+              </tr>
+              <tr>
+                <td><strong>0.5% TCE</strong><br /><span class="cat-no mono">15 mL · flammable cab.</span></td>
+                <td class="mono" style="font-size:11.5px;">0.5% (v/v) Trichloroethanol (75 µL; Thermo L08163.14) · ddH₂O to 15 mL</td>
+              </tr>
+              <tr>
+                <td><strong>Ponceau S Stain</strong><br /><span class="cat-no mono">1 L · R.T.</span></td>
+                <td class="mono" style="font-size:11.5px;">0.1% (w/v) Ponceau S (1.0 g; Thermo J60744.18) · 5% (v/v) Acetic Acid (50 mL) · ddH₂O to 1 L</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SDS-PAGE Gel Calculator -->
+      <section class="recipe-card" id="sds-page">
+        <div class="proto-section-heading">
+          <h2>Solutions for SDS-PAGE Gel</h2>
+          <span class="timing-label">30% Acrylamide Mix: 29 g Acrylamide + 1 g BIS in 100 mL ddH₂O</span>
+        </div>
+        <ul class="proto-notes" style="margin-top:0;margin-bottom:14px;">
+          <li><strong>▲ Acrylamide is neurotoxic.</strong> Invitrogen cat. no. 15512023 (Acrylamide), 15516024 (BIS). Tris-HCl pH 8.8 (1.5 M): VWR 97063-950. APS: Thermo 17874 (fresh 10% w/v). TEMED: Thermo 17919.</li>
+        </ul>
+
+        <div class="calc-bar">
+          <div class="calc-input-group">
+            <span>Gel %</span>
+            <div class="recipe-controls">
+              <button type="button" class="scale-btn" data-gel-pct="8">8%</button>
+              <button type="button" class="scale-btn active" data-gel-pct="10">10%</button>
+              <button type="button" class="scale-btn" data-gel-pct="12.5">12.5%</button>
+              <button type="button" class="scale-btn" data-gel-pct="15">15%</button>
+              <button type="button" class="scale-btn" data-gel-pct="20">20%</button>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-gel-vol="10">10 mL</button>
+            <button type="button" class="scale-btn" data-gel-vol="20">20 mL</button>
+          </div>
+        </div>
+
+        <div class="two-col-mini">
+          <div class="table-wrap">
+            <table class="proto-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Final Conc.</th>
+                  <th class="col-num" id="gel-vol-head">for 10 mL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>30% Acrylamide Mix</td><td class="mono" id="gel-out-pct">10%</td><td class="col-num" id="gel-out-acry">3.33 mL</td></tr>
+                <tr><td>Tris-HCl pH 8.8 (1.5 M)</td><td class="mono">375 mM</td><td class="col-num" id="gel-out-tris">2.5 mL</td></tr>
+                <tr><td>SDS (10% w/v)</td><td class="mono">0.1%</td><td class="col-num" id="gel-out-sds">100 µL</td></tr>
+                <tr><td>APS (10% w/v, fresh)</td><td class="mono">0.1%</td><td class="col-num" id="gel-out-aps">100 µL</td></tr>
+                <tr><td>TEMED (100%) <span class="opt-badge warn print-hide">corrected</span></td><td class="mono">0.05% (v/v)</td><td class="col-num" id="gel-out-temed">5 µL</td></tr>
+                <tr><td>ddH₂O</td><td>—</td><td class="col-num" id="gel-out-h2o">3.97 mL</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="proto-table">
+              <thead>
+                <tr>
+                  <th>Protein Size (kDa)</th>
+                  <th class="col-num">Gel %</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>4 – 40</td><td class="col-num">20%</td></tr>
+                <tr><td>12 – 45</td><td class="col-num">15%</td></tr>
+                <tr><td>10 – 75</td><td class="col-num">12.5%</td></tr>
+                <tr><td>15 – 100</td><td class="col-num">10%</td></tr>
+                <tr><td>25 – 100</td><td class="col-num">8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="step-note" style="margin-top:8px;">▲ Add APS and TEMED last; mix quickly yet gently before pouring. Bio-Rad Prestained Ladders reference: <a href="https://www.bio-rad.com/en-us/category/protein-ladders-standards-markers" target="_blank" rel="noopener">bio-rad.com ↗</a></p>
+      </section>
+
+      <!-- I. Lysis & II. Quantitation -->
+      <section class="recipe-card" id="lysis">
+        <div class="proto-section-heading">
+          <h2>Preliminary Calculations &amp; I. Cell / Tissue Lysis</h2>
+          <span class="timing-label">TIMING ~45 min</span>
+        </div>
+        <ol class="steps-list">
+          <li>
+            Prepare an ice box and choose a Lysis Buffer (NP-40, RIPA, or SDS) supplemented with protease inhibitors.
+            Rule of thumb: <strong>10⁷ cells / 600 µL Lysis Buffer → ~6 µg/µL protein</strong> (ideal range: <strong>1.5–6.0 µg/µL</strong>).
+            <div class="pause-box"><strong>Buffer Storage</strong>Prepare fresh and keep on ice. Excess buffer can be stored briefly at <strong>−20 °C</strong> with minimal freeze–thaw.</div>
+          </li>
+          <li>
+            For flash-frozen cell pellets, add cold Lysis Buffer (w/ PI) immediately after removing from the freezer — <strong>do not pre-thaw</strong>.
+          </li>
+          <li>
+            <strong>Cell culture:</strong>
+            <ul class="proto-notes" style="margin-top:4px;">
+              <li><em>NP-40 &amp; RIPA:</em> Add <strong>100 µL per 10⁶ cells</strong>, resuspend thoroughly, lyse on ice <strong>20 min</strong>, spin <strong>13,000 rpm, 15 min, 4 °C</strong>, save supernatant.</li>
+              <li><em>SDS:</em> Lysate will be viscous — shear chromatin via pipetting, freeze/thaw, boiling, and/or passing through a needle &amp; syringe until smooth.</li>
+            </ul>
+            <strong>Tissue:</strong> Dissect on ice (snap freeze in LN₂ / −80 °C if storing).
+            <ul class="proto-notes" style="margin-top:4px;">
+              <li><em>NP-40 &amp; RIPA:</em> Add <strong>300 µL per 5 mg tissue</strong>, homogenize, rinse blade twice with 200 µL buffer. Shake at <strong>4 °C for 1 h</strong>, spin <strong>13,000 rpm, 15 min, 4 °C</strong>, save supernatant.</li>
+            </ul>
+            <div class="pause-box"><strong>Pause Point</strong>Store extracted proteins at <strong>−80 °C</strong>.</div>
+          </li>
+        </ol>
+
+        <div class="proto-section-heading" style="margin-top:22px;">
+          <h2>II. Quantitate Protein Concentration <span class="opt-badge">optional · Bio-Rad DC Assay</span></h2>
+          <span class="timing-label">TIMING ~1 h</span>
+        </div>
+        <p class="step-note" style="color:var(--accent);margin-bottom:8px;">▲ CRITICAL: Use a detergent-compatible kit when working with RIPA or SDS Lysis Buffer.</p>
+        <div class="table-wrap" style="margin-bottom:10px;">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th>BSA Standard (ng/µL)</th>
+                <th class="col-num">ddH₂O (µL)</th>
+                <th class="col-num">1 µg/µL BSA Stock (µL)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">0</td><td class="col-num">20</td><td class="col-num">0</td></tr>
+              <tr><td class="mono">250</td><td class="col-num">15</td><td class="col-num">5</td></tr>
+              <tr><td class="mono">500</td><td class="col-num">10</td><td class="col-num">10</td></tr>
+              <tr><td class="mono">750</td><td class="col-num">5</td><td class="col-num">15</td></tr>
+              <tr><td class="mono">1000</td><td class="col-num">0</td><td class="col-num">20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="steps-list" start="4">
+          <li>
+            Prepare <strong>20 µL</strong> standards and diluted samples (typically <strong>1:10</strong> if in the 2–6 µg/µL range) in plastic cuvettes.
+            Make <strong>Reagent A′</strong> (20 µL Reagent S per 1 mL Reagent A). Add <strong>100 µL Reagent A′</strong> + <strong>800 µL Reagent B</strong>, incubate <strong>15 min at RT</strong>, and read <strong>OD 750 nm</strong>.
+          </li>
+        </ol>
+      </section>
+
+      <!-- III–VI. Sample Prep, Run, Transfer -->
+      <section class="recipe-card" id="run-transfer">
+        <div class="proto-section-heading">
+          <h2>III. Sample Prep · IV. Electrophoresis · V. TCE Staining</h2>
+          <span class="timing-label">~45 min + ~2 h</span>
+        </div>
+        <ol class="steps-list" start="5">
+          <li>Load <strong>10–100 µg protein per well</strong> depending on abundance and antibody efficiency.</li>
+          <li>Mix with <strong>5× Loading Buffer</strong> (avoid repeated freeze–thaw of stock aliquots).</li>
+          <li>Boil at <strong>95 °C for 10 min</strong> <em>(skip boiling for membrane proteins)</em>.</li>
+          <li>Set up gel tank (shorter plate inward), fill inner chamber with <strong>1× Running Buffer</strong> to check for leaks, then fill outer chamber.</li>
+          <li>Quick-spin samples and load with <strong>2–5 µL Bio-Rad Marker</strong>.</li>
+          <li>Run at constant voltage <strong>100–150 V</strong> (e.g., 100 kDa: <strong>120 V for 90 min</strong> or <strong>150 V for 60 min</strong>). Running too hot causes “smiling.”</li>
+          <li><em>[Optional] TCE Staining:</em> Incubate gel in <strong>0.5% TCE</strong> for <strong>10 min at RT</strong>, rinse in ddH₂O, image under <strong>365 nm UV</strong>, then wash <strong>2 × 5 min</strong> in ddH₂O before transfer. <em>(Alt: 0.1–0.5% TCE in resolving gel.)</em></li>
+        </ol>
+
+        <div class="proto-section-heading" style="margin-top:22px;">
+          <h2>VI. Transfer (Wet &amp; Semi-Dry)</h2>
+          <span class="timing-label">Wet: ~2h / O/N · Semi-Dry: ~40 min</span>
+        </div>
+        <ol class="steps-list" start="12">
+          <li>Use clean gloves &amp; forceps. Cut a small notch in the upper-left corner to mark orientation.</li>
+          <li>Activate <strong>PVDF</strong> in <strong>100% MeOH (or EtOH)</strong> for 10 s–1 min until translucent. <strong>▲ Do NOT pre-wet NC membranes in alcohol.</strong></li>
+          <li>Equilibrate membrane in a tray of <strong>1× Transfer Buffer</strong>. Equilibrate gel in corresponding transfer buffer for <strong>≥5 min</strong>.
+            <div class="pause-box"><strong>Buffer Storage</strong>1× Transfer Buffer (MeOH) can be reused at <strong>4 °C</strong> for months; EtOH buffer lasts <strong>1–2 weeks</strong> (turns orange from Schiff bases). Replenish alcohol before reuse.</div>
+          </li>
+        </ol>
+
+        <div class="two-col-mini" style="margin-top:14px;">
+          <div>
+            <p class="proto-eyebrow mono" style="margin-bottom:6px;">VI.A · Wet Transfer (~400 mA·h, on wet ice)</p>
+            <div class="sandwich-stack mono">
+              <div class="sw-layer neg">− · Black Side of Cassette</div>
+              <div class="sw-layer">Transfer Sponge</div>
+              <div class="sw-layer">2–3× Filter Paper</div>
+              <div class="sw-layer key">Gel</div>
+              <div class="sw-layer key mem">Membrane</div>
+              <div class="sw-layer">2–3× Filter Paper</div>
+              <div class="sw-layer">Transfer Sponge</div>
+              <div class="sw-layer pos">+ · White Side of Cassette</div>
+            </div>
+            <p class="step-note" style="margin-top:6px;">100 kDa: 300 mA, 1.5 h · O/N: 30 mA (8%), 60 mA (15% or 12 h for 4–20%). Always keep on ice or in cold room.</p>
+          </div>
+          <div>
+            <p class="proto-eyebrow mono" style="margin-bottom:6px;">VI.B · Semi-Dry Transfer (Bio-Rad: 1 A, 30 min)</p>
+            <div class="sandwich-stack mono">
+              <div class="sw-layer neg">− · Top Cathode</div>
+              <div class="sw-layer">3–4× Filter Paper</div>
+              <div class="sw-layer key">Gel</div>
+              <div class="sw-layer key mem">Membrane</div>
+              <div class="sw-layer">3–4× Filter Paper</div>
+              <div class="sw-layer pos">+ · Bottom Anode</div>
+            </div>
+            <p class="step-note" style="margin-top:6px;">Soak filter papers until saturated; roll out bubbles between every layer. Rinse electrodes with dH₂O after run.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VII–IX. Blotting & Imaging -->
+      <section class="recipe-card" id="blotting">
+        <div class="proto-section-heading">
+          <h2>VII. Ponceau S · VIII. Blotting · IX. Imaging</h2>
+          <span class="timing-label">~2–4 h or O/N</span>
+        </div>
+        <ol class="steps-list" start="15">
+          <li><em>[Optional] Ponceau S:</em> Rinse membrane in dH₂O, stain in <strong>Ponceau S Staining Buffer</strong> for a few minutes until bands appear, destain briefly in dH₂O, image, then wash completely with <strong>1× TBSTw</strong>.</li>
+          <li><strong>Block</strong> membrane in <strong>Blocking Buffer</strong> (never let it dry out!) for <strong>20–60 min at RT</strong> or <strong>4 °C O/N</strong>. <em>(Optional brief rinse in 1× TBS/PBS/ddH₂O.)</em></li>
+          <li><strong>Primary antibody:</strong> Incubate <strong>4 h at RT</strong> (min 1 h) or <strong>4 °C O/N</strong> (recommended for phospho-antibodies). Wash <strong>3 × ≥5 min</strong> in <strong>1× TBSTw</strong>.
+            <div class="pause-box"><strong>Buffer Storage</strong>Diluted primary antibody can be stored at <strong>4 °C</strong> for months with <strong>NaN₃</strong> and reused.</div>
+          </li>
+          <li><strong>Secondary antibody:</strong> Match primary species. Wash <strong>3 × ≥10 min</strong> in <strong>1× TBSTw</strong>.</li>
+          <li><strong>Imaging:</strong> Chemiluminescence (HRP/AP) via film or <strong>Bio-Rad ChemiDoc</strong>.</li>
+        </ol>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th>Validated Antibodies (Examples)</th>
+                <th>Catalog</th>
+                <th class="col-num">Dilution</th>
+                <th>Condition</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>α-β-Actin</strong> (1st)</td><td class="mono">Abcam ab8227</td><td class="col-num">1:5,000</td><td>4 °C O/N, orbital shaker</td></tr>
+              <tr><td><strong>α-HA</strong> (1st)</td><td class="mono">CST C29F4</td><td class="col-num">1:5,000</td><td>4 °C O/N, orbital shaker</td></tr>
+              <tr><td><strong>Santa Cruz Secondaries</strong> (2nd)</td><td class="mono">Santa Cruz</td><td class="col-num">1:5,000</td><td>RT 2 h, nutator</td></tr>
+              <tr><td><strong>HRP DαR</strong> (2nd)</td><td class="mono">Jackson 711-035-152</td><td class="col-num">1:10,000</td><td>RT 2 h or 4 °C O/N, nutator</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Abcam General Western Blot Protocol: <a href="https://www.abcam.com/protocols/general-western-blot-protocol" target="_blank" rel="noopener">abcam.com</a></li>
+          <li>Protocol and guidance from Dr. Ge Zhan (Tsinghua University).</li>
+          <li>Protocol from Dr. Justin Galardi (Cornell University).</li>
+          <li>Guidance from Dr. Xuekai Wang (Cornell University).</li>
+          <li>Beyotime Lysis Buffer Guide: <a href="https://www.beyotime.com/support/lysis-buffer.htm" target="_blank" rel="noopener">beyotime.com</a></li>
+          <li>Bio-Rad Western Blotting Literature: <a href="https://www.bio-rad.com/sites/default/files/webroot/web/pdf/lsr/literature/10016505E.pdf" target="_blank" rel="noopener">10016505E.pdf</a></li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="phenol-chloroform.html">← Phenol-Chloroform DNA Extraction</a>
+        <a href="gibson-assembly.html">Enhanced Gibson Assembly →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.10</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">cv.greysea.cc</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js"></script>
+</body>
+</html>

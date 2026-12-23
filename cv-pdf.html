@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hongjiang Liu — Curriculum Vitae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: letter;
+      margin: 0.42in 0.52in 0.48in;
+      @bottom-left {
+        content: "Hongjiang Liu · Curriculum Vitae";
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 7.2pt;
+        color: #7A756D;
+      }
+      @bottom-center {
+        content: "cv.greysea.cc";
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 7pt;
+        color: #7A756D;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 7.2pt;
+        color: #7A756D;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+      color: #1F1E1C;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.6pt;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Header */
+    .cv-header {
+      text-align: center;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1.25pt solid #1F1E1C;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 20.5pt;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #1F1E1C;
+    }
+
+    .cv-role {
+      margin: 3px 0 5px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 7.5pt;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #B31B1B;
+    }
+
+    .cv-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 10px;
+      font-size: 7.7pt;
+      color: #4A4741;
+    }
+
+    .cv-links span.sep {
+      color: #BFB9AE;
+    }
+
+    .cv-links a:hover {
+      color: #B31B1B;
+    }
+
+    /* Sections */
+    .cv-section {
+      margin-bottom: 9.5px;
+    }
+
+    .cv-section-title {
+      margin: 0 0 5px;
+      padding-bottom: 2.5px;
+      border-bottom: 0.75pt solid #D9D4CB;
+      font-size: 9.6pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #B31B1B;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 4.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .entry-org {
+      font-weight: 600;
+      font-size: 9pt;
+      color: #1F1E1C;
+    }
+
+    .entry-loc {
+      font-size: 7.8pt;
+      color: #B31B1B;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-subrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .entry-title {
+      font-size: 8.3pt;
+      font-weight: 500;
+      color: #3A3732;
+    }
+
+    .entry-date {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 7.3pt;
+      color: #6C675E;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-detail {
+      margin-top: 1px;
+      font-size: 7.9pt;
+      color: #5C5852;
+    }
+
+    /* Publications */
+    .pub-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pub-row {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      gap: 5px;
+      margin-bottom: 3.6px;
+      font-size: 7.55pt;
+      line-height: 1.34;
+      color: #3F3C37;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pub-num {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 7.3pt;
+      color: #6C675E;
+      padding-top: 0.5px;
+    }
+
+    .pub-me {
+      font-weight: 700;
+      color: #1F1E1C;
+      text-decoration: underline;
+      text-decoration-color: rgba(179, 27, 27, 0.55);
+      text-underline-offset: 1.5px;
+    }
+
+    .pub-venue {
+      font-weight: 600;
+      font-style: italic;
+      color: #1F1E1C;
+    }
+
+    .pub-id {
+      color: #6C675E;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 7.2pt;
+      text-decoration: underline;
+      text-decoration-color: #D2CBBF;
+    }
+
+    /* Compact Table Rows (Awards / Teaching / Conferences) */
+    .compact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .compact-item {
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr) auto;
+      gap: 8px;
+      padding: 2.8px 0;
+      font-size: 8.1pt;
+      align-items: baseline;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .compact-date {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 7.3pt;
+      color: #6C675E;
+    }
+
+    .compact-right {
+      font-size: 7.6pt;
+      color: #B31B1B;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .amt {
+      color: #B31B1B;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 7.4pt;
+      font-weight: 500;
+      margin-left: 3px;
+    }
+
+    /* Software 2-col compact */
+    .sw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 18px;
+    }
+
+    .sw-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      font-size: 8pt;
+    }
+
+    .sw-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .sw-name {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-weight: 600;
+      font-size: 8.1pt;
+      color: #1F1E1C;
+    }
+
+    .sw-link {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 7pt;
+      color: #B31B1B;
+    }
+
+    .sw-desc {
+      margin: 1px 0 0;
+      color: #5C5852;
+      font-size: 7.6pt;
+    }
+
+    /* Skills */
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+    }
+
+    .skills-table td {
+      padding: 3px 0;
+      vertical-align: top;
+      border-bottom: 0.5pt solid #EFECE5;
+    }
+
+    .skills-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .skills-cat {
+      width: 112px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 7.4pt;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #5C5852;
+      padding-right: 12px;
+    }
+
+    .skills-val {
+      color: #2F2D29;
+    }
+
+    .interests-line {
+      font-size: 8.4pt;
+      color: #3A3732;
+      margin: 0;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .note-foot {
+      font-size: 7.2pt;
+      color: #7A756D;
+      margin: 3px 0 0;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <header class="cv-header">
+    <h1 class="cv-name">Hongjiang Liu</h1>
+    <p class="cv-role">Ph.D. Candidate · Kim Lab · Cornell University</p>
+    <div class="cv-links">
+      <a href="mailto:hl2522@cornell.edu">hl2522@cornell.edu</a>
+      <span class="sep">·</span>
+      <a href="https://cv.greysea.cc">cv.greysea.cc</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/Shall-We-Dance">github.com/Shall-We-Dance</a>
+      <span class="sep">·</span>
+      <a href="https://orcid.org/0000-0001-6600-642X">ORCID: 0000-0001-6600-642X</a>
+      <span class="sep">·</span>
+      <a href="https://scholar.google.com/citations?user=GFkNo_IAAAAJ&hl=en">Google Scholar</a>
+      <span class="sep">·</span>
+      <a href="https://www.linkedin.com/in/hongjiangliu">LinkedIn</a>
+    </div>
+  </header>
+
+  <!-- Research Interests -->
+  <section class="cv-section">
+    <h2 class="cv-section-title">Research Interests</h2>
+    <p class="interests-line">
+      Functional &amp; Computational Genomics · Chromatin-Based Gene Regulation · Epigenomics &amp; Reproducible Pipelines
+    </p>
+  </section>
+
+  <!-- Education -->
+  <section class="cv-section">
+    <h2 class="cv-section-title">Education</h2>
+
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-org">Cornell University</span>
+        <span class="entry-loc">Ithaca, NY</span>
+      </div>
+      <div class="entry-subrow">
+        <span class="entry-title">Ph.D. Candidate in Biochemistry, Molecular &amp; Cell Biology (BMCB)</span>
+        <span class="entry-date">2024 – Present</span>
+      </div>
+      <div class="entry-detail">Advisor: Prof. Jongmin J. Kim (<a href="https://jongminkimlab.org">jongminkimlab.org</a>)</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-org">Tsinghua University</span>
+        <span class="entry-loc">Beijing, China</span>
+      </div>
+      <div class="entry-subrow">
+        <span class="entry-title">Ph.D. Studies, Center for Life Sciences (Not Completed)</span>
+        <span class="entry-date">2023 – 2024</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-org">Nankai University</span>
+        <span class="entry-loc">Tianjin, China</span>
+      </div>
+      <div class="entry-subrow">
+        <span class="entry-title">B.S. in Biological Science (Poling Honors Degree)</span>
+        <span class="entry-date">2018 – 2023</span>
+      </div>
+      <div class="entry-detail">Advisor: Prof. Xinglu Huang (<a href="https://huanglab.cc">huanglab.cc</a>)</div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="cv-section">
+    <h2 class="cv-section-title">Research Experience</h2>
+
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-org">Center for Life Sciences, Tsinghua University</span>
+        <span class="entry-loc">Beijing, China</span>
+      </div>
+      <div class="entry-subrow">
+        <span class="entry-title">Rotation Student</span>
+        <span class="entry-date">Aug 2023 – Feb 2024</span>
+      </div>
+      <div class="entry-detail">Advisors: Prof. Wei Xie, Xiaohua Shen, Nian Liu</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-org">National Engineering Lab for Neuromodulation, Tsinghua University</span>
+        <span class="entry-loc">Beijing, China</span>
+      </div>
+      <div class="entry-subrow">
+        <span class="entry-title">Research Assistant</span>
+        <span class="entry-date">Jul 2022 – Jul 2023</span>
+      </div>
+      <div class="entry-detail">Advisor: Prof. Yanan Sui (<a href="https://lnsgroup.cc">lnsgroup.cc</a>)</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-org">Institute for Human Genetics, University of California, San Francisco</span>
+        <span class="entry-loc">San Francisco, CA</span>
+      </div>
+      <div class="entry-subrow">
+        <span class="entry-title">Visiting Student</span>
+        <span class="entry-date">Sep 2021 – Jun 2022</span>
+      </div>
+      <div class="entry-detail">Advisor: Prof. Yin Shen (<a href="https://shenlab.ucsf.edu">shenlab.ucsf.edu</a>)</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-org">State Key Laboratory of Medicinal Chemical Biology, Nankai University</span>
+        <span class="entry-loc">Tianjin, China</span>
+      </div>
+      <div class="entry-subrow">
+        <span class="entry-title">Undergraduate Researcher</span>
+        <span class="entry-date">Sep 2019 – Jun 2021</span>
+      </div>
+      <div class="entry-detail">Advisor: Prof. Xinglu Huang</div>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section class="cv-section">
+    <h2 class="cv-section-title">Publications</h2>
+    <ol class="pub-list">
+      <li class="pub-row">
+        <span class="pub-num">[1]</span>
+        <div>
+          <span class="pub-me">Liu H</span>, Kim JJ. ONT-LibQC: rapid quality control of chromatin assay libraries using shallow nanopore sequencing.
+          <span class="pub-venue">bioRxiv</span>. [Preprint, 2026 Oct 24].
+          <a class="pub-id" href="https://doi.org/10.64898/2026.10.19.760194">DOI: 10.64898/2026.10.19.760194</a>
+          · <a class="pub-id" href="https://ontlibqc.org">ontlibqc.org</a>
+        </div>
+      </li>
+      <li class="pub-row">
+        <span class="pub-num">[2]</span>
+        <div>
+          Ren X, Zheng L, Liu Y, Maliskova L, Tam TW, Sun Y, <span class="pub-me">Liu H</span>, Cui X, Lee J, Takagi MA, Li B, Ren B, Wang W, Shen Y.
+          CRISPR tiling deletion screens reveal functional enhancers and allelic compensation effects (ACE) on SIN3A transcription.
+          <span class="pub-venue">Nature Commun.</span> 2026 Mar 25;17(1):4396.
+          <a class="pub-id" href="https://pubmed.ncbi.nlm.nih.gov/41881989/">PMID: 41881989</a>
+        </div>
+      </li>
+      <li class="pub-row">
+        <span class="pub-num">[3]</span>
+        <div>
+          Cui X*, Yang H*, Cai C, Beaman C, Yang X, <span class="pub-me">Liu H</span>, Ren X, Amador Z, Jones IR, Keough KC, Zhang M, Fair T, Abnousi A, Mishra S, Ye Z, Hu M, Pollen AA, Pollard KS, Shen Y.
+          Comparative characterization of human accelerated regions in neurons.
+          <span class="pub-venue">Nature.</span> 2025 Apr;640(8060):991–999.
+          <a class="pub-id" href="https://pubmed.ncbi.nlm.nih.gov/40011774/">PMID: 40011774</a>
+        </div>
+      </li>
+      <li class="pub-row">
+        <span class="pub-num">[4]</span>
+        <div>
+          Yang J*, Chung CI*, Koach J, <span class="pub-me">Liu H</span>, Navalkar A, He H, Ma Z, Zhao Q, Yang X, He L, Mittag T, Shen Y, Weiss WA, Shu X.
+          MYC phase separation selectively modulates the transcriptome.
+          <span class="pub-venue">Nat Struct Mol Biol.</span> 2024 May 29.
+          <a class="pub-id" href="https://pubmed.ncbi.nlm.nih.gov/38811792/">PMID: 38811792</a>
+        </div>
+      </li>
+      <li class="pub-row">
+        <span class="pub-num">[5]</span>
+        <div>
+          Chung CI*, Yang J*, Yang X, <span class="pub-me">Liu H</span>, Ma Z, Szulzewsky F, Holland E, Shen Y, Shu X.
+          Phase separation of YAP-MAML2 differentially regulates the transcriptome.
+          <span class="pub-venue">Proc Natl Acad Sci U S A.</span> 121(7):e2310430121.
+          <a class="pub-id" href="https://pubmed.ncbi.nlm.nih.gov/38315854/">PMID: 38315854</a>
+        </div>
+      </li>
+      <li class="pub-row">
+        <span class="pub-num">[6]</span>
+        <div>
+          Sun W*, Wang N*, <span class="pub-me">Liu H</span>, Yu B, Jin L, Ren X, Shen Y, Wang L.
+          Genetically encoded chemical cross-linking of RNA in vivo.
+          <span class="pub-venue">Nat Chem.</span> 2023;15(1):21–32.
+          <a class="pub-id" href="https://pubmed.ncbi.nlm.nih.gov/36202986/">PMID: 36202986</a>
+        </div>
+      </li>
+      <li class="pub-row">
+        <span class="pub-num">[7]</span>
+        <div>
+          Yang X, Wen J, Yang H, Jones IR, Zhu X, Liu W, Li B, Clelland CD, Luo W, Wong MY, Ren X, Cui X, Song M, <span class="pub-me">Liu H</span>, Chen C, Eng N, Ravichandran M, Sun Y, Lee D, Van Buren E, Jiang MZ, Chan CSY, Ye CJ, Perera RM, Gan L, Li Y, Shen Y.
+          Functional characterization of Alzheimer’s disease genetic variants in microglia.
+          <span class="pub-venue">Nat Genet.</span> 2023;1–10.
+          <a class="pub-id" href="https://pubmed.ncbi.nlm.nih.gov/37735198/">PMID: 37735198</a>
+        </div>
+      </li>
+      <li class="pub-row">
+        <span class="pub-num">[8]</span>
+        <div>
+          Wei Y, Wu J, Wu Y, <span class="pub-me">Liu H</span>, Meng F, Liu Q, Midgley AC, Zhang X, Qi T, Kang H, Chen R, Kong D, Zhuang J, Yan X, Huang X.
+          Prediction and design of nanozymes using explainable machine learning.
+          <span class="pub-venue">Adv Mater.</span> 2022;34(27):2201736.
+          <a class="pub-id" href="https://pubmed.ncbi.nlm.nih.gov/35487518/">PMID: 35487518</a>
+        </div>
+      </li>
+      <li class="pub-row">
+        <span class="pub-num">[9]</span>
+        <div>
+          Sun Z, Liu Q, Wang X, Wu J, Hu X, Liu M, Zhang X, Wei Y, Liu Z, <span class="pub-me">Liu H</span>, Chen R, Wang F, Midgley AC, Li A, Yan X, Wang Y, Zhuang J, Huang X.
+          Bioorthogonal catalytic nanozyme-mediated lysosomal membrane leakage for targeted drug delivery.
+          <span class="pub-venue">Theranostics.</span> 2022;12(3):1132–47.
+          <a class="pub-id" href="https://pubmed.ncbi.nlm.nih.gov/35154478/">PMID: 35154478</a>
+        </div>
+      </li>
+    </ol>
+    <p class="note-foot">* equal contribution</p>
+  </section>
+
+  <!-- Page 2 -->
+  <div class="page-break"></div>
+
+  <!-- Honors & Awards -->
+  <section class="cv-section">
+    <h2 class="cv-section-title">Honors &amp; Awards</h2>
+    <ul class="compact-list">
+      <li class="compact-item">
+        <span class="compact-date">2026–27</span>
+        <span><strong>AAAS/Science Program for Excellence in Science</strong> · One-Year AAAS Membership</span>
+        <span class="compact-right">AAAS / Science</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">2025–26</span>
+        <span><strong>Genomics Scholar Award</strong> · Center for Vertebrate Genomics <span class="amt">$15,000</span></span>
+        <span class="compact-right">Cornell University</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">2024–25</span>
+        <span><strong>Ray Wu Graduate Fellowship</strong> · Dept. of Molecular Biology and Genetics <span class="amt">$30,554</span></span>
+        <span class="compact-right">Cornell University</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">2023</span>
+        <span><strong>Future Scholar Scholarship</strong> <span class="amt">¥75,000</span></span>
+        <span class="compact-right">Tsinghua University</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">2023</span>
+        <span><strong>Poling Honors Degree</strong></span>
+        <span class="compact-right">Nankai University</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">2021–22</span>
+        <span><strong>International Exchange Grant</strong> · College of Life Science <span class="amt">¥99,728</span></span>
+        <span class="compact-right">Nankai University</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">2021</span>
+        <span><strong>Academic Progress Scholarship</strong> · College of Life Science <span class="amt">¥3,000</span></span>
+        <span class="compact-right">Nankai University</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Open-Source Software & Pipelines -->
+  <section class="cv-section">
+    <h2 class="cv-section-title">Open-Source Software &amp; Pipelines</h2>
+    <div class="sw-grid">
+      <div class="sw-item">
+        <div class="sw-head">
+          <span class="sw-name">ONT-LibQC</span>
+          <a class="sw-link" href="https://ontlibqc.org">ontlibqc.org</a>
+        </div>
+        <p class="sw-desc">Rapid QC of chromatin, Micro-C, RNA, and single-cell NGS libraries via shallow nanopore sequencing (Python, Snakemake).</p>
+      </div>
+      <div class="sw-item">
+        <div class="sw-head">
+          <span class="sw-name">GRIP-seq / GRIP-seq_smk</span>
+          <a class="sw-link" href="https://github.com/Shall-We-Dance/GRIP-seq_smk">GitHub</a>
+        </div>
+        <p class="sw-desc">Analysis pipeline &amp; Snakemake workflow for RNA m6A sequencing (<em>Nat Chem</em>, 2023).</p>
+      </div>
+      <div class="sw-item">
+        <div class="sw-head">
+          <span class="sw-name">CUTRUN_smk</span>
+          <a class="sw-link" href="https://github.com/Shall-We-Dance/CUTRUN_smk">GitHub</a>
+        </div>
+        <p class="sw-desc">Reproducible Snakemake workflow for CUT&amp;RUN and ChIP-seq datasets.</p>
+      </div>
+      <div class="sw-item">
+        <div class="sw-head">
+          <span class="sw-name">Micro-C_smk</span>
+          <a class="sw-link" href="https://github.com/Shall-We-Dance/Micro-C_smk">GitHub</a>
+        </div>
+        <p class="sw-desc">Snakemake workflow for Micro-C chromatin conformation capture data.</p>
+      </div>
+      <div class="sw-item">
+        <div class="sw-head">
+          <span class="sw-name">circRNA_smk</span>
+          <a class="sw-link" href="https://github.com/Shall-We-Dance/circRNA_smk">GitHub</a>
+        </div>
+        <p class="sw-desc">Snakemake pipeline for circular RNA from paired-end ribo-depleted RNA-seq.</p>
+      </div>
+      <div class="sw-item">
+        <div class="sw-head">
+          <span class="sw-name">NodePeek</span>
+          <a class="sw-link" href="https://github.com/Shall-We-Dance/NodePeek">GitHub</a>
+        </div>
+        <p class="sw-desc">Lightweight Linux server monitor with per-user metrics and hardware visualization.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaching & Mentoring -->
+  <section class="cv-section">
+    <h2 class="cv-section-title">Teaching &amp; Mentoring</h2>
+    <ul class="compact-list">
+      <li class="compact-item">
+        <span class="compact-date">2026 FA</span>
+        <span><strong>Undergraduate Mentor</strong> · Faye Hsu</span>
+        <span class="compact-right">Cornell University</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">2026 SP</span>
+        <span><strong>Teaching Assistant</strong> · BIOMG 3350 Principles of Biochemistry: Proteins, Metabolism &amp; Molecular Biology</span>
+        <span class="compact-right">Cornell University</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">2025 FA</span>
+        <span><strong>Graduate Rotation Advisor</strong> · Julia Picker</span>
+        <span class="compact-right">Cornell University</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">2024–26</span>
+        <span><strong>Research Mentor</strong> · Igor Soares Canuto (Virginia Tech)</span>
+        <span class="compact-right">Remote</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Conferences -->
+  <section class="cv-section">
+    <h2 class="cv-section-title">Conferences</h2>
+    <ul class="compact-list">
+      <li class="compact-item">
+        <span class="compact-date">May 2026</span>
+        <span><strong>CVG Symposium 2026</strong> (Poster) · “A Universal System for Cell-Type-Specific Chromatin Profiling In Vivo”</span>
+        <span class="compact-right">Ithaca, NY</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">Apr 2026</span>
+        <span><strong>Tri-Repro 2026</strong> (Poster) · “Gene Regulation Landscape During Drosophila Spermatogenesis”</span>
+        <span class="compact-right">Ithaca, NY</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">Apr 2025</span>
+        <span><strong>Tri-Repro 2025</strong> · Non-presenting participant</span>
+        <span class="compact-right">Philadelphia, PA</span>
+      </li>
+      <li class="compact-item">
+        <span class="compact-date">Sep 2021</span>
+        <span><strong>14th Annual Meeting of Chinese Neuroscience Society</strong> · Non-presenting participant</span>
+        <span class="compact-right">Chongqing, China</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Skills -->
+  <section class="cv-section">
+    <h2 class="cv-section-title">Skills &amp; Toolkit</h2>
+    <table class="skills-table">
+      <tbody>
+        <tr>
+          <td class="skills-cat">Programming</td>
+          <td class="skills-val">Python, R, Shell / Bash, LaTeX, Markdown, HTML5, CSS3</td>
+        </tr>
+        <tr>
+          <td class="skills-cat">Dry Lab</td>
+          <td class="skills-val">Snakemake, Conda, Docker, AlphaFold2, IGV, deeptools, cooltools, Seurat, ggplot2, edgeR, ChimeraX, ImageJ, Benchling, Zotero</td>
+        </tr>
+        <tr>
+          <td class="skills-cat">Genomics</td>
+          <td class="skills-val">CUT&amp;RUN, ChIP-seq, Smart-seq2, ATAC-seq, PRO-cap, Micro-C, Hi-C, CLIP-seq, GRIP-seq, sc(sn)RNA-seq</td>
+        </tr>
+        <tr>
+          <td class="skills-cat">MolBio</td>
+          <td class="skills-val">Phenol-chloroform DNA extraction, Western Blot, Gibson / Golden Gate / Gateway Cloning, PCA, Transformation, Flow Cytometry, CRISPR, Rapid Protein Depletion (DD, AID, dTAG, Anchor-Away)</td>
+        </tr>
+        <tr>
+          <td class="skills-cat">CellBio</td>
+          <td class="skills-val">Naïve mESC Maintenance, S2 Cell Maintenance, Transfection, AAV Production, Competent Cell Preparation</td>
+        </tr>
+        <tr>
+          <td class="skills-cat">Imaging</td>
+          <td class="skills-val">Immunofluorescence, HCR RNA-FISH, DNA-FISH, SABER-FISH, ATAC-see, Confocal Microscopy</td>
+        </tr>
+        <tr>
+          <td class="skills-cat">Infra &amp; Daily</td>
+          <td class="skills-val">VS Code, RStudio, iTerm2, NGINX, Cloudflare, Netdata, Overleaf, BioRender, Adobe Illustrator</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</body>
+</html>
