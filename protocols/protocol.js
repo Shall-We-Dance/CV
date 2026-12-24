@@ -123,6 +123,25 @@
     });
   });
 
+  // Reaction count (n×) master-mix scaler (used on Smart-seq2)
+  document.querySelectorAll('[data-rxn-group]').forEach((card) => {
+    const buttons = card.querySelectorAll('[data-rxn-n]');
+    function applyRxnScale(n) {
+      card.querySelectorAll('[data-rxn-amt]').forEach((cell) => {
+        const base = Number(cell.dataset.rxnAmt);
+        const unit = cell.dataset.rxnUnit || 'µL';
+        cell.textContent = formatAmt(base * n, unit);
+      });
+      card.querySelectorAll('[data-rxn-label]').forEach((el) => {
+        el.textContent = n === 1 ? '1 rxn' : `${n} rxns`;
+      });
+      buttons.forEach((b) => b.classList.toggle('active', Number(b.dataset.rxnN) === n));
+    }
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => applyRxnScale(Number(btn.dataset.rxnN)));
+    });
+  });
+
   // Phenol-chloroform Ethanol Precipitation calculator
   const ethInput = document.getElementById('eth-sample-vol');
   if (ethInput) {

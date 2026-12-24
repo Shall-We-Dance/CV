@@ -1494,7 +1494,8 @@ html[data-theme="dark"] .logo-box .logo-dark {
 }
 
 @media print {
-  :root {
+  :root,
+  html[data-theme="dark"] {
     --bg: #FFFFFF;
     --bg-subtle: #F6F5F2;
     --surface: #FFFFFF;

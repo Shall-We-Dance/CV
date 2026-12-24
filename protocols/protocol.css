@@ -653,7 +653,8 @@ tr.is-checked td:not(.col-check) {
 }
 
 @media print {
-  :root {
+  :root,
+  html[data-theme="dark"] {
     --bg: #FFFFFF;
     --bg-subtle: #F6F5F2;
     --surface: #FFFFFF;

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart-seq2 — Hongjiang Liu</title>
+  <meta name="description" content="Smart-seq2 full-length RNA-seq protocol with SuperScript IV/II RT options, master-mix scalers, PCR preamplification, AMPure XP cleanup, and tagmentation library prep." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="protocol.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#about" class="nav-link">About</a>
+          <a href="../index.html#publications" class="nav-link">Publications</a>
+          <a href="../index.html#software" class="nav-link">Software</a>
+          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
+          <a href="../index.html#experience" class="nav-link">Background</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>RNA &amp; Single-Cell Assays</span>
+        <span>/</span>
+        <span>Smart-seq2</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Sequencing · RNA &amp; Single-Cell</p>
+            <h1 class="proto-title">Smart-seq2</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.2.9</span>
+              <span class="proto-meta-pill">Updated Jan 12, 2026</span>
+              <span class="proto-meta-pill">OVERALL TIMING ~9 h or ~11 h</span>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <button type="button" class="btn-secondary" data-print-btn>Print</button>
+            <a class="btn-primary" href="../files/protocols/Smart_seq2.pdf" download="Smart_seq2.pdf">Download PDF</a>
+          </div>
+        </div>
+
+        <nav class="proto-jump" aria-label="Jump to section">
+          <a href="#reagents">Reagents</a>
+          <a href="#lysis-buffer">Lysis Buffer</a>
+          <a href="#primers">Primers</a>
+          <a href="#cell-lysis">I. Lysis</a>
+          <a href="#annealing">II. Annealing</a>
+          <a href="#rt-ssiv">II.A. SSIV</a>
+          <a href="#rt-ssii">II.B. SSII</a>
+          <a href="#preamp">III. Preamp</a>
+          <a href="#purification">IV. Beads</a>
+          <a href="#frag-vazyme">V.A. Vazyme</a>
+          <a href="#frag-neb">V.B. NEB E3340</a>
+          <a href="#lib-pcr">VI. Lib PCR</a>
+          <a href="#size-selection">VII. Size Select</a>
+          <a href="#references">Reference</a>
+        </nav>
+      </header>
+
+      <!-- Reagents -->
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Equipment</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent / Item</th>
+                <th>Catalog Info &amp; Storage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase Inhibitor" /></td>
+                <td><strong>RNase Inhibitor (40 U/µL)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Takara 2313A · −20 °C</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
+                <td><strong>Triton X-100 (0.2% v/v)</strong> · <strong>NF Water</strong></td>
+                <td class="mono" style="font-size:11.5px;">Nuclease-free</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MgCl2" /></td>
+                <td><strong>MgCl₂ (1 M)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen AM9530G</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Reverse Transcriptase" /></td>
+                <td><strong>SuperScript IV or II Reverse Transcriptase</strong></td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen 18090200 (SSIV) / 18064014 (SSII) · −20 °C</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KAPA HiFi" /></td>
+                <td><strong>KAPA HiFi HotStart ReadyMix (2×)</strong></td>
+                <td class="mono" style="font-size:11.5px;">KAPA Biosystems KK2601 · −20 °C</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="dNTP" /></td>
+                <td><strong>dNTP Mix (100 mM or 10 mM)</strong></td>
+                <td class="mono" style="font-size:11.5px;">NEB N0446S · −20 °C</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="DTT" /></td>
+                <td><strong>DTT (Dithiothreitol)</strong> <span class="opt-badge warn">fume hood</span></td>
+                <td class="mono" style="font-size:11.5px;">Thermo R0861 · −20 °C (1 M = 0.154 g/mL in NF water)</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Betaine" /></td>
+                <td><strong>Betaine (5 M)</strong></td>
+                <td class="mono" style="font-size:11.5px;">BioUltra ≥99.0%, Sigma-Aldrich 61962 · −20 °C</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ethanol" /></td>
+                <td><strong>Ethanol (&gt;99.5% v/v)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Prepare fresh 80% EtOH for bead washes</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ERCC Spike-in" /></td>
+                <td><strong>ERCC Spike-in</strong> <span class="opt-badge">optional</span></td>
+                <td class="mono" style="font-size:11.5px;">−80 °C aliquots</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="AMPure XP Beads" /></td>
+                <td><strong>AMPure XP Beads</strong> &amp; <strong>Magnetic Stand</strong></td>
+                <td class="mono" style="font-size:11.5px;">Beckman Coulter A63881 · 4 °C</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li>A HotStart polymerase is required to minimize background amplification from single cells and is practical for automated liquid-handling platforms.</li>
+        </ul>
+      </section>
+
+      <!-- Cell Lysis Buffer -->
+      <section class="recipe-card" id="lysis-buffer" data-rxn-group>
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Cell Lysis Buffer</h2>
+            <div class="recipe-tags mono"><span>Store at 4 °C · up to 6 months in bulk</span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-rxn-n="1">20 µL</button>
+            <button type="button" class="scale-btn" data-rxn-n="5">100 µL</button>
+            <button type="button" class="scale-btn" data-rxn-n="10">200 µL</button>
+            <button type="button" class="scale-btn" data-rxn-n="25">500 µL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase Inhibitor for lysis" /></td>
+                <td>RNase Inhibitor (aq)</td>
+                <td class="mono">2 U/µL</td>
+                <td class="mono">40 U/µL</td>
+                <td class="col-num" data-rxn-amt="1" data-rxn-unit="µL">1 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100 0.2%" /></td>
+                <td>Triton X-100 (aq)</td>
+                <td class="mono">0.2% (v/v)</td>
+                <td class="mono">0.2% (v/v)</td>
+                <td class="col-num" data-rxn-amt="19" data-rxn-unit="µL">19 µL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pause-box"><strong>Pause Point</strong>Bulk Cell Lysis Buffer can be stored at <strong>4 °C</strong> for <strong>6 months</strong>.</div>
+      </section>
+
+      <!-- 5x SSII First Strand Buffer -->
+      <section class="recipe-card" id="ssii-buffer" data-scale-group data-base-vol="1">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">5× SSII First Strand Buffer <span class="recipe-sub">for SuperScript II</span></h2>
+            <div class="recipe-tags mono">
+              <span>Also included in kit</span>
+              <span>·</span>
+              <span>Store at −20 °C</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="0.5">0.5 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1">1 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="2">2 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>1 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.3" /></td>
+                <td>Tris-HCl pH 8.3 (aq)</td>
+                <td class="mono">250 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="250" data-unit="µL">250 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KCl 1M" /></td>
+                <td>KCl (aq)</td>
+                <td class="mono">375 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="375" data-unit="µL">375 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MgCl2 1M" /></td>
+                <td>MgCl₂ (aq)</td>
+                <td class="mono">15 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="15" data-unit="µL">15 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NF Water" /></td>
+                <td>NF Water</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-amt="360" data-unit="µL">360 µL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Primers -->
+      <section class="recipe-card" id="primers">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Primers &amp; Oligos</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Oligo</th>
+                <th>Sequence (5′ → 3′) &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Oligo-dT30VN" /></td>
+                <td><strong>Oligo-dT₃₀VN</strong><br /><span class="cat-no mono">Working: 10 µM</span></td>
+                <td>
+                  <span class="mono" style="font-size:11.5px;">5′-AAG CAG TGG TAT CAA CGC AGA GTA C T₃₀ VN-3′</span>
+                  <span class="cat-no">Working stock: 10 µL (100 µM) + 90 µL H₂O or TE. N = any base; V = A, C, or G. Store 100 µM stock at −80 °C (6 mo).</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="TSO" /></td>
+                <td><strong>TSO (100 µM)</strong><br /><span class="cat-no mono">Template-Switching</span></td>
+                <td>
+                  <span class="mono" style="font-size:11.5px;">5′-AAG CAG TGG TAT CAA CGC AGA GTA CAT rGrG+G-3′</span>
+                  <span class="cat-no">Riboguanosines (rG), LNA-modified guanosine (+G). Store at −20 °C (6 mo).</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="IS PCR Primers" /></td>
+                <td><strong>IS PCR Primers</strong><br /><span class="cat-no mono">Working: 10 µM</span></td>
+                <td>
+                  <span class="mono" style="font-size:11.5px;">5′-AAG CAG TGG TAT CAA CGC AGA GT-3′</span>
+                  <span class="cat-no">Store at −20 °C (6 mo).</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- I. Cell Harvesting and Lysis -->
+      <section class="recipe-card" id="cell-lysis">
+        <div class="proto-section-heading">
+          <h2>I. Cell Harvesting and Lysis</h2>
+          <span class="timing-label">TIMING ~30 min</span>
+        </div>
+        <p class="step-note" style="color:var(--accent);margin-bottom:8px;">▲ Prepare an ice box. Clean the biosafety cabinet with RNase AWAY &amp; DNA AWAY (recommended for low-input; optional if well-practiced or &gt;10k cells).</p>
+        <ol class="steps-list">
+          <li>Harvest <strong>50–1,000 cells</strong> into an 8-strip nuclease-free PCR tube.</li>
+          <li>Centrifuge at <strong>1,000 g (rcf), 3 min</strong>, and withdraw liquid (preferably ≤0.5 µL, ideally ~0.3 µL).</li>
+          <li>Add <strong>2 µL Cell Lysis Buffer</strong> <em>(or 2 µL H₂O if starting from purified RNA)</em>.
+            <div class="pause-box"><strong>Pause Point</strong>Cell lysate can be stored at <strong>−80 °C</strong> for at least <strong>1 week</strong>.</div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- II. Annealing (Pre-mix 1) -->
+      <section class="recipe-card" id="annealing" data-rxn-group>
+        <div class="proto-section-heading">
+          <h2>II. Reverse Transcription — Annealing (Pre-mix 1)</h2>
+          <span class="timing-label">TIMING ~10 min</span>
+        </div>
+        <div class="calc-bar">
+          <div class="calc-input-group"><span>Scale master mix</span></div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-rxn-n="1">1 rxn</button>
+            <button type="button" class="scale-btn" data-rxn-n="4">4 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="8">8 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="12">12 rxns</button>
+          </div>
+        </div>
+        <ol class="steps-list" start="4">
+          <li>Add <strong>Pre-mix 1</strong> (2.25 µL per reaction) to the lysate, quickly vortex, spin down, and place immediately <strong>on ice</strong>.
+            <div class="table-wrap" style="margin-top:10px;">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th class="col-num">for <span data-rxn-label>1 rxn</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Cell Lysis (from Step 3)</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td></tr>
+                  <tr><td>Oligo-dT₃₀VN Primer (10 µM)</td><td class="col-num" data-rxn-amt="1" data-rxn-unit="µL">1 µL</td></tr>
+                  <tr><td>dNTP Mix (10 mM)</td><td class="col-num" data-rxn-amt="1" data-rxn-unit="µL">1 µL</td></tr>
+                  <tr><td>ERCC spike-in <span class="opt-badge">optional</span></td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td></tr>
+                  <tr><td><strong>Pre-mix 1 (excl. lysate)</strong></td><td class="col-num" data-rxn-amt="2.25" data-rxn-unit="µL">2.25 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Incubate at <strong>72 °C for 3 min</strong>, then immediately return to ice. Spin down and keep on ice.
+            <p class="step-note">The oligo-dT primer is now hybridized to the poly(A) tail of mRNA molecules.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- II.A. SuperScript IV -->
+      <section class="recipe-card" id="rt-ssiv" data-rxn-group>
+        <div class="proto-section-heading">
+          <h2>II.A. Reverse Transcription — SuperScript IV</h2>
+          <span class="timing-label">TIMING ~40 min</span>
+        </div>
+        <div class="calc-bar">
+          <div class="calc-input-group"><span>Scale RT Pre-mix</span></div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-rxn-n="1">1 rxn</button>
+            <button type="button" class="scale-btn" data-rxn-n="4">4 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="8">8 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="12">12 rxns</button>
+          </div>
+        </div>
+        <ol class="steps-list" start="6">
+          <li>Thaw reagents in advance. Assemble <strong>Pre-mix 2</strong> (4.95 µL), vortex, spin down, then add enzyme &amp; RNase inhibitor to complete <strong>RT Pre-mix</strong> (5.70 µL), vortex, spin down. <strong>▲ Keep ON ICE.</strong>
+            <div class="table-wrap" style="margin-top:10px;">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Stock</th>
+                    <th>Final (10 µL)</th>
+                    <th class="col-num">for <span data-rxn-label>1 rxn</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>SSIV Buffer</td><td class="mono">5×</td><td class="mono">1×</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td></tr>
+                  <tr><td>DTT</td><td class="mono">0.1 M</td><td class="mono">5 mM</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td></tr>
+                  <tr><td>Betaine</td><td class="mono">5 M</td><td class="mono">1 M</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td></tr>
+                  <tr><td>MgCl₂</td><td class="mono">1 M</td><td class="mono">6 mM</td><td class="col-num" data-rxn-amt="0.06" data-rxn-unit="µL">0.06 µL</td></tr>
+                  <tr><td>TSO</td><td class="mono">100 µM</td><td class="mono">1 µM</td><td class="col-num" data-rxn-amt="0.1" data-rxn-unit="µL">0.1 µL</td></tr>
+                  <tr><td>Nuclease-free water</td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="0.29" data-rxn-unit="µL">0.29 µL</td></tr>
+                  <tr><td><em>SuperScript IV</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td></tr>
+                  <tr><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td></tr>
+                  <tr><td><strong>RT Pre-mix total</strong></td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="5.7" data-rxn-unit="µL">5.7 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Add <strong>5.7 µL RT Pre-mix</strong> to each sample (~10 µL final reaction volume), mix gently by pipetting, and spin down.</li>
+          <li>Incubate in a thermal cycler:
+            <div class="table-wrap" style="margin-top:8px;">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">50 °C</td><td class="mono">30 min</td><td class="mono">1</td><td>RT &amp; template-switching</td></tr>
+                  <tr><td class="mono">80 °C</td><td class="mono">10 min</td><td class="mono">1</td><td>Enzyme inactivation</td></tr>
+                  <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Proceed to <strong>Part III</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- II.B. SuperScript II -->
+      <section class="recipe-card" id="rt-ssii" data-rxn-group>
+        <div class="proto-section-heading">
+          <h2>II.B. Reverse Transcription — SuperScript II</h2>
+          <span class="timing-label">TIMING ~150 min</span>
+        </div>
+        <div class="calc-bar">
+          <div class="calc-input-group"><span>Scale RT Pre-mix</span></div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-rxn-n="1">1 rxn</button>
+            <button type="button" class="scale-btn" data-rxn-n="4">4 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="8">8 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="12">12 rxns</button>
+          </div>
+        </div>
+        <ol class="steps-list" start="10">
+          <li>Thaw reagents in advance. Assemble <strong>Pre-mix 2</strong> (4.95 µL), vortex, spin down, then add enzyme &amp; RNase inhibitor to complete <strong>RT Pre-mix</strong> (5.70 µL), vortex, spin down. <strong>▲ Keep ON ICE.</strong>
+            <div class="table-wrap" style="margin-top:10px;">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Stock</th>
+                    <th>Final (10 µL)</th>
+                    <th class="col-num">for <span data-rxn-label>1 rxn</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>SSII First Strand Buffer</td><td class="mono">5×</td><td class="mono">1×</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td></tr>
+                  <tr><td>DTT</td><td class="mono">0.1 M</td><td class="mono">5 mM</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td></tr>
+                  <tr><td>Betaine</td><td class="mono">5 M</td><td class="mono">1 M</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td></tr>
+                  <tr><td>MgCl₂</td><td class="mono">1 M</td><td class="mono">6 mM</td><td class="col-num" data-rxn-amt="0.06" data-rxn-unit="µL">0.06 µL</td></tr>
+                  <tr><td>TSO</td><td class="mono">100 µM</td><td class="mono">1 µM</td><td class="col-num" data-rxn-amt="0.1" data-rxn-unit="µL">0.1 µL</td></tr>
+                  <tr><td>Nuclease-free water</td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="0.29" data-rxn-unit="µL">0.29 µL</td></tr>
+                  <tr><td><em>SuperScript II</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td></tr>
+                  <tr><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td></tr>
+                  <tr><td><strong>RT Pre-mix total</strong></td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="5.7" data-rxn-unit="µL">5.7 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Add <strong>5.7 µL RT Pre-mix</strong> to each sample (~10 µL final reaction volume), mix gently by pipetting, and spin down.</li>
+          <li>Incubate in a thermal cycler:
+            <div class="table-wrap" style="margin-top:8px;">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">42 °C</td><td class="mono">90 min</td><td class="mono">1</td><td>RT &amp; template-switching</td></tr>
+                  <tr><td class="mono">50 °C / 42 °C</td><td class="mono">2 min / 2 min</td><td class="mono">10</td><td>Unfold RNA secondary structures &amp; complete RT</td></tr>
+                  <tr><td class="mono">70 °C</td><td class="mono">15 min</td><td class="mono">1</td><td>Enzyme inactivation</td></tr>
+                  <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Proceed to <strong>Part III</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- III. PCR Preamplification -->
+      <section class="recipe-card" id="preamp" data-rxn-group>
+        <div class="proto-section-heading">
+          <h2>III. PCR Preamplification</h2>
+          <span class="timing-label">TIMING ~3 h</span>
+        </div>
+        <div class="calc-bar">
+          <div class="calc-input-group"><span>Scale Pre-mix 3</span></div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-rxn-n="1">1 rxn</button>
+            <button type="button" class="scale-btn" data-rxn-n="4">4 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="8">8 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="12">12 rxns</button>
+          </div>
+        </div>
+        <ol class="steps-list" start="14">
+          <li>Thaw reagents in advance and assemble <strong>Pre-mix 3</strong> (15 µL per reaction):
+            <div class="table-wrap" style="margin-top:10px;">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Component</th><th class="col-num">for <span data-rxn-label>1 rxn</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>First-strand cDNA (from Step 8/12)</td><td class="col-num" data-rxn-amt="10" data-rxn-unit="µL">10 µL</td></tr>
+                  <tr><td>KAPA HiFi HotStart ReadyMix (2×)</td><td class="col-num" data-rxn-amt="12.5" data-rxn-unit="µL">12.5 µL</td></tr>
+                  <tr><td>IS PCR Primers (10 µM)</td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td></tr>
+                  <tr><td>Nuclease-free Water</td><td class="col-num" data-rxn-amt="2.25" data-rxn-unit="µL">2.25 µL</td></tr>
+                  <tr><td><strong>Pre-mix 3 (excl. cDNA)</strong></td><td class="col-num" data-rxn-amt="15" data-rxn-unit="µL">15 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Add <strong>15 µL Pre-mix 3</strong> to each tube (25 µL total) and run PCR:
+            <div class="table-wrap" style="margin-top:8px;">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">98 °C</td><td class="mono">3 min</td><td class="mono">1</td><td>Hot start, denature cDNA</td></tr>
+                  <tr><td class="mono">98 °C</td><td class="mono">20 s</td><td class="mono" rowspan="3">17</td><td>Denature</td></tr>
+                  <tr><td class="mono">67 °C</td><td class="mono">15 s</td><td>Anneal</td></tr>
+                  <tr><td class="mono">72 °C</td><td class="mono">6 min</td><td>Extend</td></tr>
+                  <tr><td class="mono">72 °C</td><td class="mono">5 min</td><td class="mono">1</td><td>Final extension</td></tr>
+                  <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pause-box"><strong>Pause Point</strong>Preamplification product can be stored at <strong>−30 to −15 °C</strong> for at least <strong>6 months</strong>.</div>
+          </li>
+        </ol>
+        <ul class="proto-notes">
+          <li><strong>▲ Cycle count:</strong> Adjust PCR cycles to input RNA amount (~17–18 cycles for single eukaryotic cells yields ~1–30 ng cDNA; increase for smaller cells or decrease for larger inputs).</li>
+          <li><strong>KAPA HiFi buffer:</strong> Higher salt concentration raises DNA melting temperature — denature at <strong>98 °C</strong> (not 95 °C). Annealing between <strong>64–68 °C</strong> performs robustly with IS PCR primers.</li>
+        </ul>
+      </section>
+
+      <!-- IV. Beads Purification -->
+      <section class="recipe-card" id="purification">
+        <div class="proto-section-heading">
+          <h2>IV. Beads Purification</h2>
+          <span class="timing-label">TIMING ~40 min</span>
+        </div>
+        <ol class="steps-list" start="16">
+          <li>Purify cDNA with <strong>1:1 (1×) AMPure XP Beads</strong>:
+            <ul class="proto-notes" style="margin-top:6px;">
+              <li><strong>16.1</strong> · Add <strong>25 µL beads</strong> to each <strong>25 µL sample</strong>, mix gently, incubate at <strong>RT for 5 min</strong>.</li>
+              <li><strong>16.2</strong> · Spin down, place on magnetic stand until clear, and remove supernatant.</li>
+              <li><strong>16.3</strong> · Wash <strong>2×</strong> on the magnetic stand with <strong>~150 µL fresh 80% EtOH</strong>.</li>
+              <li><strong>16.4</strong> · Remove from stand, elute in <strong>20 µL ddH₂O</strong>, incubate <strong>RT 5 min</strong>, return to stand, collect supernatant, and quantify by <strong>Qubit</strong>.</li>
+            </ul>
+            <div class="pause-box"><strong>Pause Point</strong>Purified cDNA can be stored at <strong>−30 to −15 °C</strong> for at least <strong>6 months</strong>.</div>
+          </li>
+          <li>Take an aliquot of purified cDNA (usually <strong>1 µL</strong>) and dilute to <strong>1 ng/µL</strong> for NGS library construction.</li>
+        </ol>
+      </section>
+
+      <!-- V.A. Fragmentation (Vazyme TTE) -->
+      <section class="recipe-card" id="frag-vazyme">
+        <div class="proto-section-heading">
+          <h2>V.A. NGS Library Fragmentation — Vazyme TTE</h2>
+          <span class="timing-label">TIMING ~20 min</span>
+        </div>
+        <ol class="steps-list" start="18">
+          <li>Thaw reagents in advance and assemble <strong>Pre-mix 4</strong> (9 µL per reaction):
+            <div class="table-wrap" style="margin-top:8px;">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Component</th><th class="col-num">Vol. (µL)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Diluted cDNA (1 ng/µL)</td><td class="col-num">1 µL</td></tr>
+                  <tr><td>TTBL (5×, RT)</td><td class="col-num">2 µL</td></tr>
+                  <tr><td>Nuclease-free water</td><td class="col-num">5.75 µL</td></tr>
+                  <tr><td>TTE <span class="opt-badge warn">on ice, add last</span></td><td class="col-num">1.25 µL</td></tr>
+                  <tr><td><strong>Total (Pre-mix 4 = 9 µL)</strong></td><td class="col-num">10 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Spin down and incubate at <strong>55 °C for exactly 10 min</strong> (1 cycle). <strong>▲ CRITICAL: Exactly 10 min.</strong></li>
+          <li><strong>Immediately</strong> add <strong>2.5 µL 5× TS Buffer</strong>, vortex, spin down, and incubate at <strong>RT for 5 min</strong> to stop tagmentation (12.5 µL total). Proceed to <strong>Part VI</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- V.B. Fragmentation (NEB E3340) -->
+      <section class="recipe-card" id="frag-neb">
+        <div class="proto-section-heading">
+          <h2>V.B. NGS Library Fragmentation — NEB E3340 <span class="opt-badge">NEBNext UltraExpress™ FS</span></h2>
+          <span class="timing-label">Alternative kit</span>
+        </div>
+        <ol class="steps-list" start="21">
+          <li>Thaw reagents in advance and assemble the fragmentation reaction on ice (2.5 µL master mix + 7.5 µL cDNA):
+            <div class="table-wrap" style="margin-top:8px;">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Component</th><th class="col-num">Vol. (µL)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Diluted cDNA (1 ng/µL)</td><td class="col-num">7.5 µL</td></tr>
+                  <tr><td>NEBNext UltraExpress FS Reaction Buffer (yellow)</td><td class="col-num">2 µL</td></tr>
+                  <tr><td>NEBNext UltraExpress FS Enzyme Mix (yellow)</td><td class="col-num">0.5 µL</td></tr>
+                  <tr><td><strong>Total reaction volume</strong></td><td class="col-num">10 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Vortex briefly and spin down (a small number of bubbles will not inhibit performance). Follow the <strong>NEB E3340 manual</strong> for downstream fragmentation/end-prep, adaptor ligation, and PCR amplification steps.</li>
+        </ol>
+      </section>
+
+      <!-- VI. PCR Amplification (Vazyme TruePrep) -->
+      <section class="recipe-card" id="lib-pcr">
+        <div class="proto-section-heading">
+          <h2>VI. PCR Amplification <span class="opt-badge">after V.A. Vazyme TTE</span></h2>
+          <span class="timing-label">TIMING ~1.5 h</span>
+        </div>
+        <ol class="steps-list" start="23">
+          <li>Assemble <strong>Pre-mix 5</strong> (7.6 µL) and add dual-index primers:
+            <div class="table-wrap" style="margin-top:8px;">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Component</th><th class="col-num">Vol. (µL)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Tagmented DNA (from Step 20)</td><td class="col-num">12.5 µL</td></tr>
+                  <tr><td>TAB (5×, RT)</td><td class="col-num">5 µL</td></tr>
+                  <tr><td>Nuclease-free water</td><td class="col-num">2 µL</td></tr>
+                  <tr><td>TAE <span class="opt-badge warn">on ice, add last</span></td><td class="col-num">0.6 µL</td></tr>
+                  <tr><td>Index primer 1 (N5)</td><td class="col-num">2.5 µL</td></tr>
+                  <tr><td>Index primer 2 (N7)</td><td class="col-num">2.5 µL</td></tr>
+                  <tr><td><strong>Total reaction volume</strong></td><td class="col-num">25.1 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Run library amplification PCR:
+            <div class="table-wrap" style="margin-top:8px;">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">72 °C</td><td class="mono">3 min</td><td class="mono">1</td><td>Extend</td></tr>
+                  <tr><td class="mono">98 °C</td><td class="mono">30 s</td><td class="mono">1</td><td>Denature</td></tr>
+                  <tr><td class="mono">98 °C</td><td class="mono">15 s</td><td class="mono" rowspan="3">11–15</td><td>Denature</td></tr>
+                  <tr><td class="mono">67 °C</td><td class="mono">30 s</td><td>Anneal</td></tr>
+                  <tr><td class="mono">72 °C</td><td class="mono">3 min</td><td>Extend</td></tr>
+                  <tr><td class="mono">72 °C</td><td class="mono">5 min</td><td class="mono">1</td><td>Final extension</td></tr>
+                  <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- VII. Size Selection -->
+      <section class="recipe-card" id="size-selection">
+        <div class="proto-section-heading">
+          <h2>VII. Size Selection</h2>
+          <span class="timing-label">TIMING ~40 min</span>
+        </div>
+        <ol class="steps-list" start="25">
+          <li>Purify the amplified library using <strong>1:1 (1×) AMPure XP Beads</strong> (same procedure as <a href="#purification">Part IV</a>). The library is ready for NGS after pooling.
+            <div class="pause-box"><strong>Pause Point</strong>Final library can be stored at <strong>−30 to −15 °C</strong> long-term.</div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Reference -->
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reference &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Picelli, S. et al. Full-length RNA-seq from single cells using Smart-seq2. <em>Nat Protoc</em> <strong>9</strong>, 171–181 (2014).</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="gibson-assembly.html">← Enhanced Gibson Assembly</a>
+        <a href="immunofluorescence.html">Immunofluorescence →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.2.9</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js"></script>
+</body>
+</html>
