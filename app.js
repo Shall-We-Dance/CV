@@ -136,7 +136,7 @@ const SOFTWARE = [
   },
   {
     name: 'RxivNow',
-    desc: 'Preprint statistics dashboard tracking bioRxiv, medRxiv, arXiv, Zenodo, and ChemRxiv activity, subjects, versions, and API status.',
+    desc: 'Preprint statistics dashboard for bioRxiv, medRxiv, arXiv, Zenodo, and ChemRxiv.',
     lang: 'TypeScript · Python',
     tag: 'Preprints',
     dot: '#0e7490',
@@ -279,7 +279,7 @@ const EXPERIENCE = [
     logo: 'assets/thu.svg',
     logoDark: 'assets/thu-dark.svg',
     logoAlt: 'Tsinghua University seal',
-    org: 'Center for Life Sciences, Tsinghua University',
+    org: 'Center for Life Sciences, Tsinghua',
     period: 'Aug 2023 – Feb 2024',
     role: 'Rotation Student',
     detail: 'Beijing, China · Advisors: Prof. Wei Xie, Xiaohua Shen, Nian Liu'
