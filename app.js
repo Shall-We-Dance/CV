@@ -376,6 +376,12 @@ const LINKS = [
     url: 'https://wz.anoms.top/',
     host: 'wz.anoms.top',
     desc: 'Tech notes & projects'
+  },
+  {
+    name: 'Kaibo He',
+    url: 'https://www.beanpow.top/',
+    host: 'beanpow.top',
+    desc: 'Robotics & reinforcement learning'
   }
 ];
 
