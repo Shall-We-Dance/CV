@@ -1,14 +1,14 @@
-# cv.greysea.cc
+# liuhj.org
 
 Personal academic website of **Hongjiang Liu** (Ph.D. candidate in BMCB, Cornell University).
 
-Built as a lightweight, zero-build static site (HTML, CSS, vanilla JS) served directly on GitHub Pages via `.nojekyll` and custom domain `cv.greysea.cc`.
+Built as a lightweight, zero-build static site (HTML, CSS, vanilla JS) served directly on GitHub Pages via `.nojekyll` and custom domain `liuhj.org`.
 
 ## Features
 
 - **Editorial minimal layout** with light/dark theme toggle (persisted in `localStorage`) and custom `HL` SVG favicon.
 - **Publications** defaulting to selected work (`ONT-LibQC`), with filter pills (`Selected`, `All`, `First Author`, `Journal`), DOI/PMID links, and one-click BibTeX/citation copy.
-- **Open-Source Software & Pipelines** cards highlighting reproducible Snakemake workflows and utilities.
+- **Software & Pipelines** cards highlighting reproducible Snakemake workflows, web dashboards, and utilities.
 - **Wet Lab & Protocols** organized into 6 categories, with 6 interactive standalone pages (`protocols/*.html`) featuring reagent checklists, batch volume scalers, live calculators (ethanol precipitation, Gibson reaction setup, SDS-PAGE gel), and direct vector PDF downloads.
 - **Pure vector SVG university seals** with native light and dark variants (no white boxes, no raster blur).
 - **Direct PDF downloads** for CV and protocols (`files/`), plus polished `@media print` stylesheets.
