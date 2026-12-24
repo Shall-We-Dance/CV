@@ -15,7 +15,7 @@ const PUBLICATIONS = [
     authors: 'Liu H, Kim JJ',
     venue: 'bioRxiv',
     details: '2026 Oct 24 · Preprint',
-    doi: '10.64898/2026.10.19.760194',
+    pmid: '42996023',
     web: 'https://ontlibqc.org',
     code: 'https://github.com/Shall-We-Dance/ONT-LibQC',
     bibtex: `@article{liu_kim_2026_ontlibqc,
