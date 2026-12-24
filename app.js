@@ -228,8 +228,10 @@ const PROTOCOLS = [
     category: 'Sequencing · RNA & SC',
     title: 'RNA & Single-Cell Assays',
     desc: 'Bulk, low-input, single-cell, cross-linking, and RNA modification sequencing workflows.',
-    available: [],
-    upcoming: ['Smart-seq2', 'CLIP-seq', 'GRIP-seq', 'sc(sn)RNA-seq']
+    available: [
+      { label: 'Smart-seq2 →', href: 'protocols/smart-seq2.html' }
+    ],
+    upcoming: ['CLIP-seq', 'GRIP-seq', 'sc(sn)RNA-seq']
   },
   {
     category: 'Cells & Microscopy',
