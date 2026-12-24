@@ -79,6 +79,7 @@ const PUBLICATIONS = [
     year: '2023',
     type: 'article',
     firstAuthor: false,
+    selected: true,
     badge: 'Article',
     title: 'Genetically encoded chemical cross-linking of RNA in vivo',
     authors: 'Sun W*, Wang N*, Liu H, Yu B, Jin L, Ren X, Shen Y, Wang L',
