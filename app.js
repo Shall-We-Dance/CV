@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Structured CV & Portfolio Data — edit here to update cv.greysea.cc
+   Structured CV & Portfolio Data — edit here to update liuhj.org
    Sources: Shall-We-Dance/CV repo, attached PDF CV (Dec 23, 2026),
             and Shall-We-Dance/ONT-LibQC README (for verified preprint title).
    ========================================================================== */

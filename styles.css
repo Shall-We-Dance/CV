@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Editorial Academic Minimal — cv.greysea.cc
+   Editorial Academic Minimal — liuhj.org
    Palette: warm archival paper (#FAF9F6), warm ink (#1F1E1C),
             restrained Cornell crimson accent (#B31B1B).
    ========================================================================== */
@@ -245,7 +245,8 @@ html[data-theme="dark"] .icon-moon { display: none; }
   display: inline-flex;
   gap: 6px;
   flex-wrap: wrap;
-  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .section-header.compact {
@@ -1349,7 +1350,7 @@ html[data-theme="dark"] .logo-box .logo-dark {
   .site-nav {
     order: 3;
     width: 100%;
-    gap: 16px;
+    gap: 14px;
     padding-bottom: 2px;
     justify-content: flex-start;
   }
@@ -1422,8 +1423,17 @@ html[data-theme="dark"] .logo-box .logo-dark {
     font-size: 15px;
   }
 
+  .container {
+    padding: 0 16px;
+  }
+
+  .site-nav {
+    gap: 10px;
+    justify-content: space-between;
+  }
+
   .nav-link {
-    font-size: 12.5px;
+    font-size: 12px;
   }
 
   .section-band {
@@ -1464,6 +1474,16 @@ html[data-theme="dark"] .logo-box .logo-dark {
   .compact-row {
     grid-template-columns: 68px minmax(0, 1fr);
     gap: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-nav {
+    gap: 6px;
+  }
+
+  .nav-link {
+    font-size: 11px;
   }
 }
 
