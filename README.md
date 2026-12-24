@@ -19,6 +19,7 @@ Built as a lightweight, zero-build static site (HTML, CSS, vanilla JS) served di
 - **Publications, software, protocols index, education, experience, awards, teaching, conferences, skills**: Edit the structured arrays at the top of `app.js`.
 - **CV PDF**: Replace `files/Hongjiang_Liu_CV.pdf` with your own compiled PDF, or edit `cv-pdf.html` and regenerate via `scripts/build_pdfs.sh`.
 - **Protocol pages**: Edit files under `protocols/` and run `scripts/build_pdfs.sh` (requires Google Chrome on macOS) to regenerate protocol PDFs under `files/protocols/`.
+- **Cache busting**: Bump `?v=YYYYMMDD-N` on `styles.css`, `app.js`, `protocol.css`, and `protocol.js` links whenever updating CSS/JS so Cloudflare and browsers fetch the fresh version immediately.
 
 ## Local Preview
 
