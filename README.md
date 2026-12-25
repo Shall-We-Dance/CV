@@ -1,22 +1,17 @@
 # liuhj.org
 
-Personal academic website of **Hongjiang Liu**, Ph.D. candidate in the Graduate Field of Biochemistry, Molecular and Cell Biology (BMCB) at **Cornell University** (Kim Lab).
-
-Live site: **[https://liuhj.org](https://liuhj.org)** (`www.liuhj.org` and legacy `cv.greysea.cc` redirect here via HTTP 301).
+Source code for my personal CV website: **[https://liuhj.org](https://liuhj.org)**.
 
 ---
 
-## Design Origin & Architecture
+## Architecture
 
-This repository previously used the Jekyll-based **[Academic Pages](https://github.com/academicpages/academicpages.github.io)** / **[Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes)** template (fork-style layout with Ruby/Bundler builds).
+A standalone, zero-build static site (**Editorial Academic Minimal**) with no Jekyll or Node build step:
 
-In December 2026, the site was **completely rebuilt from scratch** as a standalone, zero-build static site (**Editorial Academic Minimal**) with no upstream template dependency and no Jekyll/Node build step:
-
-- **Stack**: Plain semantic HTML5, modern CSS3 (custom properties, Grid/Flexbox, `@media print`), and vanilla JavaScript.
+- **Stack**: Semantic HTML5, modern CSS3 (custom properties, Grid/Flexbox, `@media print`), and vanilla JavaScript.
 - **Typography**: `Inter` (sans-serif display & body) paired with `JetBrains Mono` (metadata, badges, numbers, and chemical recipes), with system font fallbacks offline.
-- **Palette**: Warm archival paper light mode (`#FAF9F6`) and warm charcoal dark mode (`#141311`), accented with restrained Cornell crimson (`#B31B1B` / `#E05A5A` in dark mode).
+- **Palette**: Warm archival paper light mode (`#FAF9F6`) and warm charcoal dark mode (`#141311`), accented with Cornell crimson (`#B31B1B` / `#E05A5A` in dark mode).
 - **Hosting**: Served directly by **GitHub Pages** from `master` with `.nojekyll` and custom domain `liuhj.org` (HTTPS enforced), fronted by **Cloudflare**.
-- **Clean History**: Git history on `master` was reset to a clean standalone root commit so it no longer carries legacy upstream template commits.
 
 ---
 
@@ -76,7 +71,7 @@ In December 2026, the site was **completely rebuilt from scratch** as a standalo
 
 ### Domain, Caching & Analytics
 - Custom domain **`liuhj.org`** with canonical URL and Open Graph metadata (`og:title`, `og:description`, `og:url`).
-- Cloudflare 301 Redirect Rules forwarding both **`www.liuhj.org`** and legacy **`cv.greysea.cc`** (preserving paths and query strings) to `https://liuhj.org`.
+- Cloudflare 301 Redirect Rules forwarding `www.liuhj.org` (and legacy `cv.greysea.cc`) to `https://liuhj.org` with path and query string preserved.
 - Query-string **cache busting** (`?v=YYYYMMDD-N`) on `styles.css`, `app.js`, `protocol.css`, and `protocol.js` so Cloudflare and visitor browsers immediately fetch updated assets.
 - Google Analytics 4 (`G-94EQNHMBQF`) embedded at the end of `index.html`.
 
@@ -144,4 +139,4 @@ Then open `http://localhost:4173`.
 
 ## License
 
-Code and layout are released under the [MIT License](LICENSE) © 2026 Hongjiang Liu.
+Code and layout are released under the [MIT License](LICENSE).
