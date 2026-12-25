@@ -157,13 +157,11 @@
       const elNh4 = document.getElementById('eth-out-nh4');
       const elEtoh = document.getElementById('eth-out-etoh');
       const elTotal = document.getElementById('eth-out-total');
-      const elTotalNote = document.getElementById('eth-out-total-note');
 
       if (elSample) elSample.textContent = formatAmt(sample, 'µL');
       if (elNh4) elNh4.textContent = formatAmt(nh4, 'µL');
       if (elEtoh) elEtoh.textContent = formatAmt(etoh, 'µL');
       if (elTotal) elTotal.textContent = formatAmt(totalWithCarrier, 'µL');
-      if (elTotalNote) elTotalNote.textContent = `(~${Number(totalWithoutCarrier.toFixed(1))} µL excl. GlycoBlue)`;
 
       presetBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.ethPreset) === sample));
     }
