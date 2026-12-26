@@ -387,6 +387,16 @@ tr.is-checked td:not(.col-check) {
   padding-left: 4px;
 }
 
+.steps-list strong.step-key,
+.step-key {
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--accent-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 2px;
+}
+
 .steps-list strong {
   color: var(--ink);
   font-weight: 600;
