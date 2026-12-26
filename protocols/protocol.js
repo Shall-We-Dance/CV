@@ -165,7 +165,7 @@
         }
       });
       card.querySelectorAll('[data-vol-label]').forEach((el) => {
-        el.textContent = formatAmt(targetVol, 'mL');
+        el.textContent = formatAmt(targetVol, el.dataset.volUnit || 'mL');
       });
       buttons.forEach((b) => b.classList.toggle('active', Number(b.dataset.targetVol) === targetVol));
     }

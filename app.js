@@ -239,9 +239,10 @@ const PROTOCOLS = [
     title: 'Cell Culture & Imaging',
     desc: 'Mammalian and Drosophila cell maintenance, transfection, viral packaging, and FISH / confocal imaging.',
     available: [
-      { label: 'Immunofluorescence →', href: 'protocols/immunofluorescence.html' }
+      { label: 'Immunofluorescence →', href: 'protocols/immunofluorescence.html' },
+      { label: 'DNA-FISH →', href: 'protocols/dna-fish.html' }
     ],
-    upcoming: ['Naïve mESC', 'S2 cells', 'Transfection', 'AAV production', 'HCR RNA-FISH', 'DNA / SABER-FISH', 'ATAC-see']
+    upcoming: ['Naïve mESC', 'S2 cells', 'Transfection', 'AAV production', 'HCR RNA-FISH', 'SABER-FISH', 'ATAC-see']
   }
 ];
 

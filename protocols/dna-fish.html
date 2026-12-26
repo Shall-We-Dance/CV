@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DNA-FISH — Hongjiang Liu</title>
+  <meta name="description" content="In-tube or on-slide DNA Fluorescence in Situ Hybridization (DNA-FISH) and IF-FISH protocol with buffer recipes, hybridization mix, probe sets, and troubleshooting notes." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-8" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Cell Culture &amp; Imaging</span>
+        <span>/</span>
+        <span>DNA-FISH</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Cells &amp; Microscopy · Imaging</p>
+            <h1 class="proto-title">DNA-FISH</h1>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--ink-secondary);">DNA Fluorescence <em>in Situ</em> Hybridization · In-tube or On-slide</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.2</span>
+              <span class="proto-meta-pill">Updated Nov 3, 2026</span>
+              <span class="proto-meta-pill">OVERALL TIMING ~2 d</span>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <button type="button" class="btn-secondary" data-print-btn>Print</button>
+            <a class="btn-primary" href="../files/protocols/DNA_FISH.pdf" download="DNA_FISH.pdf">Download PDF</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#buffer-p">Buffer P</a>
+              <a href="#ssc-20x">20× SSC</a>
+              <a href="#ssc-2x">2× SSC</a>
+              <a href="#rnase-pbs">RNase A in PBS</a>
+              <a href="#hyb-minus">1.25× Hyb Mix [−]</a>
+              <a href="#hyb-plus">1× Hyb Mix [+]</a>
+              <a href="#probes">Probe Sets</a>
+              <a href="#sample-prep">I. Sample Prep</a>
+              <a href="#hybridization">II. Hybridization</a>
+              <a href="#washing">III. Wash &amp; Mount</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+          <!-- Reagents -->
+          <div class="proto-part-divider">Reagents &amp; Buffers</div>
+          <section class="recipe-card" id="reagents">
+            <div class="recipe-head">
+              <h2 class="recipe-title">Reagents &amp; Consumables</h2>
+            </div>
+            <ul class="reagent-list">
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Formaldehyde" />
+                <div class="reagent-text">
+                  <strong>Formaldehyde (FMA)<sub class="state">(aq)</sub></strong> <span class="opt-badge warn">fume hood</span>
+                  <span class="cat-no mono"><span class="storage-tag">Store at 4 °C</span> · Prepare 4% in 1× PBS before use; concentration varies by supplier; polymerizes over time</span>
+                </div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="10x PBS and 1x PBSTx" />
+                <div class="reagent-text">
+                  <strong>10× PBS</strong> &amp; <strong>1× PBSTx (0.05% Triton X-100)</strong>
+                  <span class="cat-no mono"><span class="storage-tag">Store at RT</span> · <a href="buffers.html#pbs">See 10× PBS</a> / <a href="buffers.html#pbstx">1× PBSTx</a> / <a href="buffers.html#tris-hcl">1 M Tris-HCl pH 7.9 recipes →</a></span>
+                </div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Triton X-100" />
+                <div class="reagent-text">
+                  <strong>Triton X-100<sub class="state">(l)</sub></strong>
+                  <span class="cat-no mono">Thermo Fisher, cat. no. 85111 · <span class="storage-tag">Store at RT</span> · Prepare 10% (v/v) stock before use</span>
+                </div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="NaDOC" />
+                <div class="reagent-text">
+                  <strong>NaDOC (Sodium Deoxycholate)<sub class="state">(s)</sub></strong> <span class="opt-badge">optional</span>
+                  <span class="cat-no mono">Invitrogen, cat. no. 89904 · Prepare 10% (w/v) stock before use (<span class="storage-tag">Store at −20 °C</span>)</span>
+                </div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Trisodium Citrate Dihydrate" />
+                <div class="reagent-text">
+                  <strong>Na₃C₆H₅O₇·2H₂O (Trisodium Citrate Dihydrate)<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">Thermo Fisher, cat. no. A12274.36 · <span class="storage-tag">Store at RT</span></span>
+                </div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="RNase A" />
+                <div class="reagent-text">
+                  <strong>RNase A<sub class="state">(aq)</sub> (10 mg/mL)</strong>
+                  <span class="cat-no mono">Thermo Fisher, cat. no. R1253 · <span class="storage-tag">Store at −20 °C</span></span>
+                </div>
+              </li>
+              <li class="reagent-item has-alt">
+                <input class="proto-check" type="checkbox" aria-label="Hoechst 33342" />
+                <div class="reagent-text">
+                  <div class="reagent-main">
+                    <strong>Hoechst 33342 (Bisbenzimide)</strong>
+                    <span class="cat-no mono">Invitrogen, cat. no. H3570 · <span class="storage-tag">Store at 4 °C</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="DAPI" />
+                    <div class="reagent-alt-body">
+                      <strong>DAPI (4′,6-diamidino-2-phenylindole)</strong>
+                      <span class="cat-no mono">Invitrogen, cat. no. 62248 · <span class="storage-tag">Store at 4 °C</span></span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Ethanol" />
+                <div class="reagent-text">
+                  <strong>EtOH (Ethanol)<sub class="state">(l)</sub></strong>
+                  <span class="cat-no mono"><span class="storage-tag">Store at RT</span> · Prepare fresh 70% and 90% (v/v) gradient dilutions</span>
+                </div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Antifade Mounting Medium" />
+                <div class="reagent-text">
+                  <strong>Antifade Mounting Medium</strong>
+                  <span class="cat-no mono">Vector Laboratories, cat. no. H-1900 · <span class="storage-tag">Store at 4 °C</span></span>
+                </div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Nail Polish" />
+                <div class="reagent-text">
+                  <strong>Nail Polish (clear)</strong>
+                  <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                </div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Formamide" />
+                <div class="reagent-text">
+                  <strong>Formamide<sub class="state">(l)</sub></strong> <span class="opt-badge warn">fume hood · toxic</span>
+                  <span class="cat-no mono">Thermo Fisher, cat. no. 17899 · <span class="storage-tag">Store at 4 °C</span></span>
+                </div>
+              </li>
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="DXS" />
+                <div class="reagent-text">
+                  <strong>DXS (Dextran Sulfate)<sub class="state">(aq)</sub> (50% w/v)</strong>
+                  <span class="cat-no mono">Millipore, cat. no. S4031 · <span class="storage-tag">Store at RT</span></span>
+                </div>
+              </li>
+              <li class="reagent-item has-alt">
+                <input class="proto-check" type="checkbox" aria-label="Salmon sperm DNA" />
+                <div class="reagent-text">
+                  <div class="reagent-main">
+                    <strong>Salmon sperm DNA<sub class="state">(aq)</sub></strong>
+                    <span class="cat-no mono">Thermo Fisher, cat. no. 15632011 · <span class="storage-tag">Store at −20 °C</span> · Blocks non-specific hybridization</span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Mouse Cot-1 DNA" />
+                    <div class="reagent-alt-body">
+                      <strong>Mouse Cot-1 DNA<sub class="state">(aq)</sub></strong>
+                      <span class="cat-no mono">Thermo Fisher, cat. no. 18440016 · <span class="storage-tag">Store at −20 °C</span></span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Buffer P -->
+          <section class="recipe-card" id="buffer-p" data-scale-group data-base-vol="1">
+            <div class="recipe-head">
+              <div>
+                <h2 class="recipe-title">Buffer P <span class="recipe-sub">Permeabilization</span></h2>
+                <div class="recipe-tags mono"><span>Prepare fresh each time</span></div>
+              </div>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn active" data-target-vol="1">1 mL</button>
+                <button type="button" class="scale-btn" data-target-vol="5">5 mL</button>
+                <button type="button" class="scale-btn" data-target-vol="10">10 mL</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for <span data-vol-label>1 mL</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td><td>Triton X-100<sub class="state">(aq)</sub></td><td class="mono">0.2% (v/v)</td><td class="mono">10% (v/v)</td><td class="col-num" data-amt="20" data-unit="µL">20 µL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaDOC" /></td><td>NaDOC<sub class="state">(aq)</sub> <span class="opt-badge">optional</span></td><td class="mono">0.5% (w/v)</td><td class="mono">10% (w/v)</td><td class="col-num" data-amt="50" data-unit="µL">50 µL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x PBS" /></td><td>1× PBS</td><td class="mono">1×</td><td class="mono">1×</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 mL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 20x SSC -->
+          <section class="recipe-card" id="ssc-20x" data-scale-group data-base-vol="1000">
+            <div class="recipe-head">
+              <div>
+                <h2 class="recipe-title">20× SSC <span class="recipe-sub">Saline-Sodium Citrate Buffer</span></h2>
+                <div class="recipe-tags mono"><span>pH 7.0 (RT)</span><span>·</span><span><span class="storage-tag">Store at RT</span></span></div>
+              </div>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+                <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+                <button type="button" class="scale-btn" data-target-vol="2000">2 L</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for <span data-vol-label>1 L</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td><td>NaCl<sub class="state">(s)</sub></td><td class="mono">3 M</td><td>Powder</td><td class="col-num" data-amt="175.3" data-unit="g">175.3 g</td></tr>
+                  <tr class="has-alt">
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Sodium Citrate anhydrous" /></td>
+                    <td>
+                      <span class="reagent-main">Na₃C₆H₅O₇<sub class="state">(s)</sub> (anhydrous)</span>
+                      <div class="reagent-alt">
+                        <span class="reagent-alt-tag">or</span>
+                        <input class="proto-check" type="checkbox" aria-label="Sodium Citrate dihydrate" />
+                        <span class="reagent-alt-body">Na₃C₆H₅O₇·2H₂O<sub class="state">(s)</sub> (dihydrate) · <span data-amt="88.2" data-unit="g">88.2 g</span></span>
+                      </div>
+                    </td>
+                    <td class="mono">300 mM</td>
+                    <td>Powder</td>
+                    <td class="col-num" data-amt="77.4" data-unit="g">77.4 g</td>
+                  </tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 L</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 2x SSC -->
+          <section class="recipe-card" id="ssc-2x" data-scale-group data-base-vol="50">
+            <div class="recipe-head">
+              <div>
+                <h2 class="recipe-title">2× SSC</h2>
+                <div class="recipe-tags mono"><span><span class="storage-tag">Store at RT</span></span></div>
+              </div>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+                <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+                <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for <span data-vol-label>50 mL</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="20x SSC" /></td><td>20× SSC</td><td class="mono">2×</td><td class="mono">20×</td><td class="col-num" data-amt="5" data-unit="mL">5 mL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- RNase A in PBS -->
+          <section class="recipe-card" id="rnase-pbs" data-scale-group data-base-vol="1">
+            <div class="recipe-head">
+              <div>
+                <h2 class="recipe-title">RNase A in PBS <span class="recipe-sub">0.1 mg/mL working solution</span></h2>
+                <div class="recipe-tags mono"><span><span class="storage-tag">Store at RT</span></span></div>
+              </div>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn active" data-target-vol="1">1 mL</button>
+                <button type="button" class="scale-btn" data-target-vol="5">5 mL</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for <span data-vol-label>1 mL</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase A" /></td><td>RNase A<sub class="state">(aq)</sub></td><td class="mono">0.1 mg/mL</td><td class="mono">10 mg/mL</td><td class="col-num" data-amt="10" data-unit="µL">10 µL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x PBS" /></td><td>1× PBS</td><td class="mono">1×</td><td class="mono">1×</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 mL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 1.25x Hybridization Solution [Probe -] -->
+          <section class="recipe-card" id="hyb-minus" data-scale-group data-base-vol="40">
+            <div class="recipe-head">
+              <div>
+                <h2 class="recipe-title">1.25× Hybridization Solution <span class="recipe-sub">[Probe −]</span></h2>
+                <div class="recipe-tags mono">
+                  <span><span class="storage-tag">Store aliquots at −20 °C</span></span>
+                  <span>·</span>
+                  <span>20% vol. reserved for probes (40 mL makes 50 mL 1×)</span>
+                </div>
+              </div>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn" data-target-vol="20">20 mL</button>
+                <button type="button" class="scale-btn active" data-target-vol="40">40 mL</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th class="col-check"></th><th>Reagent</th><th>(1×) Final Conc.</th><th>Stock Conc.</th><th class="col-num">for <span data-vol-label>40 mL</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Formamide" /></td><td>Formamide<sub class="state">(l)</sub> <span class="opt-badge warn">fume hood</span></td><td class="mono">50% (v/v)</td><td class="mono">100%</td><td class="col-num" data-amt="25" data-unit="mL">25 mL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="20x SSC" /></td><td>20× SSC<sub class="state">(aq)</sub></td><td class="mono">2×</td><td class="mono">20×</td><td class="col-num" data-amt="5" data-unit="mL">5 mL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="DXS" /></td><td>DXS<sub class="state">(aq)</sub></td><td class="mono">10% (w/v)</td><td class="mono">50% (w/v)</td><td class="col-num" data-amt="10" data-unit="mL">10 mL</td></tr>
+                  <tr class="has-alt">
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Salmon sperm DNA" /></td>
+                    <td>
+                      <span class="reagent-main">Salmon sperm DNA<sub class="state">(aq)</sub></span>
+                      <div class="reagent-alt">
+                        <span class="reagent-alt-tag">or</span>
+                        <input class="proto-check" type="checkbox" aria-label="Mouse Cot-1 DNA" />
+                        <span class="reagent-alt-body">Mouse Cot-1 DNA<sub class="state">(aq)</sub> · 1× final (50× stock) · <span data-amt="1" data-unit="mL">1 mL</span></span>
+                      </div>
+                    </td>
+                    <td class="mono">100 µg/mL</td>
+                    <td class="mono">10 mg/mL</td>
+                    <td class="col-num" data-amt="500" data-unit="µL">500 µL</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 1x Hybridization Solution [Probe +] -->
+          <section class="recipe-card" id="hyb-plus" data-scale-group data-base-vol="50">
+            <div class="recipe-head">
+              <div>
+                <h2 class="recipe-title">1× Hybridization Solution <span class="recipe-sub">[Probe +]</span></h2>
+                <div class="recipe-tags mono"><span>Prepare fresh each time</span></div>
+              </div>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn active" data-target-vol="50">50 µL</button>
+                <button type="button" class="scale-btn" data-target-vol="100">100 µL</button>
+                <button type="button" class="scale-btn" data-target-vol="200">200 µL</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for <span data-vol-label data-vol-unit="µL">50 µL</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Hyb Solution minus" /></td><td>Hybridization Solution [−]</td><td class="mono">1×</td><td class="mono">1.25×</td><td class="col-num" data-amt="40" data-unit="µL">40 µL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Probe A" /></td><td>Probe A</td><td class="mono">0.5 µM</td><td class="mono">10 µM</td><td class="col-num" data-amt="2.5" data-unit="µL">2.5 µL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Probe B" /></td><td>Probe B</td><td class="mono">0.5 µM</td><td class="mono">25 µM</td><td class="col-num" data-amt="1.0" data-unit="µL">1.0 µL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Probe C" /></td><td>Probe C</td><td class="mono">0.5 µM</td><td class="mono">100 µM</td><td class="col-num" data-amt="0.25" data-unit="µL">0.25 µL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NF H2O" /></td><td>NF H₂O</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="µL">to 50 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Probe Sets -->
+          <section class="recipe-card" id="probes">
+            <div class="recipe-head">
+              <div>
+                <h2 class="recipe-title">Probe Sets <span class="recipe-sub">Mouse &amp; <em>Drosophila</em> oligos</span></h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Probe</th><th>Sequence (5′ → 3′)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono" style="white-space:nowrap;"><strong>mm-L1-1</strong></td><td class="seq-mono">5′-Cy3-AGG ACA CAT GCT CCA CTA TGT TCA TAG CAG-3′</td></tr>
+                  <tr><td class="mono" style="white-space:nowrap;"><strong>mm-L1-2</strong></td><td class="seq-mono">5′-Cy3-AGA TGC CCA TGA ACA TAC AAG AAG CCT ACA GAA CT-3′</td></tr>
+                  <tr><td class="mono" style="white-space:nowrap;"><strong>mm-B1-1</strong></td><td class="seq-mono">5′-Cy5-GCC TGG TCT ACA GAG TGA GTT CCA GGA CAG-3′</td></tr>
+                  <tr><td class="mono" style="white-space:nowrap;"><strong>mm-B1-2</strong></td><td class="seq-mono">5′-Cy5-CAG CAC TTG GGA GGC AGA GGC AGG CGG ATT-3′</td></tr>
+                  <tr><td class="mono" style="white-space:nowrap;"><strong>mm-Major-Satellite</strong></td><td class="seq-mono">5′-647-GGA AAA TTT AGA AAT GTC CAC TG-3′</td></tr>
+                  <tr><td class="mono" style="white-space:nowrap;"><strong>dm-(AATAT)₆</strong></td><td class="seq-mono">5′-488-AAT ATA ATA TAA TAT AAT ATA ATA TAA TAT-3′</td></tr>
+                  <tr><td class="mono" style="white-space:nowrap;"><strong>dm-(AAGAG)₆</strong></td><td class="seq-mono">5′-ATTO488-AAG AGA AGA GAA GAG AAG AGA AGA GAA GAG-3′</td></tr>
+                  <tr><td class="mono" style="white-space:nowrap;"><strong>dm-IGS</strong> <span class="opt-badge">240 bp unit</span></td><td class="seq-mono">5′-647-AGT GAA AAA TGT TGA AAT ATT CCC ATA TTC TCT AAG TAT TAT AGA GAA AAG CCA TTT TAG TGA ATG GA-3′</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Protocol -->
+          <div class="proto-part-divider page-break-print">Protocol</div>
+
+          <!-- I. Sample Preparation -->
+          <section class="recipe-card" id="sample-prep">
+            <div class="proto-section-heading">
+              <h2>I. Sample Preparation</h2>
+              <span class="timing-label">TIMING 2–2.5 h</span>
+            </div>
+            <ol class="steps-list" start="0">
+              <li>
+                <strong class="step-key">IF-FISH:</strong> Perform <a href="immunofluorescence.html">immunofluorescence (IF)</a> first, then re-fix with <strong>4% formaldehyde in PBS</strong>. The permeabilization step (Step 2) can be skipped.
+              </li>
+              <li>
+                <strong class="step-key">Crosslinking:</strong>
+                <div class="sub-mode-block">
+                  <span class="mode-badge">In-tube</span> Dissect tissues and place in <strong>500 µL 1× PBS</strong> in a 1.7 mL tube. Add <strong>167 µL 16% Formaldehyde</strong> (final 4%) and fix at <strong>RT for 10 min</strong>.
+                </div>
+                <div class="sub-mode-block">
+                  <span class="mode-badge">On-slide</span> Prepare samples on the coverslip/slide, add <strong>100 µL 4% formaldehyde in PBS</strong>, and fix at <strong>RT for 10 min</strong>.
+                </div>
+                <div class="pause-box"><strong>Pause Point</strong>Fixed tissue can be stored at <strong>−80 °C</strong> for a long time.</div>
+              </li>
+              <li>
+                <strong class="step-key">Permeabilization:</strong> Spin down, remove liquid, and add <strong>500 µL Buffer P</strong>. Incubate at <strong>RT for 15 min</strong>.
+              </li>
+              <li>
+                Wash <strong>1 × 5 min</strong> in <strong>500 µL 1× PBS</strong> at <strong>RT</strong>.
+              </li>
+              <li>
+                <strong class="step-key">Histone Removal:</strong> <span class="opt-badge">optional</span> Remove liquid, add <strong>100 µL 0.1 M HCl</strong>, and incubate at <strong>RT for 5 min</strong>.
+              </li>
+              <li>
+                <strong class="step-key">RNase Digestion:</strong> Remove liquid, add <strong>50 µL RNase A in PBS (0.1 mg/mL)</strong>, and incubate at <strong>37 °C for 60–90 min</strong>.
+                <p class="step-note">Prepare <em>Hybridization Solution [+]</em> (Step 8) while waiting for RNase digestion.</p>
+              </li>
+              <li>
+                Remove liquid and wash <strong>2 × 5 min</strong> in <strong>500 µL 1× PBSTx</strong> (or <strong>2× SSCTw</strong>) at <strong>RT</strong>.
+              </li>
+              <li>
+                <strong class="step-key">Dehydration:</strong> Wash through an ethanol gradient at <strong>RT</strong>:
+                <ul class="steps-sublist">
+                  <li><strong>7.1</strong> · Wash <strong>1 × 3 min</strong> in <strong>100 µL 70% (v/v) EtOH</strong> at RT.</li>
+                  <li><strong>7.2</strong> · Wash <strong>1 × 3 min</strong> in <strong>100 µL 90% (v/v) EtOH</strong> at RT.</li>
+                  <li><strong>7.3</strong> · Wash <strong>1 × 3 min</strong> in <strong>100 µL 100% (v/v) EtOH</strong> at RT.</li>
+                  <li><strong>7.4</strong> · Remove liquid and <strong>air-dry briefly</strong>.</li>
+                </ul>
+              </li>
+            </ol>
+          </section>
+
+          <!-- II. Probe Hybridization -->
+          <section class="recipe-card" id="hybridization">
+            <div class="proto-section-heading">
+              <h2>II. Probe Hybridization</h2>
+              <span class="timing-label">TIMING ~0.5 h + O/N</span>
+            </div>
+            <ol class="steps-list" start="8">
+              <li>
+                Prepare <strong>Hybridization Solution [+]</strong>:
+                <ul class="steps-sublist">
+                  <li><strong>8.1</strong> · Pre-heat <em>Hybridization Solution [−]</em> to hybridization temperature <span class="text-critical">X = 37–65 °C</span>.</li>
+                  <li><strong>8.2</strong> · Add probes into <strong>40 µL</strong> <em>Hybridization Solution [−]</em>, bring to <strong>50 µL</strong> with NF H₂O, and heat to <strong>X °C</strong>.</li>
+                </ul>
+                <p class="step-note">Use <strong>37 °C</strong> for most short probes; adjust higher for longer or more stringent targets. Lower temperatures promote stronger but less specific binding; higher temperatures give more specific binding with potentially weaker signal.</p>
+              </li>
+              <li>
+                Add <strong>50 µL Hybridization Solution [+]</strong>: <span class="mode-badge">In-tube</span> into the tube · <span class="mode-badge">On-slide</span> onto the slide and cover with a coverslip.
+              </li>
+              <li>
+                <strong class="step-key">DNA Denaturation:</strong> Heat at <strong>80–94 °C for 10 min</strong> (<span class="mode-badge">On-slide</span> on a thermocycler; minimum denaturation time: 2 min).
+                <p class="step-note">Higher temperatures (e.g., 94 °C) enhance FISH signal but reduce IF signal.</p>
+              </li>
+              <li>
+                <strong class="step-key">Probe Hybridization:</strong> Incubate at <strong>X °C O/N</strong> (<span class="mode-badge">On-slide</span> in a humidified chamber).
+              </li>
+            </ol>
+          </section>
+
+          <!-- III. Washing & Mounting -->
+          <section class="recipe-card" id="washing">
+            <div class="proto-section-heading">
+              <h2>III. Washing &amp; Mounting</h2>
+              <span class="timing-label">TIMING ~1 h</span>
+            </div>
+            <ol class="steps-list" start="12">
+              <li>
+                Wash and mount according to your format:
+                <div class="sub-mode-block">
+                  <span class="mode-badge">In-tube</span>
+                  <ul class="steps-sublist">
+                    <li><strong>12.1</strong> · Wash <strong>3 × 2 min</strong> in <strong>1 mL 2× SSC</strong> at RT. <em>(Tissues may float in hybridization mix due to similar density; perform a quick buffer exchange to dilute gradually.)</em></li>
+                    <li><strong>12.2</strong> · Wash <strong>1 × 5 min</strong> in <strong>1 mL 2× SSC w/ Hoechst 33342 (or DAPI) (1:10,000)</strong> at RT.</li>
+                    <li><strong>12.3</strong> · Wash <strong>2 × 10 min</strong> in <strong>1 mL 2× SSC</strong> at RT.</li>
+                    <li><strong>12.4</strong> · Transfer tissue onto a glass slide using wide-bore tips; arrange without overlapping and wick away residual liquid.</li>
+                    <li><strong>12.5</strong> · Add <strong>10–20 µL Mounting Medium</strong>, place coverslip, and seal with <strong>Nail Polish</strong>.</li>
+                  </ul>
+                </div>
+                <div class="sub-mode-block">
+                  <span class="mode-badge">On-slide</span>
+                  <ul class="steps-sublist">
+                    <li><strong>12.1</strong> · Add <strong>2× SSC</strong> around the coverslip to reduce surface tension before lifting.</li>
+                    <li><strong>12.2</strong> · Return coverslip to a 12-well plate containing <strong>2× SSC</strong> at RT.</li>
+                    <li><strong>12.3</strong> · Wash <strong>3 × 2 min</strong> in <strong>500 µL 2× SSC</strong> at RT.</li>
+                    <li><strong>12.4</strong> · Wash <strong>1 × 5 min</strong> in <strong>500 µL 2× SSC w/ Hoechst 33342 (or DAPI) (1:10,000)</strong> at RT.</li>
+                    <li><strong>12.5</strong> · Wash <strong>2 × 10 min</strong> in <strong>500 µL 2× SSC</strong> at RT.</li>
+                    <li><strong>12.6</strong> · Add <strong>10–20 µL Mounting Medium</strong>, mount coverslip, and seal with <strong>Nail Polish</strong>.</li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <strong>Imaging.</strong>
+                <div class="pause-box"><strong>Pause Point</strong>Mounted slides can be stored at <strong>−20 °C</strong> or <strong>4 °C</strong> for a long time.</div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- References & Acknowledgment -->
+          <section class="recipe-card ref-card" id="references">
+            <div class="recipe-head">
+              <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+            </div>
+            <ol class="ref-list">
+              <li>Protocol and guidance from Dr. Jongmin J. Kim (Cornell University).</li>
+              <li>Kishi, J. Y., et al. SABER amplifies FISH: enhanced multiplexed imaging of RNA and DNA in cells and tissues. <em>Nat Methods</em> <strong>16</strong>, 533–544 (2019). <a href="https://doi.org/10.1038/s41592-019-0404-0" target="_blank" rel="noopener">doi:10.1038/s41592-019-0404-0 ↗</a></li>
+              <li>Protocol from Dr. Ge Zhan (Tsinghua University).</li>
+            </ol>
+          </section>
+
+          <nav class="proto-footer-nav mono" aria-label="Protocol navigation">
+            <a href="immunofluorescence.html">← Immunofluorescence</a>
+            <a href="../index.html#protocols">All Protocols →</a>
+          </nav>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261226-6"></script>
+</body>
+</html>
