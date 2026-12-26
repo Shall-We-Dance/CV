@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-3" />
   <script>
     (function () {
       try {
@@ -68,13 +68,8 @@
             <div class="proto-meta mono">
               <span class="proto-meta-pill accent">rev.1.0</span>
               <span class="proto-meta-pill">Updated Dec 26, 2026</span>
-              <span class="proto-meta-pill">Style: Nature Protocols–inspired</span>
+              <a class="proto-meta-pill pdf-pill" href="../files/protocols/Protocol_Writing_Guideline.pdf" download="Protocol_Writing_Guideline.pdf">Download PDF ↓</a>
             </div>
-          </div>
-          <div class="proto-header-actions">
-            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
-            <button type="button" class="btn-secondary" data-print-btn>Print</button>
-            <a class="btn-primary" href="../files/protocols/Protocol_Writing_Guideline.pdf" download="Protocol_Writing_Guideline.pdf">Download PDF</a>
           </div>
         </div>
 
@@ -162,6 +157,7 @@
           <span class="timing-label">Goal-oriented</span>
         </div>
         <ol class="steps-list">
+          <li><strong>Reagents separate from Protocol:</strong> Every protocol splits cleanly into two labeled parts—<strong>Reagents &amp; Buffers</strong> first, followed by a distinct <strong>Protocol</strong> divider (starting on a new page when printed)—for easy lookup and referencing at the bench.</li>
           <li><strong>One card per module:</strong> Divide the workflow into goal-driven sections (<code>I.</code>, <code>II.</code>, <code>III.</code>…) rather than merging unrelated stages. Keep reusable operations—such as <strong>1:1 AMPure XP bead purification</strong>, <strong>ethanol precipitation</strong>, or <strong>buffer stocks</strong>—standalone so they can be updated once and migrated cleanly across protocols.</li>
           <li><strong>Timing on every module:</strong> Pair each section heading with its own <code>TIMING</code> label alongside the document’s overall estimate so users know where they can fit the assay into a day.</li>
           <li><strong>Colon-terminated lead-in labels:</strong> For key bench transitions, open the step with a crimson-highlighted label ending in a colon—helping beginners scan the workflow at a glance:

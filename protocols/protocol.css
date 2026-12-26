@@ -534,6 +534,45 @@ html[data-theme="dark"] {
   --qc: #2dd4bf;
 }
 
+.proto-meta-pill.pdf-pill {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.proto-meta-pill.pdf-pill:hover {
+  color: var(--accent-ink);
+  opacity: 0.88;
+}
+
+.proto-part-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 34px 0 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.proto-part-divider:first-of-type {
+  margin-top: 6px;
+}
+
+.proto-part-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+
 .cycler-wrap {
   max-width: 520px;
   margin: 10px auto 0;
@@ -825,6 +864,7 @@ html[data-theme="dark"] {
   .site-header,
   .site-footer,
   .proto-header-actions,
+  .proto-meta-pill.pdf-pill,
   .proto-jump,
   .recipe-controls,
   .calc-bar,
@@ -1028,6 +1068,17 @@ html[data-theme="dark"] {
     font-size: 7.2pt;
     line-height: 1.35;
     gap: 2px;
+  }
+
+  .proto-part-divider {
+    margin: 14px 0 8px;
+    font-size: 8pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .proto-part-divider:first-of-type {
+    margin-top: 2px;
   }
 
   .page-break-print {
