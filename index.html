@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261223-1" />
+  <link rel="stylesheet" href="styles.css?v=20261226-2" />
 
   <!-- Prevent flash of wrong theme before CSS paints -->
   <script>
@@ -106,12 +106,13 @@
 
           <div class="hero-actions">
             <div class="social-links" aria-label="CV and profile links">
-              <a class="social-btn btn-cv" href="files/Hongjiang_Liu_CV.pdf" download="Hongjiang_Liu_CV.pdf">
+              <a class="social-btn btn-cv" href="files/Hongjiang_Liu_CV.pdf" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                   <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="12" y1="18" x2="12" y2="12"></line>
-                  <polyline points="9 15 12 18 15 15"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
                 </svg>
                 <span>CV</span>
               </a>
@@ -190,7 +191,6 @@
             <button type="button" class="filter-pill active" data-pub-filter="selected" role="tab" aria-selected="true">Selected (2)</button>
             <button type="button" class="filter-pill" data-pub-filter="all" role="tab" aria-selected="false">All (9)</button>
             <button type="button" class="filter-pill" data-pub-filter="first" role="tab" aria-selected="false">First Author (1)</button>
-            <button type="button" class="filter-pill" data-pub-filter="article" role="tab" aria-selected="false">Journal (8)</button>
           </div>
         </div>
 
@@ -239,6 +239,22 @@
         </div>
 
         <div id="protocols-grid" class="protocols-grid"></div>
+
+        <div class="howto-section" id="how-to">
+          <div class="howto-header">
+            <span class="howto-eyebrow mono">How-To &amp; Guides</span>
+            <span class="howto-note mono">Notes on how I organize protocols and workflows</span>
+          </div>
+          <div class="howto-grid">
+            <a class="howto-card" href="protocols/guideline.html">
+              <div class="howto-card-top">
+                <h3 class="howto-title">How I Organize &amp; Write Protocols</h3>
+                <span class="howto-arrow mono" aria-hidden="true">→</span>
+              </div>
+              <p class="howto-desc">Formatting standard, reagent checklists, physical-state subscripts, color callouts, inline mini buffers, and thermal cycler tables.</p>
+            </a>
+          </div>
+        </div>
 
         <div class="reachout-card">
           <div class="reachout-copy">
@@ -372,6 +388,6 @@
     gtag('config', 'G-94EQNHMBQF');
   </script>
 
-  <script src="app.js?v=20261223-2"></script>
+  <script src="app.js?v=20261226-2"></script>
 </body>
 </html>

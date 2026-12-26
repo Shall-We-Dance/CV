@@ -204,6 +204,7 @@ const PROTOCOLS = [
     desc: 'Extraction, purification, preparation, and analytical detection protocols (incl. homemade phase-lock tubes).',
     available: [
       { label: 'Phenol-Chloroform →', href: 'protocols/phenol-chloroform.html' },
+      { label: 'PEG Miniprep →', href: 'protocols/peg-miniprep.html' },
       { label: 'Western Blot →', href: 'protocols/western-blot.html' }
     ],
     upcoming: ['Flow Cytometry', 'Competent Cell Prep']
@@ -238,9 +239,10 @@ const PROTOCOLS = [
     title: 'Cell Culture & Imaging',
     desc: 'Mammalian and Drosophila cell maintenance, transfection, viral packaging, and FISH / confocal imaging.',
     available: [
-      { label: 'Immunofluorescence →', href: 'protocols/immunofluorescence.html' }
+      { label: 'Immunofluorescence →', href: 'protocols/immunofluorescence.html' },
+      { label: 'DNA-FISH →', href: 'protocols/dna-fish.html' }
     ],
-    upcoming: ['Naïve mESC', 'S2 cells', 'Transfection', 'AAV production', 'HCR RNA-FISH', 'DNA / SABER-FISH', 'ATAC-see']
+    upcoming: ['Naïve mESC', 'S2 cells', 'Transfection', 'AAV production', 'HCR RNA-FISH', 'SABER-FISH', 'ATAC-see']
   }
 ];
 

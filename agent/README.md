@@ -1,0 +1,29 @@
+# Agent Guide — `Shall-We-Dance/CV` (`liuhj.org`)
+
+Internal maintenance documentation for AI agents working on this repository.
+**Do not link or expose `/agent/` from the public website navigation or homepage.**
+
+## Files
+
+- [`IPO.md`](IPO.md) — Input → Process → Output specifications for every repeatable workflow (protocol authoring, asset updates, PDF export, visual QA, PR release).
+- [`PROMPTS.md`](PROMPTS.md) — Copy-pasteable English prompts for future agents to reproduce the site's protocol formatting, QA, and release conventions.
+- [`protocol-checklist.md`](protocol-checklist.md) — Pre-PR verification checklist.
+
+## Repository Architecture
+
+- Static HTML/CSS/vanilla JS site hosted on GitHub Pages (`.nojekyll` present, custom domain `liuhj.org` via `CNAME`).
+- `index.html`, `styles.css`, `app.js` — Homepage (hero, publications, software, wet-lab protocols grid, standalone `How-To & Guides` section, reachout card, education, experience, honors/teaching/conferences, skills, links).
+- `protocols/*.html` — Standalone wet-lab protocol pages sharing `styles.css`, `protocols/protocol.css`, and `protocols/protocol.js`.
+- `files/Hongjiang_Liu_CV.pdf` — Author's compiled LaTeX CV PDF (**never overwrite** via automated scripts).
+- `files/protocols/*.pdf` — Printable US Letter PDFs generated from each `protocols/*.html` via headless Chrome.
+- `README.md` — Public technical overview (keep focused on stack/structure).
+
+## Non-Negotiable Constraints
+
+1. **Pull Requests only**: Never push directly to `master`. Open/update a feature branch PR and wait for explicit user approval (`merge`) before merging.
+2. **Protect `files/Hongjiang_Liu_CV.pdf`**: Do not run `scripts/build_pdfs.sh` verbatim because it overwrites the real CV PDF.
+3. **Cache-busting query strings**: Cloudflare proxies `liuhj.org` with a 4-hour cache on CSS/JS. Whenever editing `styles.css`, `app.js`, `protocols/protocol.css`, or `protocols/protocol.js`, bump `?v=YYYYMMDD-N` in every referencing HTML file.
+4. **No `corrected` / `adjusted` badges**: Fix stoichiometric or draft typos cleanly without flagging them inline.
+5. **No private repo links**: Never link private repositories or internal local paths on public pages or in `/agent/`.
+6. **Personal name convention**: Show the Chinese name only in the hero intro line on `index.html`.
+7. **GA4 snippet**: Keep Google Analytics enabled in the production branch; local preview copies may comment it out.

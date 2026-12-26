@@ -2,6 +2,64 @@
    Protocol Subpages — shares variables & typography with ../styles.css
    ========================================================================== */
 
+.proto-site-header .brand-sub {
+  display: inline;
+}
+
+.proto-site-header .header-inner {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.proto-site-header .header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.proto-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.proto-home-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.storage-tag,
+.cat-no .storage-tag,
+.recipe-tags .storage-tag {
+  color: var(--pause, #6b46c1);
+  font-weight: 500;
+}
+
+.proto-meta-pill.storage {
+  color: var(--pause, #6b46c1);
+  border-color: rgba(107, 70, 193, 0.28);
+  background: rgba(107, 70, 193, 0.06);
+}
+
+html[data-theme="dark"] .proto-meta-pill.storage {
+  border-color: rgba(183, 148, 244, 0.34);
+  background: rgba(183, 148, 244, 0.1);
+}
+
 .proto-main {
   padding: 44px 0 68px;
 }
@@ -10,6 +68,79 @@
   max-width: 820px;
   margin: 0 auto;
   padding: 0 24px;
+}
+
+.proto-container.has-sidebar {
+  max-width: 1080px;
+}
+
+.proto-layout {
+  display: grid;
+  grid-template-columns: 186px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.proto-sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 22px);
+  max-height: calc(100vh - var(--header-h) - 36px);
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+
+.proto-toc-summary {
+  list-style: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.proto-toc-summary::-webkit-details-marker {
+  display: none;
+}
+
+.proto-toc {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+}
+
+.proto-toc a {
+  display: block;
+  padding: 5px 0 5px 12px;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.proto-toc a:hover {
+  color: var(--ink);
+  border-left-color: var(--border-strong);
+}
+
+.proto-toc a.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 500;
+}
+
+.proto-content {
+  min-width: 0;
+}
+
+.recipe-card[id] {
+  scroll-margin-top: calc(var(--header-h) + 18px);
 }
 
 .proto-breadcrumb {
@@ -250,6 +381,10 @@
   color: var(--ink-secondary);
 }
 
+.proto-table td[rowspan] {
+  vertical-align: middle;
+}
+
 .proto-table tbody tr:last-child td {
   border-bottom: none;
 }
@@ -282,10 +417,24 @@
   vertical-align: middle;
 }
 
-tr.is-checked td:not(.col-check) {
+.reagent-item.is-checked:not(.has-alt) .reagent-text,
+.reagent-item.is-checked.has-alt .reagent-main,
+.reagent-alt.is-checked .reagent-alt-body,
+tr.is-checked:not(.has-alt) td:not(.col-check),
+tr.is-checked.has-alt .reagent-main {
   opacity: 0.48;
   text-decoration: line-through;
   text-decoration-color: var(--border-strong);
+}
+
+sub.state {
+  font-size: 0.72em;
+  font-weight: 500;
+  line-height: 0;
+  vertical-align: -0.2em;
+  margin-left: 1px;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
 }
 
 .opt-badge {
@@ -305,6 +454,51 @@ tr.is-checked td:not(.col-check) {
   border-color: rgba(179, 27, 27, 0.35);
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+.mode-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(29, 78, 216, 0.28);
+  background: rgba(29, 78, 216, 0.06);
+  color: #1d4ed8;
+  vertical-align: middle;
+}
+
+html[data-theme="dark"] .mode-badge {
+  border-color: rgba(96, 165, 250, 0.35);
+  background: rgba(96, 165, 250, 0.12);
+  color: #93c5fd;
+}
+
+.seq-mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.sub-mode-block {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.sub-mode-block .steps-sublist {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
 }
 
 .cat-no {
@@ -335,11 +529,7 @@ tr.is-checked td:not(.col-check) {
   border-bottom: none;
 }
 
-.reagent-item.is-checked .reagent-text {
-  opacity: 0.48;
-  text-decoration: line-through;
-  text-decoration-color: var(--border-strong);
-}
+/* Keep non-alt rule consolidated above */
 
 .reagent-item strong {
   color: var(--ink);
@@ -425,7 +615,7 @@ tr.is-checked td:not(.col-check) {
   padding: 12px 15px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--pause, #5b4b8a);
   background: var(--bg-subtle);
   font-size: 13px;
   line-height: 1.5;
@@ -437,8 +627,219 @@ tr.is-checked td:not(.col-check) {
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--pause, #5b4b8a);
+  margin-right: 6px;
+}
+
+.qc-box {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--qc, #0f766e);
+  background: var(--bg-subtle);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.qc-box > strong:first-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--qc, #0f766e);
+  margin-right: 6px;
+}
+
+.critical-box {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.critical-box > strong:first-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--accent);
   margin-right: 6px;
+}
+
+.reagent-main {
+  display: block;
+}
+
+.reagent-alt {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 5px;
+  padding-left: 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.reagent-alt .proto-check {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.reagent-alt-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.reagent-alt-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-style: italic;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  flex-shrink: 0;
+}
+
+.inline-recipe {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.inline-recipe-fit {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.inline-recipe-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.text-critical {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+:root {
+  --pause: #6b46c1;
+  --qc: #0f766e;
+}
+
+html[data-theme="dark"] {
+  --pause: #b794f4;
+  --qc: #2dd4bf;
+}
+
+.proto-meta-pill.pdf-pill {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.proto-meta-pill.pdf-pill:hover {
+  color: var(--accent-ink);
+  opacity: 0.88;
+}
+
+.proto-part-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 34px 0 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.proto-part-divider:first-of-type {
+  margin-top: 6px;
+}
+
+.proto-part-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.cycler-wrap {
+  width: fit-content;
+  max-width: 100%;
+  margin: 10px 0 0;
+}
+
+.cycler-table {
+  width: auto;
+  min-width: 390px;
+}
+
+.cycler-table th,
+.cycler-table td {
+  text-align: center;
+  padding: 8px 16px;
+}
+
+.mini-table-wrap {
+  width: fit-content;
+  max-width: 100%;
+  margin: 6px 0 0;
+}
+
+.mini-table-wrap .proto-table {
+  width: auto;
+}
+
+.mini-table-wrap .proto-table th,
+.mini-table-wrap .proto-table td {
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+
+.buffer-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 18px 0 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.buffer-subhead:first-of-type {
+  margin-top: 4px;
+}
+
+.buffer-submeta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-muted);
 }
 
 /* Interactive Volume Calculator */
@@ -625,7 +1026,146 @@ tr.is-checked td:not(.col-check) {
   color: var(--accent);
 }
 
+@media (max-width: 1024px) {
+  .proto-container.has-sidebar {
+    max-width: 820px;
+  }
+
+  .proto-layout {
+    display: block;
+  }
+
+  .proto-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    margin: 0 0 20px;
+  }
+
+  .proto-toc-details {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .proto-toc-summary {
+    pointer-events: auto;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    margin: 0;
+  }
+
+  .proto-toc-summary::after {
+    content: "▾";
+    font-size: 11px;
+    color: var(--ink-muted);
+    transition: transform 0.15s ease;
+  }
+
+  .proto-toc-details[open] .proto-toc-summary::after {
+    transform: rotate(180deg);
+  }
+
+  .proto-toc {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding: 8px 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 8px;
+  }
+
+  .proto-toc a {
+    border-left: none;
+    margin-left: 0;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+  }
+
+  .proto-toc a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 720px) {
+  .proto-site-header {
+    height: 54px;
+    padding: 0;
+  }
+
+  .proto-site-header .brand-sub {
+  display: inline;
+}
+
+.proto-site-header .header-inner {
+    flex-wrap: nowrap;
+    row-gap: 0;
+    gap: 8px;
+  }
+
+  .proto-site-header .brand {
+    order: 1;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .proto-site-header .header-right {
+    display: flex;
+    order: 2;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .proto-site-header .icon-btn {
+    order: 0;
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 640px) {
+  .proto-container {
+    padding: 0 16px;
+  }
+
+  .proto-site-header .brand-name {
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+
+  .proto-site-header .brand-sub {
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .proto-home-btn {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .proto-site-header .icon-btn {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .cycler-table {
+    min-width: 320px;
+  }
+
+  .cycler-table th,
+  .cycler-table td {
+    padding: 7px 10px;
+  }
+
   .two-col-mini {
     grid-template-columns: 1fr;
   }
@@ -649,9 +1189,9 @@ tr.is-checked td:not(.col-check) {
   size: letter;
   margin: 0.4in 0.48in 0.46in;
   @bottom-left {
-    content: "Hongjiang Liu · Wet Lab Protocols";
+    content: "Hongjiang Liu · Exported from liuhj.org — find the latest web version at https://liuhj.org";
     font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 7pt;
+    font-size: 6.8pt;
     color: #7A756D;
   }
   @bottom-right {
@@ -675,6 +1215,8 @@ tr.is-checked td:not(.col-check) {
     --border-strong: #B8B2A7;
     --accent: #9E1B1B;
     --accent-soft: rgba(158, 27, 27, 0.08);
+    --pause: #5B3A9E;
+    --qc: #0F766E;
   }
 
   * {
@@ -692,6 +1234,8 @@ tr.is-checked td:not(.col-check) {
   .site-header,
   .site-footer,
   .proto-header-actions,
+  .proto-meta-pill.pdf-pill,
+  .proto-sidebar,
   .proto-jump,
   .recipe-controls,
   .calc-bar,
@@ -705,9 +1249,14 @@ tr.is-checked td:not(.col-check) {
     padding: 0;
   }
 
-  .proto-container {
+  .proto-container,
+  .proto-container.has-sidebar {
     max-width: none;
     padding: 0;
+  }
+
+  .proto-layout {
+    display: block;
   }
 
   .proto-header {
@@ -789,12 +1338,34 @@ tr.is-checked td:not(.col-check) {
   }
 
   .reagent-item {
-    padding: 5px 0;
-    font-size: 8.6pt;
+    padding: 3.2px 0;
+    font-size: 8.3pt;
+    line-height: 1.28;
+  }
+
+  .reagent-alt {
+    margin-top: 2px;
+    gap: 4.5px;
+    font-size: 7.7pt;
+  }
+
+  .reagent-alt .proto-check {
+    margin-top: 1px;
+  }
+
+  .reagent-alt-tag {
+    font-size: 7pt;
+    line-height: 1.35;
+  }
+
+  sub.state {
+    color: #6B655D;
   }
 
   .cat-no {
-    font-size: 7.4pt;
+    font-size: 7.1pt;
+    line-height: 1.24;
+    margin-top: 1px;
   }
 
   .proto-section-heading {
@@ -818,13 +1389,67 @@ tr.is-checked td:not(.col-check) {
     line-height: 1.38;
   }
 
-  .pause-box {
+  .storage-tag {
+    color: #5B3A9E !important;
+  }
+
+  .mode-badge {
+    color: #1E40AF !important;
+    border-color: rgba(30, 64, 175, 0.35) !important;
+    background: rgba(30, 64, 175, 0.06) !important;
+  }
+
+  .sub-mode-block {
+    padding: 6px 9px;
+    margin-top: 5px;
+  }
+
+  .sub-mode-block .steps-sublist {
+    font-size: 8.1pt;
+    line-height: 1.38;
+    gap: 3px;
+  }
+
+  .seq-mono {
+    font-size: 7.4pt;
+  }
+
+  .proto-meta-pill.storage {
+    color: #5B3A9E !important;
+    border-color: rgba(91, 58, 158, 0.32) !important;
+    background: rgba(91, 58, 158, 0.05) !important;
+  }
+
+  .cycler-wrap {
+    margin-top: 6px;
+  }
+
+  .cycler-table th,
+  .cycler-table td {
+    padding: 3.5px 10px;
+  }
+
+  .mini-table-wrap .proto-table th,
+  .mini-table-wrap .proto-table td {
+    padding: 3.5px 8px;
+  }
+
+  .inline-recipe {
+    margin-top: 6px;
+    padding: 6px 9px;
+  }
+
+  .pause-box,
+  .qc-box,
+  .critical-box {
     margin-top: 7px;
     padding: 6px 9px;
     font-size: 8pt;
   }
 
-  .pause-box > strong:first-child {
+  .pause-box > strong:first-child,
+  .qc-box > strong:first-child,
+  .critical-box > strong:first-child {
     font-size: 7.2pt;
   }
 
@@ -891,6 +1516,27 @@ tr.is-checked td:not(.col-check) {
     font-size: 7.2pt;
     line-height: 1.35;
     gap: 2px;
+  }
+
+  .proto-part-divider {
+    margin: 14px 0 8px;
+    font-size: 8pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .proto-part-divider:first-of-type {
+    margin-top: 2px;
+  }
+
+  #reagents {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  #reagents .reagent-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .page-break-print {

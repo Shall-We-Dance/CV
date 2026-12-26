@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEG Precipitation Miniprep — Hongjiang Liu</title>
+  <meta name="description" content="Column-free PEG 8000 precipitation plasmid miniprep protocol with batch buffer scalers, lysis mix master-mix scaler, digest screening, and RNase A / ethanol sequencing cleanup." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-9" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Nucleic Acid &amp; Protein</span>
+        <span>/</span>
+        <span>PEG Precipitation Miniprep</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Core Benchwork · Nucleic Acid &amp; Protein</p>
+            <h1 class="proto-title">PEG Precipitation Miniprep</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Dec 26, 2026</span>
+              <span class="proto-meta-pill">OVERALL TIMING ~2 h (or O/N) + ~1 h cleanup</span>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/PEG_Precipitation_Miniprep.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#buffer-ts">Buffer TS</a>
+              <a href="#buffer-bl">Buffer BL</a>
+              <a href="#buffer-bp">Buffer BP</a>
+              <a href="#lysis-peg">I. Lysis &amp; PEG</a>
+              <a href="#digest">II. Digest Screen</a>
+              <a href="#cleanup">III. Sequencing Cleanup</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+
+      <!-- Reagents & Stocks -->
+      <div class="proto-part-divider">Reagents &amp; Buffers</div>
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Stocks</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Catalog Info &amp; Storage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Lysozyme" /></td>
+                <td><strong>Lysozyme Solution (50 mg/mL)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Thermo Scientific 90082 (0.5 mL, glycerol stock) · <span class="storage-tag">Store at −20 °C</span></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase A" /></td>
+                <td><strong>RNase A (10 mg/mL, DNase-free)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Thermo Scientific EN0531 · <span class="storage-tag">Store at −20 °C</span></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Sucrose" /></td>
+                <td><strong>Sucrose<sub class="state">(s)</sub> (Molecular Biology Grade)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Thermo Scientific Chemicals J65148.36 (alt: Sigma S0389) · <span class="storage-tag">Store at RT</span></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="PEG 8000" /></td>
+                <td><strong>PEG 8000<sub class="state">(s)</sub></strong></td>
+                <td class="mono" style="font-size:11.5px;">Thermo Scientific Chemicals 043443.22 · <span class="storage-tag">Store at RT</span></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
+                <td><strong>Tris-HCl pH 8.0 (1 M)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen 15568025 · <span class="storage-tag">Store at RT</span></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA pH 8.0" /></td>
+                <td><strong>EDTA pH 8.0 (0.5 M)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen 15575020 · <span class="storage-tag">Store at RT</span></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl 5M" /></td>
+                <td><strong>NaCl (5 M)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen AM9760G · <span class="storage-tag">Store at RT</span></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
+                <td><strong>Triton X-100 (10% v/v stock)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Thermo Fisher 85111 · <span class="storage-tag">Store at RT</span></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x TE Buffer" /></td>
+                <td><strong>1× TE Buffer (pH 8.0)</strong></td>
+                <td class="mono" style="font-size:11.5px;">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · <span class="storage-tag">Store at RT</span> · <a href="buffers.html#te">see Buffers →</a></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NH4OAc 7.5M" /></td>
+                <td><strong>NH₄OAc (Ammonium Acetate, 7.5 M)</strong></td>
+                <td class="mono" style="font-size:11.5px;">MilliporeSigma A2706-100ML · <span class="storage-tag">Store at 4 °C</span></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ethanol" /></td>
+                <td><strong>Ethanol (100%)</strong></td>
+                <td class="mono" style="font-size:11.5px;">Thermo Fisher T038181000 · <span class="storage-tag">Store at RT</span> · prepare fresh 70% (v/v) EtOH</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Lysozyme alternative:</strong> If reconstituting lyophilized powder (e.g., Thermo Scientific <code>89833</code>) to a <strong>10 mg/mL</strong> stock instead of using liquid <code>90082</code> (50 mg/mL), substitute <strong>50 µL of 10 mg/mL</strong> directly and omit the 40 µL ddH₂O in the Lysis Mix below.</li>
+        </ul>
+      </section>
+
+      <!-- Buffer TS -->
+      <section class="recipe-card" id="buffer-ts" data-scale-group data-base-vol="50">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Buffer TS <span class="recipe-sub">Sucrose–Tris Resuspension Buffer</span></h2>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at RT or 4 °C</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="buffer-ts" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>50 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Sucrose" /></td>
+                <td>Sucrose<sub class="state">(s)</sub></td>
+                <td class="mono">25% (w/v)</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="12.5" data-unit="g">12.5 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
+                <td>Tris-HCl pH 8.0<sub class="state">(aq)</sub></td>
+                <td class="mono">50 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="2.5" data-unit="mL">2.5 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Buffer BL -->
+      <section class="recipe-card" id="buffer-bl" data-scale-group data-base-vol="50">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Buffer BL <span class="recipe-sub">EDTA–Triton Lysis Buffer</span></h2>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at RT</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="buffer-bl" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>50 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA pH 8.0" /></td>
+                <td>EDTA pH 8.0<sub class="state">(aq)</sub></td>
+                <td class="mono">62.5 mM</td>
+                <td class="mono">0.5 M</td>
+                <td class="col-num" data-amt="6.25" data-unit="mL">6.25 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
+                <td>Tris-HCl pH 8.0<sub class="state">(aq)</sub></td>
+                <td class="mono">50 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="2.5" data-unit="mL">2.5 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
+                <td>Triton X-100<sub class="state">(aq)</sub></td>
+                <td class="mono">0.1% (v/v)</td>
+                <td class="mono">10% (v/v)</td>
+                <td class="col-num" data-amt="500" data-unit="µL">500 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Buffer BP -->
+      <section class="recipe-card" id="buffer-bp" data-scale-group data-base-vol="50">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Buffer BP <span class="recipe-sub">PEG 8000–NaCl Precipitation Buffer</span></h2>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at RT</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="buffer-bp" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>50 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="PEG 8000" /></td>
+                <td>PEG 8000<sub class="state">(s)</sub></td>
+                <td class="mono">20% (w/v)</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="10" data-unit="g">10 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
+                <td>Tris-HCl pH 8.0<sub class="state">(aq)</sub></td>
+                <td class="mono">20 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="1" data-unit="mL">1 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl 5M" /></td>
+                <td>NaCl<sub class="state">(aq)</sub></td>
+                <td class="mono">1 M</td>
+                <td class="mono">5 M</td>
+                <td class="col-num" data-amt="10" data-unit="mL">10 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li>PEG 8000 dissolves slowly — mix thoroughly with gentle stirring (optional brief warming) before bringing to final volume.</li>
+        </ul>
+      </section>
+
+      <!-- I. Cell Lysis & PEG Precipitation -->
+      <div class="proto-part-divider page-break-print">Protocol</div>
+      <section class="recipe-card" id="lysis-peg" data-rxn-group>
+        <div class="proto-section-heading">
+          <h2>I. Cell Lysis &amp; PEG Precipitation</h2>
+          <span class="timing-label">TIMING ~1.5–2 h (or O/N)</span>
+        </div>
+
+        <div class="calc-bar">
+          <div class="calc-input-group"><span>Scale Lysis Mix</span></div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-rxn-n="1">1 prep</button>
+            <button type="button" class="scale-btn" data-rxn-n="4">4 preps</button>
+            <button type="button" class="scale-btn" data-rxn-n="8">8 preps</button>
+            <button type="button" class="scale-btn" data-rxn-n="12">12 preps</button>
+          </div>
+        </div>
+
+        <ol class="steps-list">
+          <li>Pellet <strong>1–3 mL</strong> overnight <em>E. coli</em> culture in a 1.5/2 mL microcentrifuge tube. Remove supernatant completely.</li>
+          <li><strong class="step-key">Resuspension:</strong> Resuspend the pellet thoroughly in <strong>400 µL Buffer TS</strong> by vortexing.</li>
+          <li><strong class="step-key">Lysis:</strong> Assemble <strong>Lysis Mix</strong> (600 µL per prep) and add <strong>600 µL</strong> to each sample:
+            <div class="table-wrap" style="margin-top:8px;">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th class="col-num">for <span data-rxn-label>1 rxn</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Buffer BL</td><td class="col-num" data-rxn-amt="500" data-rxn-unit="µL">500 µL</td></tr>
+                  <tr><td>Lysozyme (50 mg/mL stock, Thermo 90082)</td><td class="col-num" data-rxn-amt="10" data-rxn-unit="µL">10 µL</td></tr>
+                  <tr><td>EDTA pH 8.0 (0.5 M)</td><td class="col-num" data-rxn-amt="50" data-rxn-unit="µL">50 µL</td></tr>
+                  <tr><td>ddH₂O</td><td class="col-num" data-rxn-amt="40" data-rxn-unit="µL">40 µL</td></tr>
+                  <tr><td><strong>Total Lysis Mix</strong></td><td class="col-num" data-rxn-amt="600" data-rxn-unit="µL">600 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="step-note">Mix gently by inverting. Incubate <strong>on ice for 10 min</strong> → <strong>70 °C for 15 min</strong> → <strong>on ice for 5 min</strong>. (500 µg lysozyme per prep; equivalent to 50 µL of a 10 mg/mL stock.)</p>
+          </li>
+          <li>Centrifuge at <strong>13,000 g (rcf), 15 min, RT</strong> to pellet debris, denatured proteins, and genomic DNA.</li>
+          <li><strong class="step-key">Precipitation:</strong> Transfer the <strong>supernatant (SN)</strong> to a fresh tube and add <strong>550 µL Buffer BP</strong>. Incubate at <strong>RT for ≥1 h</strong> <em>(OK to leave O/N)</em>.</li>
+          <li>Centrifuge at <strong>13,000 g (rcf), 10 min, RT</strong>. Remove the supernatant completely.
+            <p class="step-note">Plasmid DNA is in the pellet (often translucent/glassy — aspirate gently so as not to disturb it).</p>
+          </li>
+          <li>Resuspend the pellet in <strong>100 µL 1× TE pH 8.0</strong>.
+            <div class="pause-box"><strong>Pause Point</strong>Store crude miniprep DNA at <strong>4 °C</strong>.</div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- II. Restriction Digest Screening -->
+      <section class="recipe-card" id="digest">
+        <div class="proto-section-heading">
+          <h2>II. Restriction Digest Screening <span class="opt-badge">optional · crude DNA</span></h2>
+          <span class="timing-label">Per 20 µL reaction</span>
+        </div>
+        <ol class="steps-list" start="8">
+          <li>Use <strong>4 µL</strong> crude DNA (from Step 7) in a <strong>20 µL</strong> restriction digest, supplementing with <strong>0.1 µL RNase A (10 mg/mL stock)</strong> to digest co-precipitated RNA before agarose gel electrophoresis.</li>
+        </ol>
+      </section>
+
+      <!-- III. Sequencing-Quality Cleanup -->
+      <section class="recipe-card" id="cleanup">
+        <div class="proto-section-heading">
+          <h2>III. RNase A &amp; Ethanol Cleanup <span class="opt-badge">positive clones · sequencing quality</span></h2>
+          <span class="timing-label">TIMING ~1 h</span>
+        </div>
+        <ol class="steps-list" start="9">
+          <li><strong class="step-key">RNase digestion:</strong> Add <strong>2 µL RNase A (10 mg/mL)</strong> to the remaining DNA (~96 µL) and incubate at <strong>37 °C for 30 min</strong>.</li>
+          <li><strong class="step-key">Ethanol precipitation:</strong> Add <strong>0.15× vol. 7.5 M NH₄OAc</strong> (~15 µL per 98 µL) + <strong>2× vol. 100% EtOH</strong> (~200 µL). Mix thoroughly and incubate at <strong>−80 °C for ≥30 min</strong>.
+            <p class="step-note">Uses standard 7.5 M NH₄OAc (molar equivalent to 0.1× vol. of 10 M NH₄OAc is ~0.13× vol., i.e., ~13 µL).</p>
+          </li>
+          <li>Centrifuge at <strong>13,000 g (rcf), 10 min, 4 °C</strong>. Carefully remove supernatant without disturbing the pellet.</li>
+          <li><strong class="step-key">Wash &amp; dry:</strong> Wash pellet with <strong>250–500 µL 70% EtOH</strong>, centrifuge at <strong>13,000 g (rcf), 5 min, 4 °C</strong>, remove supernatant completely, and <strong>air-dry at RT for 5–10 min</strong> <em>(avoid over-drying)</em>.</li>
+          <li>Resuspend the pellet in <strong>50 µL 1× TE pH 8.0 or ddH₂O</strong>. Ready for sequencing.
+            <div class="pause-box"><strong>Expected Yield</strong>From <strong>3 mL</strong> culture, typically <strong>~100 ng/µL</strong> final concentration (~5 µg total plasmid DNA). Store at <strong>−20 °C</strong> for long-term storage.</div>
+          </li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="western-blot.html">← Western Blot</a>
+        <a href="gibson-assembly.html">Enhanced Gibson Assembly →</a>
+      </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261226-6"></script>
+</body>
+</html>

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261223-1" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-9" />
   <script>
     (function () {
       try {
@@ -25,20 +25,14 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-name">Hongjiang Liu</span>
         <span class="brand-sub mono">Protocols</span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#about" class="nav-link">About</a>
-          <a href="../index.html#publications" class="nav-link">Publications</a>
-          <a href="../index.html#software" class="nav-link">Software</a>
-          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
-          <a href="../index.html#experience" class="nav-link">Background</a>
-        </nav>
+        <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -70,25 +64,25 @@
             <div class="proto-meta mono">
               <span class="proto-meta-pill accent">rev.1.3</span>
               <span class="proto-meta-pill">Updated Oct 29, 2026</span>
-              <span class="proto-meta-pill">Store at R.T. / 4°C / −20°C</span>
+              <span class="proto-meta-pill storage">Store at RT / 4°C / −20°C</span>
             </div>
           </div>
           <div class="proto-header-actions">
             <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
-            <button type="button" class="btn-secondary" data-print-btn>Print</button>
-            <a class="btn-primary" href="../files/protocols/6x_DNA_Loading_Buffer.pdf" download="6x_DNA_Loading_Buffer.pdf">Download PDF</a>
+            <a class="btn-primary" href="../files/protocols/6x_DNA_Loading_Buffer.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
           </div>
         </div>
       </header>
 
       <!-- Recipe & Procedure synced via shared scale group -->
       <div data-scale-group data-base-vol="250">
+      <div class="proto-part-divider">Reagents &amp; Recipe</div>
       <section class="recipe-card" id="recipe">
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">Reagents &amp; Composition</h2>
             <div class="recipe-tags mono">
-              <span>All stock reagents stored at R.T.</span>
+              <span><span class="storage-tag">All stock reagents stored at RT</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -177,6 +171,7 @@
       </section>
 
       <!-- Procedure synced with same scale group -->
+      <div class="proto-part-divider">Procedure</div>
       <section class="recipe-card" id="procedure">
         <div class="proto-section-heading">
           <h2>Procedure</h2>
@@ -198,7 +193,7 @@
             Stir the mixture <strong>O/N</strong>. Sterile-filter using a <strong>bottle-top filter</strong>.
           </li>
           <li>
-            Aliquot. Ready for use and stable at <strong>R.T.</strong> for several months.
+            Aliquot. Ready for use and stable at <strong>RT</strong> for several months.
           </li>
         </ol>
 
@@ -236,6 +231,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261223-1"></script>
+  <script src="protocol.js?v=20261226-6"></script>
 </body>
 </html>

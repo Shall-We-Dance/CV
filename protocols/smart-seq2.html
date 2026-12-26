@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261223-1" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-9" />
   <script>
     (function () {
       try {
@@ -25,20 +25,14 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-name">Hongjiang Liu</span>
         <span class="brand-sub mono">Protocols</span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#about" class="nav-link">About</a>
-          <a href="../index.html#publications" class="nav-link">Publications</a>
-          <a href="../index.html#software" class="nav-link">Software</a>
-          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
-          <a href="../index.html#experience" class="nav-link">Background</a>
-        </nav>
+        <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -51,9 +45,8 @@
       </div>
     </div>
   </header>
-
   <main class="proto-main">
-    <div class="proto-container">
+    <div class="proto-container has-sidebar">
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
         <a href="../index.html#protocols">← Back to Protocols</a>
         <span>/</span>
@@ -75,30 +68,38 @@
           </div>
           <div class="proto-header-actions">
             <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
-            <button type="button" class="btn-secondary" data-print-btn>Print</button>
-            <a class="btn-primary" href="../files/protocols/Smart_seq2.pdf" download="Smart_seq2.pdf">Download PDF</a>
+            <a class="btn-primary" href="../files/protocols/Smart_seq2.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
           </div>
         </div>
-
-        <nav class="proto-jump" aria-label="Jump to section">
-          <a href="#reagents">Reagents</a>
-          <a href="#lysis-buffer">Lysis Buffer</a>
-          <a href="#primers">Primers</a>
-          <a href="#cell-lysis">I. Lysis</a>
-          <a href="#annealing">II. Annealing</a>
-          <a href="#rt-ssiv">II.A. SSIV</a>
-          <a href="#rt-ssii">II.B. SSII</a>
-          <a href="#preamp">III. Preamp</a>
-          <a href="#purification">IV. Beads</a>
-          <a href="#frag-vazyme">V.A. Vazyme</a>
-          <a href="#frag-neb">V.B. NEB E3340</a>
-          <a href="#lib-pcr">VI. Lib PCR</a>
-          <a href="#size-selection">VII. Size Select</a>
-          <a href="#references">Reference</a>
-        </nav>
       </header>
 
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#lysis-buffer">Lysis Buffer</a>
+              <a href="#primers">Primers</a>
+              <a href="#cell-lysis">I. Lysis</a>
+              <a href="#annealing">II. Annealing</a>
+              <a href="#rt-ssiv">II.A. SSIV</a>
+              <a href="#rt-ssii">II.B. SSII</a>
+              <a href="#preamp">III. Preamp</a>
+              <a href="#purification">IV. Beads</a>
+              <a href="#frag-vazyme">V.A. Vazyme</a>
+              <a href="#frag-neb">V.B. NEB E3340</a>
+              <a href="#lib-pcr">VI. Lib PCR</a>
+              <a href="#size-selection">VII. Size Select</a>
+              <a href="#references">Reference</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+
       <!-- Reagents -->
+      <div class="proto-part-divider">Reagents, Buffers &amp; Primers</div>
       <section class="recipe-card" id="reagents">
         <div class="recipe-head">
           <h2 class="recipe-title">Reagents &amp; Equipment</h2>
@@ -116,7 +117,7 @@
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase Inhibitor" /></td>
                 <td><strong>RNase Inhibitor (40 U/µL)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Takara 2313A · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">Takara 2313A · <span class="storage-tag">Store at −20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
@@ -131,27 +132,27 @@
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Reverse Transcriptase" /></td>
                 <td><strong>SuperScript IV or II Reverse Transcriptase</strong></td>
-                <td class="mono" style="font-size:11.5px;">Invitrogen 18090200 (SSIV) / 18064014 (SSII) · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen 18090200 (SSIV) / 18064014 (SSII) · <span class="storage-tag">Store at −20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KAPA HiFi" /></td>
                 <td><strong>KAPA HiFi HotStart ReadyMix (2×)</strong></td>
-                <td class="mono" style="font-size:11.5px;">KAPA Biosystems KK2601 · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">KAPA Biosystems KK2601 · <span class="storage-tag">Store at −20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="dNTP" /></td>
                 <td><strong>dNTP Mix (100 mM or 10 mM)</strong></td>
-                <td class="mono" style="font-size:11.5px;">NEB N0446S · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">NEB N0446S · <span class="storage-tag">Store at −20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="DTT" /></td>
                 <td><strong>DTT (Dithiothreitol)</strong> <span class="opt-badge warn">fume hood</span></td>
-                <td class="mono" style="font-size:11.5px;">Thermo R0861 · −20 °C (1 M = 0.154 g/mL in NF water)</td>
+                <td class="mono" style="font-size:11.5px;">Thermo R0861 · <span class="storage-tag">Store at −20 °C</span> (1 M = 0.154 g/mL in NF water)</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Betaine" /></td>
                 <td><strong>Betaine (5 M)</strong></td>
-                <td class="mono" style="font-size:11.5px;">BioUltra ≥99.0%, Sigma-Aldrich 61962 · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">BioUltra ≥99.0%, Sigma-Aldrich 61962 · <span class="storage-tag">Store at −20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ethanol" /></td>
@@ -161,12 +162,12 @@
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ERCC Spike-in" /></td>
                 <td><strong>ERCC Spike-in</strong> <span class="opt-badge">optional</span></td>
-                <td class="mono" style="font-size:11.5px;">−80 °C aliquots</td>
+                <td class="mono" style="font-size:11.5px;"><span class="storage-tag">Store aliquots at −80 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="AMPure XP Beads" /></td>
                 <td><strong>AMPure XP Beads</strong> &amp; <strong>Magnetic Stand</strong></td>
-                <td class="mono" style="font-size:11.5px;">Beckman Coulter A63881 · 4 °C</td>
+                <td class="mono" style="font-size:11.5px;">Beckman Coulter A63881 · <span class="storage-tag">Store at 4 °C</span></td>
               </tr>
             </tbody>
           </table>
@@ -181,7 +182,7 @@
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">Cell Lysis Buffer</h2>
-            <div class="recipe-tags mono"><span>Store at 4 °C · up to 6 months in bulk</span></div>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at 4 °C</span> · up to 6 months in bulk</span></div>
           </div>
           <div class="recipe-controls">
             <button type="button" class="scale-btn active" data-rxn-n="1">20 µL</button>
@@ -204,14 +205,14 @@
             <tbody>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase Inhibitor for lysis" /></td>
-                <td>RNase Inhibitor (aq)</td>
+                <td>RNase Inhibitor<sub class="state">(aq)</sub></td>
                 <td class="mono">2 U/µL</td>
                 <td class="mono">40 U/µL</td>
                 <td class="col-num" data-rxn-amt="1" data-rxn-unit="µL">1 µL</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100 0.2%" /></td>
-                <td>Triton X-100 (aq)</td>
+                <td>Triton X-100<sub class="state">(aq)</sub></td>
                 <td class="mono">0.2% (v/v)</td>
                 <td class="mono">0.2% (v/v)</td>
                 <td class="col-num" data-rxn-amt="19" data-rxn-unit="µL">19 µL</td>
@@ -230,7 +231,7 @@
             <div class="recipe-tags mono">
               <span>Also included in kit</span>
               <span>·</span>
-              <span>Store at −20 °C</span>
+              <span><span class="storage-tag">Store at −20 °C</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -253,21 +254,21 @@
             <tbody>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.3" /></td>
-                <td>Tris-HCl pH 8.3 (aq)</td>
+                <td>Tris-HCl pH 8.3<sub class="state">(aq)</sub></td>
                 <td class="mono">250 mM</td>
                 <td class="mono">1 M</td>
                 <td class="col-num" data-amt="250" data-unit="µL">250 µL</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KCl 1M" /></td>
-                <td>KCl (aq)</td>
+                <td>KCl<sub class="state">(aq)</sub></td>
                 <td class="mono">375 mM</td>
                 <td class="mono">1 M</td>
                 <td class="col-num" data-amt="375" data-unit="µL">375 µL</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MgCl2 1M" /></td>
-                <td>MgCl₂ (aq)</td>
+                <td>MgCl₂<sub class="state">(aq)</sub></td>
                 <td class="mono">15 mM</td>
                 <td class="mono">1 M</td>
                 <td class="col-num" data-amt="15" data-unit="µL">15 µL</td>
@@ -304,7 +305,7 @@
                 <td><strong>Oligo-dT₃₀VN</strong><br /><span class="cat-no mono">Working: 10 µM</span></td>
                 <td>
                   <span class="mono" style="font-size:11.5px;">5′-AAG CAG TGG TAT CAA CGC AGA GTA C T₃₀ VN-3′</span>
-                  <span class="cat-no">Working stock: 10 µL (100 µM) + 90 µL H₂O or TE. N = any base; V = A, C, or G. Store 100 µM stock at −80 °C (6 mo).</span>
+                  <span class="cat-no">Working stock: 10 µL (100 µM) + 90 µL H₂O or TE. N = any base; V = A, C, or G. <span class="storage-tag">Store 100 µM stock at −80 °C (6 mo)</span>.</span>
                 </td>
               </tr>
               <tr>
@@ -312,7 +313,7 @@
                 <td><strong>TSO (100 µM)</strong><br /><span class="cat-no mono">Template-Switching</span></td>
                 <td>
                   <span class="mono" style="font-size:11.5px;">5′-AAG CAG TGG TAT CAA CGC AGA GTA CAT rGrG+G-3′</span>
-                  <span class="cat-no">Riboguanosines (rG), LNA-modified guanosine (+G). Store at −20 °C (6 mo).</span>
+                  <span class="cat-no">Riboguanosines (rG), LNA-modified guanosine (+G). <span class="storage-tag">Store at −20 °C (6 mo)</span>.</span>
                 </td>
               </tr>
               <tr>
@@ -320,7 +321,7 @@
                 <td><strong>IS PCR Primers</strong><br /><span class="cat-no mono">Working: 10 µM</span></td>
                 <td>
                   <span class="mono" style="font-size:11.5px;">5′-AAG CAG TGG TAT CAA CGC AGA GT-3′</span>
-                  <span class="cat-no">Store at −20 °C (6 mo).</span>
+                  <span class="cat-no"><span class="storage-tag">Store at −20 °C (6 mo)</span>.</span>
                 </td>
               </tr>
             </tbody>
@@ -329,6 +330,7 @@
       </section>
 
       <!-- I. Cell Harvesting and Lysis -->
+      <div class="proto-part-divider page-break-print">Protocol</div>
       <section class="recipe-card" id="cell-lysis">
         <div class="proto-section-heading">
           <h2>I. Cell Harvesting and Lysis</h2>
@@ -710,6 +712,8 @@
         <a href="gibson-assembly.html">← Enhanced Gibson Assembly</a>
         <a href="immunofluorescence.html">Immunofluorescence →</a>
       </nav>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -728,6 +732,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261223-1"></script>
+  <script src="protocol.js?v=20261226-6"></script>
 </body>
 </html>

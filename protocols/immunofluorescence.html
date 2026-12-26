@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261225-1" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-9" />
   <script>
     (function () {
       try {
@@ -25,20 +25,14 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-name">Hongjiang Liu</span>
         <span class="brand-sub mono">Protocols</span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#about" class="nav-link">About</a>
-          <a href="../index.html#publications" class="nav-link">Publications</a>
-          <a href="../index.html#software" class="nav-link">Software</a>
-          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
-          <a href="../index.html#experience" class="nav-link">Background</a>
-        </nav>
+        <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -51,9 +45,8 @@
       </div>
     </div>
   </header>
-
   <main class="proto-main">
-    <div class="proto-container">
+    <div class="proto-container has-sidebar">
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
         <a href="../index.html#protocols">← Back to Protocols</a>
         <span>/</span>
@@ -75,23 +68,31 @@
           </div>
           <div class="proto-header-actions">
             <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
-            <button type="button" class="btn-secondary" data-print-btn>Print</button>
-            <a class="btn-primary" href="../files/protocols/Immunofluorescence.pdf" download="Immunofluorescence.pdf">Download PDF</a>
+            <a class="btn-primary" href="../files/protocols/Immunofluorescence.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
           </div>
         </div>
-
-        <nav class="proto-jump" aria-label="Jump to section">
-          <a href="#reagents">Reagents</a>
-          <a href="#buffers">IF Buffers</a>
-          <a href="#fixation">I. Fix &amp; Block</a>
-          <a href="#primary">II. Primary Ab</a>
-          <a href="#secondary">III. Secondary Ab</a>
-          <a href="#mounting">IV. Mounting</a>
-          <a href="#references">References</a>
-        </nav>
       </header>
 
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#buffers">IF Buffers</a>
+              <a href="#fixation">I. Fix &amp; Block</a>
+              <a href="#primary">II. Primary Ab</a>
+              <a href="#secondary">III. Secondary Ab</a>
+              <a href="#mounting">IV. Mounting</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+
       <!-- General Reagents -->
+      <div class="proto-part-divider">Reagents &amp; Buffers</div>
       <section class="recipe-card" id="reagents">
         <div class="recipe-head">
           <h2 class="recipe-title">Reagents &amp; Consumables</h2>
@@ -100,15 +101,15 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Formaldehyde" />
             <div class="reagent-text">
-              <strong>Formaldehyde (FMA, 16% aq)</strong> <span class="opt-badge warn">fume hood</span>
-              <span class="cat-no mono">Once opened, store at 4 °C up to 6 mo · Polymerizes over time (effective concentration decreases)</span>
+              <strong>Formaldehyde (FMA, 16% <sub class="state">aq</sub>)</strong> <span class="opt-badge warn">fume hood</span>
+              <span class="cat-no mono"><span class="storage-tag">Store at 4 °C up to 6 mo after opening</span> · Polymerizes over time (effective concentration decreases)</span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="10x PBS" />
             <div class="reagent-text">
               <strong>10× PBS (pH 7.4)</strong> &amp; <strong>1× PBSTx (0.05% Triton X-100)</strong>
-              <span class="cat-no mono">Store at R.T. · Triton X-100: Thermo Fisher, cat. no. 85111 · <a href="buffers.html#pbs">See PBS</a> / <a href="buffers.html#pbstx">PBSTx recipes →</a></span>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span> · Triton X-100: Thermo Fisher, cat. no. 85111 · <a href="buffers.html#pbs">See PBS</a> / <a href="buffers.html#pbstx">PBSTx recipes →</a></span>
             </div>
           </li>
           <li class="reagent-item">
@@ -122,28 +123,38 @@
             <input class="proto-check" type="checkbox" aria-label="NaDOC" />
             <div class="reagent-text">
               <strong>NaDOC (Sodium Deoxycholate)</strong> <span class="opt-badge">optional</span>
-              <span class="cat-no mono">Invitrogen, cat. no. 89904 · Prepare 10% (w/v) stock, store at −20 °C</span>
+              <span class="cat-no mono">Invitrogen, cat. no. 89904 · Prepare 10% (w/v) stock, <span class="storage-tag">store at −20 °C</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="BSA" />
             <div class="reagent-text">
               <strong>BSA (Bovine Serum Albumin)</strong>
-              <span class="cat-no mono">MilliporeSigma, cat. no. 12659-100GM · Store at 4 °C (10% w/v stock at −20 °C)</span>
+              <span class="cat-no mono">MilliporeSigma, cat. no. 12659-100GM · <span class="storage-tag">Store at 4 °C (10% w/v stock at −20 °C)</span></span>
             </div>
           </li>
-          <li class="reagent-item">
-            <input class="proto-check" type="checkbox" aria-label="Hoechst or DAPI" />
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Hoechst 33342" />
             <div class="reagent-text">
-              <strong>Hoechst 33342 (Bisbenzimide)</strong> or <strong>DAPI</strong>
-              <span class="cat-no mono">Hoechst: Invitrogen, cat. no. H3570 · DAPI: Invitrogen, cat. no. 62248</span>
+              <div class="reagent-main">
+                <strong>Hoechst 33342 (Bisbenzimide)</strong>
+                <span class="cat-no mono">Invitrogen, cat. no. H3570</span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="DAPI" />
+                <div class="reagent-alt-body">
+                  <strong>DAPI</strong>
+                  <span class="cat-no mono">Invitrogen, cat. no. 62248</span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Mounting medium" />
             <div class="reagent-text">
               <strong>Antifade Mounting Medium</strong> &amp; <strong>Nail Polish</strong>
-              <span class="cat-no mono">Vector Laboratories, cat. no. H-1900 (4 °C) · Clear nail polish (R.T.)</span>
+              <span class="cat-no mono">Vector Laboratories, cat. no. H-1900 (<span class="storage-tag">Store at 4 °C</span>) · Clear nail polish (<span class="storage-tag">Store at RT</span>)</span>
             </div>
           </li>
         </ul>
@@ -200,14 +211,14 @@
             <tbody>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
-                <td>Triton X-100 (aq)</td>
+                <td>Triton X-100<sub class="state">(aq)</sub></td>
                 <td class="mono">0.2% (v/v)</td>
                 <td class="mono">10% (v/v)</td>
                 <td class="col-num" data-amt="20" data-unit="µL">20 µL</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaDOC" /></td>
-                <td>NaDOC (aq) <span class="opt-badge">optional</span></td>
+                <td>NaDOC<sub class="state">(aq)</sub> <span class="opt-badge">optional</span></td>
                 <td class="mono">0.5% (w/v)</td>
                 <td class="mono">10% (w/v)</td>
                 <td class="col-num" data-amt="50" data-unit="µL">50 µL</td>
@@ -261,7 +272,7 @@
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="BSA powder" /></td>
-                <td>BSA (s)</td>
+                <td>BSA<sub class="state">(s)</sub></td>
                 <td class="mono">3% (w/v)</td>
                 <td>Powder</td>
                 <td class="col-num" data-amt="3" data-unit="g">3 g</td>
@@ -276,6 +287,7 @@
       </section>
 
       <!-- Steps I–IV -->
+      <div class="proto-part-divider page-break-print">Protocol</div>
       <section class="recipe-card" id="fixation">
         <div class="proto-section-heading">
           <h2>I. Sample Fixation, Permeabilization &amp; Blocking</h2>
@@ -388,6 +400,8 @@
         <a href="smart-seq2.html">← Smart-seq2</a>
         <a href="../index.html#protocols">All Protocols →</a>
       </nav>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -406,6 +420,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261223-1"></script>
+  <script src="protocol.js?v=20261226-6"></script>
 </body>
 </html>

@@ -72,8 +72,9 @@
     btn.addEventListener('click', () => {
       document.querySelectorAll('.proto-check').forEach((cb) => {
         cb.checked = false;
-        const row = cb.closest('tr, li');
-        if (row) row.classList.remove('is-checked');
+      });
+      document.querySelectorAll('.is-checked').forEach((el) => {
+        el.classList.remove('is-checked');
       });
       showToast('Cleared all checkboxes');
     });
@@ -82,6 +83,11 @@
   // Checkbox strikethrough toggle
   document.querySelectorAll('.proto-check').forEach((cb) => {
     cb.addEventListener('change', () => {
+      const alt = cb.closest('.reagent-alt');
+      if (alt) {
+        alt.classList.toggle('is-checked', cb.checked);
+        return;
+      }
       const row = cb.closest('tr, li');
       if (row) row.classList.toggle('is-checked', cb.checked);
     });
@@ -94,6 +100,52 @@
       copyText(url, 'Copied link to #' + btn.dataset.copyAnchor);
     });
   });
+
+  // Left-side TOC sidebar: collapse on <=1024px, scroll-spy active section
+  const tocDetails = document.querySelector('.proto-toc-details');
+  const tocLinks = Array.from(document.querySelectorAll('.proto-toc a[href^="#"]'));
+  if (tocDetails) {
+    const syncTocOpen = () => {
+      tocDetails.open = window.innerWidth > 1024;
+    };
+    syncTocOpen();
+    let wasDesktop = window.innerWidth > 1024;
+    window.addEventListener('resize', () => {
+      const isDesktop = window.innerWidth > 1024;
+      if (isDesktop !== wasDesktop) {
+        tocDetails.open = isDesktop;
+        wasDesktop = isDesktop;
+      }
+    });
+    tocLinks.forEach((a) => {
+      a.addEventListener('click', () => {
+        if (window.innerWidth <= 1024) tocDetails.open = false;
+      });
+    });
+  }
+
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const sections = tocLinks
+      .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+      .filter(Boolean);
+    const linkById = new Map(tocLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+    const setActive = (id) => {
+      tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    };
+    if (sections[0]) setActive(sections[0].id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length && linkById.has(visible[0].target.id)) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-88px 0px -65% 0px', threshold: 0 }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
 
   // Recipe batch volume scaler
   document.querySelectorAll('[data-scale-group]').forEach((card) => {
@@ -113,7 +165,7 @@
         }
       });
       card.querySelectorAll('[data-vol-label]').forEach((el) => {
-        el.textContent = formatAmt(targetVol, 'mL');
+        el.textContent = formatAmt(targetVol, el.dataset.volUnit || 'mL');
       });
       buttons.forEach((b) => b.classList.toggle('active', Number(b.dataset.targetVol) === targetVol));
     }
