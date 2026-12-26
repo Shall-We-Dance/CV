@@ -18,7 +18,7 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
    - Verify reagent catalog numbers against official vendor listings when requested.
 2. **Author `protocols/<slug>.html`**:
    - Use simplified header (`Hongjiang Liu` + `Protocols` subtitle, single `← Home` button, theme toggle — no homepage nav links).
-   - Include `rev.X.Y`, `Updated MMM D, YYYY`, `OVERALL TIMING ...`, `Reset checks` / `Print` / `Download PDF` actions.
+   - Include `rev.X.Y`, `Updated MMM D, YYYY`, `OVERALL TIMING ...`, and `Reset checks` / `PDF` (`target="_blank" rel="noopener"`, document icon, no `Print` button) actions.
    - For multi-section protocols, place navigation links in a sticky left-side `ON THIS PAGE` sidebar (`.proto-layout` → `<aside class="proto-sidebar">` inside `.proto-container.has-sidebar`, **after** `<header class="proto-header">`).
    - Separate **Reagents & Buffers** and **Protocol** with `.proto-part-divider` (use `page-break-print` before `Protocol` on multi-page docs).
    - List every reagent individually (never merge multiple reagents on one line). Use:
@@ -69,7 +69,7 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 - Author workflow notes, formatting standards, or lab conventions.
 
 ### Process
-1. Author standalone page under `protocols/<guide-slug>.html` using the same simplified `Protocols` header, sticky left TOC sidebar, compact `Download PDF ↓` metadata pill, and light/dark/print parity.
+1. Author standalone page under `protocols/<guide-slug>.html` using the same simplified `Protocols` header, sticky left TOC sidebar, compact `PDF` metadata pill (`target="_blank" rel="noopener"`), and light/dark/print parity.
 2. Add a card inside the standalone `#how-to` section (`HOW-TO & GUIDES`, 2-column `.howto-grid`) located directly above the `Happy to share protocols` reachout card on `index.html`.
 3. Export `files/protocols/<Guide_Name>.pdf` and verify pagination.
 

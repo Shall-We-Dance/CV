@@ -11,7 +11,7 @@ Add the attached wet-lab protocol PDF to the website under "<Category>" as `prot
 
 Follow all repository protocol conventions strictly:
 1. Header: Use `.proto-site-header` keeping `Hongjiang Liu` + `Protocols` subtitle (visible on mobile too) with a single `← Home` button and theme toggle. Do not include the homepage section nav links.
-2. Metadata: Include eyebrow, title, `rev.X.Y`, `Updated MMM D, YYYY`, `OVERALL TIMING`, and `Reset checks` / `Print` / `Download PDF` actions.
+2. Metadata: Include eyebrow, title, `rev.X.Y`, `Updated MMM D, YYYY`, `OVERALL TIMING`, and `Reset checks` / `PDF` (`target="_blank" rel="noopener"`, document icon, no `Print` button) actions.
 3. Navigation: Place section links in a sticky left-side `ON THIS PAGE` sidebar (`.proto-layout` → `<aside class="proto-sidebar">` inside `.proto-container.has-sidebar`, placed AFTER `<header class="proto-header">`). It must collapse into a dropdown on `<=1024px` and hide in print.
 4. Structure: Separate `Reagents & Buffers` and `Protocol` with `.proto-part-divider` (use `page-break-print` before `Protocol` on multi-page docs). Keep every buffer as its own standalone `<section class="recipe-card">` with interactive `data-scale-group` / `data-rxn-group` calculators where useful.
 5. Reagents:
@@ -84,7 +84,7 @@ Push local changes to a feature branch (never directly to `master`) and open or 
 ```text
 Add a new guide page at `protocols/<slug>.html` (with printable PDF `files/protocols/<Name>.pdf`) following the `Protocol Writing Guideline` format:
 - Simplified `Protocols` header + `← Home` button + theme toggle.
-- Compact header metadata (`rev.1.0`, `Updated MMM D, YYYY`, small `Download PDF ↓` pill next to the date; no `Reset checks` / `Print` buttons).
+- Compact header metadata (`rev.1.0`, `Updated MMM D, YYYY`, small `PDF` pill next to the date opening in a new tab; no `Reset checks` / `Print` buttons).
 - Sticky left-side `ON THIS PAGE` TOC sidebar.
 - Add a new `.howto-card` inside `#how-to .howto-grid` on `index.html` (directly before the `Happy to share protocols` reachout card).
 ```
