@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocol Writing Guideline — Hongjiang Liu</title>
+  <meta name="description" content="Personal standard and formatting conventions for writing modular, reproducible wet-lab protocols inspired by Nature Protocols." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261223-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-1" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#about" class="nav-link">About</a>
+          <a href="../index.html#publications" class="nav-link">Publications</a>
+          <a href="../index.html#software" class="nav-link">Software</a>
+          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
+          <a href="../index.html#experience" class="nav-link">Background</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Format Guideline</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Protocol Standard · by Hongjiang Liu</p>
+            <h1 class="proto-title">How I Write Protocols</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Dec 26, 2026</span>
+              <span class="proto-meta-pill">Style: Nature Protocols–inspired</span>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <button type="button" class="btn-secondary" data-print-btn>Print</button>
+            <a class="btn-primary" href="../files/protocols/Protocol_Writing_Guideline.pdf" download="Protocol_Writing_Guideline.pdf">Download PDF</a>
+          </div>
+        </div>
+
+        <nav class="proto-jump" aria-label="Jump to section">
+          <a href="#header-meta">Metadata</a>
+          <a href="#reagents">Reagents</a>
+          <a href="#modules">Modules &amp; Timing</a>
+          <a href="#callouts">Color Callouts</a>
+          <a href="#inline-buffers">Inline Buffers</a>
+          <a href="#cycler">PCR / Incubation</a>
+          <a href="#acknowledgments">References</a>
+        </nav>
+      </header>
+
+      <!-- 1. Header & Metadata -->
+      <section class="recipe-card" id="header-meta">
+        <div class="proto-section-heading">
+          <h2>1. Header &amp; Metadata</h2>
+          <span class="timing-label">Every document</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
+          Every protocol follows a consistent <em>Nature Protocols</em>–inspired header so anyone picking up a printed copy knows immediately which version they are holding and how long the workflow takes:
+        </p>
+        <ul class="proto-notes" style="margin:0;">
+          <li><strong>Author &amp; version:</strong> <code>by Hongjiang Liu</code>, semantic revision tag (<code>rev.1.0</code>), and last updated date (<code>Dec 26, 2026</code>).</li>
+          <li><strong>Overall timing:</strong> Total active + incubation estimate at the top (e.g., <code>OVERALL TIMING ~9 h or ~11 h</code>) for quick calendar planning.</li>
+        </ul>
+      </section>
+
+      <!-- 2. Reagents First -->
+      <section class="recipe-card" id="reagents">
+        <div class="proto-section-heading">
+          <h2>2. Reagents First (Checklists, Catalogs &amp; Substitutes)</h2>
+          <span class="timing-label">Before starting</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
+          Reagents always appear <strong>before</strong> the procedure with interactive checkboxes (<code>☐</code>) so prep and inventory checks happen before thawing enzymes. Each item records its vendor &amp; catalog number (for reproducibility), storage condition (or <em>prepare fresh</em>), and safety hazards. Common substitutes are indented directly beneath with an <strong><em>or</em></strong> prefix:
+        </p>
+
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent (Example Entries)</th>
+                <th>Catalog Info, Storage &amp; Hazards</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Formaldehyde" /></td>
+                <td><strong>Formaldehyde (FMA, 16% aq)</strong> <span class="opt-badge warn">fume hood</span></td>
+                <td class="mono" style="font-size:11.5px;">4 °C up to 6 mo after opening · polymerizes over time</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="GlycoBlue or Glycogen" /></td>
+                <td>
+                  <strong>GlycoBlue (aq, 15 mg/mL)</strong>
+                  <span class="reagent-alt"><span class="reagent-alt-tag">or</span><strong>Glycogen (aq, 20 mg/mL)</strong> · Thermo Fisher 7012L · −20 °C</span>
+                </td>
+                <td class="mono" style="font-size:11.5px;">Thermo Fisher AM9515 · −20 °C (co-precipitant)</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Methanol or Ethanol" /></td>
+                <td>
+                  <strong>Methanol (l)</strong> <span class="opt-badge warn">toxic · flammable</span>
+                  <span class="reagent-alt"><span class="reagent-alt-tag">or</span><strong>Ethanol (l)</strong> · less toxic substitute, shorter 1× transfer buffer shelf life</span>
+                </td>
+                <td class="mono" style="font-size:11.5px;">Thermo L13255.AU · R.T. (flammable cabinet)</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="APS" /></td>
+                <td><strong>APS (10% w/v)</strong> <span class="opt-badge">prepare fresh</span></td>
+                <td class="mono" style="font-size:11.5px;">Thermo 17874 · powder at R.T.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Modular Sections & Timing -->
+      <section class="recipe-card" id="modules">
+        <div class="proto-section-heading">
+          <h2>3. Modular Sections, Timing &amp; Lead-In Labels</h2>
+          <span class="timing-label">Goal-oriented</span>
+        </div>
+        <ol class="steps-list">
+          <li><strong>One card per module:</strong> Divide the workflow into goal-driven sections (<code>I.</code>, <code>II.</code>, <code>III.</code>…) rather than merging unrelated stages. Keep reusable operations—such as <strong>1:1 AMPure XP bead purification</strong>, <strong>ethanol precipitation</strong>, or <strong>buffer stocks</strong>—standalone so they can be updated once and migrated cleanly across protocols.</li>
+          <li><strong>Timing on every module:</strong> Pair each section heading with its own <code>TIMING</code> label alongside the document’s overall estimate so users know where they can fit the assay into a day.</li>
+          <li><strong>Colon-terminated lead-in labels:</strong> For key bench transitions, open the step with a crimson-highlighted label ending in a colon—helping beginners scan the workflow at a glance:
+            <div class="inline-recipe">
+              <div class="inline-recipe-title">Live examples</div>
+              <strong class="step-key">Crosslinking:</strong> Fix sample in 4% FMA at RT for 15 min. &nbsp;·&nbsp;
+              <strong class="step-key">Blocking:</strong> Block at RT for 30 min or 4 °C O/N. &nbsp;·&nbsp;
+              <strong class="step-key">Hybridization:</strong> Incubate oligo-dT primer at 72 °C for 3 min.
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 4. Color-Coded Callouts -->
+      <section class="recipe-card" id="callouts">
+        <div class="proto-section-heading">
+          <h2>4. Color-Coded Callouts &amp; Warnings</h2>
+          <span class="timing-label">Three distinct signals</span>
+        </div>
+        <p style="margin:0 0 6px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
+          Each accent color carries a single meaning so your eye separates safe stopping points, checkpoints, and critical constraints immediately—both on screen and on paper:
+        </p>
+
+        <div class="pause-box">
+          <strong>Pause Point</strong>
+          Safe breakpoints where work can stop, always specifying storage temperature and shelf life (e.g., <em>Store purified cDNA at −30 to −15 °C for at least 6 months</em>).
+        </div>
+
+        <div class="qc-box">
+          <strong>QC Checkpoint</strong>
+          Places to verify the assay is working before committing downstream reagents or sequencing cost (e.g., <em>Quantify 1 µL purified cDNA by Qubit and check fragment distribution on TapeStation before tagmentation</em>).
+        </div>
+
+        <div class="critical-box">
+          <strong>▲ Critical</strong>
+          Non-negotiable handling constraints—both as callout boxes and short inline red reminders such as <span class="text-critical">avoid strong light</span>, <span class="text-critical">keep at 0 °C (on ice)</span>, or <span class="text-critical">incubate for exactly 10 min</span>.
+        </div>
+      </section>
+
+      <!-- 5. Inline Mini Buffer Recipes -->
+      <section class="recipe-card" id="inline-buffers">
+        <div class="proto-section-heading">
+          <h2>5. Inline Mini Buffer Recipes</h2>
+          <span class="timing-label">No flipping back</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
+          Full buffer recipes always live in the Reagents / Buffers section (or linked directly to <a href="buffers.html">Buffers &amp; Stock Recipes →</a>). For freshly mixed working buffers, I also include a <strong>compact inline recipe</strong> right at the step where it is used so you do not have to flip back and forth while pipetting.
+        </p>
+        <div class="inline-recipe">
+          <div class="inline-recipe-title">Example from Immunofluorescence (Step 5 · Blocking)</div>
+          For <strong>200 µL</strong> fresh Blocking Buffer (3% BSA in 1× PBSTx): mix <strong>60 µL 10% (w/v) BSA stock</strong> + <strong>140 µL 1× PBSTx</strong>.
+        </div>
+      </section>
+
+      <!-- 6. Thermal Cycler / Incubation Example -->
+      <section class="recipe-card" id="cycler">
+        <div class="proto-section-heading">
+          <h2>6. Thermal Cycler &amp; Incubation Conditions</h2>
+          <span class="timing-label">Example · Smart-seq2 III</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
+          Every PCR or thermal incubation step uses a four-column table (<strong>Temp · Time · Cycles · Purpose</strong>) with shared cycles merged cleanly across rows. Below is a direct example from <a href="smart-seq2.html#preamp">Smart-seq2 · III. PCR Preamplification →</a> (<code>TIMING ~2 h</code>):
+        </p>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">98 °C</td><td class="mono">3 min</td><td class="mono">1</td><td>Hot start, denature cDNA</td></tr>
+              <tr><td class="mono">98 °C</td><td class="mono">20 s</td><td class="mono" rowspan="3">17</td><td>Denature</td></tr>
+              <tr><td class="mono">67 °C</td><td class="mono">15 s</td><td>Anneal</td></tr>
+              <tr><td class="mono">72 °C</td><td class="mono">6 min</td><td>Extend</td></tr>
+              <tr><td class="mono">72 °C</td><td class="mono">5 min</td><td class="mono">1</td><td>Final extension</td></tr>
+              <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. Acknowledgments & References -->
+      <section class="recipe-card ref-card" id="acknowledgments">
+        <div class="recipe-head">
+          <h2 class="recipe-title">7. Acknowledgments &amp; References</h2>
+        </div>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-secondary);line-height:1.55;">
+          Every protocol closes with provenance tracking—crediting colleagues or labs who shared adaptations, plus primary papers, community threads, and official vendor manuals for traceability:
+        </p>
+        <ol class="ref-list">
+          <li>Picelli, S. et al. Full-length RNA-seq from single cells using Smart-seq2. <em>Nat Protoc</em> <strong>9</strong>, 171–181 (2014).</li>
+          <li>Kim Lab Fly IF Wholemount Protocol: <a href="https://github.com/jongminkimlab/Protocol/blob/main/Fly_IF_Wholemount.md" target="_blank" rel="noopener">github.com/jongminkimlab/Protocol</a></li>
+          <li>Direct colleague / lab acknowledgments (e.g., Dr. Marcos Navarro, Dr. Ge Zhan, Dr. Justin Galardi, Dr. Jongmin Kim).</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="../index.html#protocols">← All Protocols</a>
+        <a href="buffers.html">Buffers &amp; Stock Recipes →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · Guideline rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261225-1"></script>
+</body>
+</html>

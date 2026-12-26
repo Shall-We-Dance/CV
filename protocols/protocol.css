@@ -425,7 +425,7 @@ tr.is-checked td:not(.col-check) {
   padding: 12px 15px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--pause, #5b4b8a);
   background: var(--bg-subtle);
   font-size: 13px;
   line-height: 1.5;
@@ -437,8 +437,101 @@ tr.is-checked td:not(.col-check) {
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--pause, #5b4b8a);
+  margin-right: 6px;
+}
+
+.qc-box {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--qc, #0f766e);
+  background: var(--bg-subtle);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.qc-box > strong:first-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--qc, #0f766e);
+  margin-right: 6px;
+}
+
+.critical-box {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.critical-box > strong:first-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--accent);
   margin-right: 6px;
+}
+
+.reagent-alt {
+  display: block;
+  margin-top: 4px;
+  padding-left: 16px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.reagent-alt-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-right: 5px;
+}
+
+.inline-recipe {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.inline-recipe-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.text-critical {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+:root {
+  --pause: #5b4b8a;
+  --qc: #0f766e;
+}
+
+html[data-theme="dark"] {
+  --pause: #a78bfa;
+  --qc: #2dd4bf;
 }
 
 /* Interactive Volume Calculator */
@@ -675,6 +768,8 @@ tr.is-checked td:not(.col-check) {
     --border-strong: #B8B2A7;
     --accent: #9E1B1B;
     --accent-soft: rgba(158, 27, 27, 0.08);
+    --pause: #4C3F7A;
+    --qc: #0F766E;
   }
 
   * {
@@ -818,13 +913,17 @@ tr.is-checked td:not(.col-check) {
     line-height: 1.38;
   }
 
-  .pause-box {
+  .pause-box,
+  .qc-box,
+  .critical-box {
     margin-top: 7px;
     padding: 6px 9px;
     font-size: 8pt;
   }
 
-  .pause-box > strong:first-child {
+  .pause-box > strong:first-child,
+  .qc-box > strong:first-child,
+  .critical-box > strong:first-child {
     font-size: 7.2pt;
   }
 
