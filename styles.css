@@ -1370,6 +1370,70 @@ html[data-theme="dark"] .logo-box .logo-dark {
   transform: translateY(0);
 }
 
+/* Floating minimal side rail nav on homepage (wide & tall viewports only) */
+.home-side-rail {
+  display: none;
+}
+
+@media (min-width: 1320px) and (min-height: 500px) {
+  .home-side-rail {
+    position: fixed;
+    left: max(20px, calc((100vw - var(--container-max)) / 2 - 140px));
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .side-rail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: var(--ink-muted);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    opacity: 0.62;
+    transition: opacity 0.18s ease, color 0.18s ease;
+  }
+
+  .side-rail-tick {
+    width: 12px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--border-strong);
+    flex-shrink: 0;
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+
+  .side-rail-label {
+    white-space: nowrap;
+  }
+
+  .side-rail-link:hover {
+    opacity: 1;
+    color: var(--ink);
+  }
+
+  .side-rail-link:hover .side-rail-tick {
+    width: 18px;
+    background: var(--ink-muted);
+  }
+
+  .side-rail-link.active {
+    opacity: 1;
+    color: var(--accent);
+  }
+
+  .side-rail-link.active .side-rail-tick {
+    width: 24px;
+    background: var(--accent);
+  }
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .brand-sub {
@@ -1616,6 +1680,7 @@ html[data-theme="dark"] .logo-box .logo-dark {
   }
 
   .site-header,
+  .home-side-rail,
   .filter-group,
   .btn-primary,
   .pub-toggle-row,
