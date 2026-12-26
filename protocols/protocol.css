@@ -525,13 +525,51 @@ tr.is-checked td:not(.col-check) {
 }
 
 :root {
-  --pause: #5b4b8a;
+  --pause: #6b46c1;
   --qc: #0f766e;
 }
 
 html[data-theme="dark"] {
-  --pause: #a78bfa;
+  --pause: #b794f4;
   --qc: #2dd4bf;
+}
+
+.cycler-wrap {
+  max-width: 520px;
+  margin: 10px auto 0;
+}
+
+.cycler-table th,
+.cycler-table td {
+  text-align: center;
+}
+
+.mini-table-wrap {
+  max-width: 480px;
+  margin-top: 8px;
+}
+
+.buffer-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 18px 0 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.buffer-subhead:first-of-type {
+  margin-top: 4px;
+}
+
+.buffer-submeta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-muted);
 }
 
 /* Interactive Volume Calculator */
@@ -768,7 +806,7 @@ html[data-theme="dark"] {
     --border-strong: #B8B2A7;
     --accent: #9E1B1B;
     --accent-soft: rgba(158, 27, 27, 0.08);
-    --pause: #4C3F7A;
+    --pause: #5B3A9E;
     --qc: #0F766E;
   }
 

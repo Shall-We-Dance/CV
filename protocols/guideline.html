@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-2" />
   <script>
     (function () {
       try {
@@ -208,11 +208,21 @@
           <span class="timing-label">No flipping back</span>
         </div>
         <p style="margin:0 0 8px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
-          Full buffer recipes always live in the Reagents / Buffers section (or linked directly to <a href="buffers.html">Buffers &amp; Stock Recipes →</a>). For freshly mixed working buffers, I also include a <strong>compact inline recipe</strong> right at the step where it is used so you do not have to flip back and forth while pipetting.
+          Full buffer recipes always live in the Reagents / Buffers section (or linked directly to <a href="buffers.html">Buffers &amp; Stock Recipes →</a>). For freshly mixed working buffers, I also drop in a <strong>compact mini table</strong> right at the step where it is used so you do not have to flip back and forth while pipetting:
         </p>
         <div class="inline-recipe">
           <div class="inline-recipe-title">Example from Immunofluorescence (Step 5 · Blocking)</div>
-          For <strong>200 µL</strong> fresh Blocking Buffer (3% BSA in 1× PBSTx): mix <strong>60 µL 10% (w/v) BSA stock</strong> + <strong>140 µL 1× PBSTx</strong>.
+          <div class="table-wrap mini-table-wrap">
+            <table class="proto-table">
+              <thead>
+                <tr><th class="col-check"></th><th>Blocking Buffer</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 200 µL</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="10% BSA" /></td><td>BSA (aq)</td><td class="mono">3% (w/v)</td><td class="mono">10% (w/v)</td><td class="col-num">60 µL</td></tr>
+                <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x PBSTx" /></td><td>1× PBSTx</td><td class="mono">—</td><td class="mono">1×</td><td class="col-num">140 µL</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -225,8 +235,8 @@
         <p style="margin:0 0 10px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
           Every PCR or thermal incubation step uses a four-column table (<strong>Temp · Time · Cycles · Purpose</strong>) with shared cycles merged cleanly across rows. Below is a direct example from <a href="smart-seq2.html#preamp">Smart-seq2 · III. PCR Preamplification →</a> (<code>TIMING ~2 h</code>):
         </p>
-        <div class="table-wrap">
-          <table class="proto-table">
+        <div class="table-wrap cycler-wrap">
+          <table class="proto-table cycler-table">
             <thead>
               <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
             </thead>
@@ -253,7 +263,7 @@
         <ol class="ref-list">
           <li>Picelli, S. et al. Full-length RNA-seq from single cells using Smart-seq2. <em>Nat Protoc</em> <strong>9</strong>, 171–181 (2014).</li>
           <li>Kim Lab Fly IF Wholemount Protocol: <a href="https://github.com/jongminkimlab/Protocol/blob/main/Fly_IF_Wholemount.md" target="_blank" rel="noopener">github.com/jongminkimlab/Protocol</a></li>
-          <li>Direct colleague / lab acknowledgments (e.g., Dr. Marcos Navarro, Dr. Ge Zhan, Dr. Justin Galardi, Dr. Jongmin Kim).</li>
+          <li>Direct colleague and lab acknowledgments (crediting the lab member or PI and institution).</li>
         </ol>
       </section>
 

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-2" />
   <script>
     (function () {
       try {
@@ -179,47 +179,93 @@
           <span class="timing-label">for 50 mL each · store aliquots at −20 °C</span>
         </div>
 
+        <h3 class="buffer-subhead"><span>NP-40 Lysis Buffer</span><span class="buffer-submeta">Soluble proteins &amp; gentle IPs (IGEPAL / Triton X-100 can replace NP-40)</span></h3>
         <div class="table-wrap">
           <table class="proto-table">
             <thead>
-              <tr>
-                <th>Buffer</th>
-                <th>Composition (Final Conc. · Volume / Mass for 50 mL)</th>
-                <th>Best For</th>
-              </tr>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 50 mL</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>NP-40</strong></td>
-                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 8.0 (2.5 mL) · 100 mM NaCl (1.0 mL) · 1 mM EDTA (100 µL of 0.5 M) · 0.1% NP-40 (500 µL of 10%) · 5% Glycerol (2.5 mL) · ddH₂O to 50 mL</td>
-                <td>Soluble proteins &amp; gentle IPs (IGEPAL / Triton X-100 can replace NP-40)</td>
-              </tr>
-              <tr>
-                <td><strong>RIPA (Original)</strong></td>
-                <td class="mono" style="font-size:11.5px;">10 mM Tris pH 8.0 (500 µL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 0.5% NaDOC (<strong>0.25 g</strong>) · 0.05% SDS (250 µL of 10%) · ddH₂O to 50 mL</td>
-                <td>“Total cell lysate” without releasing most histones</td>
-              </tr>
-              <tr>
-                <td><strong>RIPA (Strong)</strong></td>
-                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 7.4 (2.5 mL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 1% NaDOC (<strong>0.5 g</strong>) · 0.1% SDS (500 µL of 10%) · 1 mM EDTA (100 µL of <strong>0.5 M</strong>) · ddH₂O to 50 mL</td>
-                <td>Membrane, nuclear &amp; tightly bound proteins</td>
-              </tr>
-              <tr>
-                <td><strong>RIPA (Weak, no SDS)</strong></td>
-                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 7.4 (2.5 mL) · 150 mM NaCl (1.5 mL) · 1% NP-40 (5.0 mL) · 0.25% NaDOC (<strong>0.125 g</strong>) · 1 mM EDTA (100 µL of <strong>0.5 M</strong>) · ddH₂O to 50 mL</td>
-                <td>Gentler extraction preserving weaker interactions</td>
-              </tr>
-              <tr>
-                <td><strong>SDS Lysis</strong></td>
-                <td class="mono" style="font-size:11.5px;">50 mM Tris pH 8.0 (2.5 mL) · 10 mM EDTA (1.0 mL of <strong>0.5 M</strong>) · 1% SDS (5.0 mL of 10%) · ddH₂O to 50 mL</td>
-                <td>All cellular proteins (SDS may precipitate if too cold)</td>
-              </tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris pH 8.0" /></td><td>Tris-HCl pH 8.0 (aq)</td><td class="mono">50 mM</td><td class="mono">1 M</td><td class="col-num">2.5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td><td>NaCl (aq)</td><td class="mono">100 mM</td><td class="mono">5 M</td><td class="col-num">1.0 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA" /></td><td>EDTA pH 8.0 (aq)</td><td class="mono">1 mM</td><td class="mono">0.5 M</td><td class="col-num">100 µL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NP-40" /></td><td>NP-40 (aq)</td><td class="mono">0.1% (v/v)</td><td class="mono">10% (w/v)</td><td class="col-num">500 µL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycerol" /></td><td>Glycerol (l)</td><td class="mono">5% (v/v)</td><td class="mono">100%</td><td class="col-num">2.5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 50 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>RIPA Lysis Buffer (Original)</span><span class="buffer-submeta">“Total cell lysate” without releasing most histones</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 50 mL</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris pH 8.0" /></td><td>Tris-HCl pH 8.0 (aq)</td><td class="mono">10 mM</td><td class="mono">1 M</td><td class="col-num">500 µL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td><td>NaCl (aq)</td><td class="mono">150 mM</td><td class="mono">5 M</td><td class="col-num">1.5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NP-40" /></td><td>NP-40 (aq)</td><td class="mono">1% (v/v)</td><td class="mono">10% (w/v)</td><td class="col-num">5.0 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaDOC" /></td><td>NaDOC (s)</td><td class="mono">0.5% (w/v)</td><td>Powder</td><td class="col-num">0.25 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS" /></td><td>SDS (aq)</td><td class="mono">0.05% (w/v)</td><td class="mono">10% (w/v)</td><td class="col-num">250 µL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 50 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>RIPA Lysis Buffer (Strong)</span><span class="buffer-submeta">Membrane, nuclear &amp; tightly bound proteins</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 50 mL</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris pH 7.4" /></td><td>Tris-HCl pH 7.4 (aq)</td><td class="mono">50 mM</td><td class="mono">1 M</td><td class="col-num">2.5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td><td>NaCl (aq)</td><td class="mono">150 mM</td><td class="mono">5 M</td><td class="col-num">1.5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NP-40" /></td><td>NP-40 (aq)</td><td class="mono">1% (v/v)</td><td class="mono">10% (w/v)</td><td class="col-num">5.0 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaDOC" /></td><td>NaDOC (s)</td><td class="mono">1% (w/v)</td><td>Powder</td><td class="col-num">0.5 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS" /></td><td>SDS (aq)</td><td class="mono">0.1% (w/v)</td><td class="mono">10% (w/v)</td><td class="col-num">500 µL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA" /></td><td>EDTA pH 8.0 (aq)</td><td class="mono">1 mM</td><td class="mono">0.5 M</td><td class="col-num">100 µL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 50 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>RIPA Lysis Buffer (Weak, no SDS)</span><span class="buffer-submeta">Gentler extraction preserving weaker interactions</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 50 mL</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris pH 7.4" /></td><td>Tris-HCl pH 7.4 (aq)</td><td class="mono">50 mM</td><td class="mono">1 M</td><td class="col-num">2.5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td><td>NaCl (aq)</td><td class="mono">150 mM</td><td class="mono">5 M</td><td class="col-num">1.5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NP-40" /></td><td>NP-40 (aq)</td><td class="mono">1% (v/v)</td><td class="mono">10% (w/v)</td><td class="col-num">5.0 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaDOC" /></td><td>NaDOC (s)</td><td class="mono">0.25% (w/v)</td><td>Powder</td><td class="col-num">0.125 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA" /></td><td>EDTA pH 8.0 (aq)</td><td class="mono">1 mM</td><td class="mono">0.5 M</td><td class="col-num">100 µL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 50 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>SDS Lysis Buffer</span><span class="buffer-submeta">All cellular proteins (SDS may precipitate if too cold)</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 50 mL</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris pH 8.0" /></td><td>Tris-HCl pH 8.0 (aq)</td><td class="mono">50 mM</td><td class="mono">1 M</td><td class="col-num">2.5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA" /></td><td>EDTA pH 8.0 (aq)</td><td class="mono">10 mM</td><td class="mono">0.5 M</td><td class="col-num">1.0 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS" /></td><td>SDS (aq)</td><td class="mono">1% (w/v)</td><td class="mono">10% (w/v)</td><td class="col-num">5.0 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 50 mL</td></tr>
             </tbody>
           </table>
         </div>
         <p class="step-note" style="margin-top:8px;">NaDOC (Sodium Deoxycholate): Thermo Scientific, cat. no. 89905 (R.T.).</p>
 
-        <div class="table-wrap" style="margin-top:14px;">
+        <h3 class="buffer-subhead"><span>Lysis Buffer Comparison</span><span class="buffer-submeta">Relative suitability</span></h3>
+        <div class="table-wrap">
           <table class="proto-table star-matrix">
             <thead>
               <tr>
@@ -254,51 +300,163 @@
           <span class="timing-label">10× TBSTw: <a href="buffers.html#tbst">see Buffers →</a></span>
         </div>
 
+        <h3 class="buffer-subhead"><span>5× Sample Loading Buffer</span><span class="buffer-submeta">Store aliquots at −20 °C</span></h3>
         <div class="table-wrap">
           <table class="proto-table">
             <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 10 mL</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris pH 8.0" /></td><td>Tris-HCl pH 8.0 (aq)</td><td class="mono">300 mM</td><td class="mono">1 M</td><td class="col-num">3 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS" /></td><td>SDS (s)</td><td class="mono">10% (w/v)</td><td>Powder</td><td class="col-num">1.0 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycerol" /></td><td>Glycerol (l)</td><td class="mono">50% (v/v)</td><td class="mono">100%</td><td class="col-num">5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Bromophenol Blue" /></td><td>Bromophenol Blue (s)</td><td class="mono">0.1% (w/v)</td><td>Powder</td><td class="col-num">10 mg</td></tr>
               <tr>
-                <th>Buffer (Batch)</th>
-                <th>Recipe &amp; Notes</th>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="DTT or BME" /></td>
+                <td>
+                  DTT (aq) <span class="opt-badge warn">fume hood</span>
+                  <span class="reagent-alt"><span class="reagent-alt-tag">or</span>BME (l) · 10% (v/v) from 100% stock · 1 mL</span>
+                </td>
+                <td class="mono">100 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num">1 mL</td>
               </tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 10 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>Blocking Buffer</span><span class="buffer-submeta">Prepare fresh · most antibodies work best with milk</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 50 mL</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>5× Sample Loading</strong><br /><span class="cat-no mono">10 mL · −20 °C</span></td>
-                <td class="mono" style="font-size:11.5px;">300 mM Tris pH 8.0 (3 mL 1 M) · 10% SDS (1.0 g) · 50% Glycerol (5 mL) · 0.1% Bromophenol Blue (10 mg) · 100 mM DTT (1 mL 1 M) <em>or</em> 10% BME (1 mL) · ddH₂O to 10 mL</td>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Non-Fat Milk or BSA" /></td>
+                <td>
+                  Non-Fat Milk (s)
+                  <span class="reagent-alt"><span class="reagent-alt-tag">or</span>BSA (s) · powder · 2.5 g</span>
+                </td>
+                <td class="mono">5% (w/v)</td>
+                <td>Powder</td>
+                <td class="col-num">2.5 g</td>
               </tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x TBSTw" /></td><td>1× TBSTw Buffer</td><td class="mono">1×</td><td class="mono">1×</td><td class="col-num">to 50 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>1× Running Buffer</span><span class="buffer-submeta">pH 8.3 (25 °C) · can pre-weigh dry components into bags</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 1 L</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris Base" /></td><td>Tris Base (s)</td><td class="mono">25 mM</td><td>Powder</td><td class="col-num">3.03 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycine" /></td><td>Glycine (s)</td><td class="mono">192 mM</td><td>Powder</td><td class="col-num">14.4 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS" /></td><td>SDS (s)</td><td class="mono">0.1% (w/v)</td><td>Powder</td><td class="col-num">1.00 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="HCl" /></td><td>HCl (aq) <span class="opt-badge">for pH</span></td><td class="mono">~6 mM</td><td class="mono">5 M</td><td class="col-num">~1.2 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="dH2O" /></td><td>dH₂O</td><td>—</td><td>—</td><td class="col-num">to 1 L</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>10× Transfer Buffer [−]</span><span class="buffer-submeta">pH 8.3 (25 °C) · without alcohol/SDS</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 1 L</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris Base" /></td><td>Tris Base (s)</td><td class="mono">250 mM</td><td>Powder</td><td class="col-num">30.3 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycine" /></td><td>Glycine (s)</td><td class="mono">1.92 M</td><td>Powder</td><td class="col-num">144 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="HCl" /></td><td>HCl (aq) <span class="opt-badge">for pH</span></td><td class="mono">~75 mM</td><td class="mono">5 M</td><td class="col-num">~15 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 1 L</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead page-break-print"><span>1× Transfer Buffer (Wet / Semi-Dry)</span><span class="buffer-submeta">pH 8.3 (25 °C) · replenish alcohol before reuse</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 1 L</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="10x Transfer Buffer" /></td><td>10× Transfer Buffer [−]</td><td class="mono">1×</td><td class="mono">10×</td><td class="col-num">100 mL</td></tr>
               <tr>
-                <td><strong>Blocking Buffer</strong><br /><span class="cat-no mono">50 mL</span></td>
-                <td class="mono" style="font-size:11.5px;">5% Non-Fat Milk (2.5 g) <em>or</em> 5% BSA (<strong>2.5 g powder</strong>) in 1× TBSTw to 50 mL. <span style="font-family:var(--font-sans);">Most antibodies work best with milk; only a few require BSA.</span></td>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MeOH or EtOH" /></td>
+                <td>
+                  Methanol (l) <span class="opt-badge warn">flammable</span>
+                  <span class="reagent-alt"><span class="reagent-alt-tag">or</span>Ethanol (l) · less toxic, shorter shelf life (1–2 wks)</span>
+                </td>
+                <td class="mono">20% (PVDF) / 10%</td>
+                <td class="mono">100%</td>
+                <td class="col-num">200 mL / 100 mL</td>
               </tr>
-              <tr>
-                <td><strong>1× Running Buffer</strong><br /><span class="cat-no mono">1 L · pH 8.3 (25 °C)</span></td>
-                <td class="mono" style="font-size:11.5px;">25 mM Tris Base (3.03 g) · 192 mM Glycine (14.4 g) · 0.1% SDS (1.00 g) · ~1.2 mL 5 M HCl · dH₂O to 1 L. <span style="font-family:var(--font-sans);">Can pre-weigh dry components into bags.</span></td>
-              </tr>
-              <tr>
-                <td><strong>10× Transfer Buffer [−]</strong><br /><span class="cat-no mono">1 L · pH 8.3 (25 °C)</span></td>
-                <td class="mono" style="font-size:11.5px;">250 mM Tris Base (30.3 g) · 1.92 M Glycine (144 g) · ~15 mL 5 M HCl · ddH₂O to 1 L</td>
-              </tr>
-              <tr>
-                <td><strong>1× Transfer Buffer</strong><br /><span class="cat-no mono">1 L · Wet or Semi-Dry</span></td>
-                <td class="mono" style="font-size:11.5px;">100 mL 10× Transfer Buffer · <strong>MeOH or EtOH: 200 mL (20%, PVDF) or 100 mL (10%, nylon/other)</strong> · optional 0.1% SDS (1.00 g for &gt;80 kDa) · dH₂O to 1 L</td>
-              </tr>
-              <tr>
-                <td><strong>Stripping (Mild, 2nd Ab)</strong><br /><span class="cat-no mono">1 L · pH 2.2</span></td>
-                <td class="mono" style="font-size:11.5px;">200 mM Glycine (15.0 g) · 1% Tween-20 (10 mL) · 0.1% SDS (1.0 g) · ddH₂O to 1 L (lasts a few weeks; SDS precipitates)</td>
-              </tr>
-              <tr>
-                <td><strong>Stripping (Strong, 1st Ab)</strong><br /><span class="cat-no mono">1 L · pH 6.8</span></td>
-                <td class="mono" style="font-size:11.5px;">62.5 mM Tris-HCl pH 6.8 (<strong>62.5 mL</strong> of 1 M) · 1% Tween-20 (10 mL) · 2% SDS (20.0 g) · BME (TBD) · ddH₂O to 1 L</td>
-              </tr>
-              <tr>
-                <td><strong>0.5% TCE</strong><br /><span class="cat-no mono">15 mL · flammable cab.</span></td>
-                <td class="mono" style="font-size:11.5px;">0.5% (v/v) Trichloroethanol (75 µL; Thermo L08163.14) · ddH₂O to 15 mL</td>
-              </tr>
-              <tr>
-                <td><strong>Ponceau S Stain</strong><br /><span class="cat-no mono">1 L · R.T.</span></td>
-                <td class="mono" style="font-size:11.5px;">0.1% (w/v) Ponceau S (1.0 g; Thermo J60744.18) · 5% (v/v) Acetic Acid (50 mL) · ddH₂O to 1 L</td>
-              </tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS optional" /></td><td>SDS (s) <span class="opt-badge">optional · &gt;80 kDa</span></td><td class="mono">0.1% (w/v)</td><td>Powder</td><td class="col-num">1.00 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="dH2O" /></td><td>dH₂O</td><td>—</td><td>—</td><td class="col-num">to 1 L</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>Stripping Buffer (Mild, 2nd Ab)</span><span class="buffer-submeta">pH 2.2 · lasts a few weeks (SDS precipitates)</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 1 L</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycine" /></td><td>Glycine (s)</td><td class="mono">200 mM</td><td>Powder</td><td class="col-num">15.0 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tween-20" /></td><td>Tween-20 (l)</td><td class="mono">1% (v/v)</td><td class="mono">100%</td><td class="col-num">10 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS" /></td><td>SDS (s)</td><td class="mono">0.1% (w/v)</td><td>Powder</td><td class="col-num">1.0 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 1 L</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>Stripping Buffer (Strong, 1st Ab)</span><span class="buffer-submeta">pH 6.8</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 1 L</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris pH 6.8" /></td><td>Tris-HCl pH 6.8 (aq)</td><td class="mono">62.5 mM</td><td class="mono">1 M</td><td class="col-num">62.5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tween-20" /></td><td>Tween-20 (l)</td><td class="mono">1% (v/v)</td><td class="mono">100%</td><td class="col-num">10 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS" /></td><td>SDS (s)</td><td class="mono">2% (w/v)</td><td>Powder</td><td class="col-num">20.0 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="BME" /></td><td>BME (l) <span class="opt-badge warn">fume hood</span></td><td class="mono">TBD</td><td>—</td><td class="col-num">TBD</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 1 L</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>0.5% TCE Staining Solution</span><span class="buffer-submeta">Flammable cabinet · Thermo L08163.14</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 15 mL</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="TCE" /></td><td>Trichloroethanol (l) <span class="opt-badge warn">hygroscopic</span></td><td class="mono">0.5% (v/v)</td><td class="mono">100%</td><td class="col-num">75 µL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 15 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="buffer-subhead"><span>Ponceau S Staining Buffer</span><span class="buffer-submeta">Store at R.T. · Thermo J60744.18</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 1 L</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ponceau S" /></td><td>Ponceau S (s)</td><td class="mono">0.1% (w/v)</td><td>Powder</td><td class="col-num">1.0 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Acetic Acid" /></td><td>Acetic Acid (l) <span class="opt-badge warn">acid cabinet</span></td><td class="mono">5% (v/v)</td><td class="mono">100%</td><td class="col-num">50 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 1 L</td></tr>
             </tbody>
           </table>
         </div>
