@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
   <script>
     (function () {
       try {
@@ -25,20 +25,14 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-name">Hongjiang Liu</span>
         <span class="brand-sub mono">Protocols</span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#about" class="nav-link">About</a>
-          <a href="../index.html#publications" class="nav-link">Publications</a>
-          <a href="../index.html#software" class="nav-link">Software</a>
-          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
-          <a href="../index.html#experience" class="nav-link">Background</a>
-        </nav>
+        <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -102,14 +96,14 @@
             <input class="proto-check" type="checkbox" aria-label="Formaldehyde" />
             <div class="reagent-text">
               <strong>Formaldehyde (FMA, 16% <sub class="state">aq</sub>)</strong> <span class="opt-badge warn">fume hood</span>
-              <span class="cat-no mono">Once opened, store at 4 °C up to 6 mo · Polymerizes over time (effective concentration decreases)</span>
+              <span class="cat-no mono"><span class="storage-tag">Once opened, store at 4 °C up to 6 mo</span> · Polymerizes over time (effective concentration decreases)</span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="10x PBS" />
             <div class="reagent-text">
               <strong>10× PBS (pH 7.4)</strong> &amp; <strong>1× PBSTx (0.05% Triton X-100)</strong>
-              <span class="cat-no mono">Store at R.T. · Triton X-100: Thermo Fisher, cat. no. 85111 · <a href="buffers.html#pbs">See PBS</a> / <a href="buffers.html#pbstx">PBSTx recipes →</a></span>
+              <span class="cat-no mono"><span class="storage-tag">Store at R.T.</span> · Triton X-100: Thermo Fisher, cat. no. 85111 · <a href="buffers.html#pbs">See PBS</a> / <a href="buffers.html#pbstx">PBSTx recipes →</a></span>
             </div>
           </li>
           <li class="reagent-item">
@@ -123,14 +117,14 @@
             <input class="proto-check" type="checkbox" aria-label="NaDOC" />
             <div class="reagent-text">
               <strong>NaDOC (Sodium Deoxycholate)</strong> <span class="opt-badge">optional</span>
-              <span class="cat-no mono">Invitrogen, cat. no. 89904 · Prepare 10% (w/v) stock, store at −20 °C</span>
+              <span class="cat-no mono">Invitrogen, cat. no. 89904 · Prepare 10% (w/v) stock, <span class="storage-tag">store at −20 °C</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="BSA" />
             <div class="reagent-text">
               <strong>BSA (Bovine Serum Albumin)</strong>
-              <span class="cat-no mono">MilliporeSigma, cat. no. 12659-100GM · Store at 4 °C (10% w/v stock at −20 °C)</span>
+              <span class="cat-no mono">MilliporeSigma, cat. no. 12659-100GM · <span class="storage-tag">Store at 4 °C (10% w/v stock at −20 °C)</span></span>
             </div>
           </li>
           <li class="reagent-item has-alt">
@@ -154,7 +148,7 @@
             <input class="proto-check" type="checkbox" aria-label="Mounting medium" />
             <div class="reagent-text">
               <strong>Antifade Mounting Medium</strong> &amp; <strong>Nail Polish</strong>
-              <span class="cat-no mono">Vector Laboratories, cat. no. H-1900 (4 °C) · Clear nail polish (R.T.)</span>
+              <span class="cat-no mono">Vector Laboratories, cat. no. H-1900 (<span class="storage-tag">4 °C</span>) · Clear nail polish (<span class="storage-tag">R.T.</span>)</span>
             </div>
           </li>
         </ul>

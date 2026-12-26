@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
   <script>
     (function () {
       try {
@@ -25,20 +25,14 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-name">Hongjiang Liu</span>
         <span class="brand-sub mono">Protocols</span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#about" class="nav-link">About</a>
-          <a href="../index.html#publications" class="nav-link">Publications</a>
-          <a href="../index.html#software" class="nav-link">Software</a>
-          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
-          <a href="../index.html#experience" class="nav-link">Background</a>
-        </nav>
+        <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -101,7 +95,7 @@
             <input class="proto-check" type="checkbox" aria-label="Phenol:Chloroform:Isoamyl" />
             <div class="reagent-text">
               <strong>Phenol:Chloroform:Isoamyl Alcohol (25:24:1, v/v)</strong>, pH 7.8–8.2
-              <span class="cat-no mono">Thermo Fisher, cat. no. 15593031 · Store at 4 °C</span>
+              <span class="cat-no mono">Thermo Fisher, cat. no. 15593031 · <span class="storage-tag">Store at 4 °C</span></span>
             </div>
           </li>
           <li class="reagent-item has-alt">
@@ -109,14 +103,14 @@
             <div class="reagent-text">
               <div class="reagent-main">
                 <strong>GlycoBlue<sub class="state">(aq)</sub></strong>, 15 mg/mL
-                <span class="cat-no mono">Thermo Fisher, cat. no. AM9515 · Store at −20 °C</span>
+                <span class="cat-no mono">Thermo Fisher, cat. no. AM9515 · <span class="storage-tag">Store at −20 °C</span></span>
               </div>
               <div class="reagent-alt">
                 <span class="reagent-alt-tag">or</span>
                 <input class="proto-check" type="checkbox" aria-label="Glycogen" />
                 <div class="reagent-alt-body">
                   <strong>Glycogen<sub class="state">(aq)</sub></strong>, 20 mg/mL
-                  <span class="cat-no mono">Thermo Fisher, cat. no. 7012L · Store at −20 °C</span>
+                  <span class="cat-no mono">Thermo Fisher, cat. no. 7012L · <span class="storage-tag">Store at −20 °C</span></span>
                 </div>
               </div>
             </div>
@@ -126,14 +120,14 @@
             <div class="reagent-text">
               <div class="reagent-main">
                 <strong>NH₄OAc (Ammonium Acetate)</strong>, 7.5 M
-                <span class="cat-no mono">MilliporeSigma, cat. no. A2706-100ML · Store at 4 °C</span>
+                <span class="cat-no mono">MilliporeSigma, cat. no. A2706-100ML · <span class="storage-tag">Store at 4 °C</span></span>
               </div>
               <div class="reagent-alt">
                 <span class="reagent-alt-tag">or</span>
                 <input class="proto-check" type="checkbox" aria-label="NaOAc" />
                 <div class="reagent-alt-body">
                   <strong>NaOAc (Sodium Acetate)</strong>, 3 M
-                  <span class="cat-no mono">Invitrogen, cat. no. AM9740 · Store at R.T.</span>
+                  <span class="cat-no mono">Invitrogen, cat. no. AM9740 · <span class="storage-tag">Store at R.T.</span></span>
                 </div>
               </div>
             </div>
@@ -142,21 +136,21 @@
             <input class="proto-check" type="checkbox" aria-label="Ethanol 100%" />
             <div class="reagent-text">
               <strong>Ethanol (100%)</strong>
-              <span class="cat-no mono">Thermo Fisher, cat. no. T038181000 · Store at R.T. · Also prepare fresh 80% (v/v) EtOH with ddH₂O</span>
+              <span class="cat-no mono">Thermo Fisher, cat. no. T038181000 · <span class="storage-tag">Store at R.T.</span> · Also prepare fresh 80% (v/v) EtOH with ddH₂O</span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Chloroform:Isoamyl" />
             <div class="reagent-text">
               <strong>Chloroform:Isoamyl Alcohol (24:1, v/v)</strong> <span class="opt-badge">optional</span>
-              <span class="cat-no mono">MilliporeSigma, cat. no. C0549-1PT · Store at 4 °C</span>
+              <span class="cat-no mono">MilliporeSigma, cat. no. C0549-1PT · <span class="storage-tag">Store at 4 °C</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="1x TE Buffer" />
             <div class="reagent-text">
               <strong>1× TE Buffer (Tris-EDTA)</strong> <span class="opt-badge">optional</span>
-              <span class="cat-no mono">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · Store at R.T. · <a href="buffers.html#te">See recipe in Buffers →</a></span>
+              <span class="cat-no mono">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · <span class="storage-tag">Store at R.T.</span> · <a href="buffers.html#te">See recipe in Buffers →</a></span>
             </div>
           </li>
         </ul>

@@ -2,6 +2,62 @@
    Protocol Subpages — shares variables & typography with ../styles.css
    ========================================================================== */
 
+.proto-site-header .brand-sub {
+  display: inline;
+}
+
+.proto-site-header .header-inner {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.proto-site-header .header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.proto-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.proto-home-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.storage-tag {
+  color: var(--pause, #6b46c1);
+  font-weight: 500;
+}
+
+.proto-meta-pill.storage {
+  color: var(--pause, #6b46c1);
+  border-color: rgba(107, 70, 193, 0.28);
+  background: rgba(107, 70, 193, 0.06);
+}
+
+html[data-theme="dark"] .proto-meta-pill.storage {
+  border-color: rgba(183, 148, 244, 0.34);
+  background: rgba(183, 148, 244, 0.1);
+}
+
 .proto-main {
   padding: 44px 0 68px;
 }
@@ -248,6 +304,10 @@
   border-bottom: 1px solid var(--border);
   vertical-align: top;
   color: var(--ink-secondary);
+}
+
+.proto-table td[rowspan] {
+  vertical-align: middle;
 }
 
 .proto-table tbody tr:last-child td {
@@ -536,6 +596,12 @@ sub.state {
   color: var(--ink-secondary);
 }
 
+.inline-recipe-fit {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+}
+
 .inline-recipe-title {
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -601,18 +667,36 @@ html[data-theme="dark"] {
 }
 
 .cycler-wrap {
-  max-width: 520px;
-  margin: 10px auto 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 10px 0 0;
+}
+
+.cycler-table {
+  width: auto;
+  min-width: 390px;
 }
 
 .cycler-table th,
 .cycler-table td {
   text-align: center;
+  padding: 8px 16px;
 }
 
 .mini-table-wrap {
-  max-width: 480px;
-  margin-top: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 6px 0 0;
+}
+
+.mini-table-wrap .proto-table {
+  width: auto;
+}
+
+.mini-table-wrap .proto-table th,
+.mini-table-wrap .proto-table td {
+  padding: 7px 12px;
+  white-space: nowrap;
 }
 
 .buffer-subhead {
@@ -822,7 +906,79 @@ html[data-theme="dark"] {
   color: var(--accent);
 }
 
+@media (max-width: 720px) {
+  .proto-site-header {
+    height: 54px;
+    padding: 0;
+  }
+
+  .proto-site-header .brand-sub {
+  display: inline;
+}
+
+.proto-site-header .header-inner {
+    flex-wrap: nowrap;
+    row-gap: 0;
+    gap: 8px;
+  }
+
+  .proto-site-header .brand {
+    order: 1;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .proto-site-header .header-right {
+    display: flex;
+    order: 2;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .proto-site-header .icon-btn {
+    order: 0;
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 640px) {
+  .proto-container {
+    padding: 0 16px;
+  }
+
+  .proto-site-header .brand-name {
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+
+  .proto-site-header .brand-sub {
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .proto-home-btn {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .proto-site-header .icon-btn {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .cycler-table {
+    min-width: 320px;
+  }
+
+  .cycler-table th,
+  .cycler-table td {
+    padding: 7px 10px;
+  }
+
   .two-col-mini {
     grid-template-columns: 1fr;
   }
@@ -1038,6 +1194,35 @@ html[data-theme="dark"] {
   .proto-notes {
     font-size: 7.7pt;
     line-height: 1.38;
+  }
+
+  .storage-tag {
+    color: #5B3A9E !important;
+  }
+
+  .proto-meta-pill.storage {
+    color: #5B3A9E !important;
+    border-color: rgba(91, 58, 158, 0.32) !important;
+    background: rgba(91, 58, 158, 0.05) !important;
+  }
+
+  .cycler-wrap {
+    margin-top: 6px;
+  }
+
+  .cycler-table th,
+  .cycler-table td {
+    padding: 3.5px 10px;
+  }
+
+  .mini-table-wrap .proto-table th,
+  .mini-table-wrap .proto-table td {
+    padding: 3.5px 8px;
+  }
+
+  .inline-recipe {
+    margin-top: 6px;
+    padding: 6px 9px;
   }
 
   .pause-box,

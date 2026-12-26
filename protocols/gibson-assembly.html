@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
   <script>
     (function () {
       try {
@@ -25,20 +25,14 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-name">Hongjiang Liu</span>
         <span class="brand-sub mono">Protocols</span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#about" class="nav-link">About</a>
-          <a href="../index.html#publications" class="nav-link">Publications</a>
-          <a href="../index.html#software" class="nav-link">Software</a>
-          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
-          <a href="../index.html#experience" class="nav-link">Background</a>
-        </nav>
+        <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -87,7 +81,7 @@
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">5× IRM <span class="recipe-sub">Isothermal Reaction Mix</span></h2>
-            <div class="recipe-tags mono"><span>Store aliquots at −80 °C</span></div>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store aliquots at −80 °C</span></span></div>
           </div>
           <div class="recipe-controls">
             <button type="button" class="scale-btn" data-target-vol="1">1 mL</button>
@@ -111,7 +105,7 @@
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.5" /></td>
                 <td>
                   Tris-HCl pH 7.5
-                  <span class="cat-no mono">Invitrogen, cat. no. 15567027 · R.T.</span>
+                  <span class="cat-no mono">Invitrogen, cat. no. 15567027 · <span class="storage-tag">R.T.</span></span>
                 </td>
                 <td class="mono">0.5 M</td>
                 <td class="mono">1 M</td>
@@ -121,7 +115,7 @@
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MgCl2" /></td>
                 <td>
                   MgCl₂
-                  <span class="cat-no mono">Invitrogen, cat. no. AM9530G · R.T.</span>
+                  <span class="cat-no mono">Invitrogen, cat. no. AM9530G · <span class="storage-tag">R.T.</span></span>
                 </td>
                 <td class="mono">50 mM</td>
                 <td class="mono">1 M</td>
@@ -138,7 +132,7 @@
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="DTT" /></td>
                 <td>
                   DTT (Dithiothreitol)
-                  <span class="cat-no mono">Thermo Scientific, cat. no. R0861 · 1 M = 0.154 g/mL in NF water (fume hood) · −20 °C</span>
+                  <span class="cat-no mono">Thermo Scientific, cat. no. R0861 · 1 M = 0.154 g/mL in NF water (fume hood) · <span class="storage-tag">−20 °C</span></span>
                 </td>
                 <td class="mono">50 mM</td>
                 <td class="mono">1 M</td>
@@ -148,7 +142,7 @@
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NAD+" /></td>
                 <td>
                   NAD⁺
-                  <span class="cat-no mono">NEB, cat. no. B9007 · Liquid −20 °C; powder 4 °C</span>
+                  <span class="cat-no mono">NEB, cat. no. B9007 · <span class="storage-tag">Liquid −20 °C; powder 4 °C</span></span>
                 </td>
                 <td class="mono">5 mM</td>
                 <td class="mono">100 mM</td>
@@ -158,7 +152,7 @@
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="PEG8000" /></td>
                 <td>
                   PEG 8000
-                  <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. 043443.22 · R.T.</span>
+                  <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. 043443.22 · <span class="storage-tag">R.T.</span></span>
                 </td>
                 <td class="mono">50 mg/mL</td>
                 <td>Powder</td>
@@ -184,7 +178,7 @@
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">2× Gibson Assembly Mix <span class="recipe-sub">Enhanced w/ ET SSB</span></h2>
-            <div class="recipe-tags mono"><span>Store aliquots at −20 °C</span></div>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store aliquots at −20 °C</span></span></div>
           </div>
           <div class="recipe-controls">
             <button type="button" class="scale-btn" data-target-vol="0.5">0.5 mL</button>
@@ -215,7 +209,7 @@
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Phusion HF" /></td>
                 <td>
                   Phusion HF
-                  <span class="cat-no mono">NEB, cat. no. M0530 · −20 °C</span>
+                  <span class="cat-no mono">NEB, cat. no. M0530 · <span class="storage-tag">−20 °C</span></span>
                 </td>
                 <td class="mono">50 U/mL</td>
                 <td class="mono">2,000 U/mL</td>
@@ -225,7 +219,7 @@
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="T5 Exonuclease" /></td>
                 <td>
                   T5 Exonuclease
-                  <span class="cat-no mono">NEB, cat. no. M0663 · −20 °C</span>
+                  <span class="cat-no mono">NEB, cat. no. M0663 · <span class="storage-tag">−20 °C</span></span>
                 </td>
                 <td class="mono">30 U/mL</td>
                 <td class="mono">10,000 U/mL</td>
@@ -235,7 +229,7 @@
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Taq DNA Ligase" /></td>
                 <td>
                   Taq DNA Ligase
-                  <span class="cat-no mono">NEB, cat. no. M0208 · −20 °C</span>
+                  <span class="cat-no mono">NEB, cat. no. M0208 · <span class="storage-tag">−20 °C</span></span>
                 </td>
                 <td class="mono">8,000 U/mL</td>
                 <td class="mono">40,000 U/mL</td>
@@ -245,7 +239,7 @@
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ET SSB" /></td>
                 <td>
                   ET SSB <span class="opt-badge">Extreme Thermostable SSB</span>
-                  <span class="cat-no mono">NEB, cat. no. M2401 · −20 °C</span>
+                  <span class="cat-no mono">NEB, cat. no. M2401 · <span class="storage-tag">−20 °C</span></span>
                 </td>
                 <td class="mono">6.25 µg/mL</td>
                 <td class="mono">500 µg/mL</td>

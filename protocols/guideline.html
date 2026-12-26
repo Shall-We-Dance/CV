@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
   <script>
     (function () {
       try {
@@ -25,20 +25,14 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-name">Hongjiang Liu</span>
         <span class="brand-sub mono">Protocols</span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#about" class="nav-link">About</a>
-          <a href="../index.html#publications" class="nav-link">Publications</a>
-          <a href="../index.html#software" class="nav-link">Software</a>
-          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
-          <a href="../index.html#experience" class="nav-link">Background</a>
-        </nav>
+        <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -106,7 +100,7 @@
           <span class="timing-label">Before starting</span>
         </div>
         <p style="margin:0 0 12px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
-          Reagents always appear <strong>before</strong> the procedure with interactive checkboxes (<code>☐</code>) so prep and inventory checks happen before thawing enzymes. Each item records its vendor &amp; catalog number (for reproducibility), storage condition (or <em>prepare fresh</em>), and safety hazards. Physical states use small subscripts (e.g., <sub class="state">(s)</sub>, <sub class="state">(l)</sub>, <sub class="state">(aq)</sub>), and common substitutes sit directly beneath with an <strong><em>or</em></strong> prefix and their own checkbox:
+          Reagents always appear <strong>before</strong> the procedure with interactive checkboxes (<code>☐</code>) so prep and inventory checks happen before thawing enzymes. Each item records its vendor &amp; catalog number (for reproducibility), <span class="storage-tag">storage condition</span> (in purple, or <em>prepare fresh</em>), and safety hazards. Physical states use small subscripts (e.g., <sub class="state">(s)</sub>, <sub class="state">(l)</sub>, <sub class="state">(aq)</sub>), and common substitutes sit directly beneath with an <strong><em>or</em></strong> prefix and their own checkbox:
         </p>
 
         <div class="table-wrap">
@@ -122,7 +116,7 @@
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Formaldehyde" /></td>
                 <td><strong>Formaldehyde (FMA, 16% <sub class="state">aq</sub>)</strong> <span class="opt-badge warn">fume hood</span></td>
-                <td class="mono" style="font-size:11.5px;">4 °C up to 6 mo after opening · polymerizes over time</td>
+                <td class="mono" style="font-size:11.5px;"><span class="storage-tag">4 °C up to 6 mo after opening</span> · polymerizes over time</td>
               </tr>
               <tr class="has-alt">
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="GlycoBlue" /></td>
@@ -131,10 +125,10 @@
                   <div class="reagent-alt">
                     <span class="reagent-alt-tag">or</span>
                     <input class="proto-check" type="checkbox" aria-label="Glycogen" />
-                    <span class="reagent-alt-body"><strong>Glycogen<sub class="state">(aq)</sub> (20 mg/mL)</strong> · Thermo Fisher 7012L · −20 °C</span>
+                    <span class="reagent-alt-body"><strong>Glycogen<sub class="state">(aq)</sub> (20 mg/mL)</strong> · Thermo Fisher 7012L · <span class="storage-tag">−20 °C</span></span>
                   </div>
                 </td>
-                <td class="mono" style="font-size:11.5px;">Thermo Fisher AM9515 · −20 °C (co-precipitant)</td>
+                <td class="mono" style="font-size:11.5px;">Thermo Fisher AM9515 · <span class="storage-tag">−20 °C</span> (co-precipitant)</td>
               </tr>
               <tr class="has-alt">
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Methanol" /></td>
@@ -146,12 +140,12 @@
                     <span class="reagent-alt-body"><strong>Ethanol<sub class="state">(l)</sub></strong> · less toxic substitute, shorter 1× transfer buffer shelf life</span>
                   </div>
                 </td>
-                <td class="mono" style="font-size:11.5px;">Thermo L13255.AU · R.T. (flammable cabinet)</td>
+                <td class="mono" style="font-size:11.5px;">Thermo L13255.AU · <span class="storage-tag">R.T.</span> (flammable cabinet)</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="APS" /></td>
                 <td><strong>APS (10% w/v)</strong> <span class="opt-badge">prepare fresh</span></td>
-                <td class="mono" style="font-size:11.5px;">Thermo 17874 · powder at R.T.</td>
+                <td class="mono" style="font-size:11.5px;">Thermo 17874 · <span class="storage-tag">powder at R.T.</span></td>
               </tr>
             </tbody>
           </table>
@@ -214,8 +208,8 @@
         <p style="margin:0 0 8px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
           Full buffer recipes always live in the Reagents / Buffers section (or linked directly to <a href="buffers.html">Buffers &amp; Stock Recipes →</a>). For freshly mixed working buffers, I also drop in a <strong>compact mini table</strong> right at the step where it is used so you do not have to flip back and forth while pipetting:
         </p>
-        <div class="inline-recipe">
-          <div class="inline-recipe-title">Example from Immunofluorescence (Step 5 · Blocking)</div>
+        <div class="inline-recipe inline-recipe-fit">
+          <div class="inline-recipe-title">Example</div>
           <div class="table-wrap mini-table-wrap">
             <table class="proto-table">
               <thead>

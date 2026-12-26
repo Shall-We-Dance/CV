@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
   <script>
     (function () {
       try {
@@ -25,20 +25,14 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-name">Hongjiang Liu</span>
         <span class="brand-sub mono">Protocols</span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#about" class="nav-link">About</a>
-          <a href="../index.html#publications" class="nav-link">Publications</a>
-          <a href="../index.html#software" class="nav-link">Software</a>
-          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
-          <a href="../index.html#experience" class="nav-link">Background</a>
-        </nav>
+        <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -110,57 +104,57 @@
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Lysozyme" /></td>
                 <td><strong>Lysozyme Solution (50 mg/mL)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Thermo Scientific 90082 (0.5 mL, glycerol stock) · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">Thermo Scientific 90082 (0.5 mL, glycerol stock) · <span class="storage-tag">−20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase A" /></td>
                 <td><strong>RNase A (10 mg/mL, DNase-free)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Thermo Scientific EN0531 · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">Thermo Scientific EN0531 · <span class="storage-tag">−20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Sucrose" /></td>
                 <td><strong>Sucrose<sub class="state">(s)</sub> (Molecular Biology Grade)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Thermo Scientific Chemicals J65148.36 (alt: Sigma S0389) · R.T.</td>
+                <td class="mono" style="font-size:11.5px;">Thermo Scientific Chemicals J65148.36 (alt: Sigma S0389) · <span class="storage-tag">R.T.</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="PEG 8000" /></td>
                 <td><strong>PEG 8000<sub class="state">(s)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">Thermo Scientific Chemicals 043443.22 · R.T.</td>
+                <td class="mono" style="font-size:11.5px;">Thermo Scientific Chemicals 043443.22 · <span class="storage-tag">R.T.</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
                 <td><strong>Tris-HCl pH 8.0 (1 M)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Invitrogen 15568025 · R.T.</td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen 15568025 · <span class="storage-tag">R.T.</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA pH 8.0" /></td>
                 <td><strong>EDTA pH 8.0 (0.5 M)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Invitrogen 15575020 · R.T.</td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen 15575020 · <span class="storage-tag">R.T.</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl 5M" /></td>
                 <td><strong>NaCl (5 M)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Invitrogen AM9760G · R.T.</td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen AM9760G · <span class="storage-tag">R.T.</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
                 <td><strong>Triton X-100 (10% v/v stock)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Thermo Fisher 85111 · R.T.</td>
+                <td class="mono" style="font-size:11.5px;">Thermo Fisher 85111 · <span class="storage-tag">R.T.</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x TE Buffer" /></td>
                 <td><strong>1× TE Buffer (pH 8.0)</strong></td>
-                <td class="mono" style="font-size:11.5px;">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · R.T. · <a href="buffers.html#te">see Buffers →</a></td>
+                <td class="mono" style="font-size:11.5px;">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · <span class="storage-tag">R.T.</span> · <a href="buffers.html#te">see Buffers →</a></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NH4OAc 7.5M" /></td>
                 <td><strong>NH₄OAc (Ammonium Acetate, 7.5 M)</strong></td>
-                <td class="mono" style="font-size:11.5px;">MilliporeSigma A2706-100ML · 4 °C</td>
+                <td class="mono" style="font-size:11.5px;">MilliporeSigma A2706-100ML · <span class="storage-tag">4 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ethanol" /></td>
                 <td><strong>Ethanol (100%)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Thermo Fisher T038181000 · R.T. · prepare fresh 70% (v/v) EtOH</td>
+                <td class="mono" style="font-size:11.5px;">Thermo Fisher T038181000 · <span class="storage-tag">R.T.</span> · prepare fresh 70% (v/v) EtOH</td>
               </tr>
             </tbody>
           </table>
@@ -175,7 +169,7 @@
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">Buffer TS <span class="recipe-sub">Sucrose–Tris Resuspension Buffer</span></h2>
-            <div class="recipe-tags mono"><span>Store at R.T. or 4 °C</span></div>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at R.T. or 4 °C</span></span></div>
           </div>
           <div class="recipe-controls">
             <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
@@ -227,7 +221,7 @@
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">Buffer BL <span class="recipe-sub">EDTA–Triton Lysis Buffer</span></h2>
-            <div class="recipe-tags mono"><span>Store at R.T.</span></div>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at R.T.</span></span></div>
           </div>
           <div class="recipe-controls">
             <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
@@ -286,7 +280,7 @@
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">Buffer BP <span class="recipe-sub">PEG 8000–NaCl Precipitation Buffer</span></h2>
-            <div class="recipe-tags mono"><span>Store at R.T.</span></div>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at R.T.</span></span></div>
           </div>
           <div class="recipe-controls">
             <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>

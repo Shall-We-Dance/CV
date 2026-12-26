@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
   <script>
     (function () {
       try {
@@ -25,20 +25,14 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-name">Hongjiang Liu</span>
         <span class="brand-sub mono">Protocols</span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#about" class="nav-link">About</a>
-          <a href="../index.html#publications" class="nav-link">Publications</a>
-          <a href="../index.html#software" class="nav-link">Software</a>
-          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
-          <a href="../index.html#experience" class="nav-link">Background</a>
-        </nav>
+        <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -117,7 +111,7 @@
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase Inhibitor" /></td>
                 <td><strong>RNase Inhibitor (40 U/µL)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Takara 2313A · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">Takara 2313A · <span class="storage-tag">−20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
@@ -132,27 +126,27 @@
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Reverse Transcriptase" /></td>
                 <td><strong>SuperScript IV or II Reverse Transcriptase</strong></td>
-                <td class="mono" style="font-size:11.5px;">Invitrogen 18090200 (SSIV) / 18064014 (SSII) · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">Invitrogen 18090200 (SSIV) / 18064014 (SSII) · <span class="storage-tag">−20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KAPA HiFi" /></td>
                 <td><strong>KAPA HiFi HotStart ReadyMix (2×)</strong></td>
-                <td class="mono" style="font-size:11.5px;">KAPA Biosystems KK2601 · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">KAPA Biosystems KK2601 · <span class="storage-tag">−20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="dNTP" /></td>
                 <td><strong>dNTP Mix (100 mM or 10 mM)</strong></td>
-                <td class="mono" style="font-size:11.5px;">NEB N0446S · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">NEB N0446S · <span class="storage-tag">−20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="DTT" /></td>
                 <td><strong>DTT (Dithiothreitol)</strong> <span class="opt-badge warn">fume hood</span></td>
-                <td class="mono" style="font-size:11.5px;">Thermo R0861 · −20 °C (1 M = 0.154 g/mL in NF water)</td>
+                <td class="mono" style="font-size:11.5px;">Thermo R0861 · <span class="storage-tag">−20 °C</span> (1 M = 0.154 g/mL in NF water)</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Betaine" /></td>
                 <td><strong>Betaine (5 M)</strong></td>
-                <td class="mono" style="font-size:11.5px;">BioUltra ≥99.0%, Sigma-Aldrich 61962 · −20 °C</td>
+                <td class="mono" style="font-size:11.5px;">BioUltra ≥99.0%, Sigma-Aldrich 61962 · <span class="storage-tag">−20 °C</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ethanol" /></td>
@@ -162,12 +156,12 @@
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ERCC Spike-in" /></td>
                 <td><strong>ERCC Spike-in</strong> <span class="opt-badge">optional</span></td>
-                <td class="mono" style="font-size:11.5px;">−80 °C aliquots</td>
+                <td class="mono" style="font-size:11.5px;"><span class="storage-tag">−80 °C aliquots</span></td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="AMPure XP Beads" /></td>
                 <td><strong>AMPure XP Beads</strong> &amp; <strong>Magnetic Stand</strong></td>
-                <td class="mono" style="font-size:11.5px;">Beckman Coulter A63881 · 4 °C</td>
+                <td class="mono" style="font-size:11.5px;">Beckman Coulter A63881 · <span class="storage-tag">4 °C</span></td>
               </tr>
             </tbody>
           </table>
@@ -182,7 +176,7 @@
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">Cell Lysis Buffer</h2>
-            <div class="recipe-tags mono"><span>Store at 4 °C · up to 6 months in bulk</span></div>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at 4 °C</span> · up to 6 months in bulk</span></div>
           </div>
           <div class="recipe-controls">
             <button type="button" class="scale-btn active" data-rxn-n="1">20 µL</button>
@@ -231,7 +225,7 @@
             <div class="recipe-tags mono">
               <span>Also included in kit</span>
               <span>·</span>
-              <span>Store at −20 °C</span>
+              <span><span class="storage-tag">Store at −20 °C</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -305,7 +299,7 @@
                 <td><strong>Oligo-dT₃₀VN</strong><br /><span class="cat-no mono">Working: 10 µM</span></td>
                 <td>
                   <span class="mono" style="font-size:11.5px;">5′-AAG CAG TGG TAT CAA CGC AGA GTA C T₃₀ VN-3′</span>
-                  <span class="cat-no">Working stock: 10 µL (100 µM) + 90 µL H₂O or TE. N = any base; V = A, C, or G. Store 100 µM stock at −80 °C (6 mo).</span>
+                  <span class="cat-no">Working stock: 10 µL (100 µM) + 90 µL H₂O or TE. N = any base; V = A, C, or G. <span class="storage-tag">Store 100 µM stock at −80 °C (6 mo)</span>.</span>
                 </td>
               </tr>
               <tr>
@@ -313,7 +307,7 @@
                 <td><strong>TSO (100 µM)</strong><br /><span class="cat-no mono">Template-Switching</span></td>
                 <td>
                   <span class="mono" style="font-size:11.5px;">5′-AAG CAG TGG TAT CAA CGC AGA GTA CAT rGrG+G-3′</span>
-                  <span class="cat-no">Riboguanosines (rG), LNA-modified guanosine (+G). Store at −20 °C (6 mo).</span>
+                  <span class="cat-no">Riboguanosines (rG), LNA-modified guanosine (+G). <span class="storage-tag">Store at −20 °C (6 mo)</span>.</span>
                 </td>
               </tr>
               <tr>
@@ -321,7 +315,7 @@
                 <td><strong>IS PCR Primers</strong><br /><span class="cat-no mono">Working: 10 µM</span></td>
                 <td>
                   <span class="mono" style="font-size:11.5px;">5′-AAG CAG TGG TAT CAA CGC AGA GT-3′</span>
-                  <span class="cat-no">Store at −20 °C (6 mo).</span>
+                  <span class="cat-no"><span class="storage-tag">Store at −20 °C (6 mo)</span>.</span>
                 </td>
               </tr>
             </tbody>

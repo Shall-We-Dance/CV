@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
   <script>
     (function () {
       try {
@@ -25,20 +25,14 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-name">Hongjiang Liu</span>
         <span class="brand-sub mono">Protocols</span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#about" class="nav-link">About</a>
-          <a href="../index.html#publications" class="nav-link">Publications</a>
-          <a href="../index.html#software" class="nav-link">Software</a>
-          <a href="../index.html#protocols" class="nav-link active">Protocols</a>
-          <a href="../index.html#experience" class="nav-link">Background</a>
-        </nav>
+        <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -95,9 +89,9 @@
           <div>
             <h2 class="recipe-title">10× PBS <span class="recipe-sub">Phosphate-Buffered Saline</span></h2>
             <div class="recipe-tags mono">
-              <span>pH 7.4 (R.T.)</span>
+              <span>pH 7.4 (<span class="storage-tag">R.T.</span>)</span>
               <span>·</span>
-              <span>Store at R.T.</span>
+              <span><span class="storage-tag">Store at R.T.</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -175,7 +169,7 @@
           <div>
             <h2 class="recipe-title">PBSTx <span class="recipe-sub">1× PBS + 0.05% Triton X-100</span></h2>
             <div class="recipe-tags mono">
-              <span>Store at R.T.</span>
+              <span><span class="storage-tag">Store at R.T.</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -230,7 +224,7 @@
             <div class="recipe-tags mono">
               <span>pH 7.4–8.0 (25°C)</span>
               <span>·</span>
-              <span>Store at R.T.</span>
+              <span><span class="storage-tag">Store at R.T.</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -318,7 +312,7 @@
             <div class="recipe-tags mono">
               <span>pH 7.4–8.0 (25°C)</span>
               <span>·</span>
-              <span>Store at R.T.</span>
+              <span><span class="storage-tag">Store at R.T.</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -399,7 +393,7 @@
           <div>
             <h2 class="recipe-title">Tris-HCl pH 7.9 <span class="recipe-sub">1 M Stock</span></h2>
             <div class="recipe-tags mono">
-              <span>Store at R.T.</span>
+              <span><span class="storage-tag">Store at R.T.</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -456,7 +450,7 @@
           <div>
             <h2 class="recipe-title">1× TE Buffer <span class="recipe-sub">Tris-EDTA</span></h2>
             <div class="recipe-tags mono">
-              <span>Store at R.T.</span>
+              <span><span class="storage-tag">Store at R.T.</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -510,9 +504,9 @@
           <div>
             <h2 class="recipe-title">50× TAE <span class="recipe-sub">Tris-Acetate-EDTA</span></h2>
             <div class="recipe-tags mono">
-              <span>pH 8.5 (R.T.)</span>
+              <span>pH 8.5 (<span class="storage-tag">R.T.</span>)</span>
               <span>·</span>
-              <span>Store at R.T.</span>
+              <span><span class="storage-tag">Store at R.T.</span></span>
             </div>
           </div>
           <div class="recipe-controls">
