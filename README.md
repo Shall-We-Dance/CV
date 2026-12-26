@@ -1,5 +1,7 @@
 # liuhj.org
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 Source code for my personal CV website: **[https://liuhj.org](https://liuhj.org)**.
 
 ---
@@ -83,7 +85,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 .
 ├── .nojekyll
 ├── CNAME                    # liuhj.org
-├── LICENSE                  # MIT License (Hongjiang Liu)
+├── LICENSE                  # MITNC-1.1 (Hongjiang Liu)
 ├── README.md
 ├── index.html               # Main single-page academic website
 ├── styles.css               # Design tokens, light/dark themes, responsive & print CSS
@@ -139,4 +141,4 @@ Then open `http://localhost:4173`.
 
 ## License
 
-Code and layout are released under the [MIT License](LICENSE).
+Code and content are licensed under the [MIT + No Capture License (MITNC-1.1)](LICENSE) ([upstream text](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE), `SPDX-License-Identifier: LicenseRef-MITNC-1.1`). All text-and-data-mining and AI capture/training/distillation rights are reserved against Excluded Parties as defined in Section 2 of the license.
