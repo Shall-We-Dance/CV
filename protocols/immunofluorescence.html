@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-3" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
   <script>
     (function () {
       try {
@@ -101,7 +101,7 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Formaldehyde" />
             <div class="reagent-text">
-              <strong>Formaldehyde (FMA, 16% aq)</strong> <span class="opt-badge warn">fume hood</span>
+              <strong>Formaldehyde (FMA, 16% <sub class="state">aq</sub>)</strong> <span class="opt-badge warn">fume hood</span>
               <span class="cat-no mono">Once opened, store at 4 °C up to 6 mo · Polymerizes over time (effective concentration decreases)</span>
             </div>
           </li>
@@ -133,11 +133,21 @@
               <span class="cat-no mono">MilliporeSigma, cat. no. 12659-100GM · Store at 4 °C (10% w/v stock at −20 °C)</span>
             </div>
           </li>
-          <li class="reagent-item">
-            <input class="proto-check" type="checkbox" aria-label="Hoechst or DAPI" />
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Hoechst 33342" />
             <div class="reagent-text">
-              <strong>Hoechst 33342 (Bisbenzimide)</strong> or <strong>DAPI</strong>
-              <span class="cat-no mono">Hoechst: Invitrogen, cat. no. H3570 · DAPI: Invitrogen, cat. no. 62248</span>
+              <div class="reagent-main">
+                <strong>Hoechst 33342 (Bisbenzimide)</strong>
+                <span class="cat-no mono">Invitrogen, cat. no. H3570</span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="DAPI" />
+                <div class="reagent-alt-body">
+                  <strong>DAPI</strong>
+                  <span class="cat-no mono">Invitrogen, cat. no. 62248</span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
@@ -201,14 +211,14 @@
             <tbody>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
-                <td>Triton X-100 (aq)</td>
+                <td>Triton X-100<sub class="state">(aq)</sub></td>
                 <td class="mono">0.2% (v/v)</td>
                 <td class="mono">10% (v/v)</td>
                 <td class="col-num" data-amt="20" data-unit="µL">20 µL</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaDOC" /></td>
-                <td>NaDOC (aq) <span class="opt-badge">optional</span></td>
+                <td>NaDOC<sub class="state">(aq)</sub> <span class="opt-badge">optional</span></td>
                 <td class="mono">0.5% (w/v)</td>
                 <td class="mono">10% (w/v)</td>
                 <td class="col-num" data-amt="50" data-unit="µL">50 µL</td>
@@ -262,7 +272,7 @@
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="BSA powder" /></td>
-                <td>BSA (s)</td>
+                <td>BSA<sub class="state">(s)</sub></td>
                 <td class="mono">3% (w/v)</td>
                 <td>Powder</td>
                 <td class="col-num" data-amt="3" data-unit="g">3 g</td>
@@ -408,6 +418,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261223-1"></script>
+  <script src="protocol.js?v=20261226-4"></script>
 </body>
 </html>

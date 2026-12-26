@@ -72,8 +72,9 @@
     btn.addEventListener('click', () => {
       document.querySelectorAll('.proto-check').forEach((cb) => {
         cb.checked = false;
-        const row = cb.closest('tr, li');
-        if (row) row.classList.remove('is-checked');
+      });
+      document.querySelectorAll('.is-checked').forEach((el) => {
+        el.classList.remove('is-checked');
       });
       showToast('Cleared all checkboxes');
     });
@@ -82,6 +83,11 @@
   // Checkbox strikethrough toggle
   document.querySelectorAll('.proto-check').forEach((cb) => {
     cb.addEventListener('change', () => {
+      const alt = cb.closest('.reagent-alt');
+      if (alt) {
+        alt.classList.toggle('is-checked', cb.checked);
+        return;
+      }
       const row = cb.closest('tr, li');
       if (row) row.classList.toggle('is-checked', cb.checked);
     });

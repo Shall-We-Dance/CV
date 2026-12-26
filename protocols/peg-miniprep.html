@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-3" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
   <script>
     (function () {
       try {
@@ -119,12 +119,12 @@
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Sucrose" /></td>
-                <td><strong>Sucrose (s, Molecular Biology Grade)</strong></td>
+                <td><strong>Sucrose<sub class="state">(s)</sub> (Molecular Biology Grade)</strong></td>
                 <td class="mono" style="font-size:11.5px;">Thermo Scientific Chemicals J65148.36 (alt: Sigma S0389) · R.T.</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="PEG 8000" /></td>
-                <td><strong>PEG 8000 (s)</strong></td>
+                <td><strong>PEG 8000<sub class="state">(s)</sub></strong></td>
                 <td class="mono" style="font-size:11.5px;">Thermo Scientific Chemicals 043443.22 · R.T.</td>
               </tr>
               <tr>
@@ -198,14 +198,14 @@
             <tbody>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Sucrose" /></td>
-                <td>Sucrose (s)</td>
+                <td>Sucrose<sub class="state">(s)</sub></td>
                 <td class="mono">25% (w/v)</td>
                 <td>Powder</td>
                 <td class="col-num" data-amt="12.5" data-unit="g">12.5 g</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
-                <td>Tris-HCl pH 8.0 (aq)</td>
+                <td>Tris-HCl pH 8.0<sub class="state">(aq)</sub></td>
                 <td class="mono">50 mM</td>
                 <td class="mono">1 M</td>
                 <td class="col-num" data-amt="2.5" data-unit="mL">2.5 mL</td>
@@ -250,21 +250,21 @@
             <tbody>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA pH 8.0" /></td>
-                <td>EDTA pH 8.0 (aq)</td>
+                <td>EDTA pH 8.0<sub class="state">(aq)</sub></td>
                 <td class="mono">62.5 mM</td>
                 <td class="mono">0.5 M</td>
                 <td class="col-num" data-amt="6.25" data-unit="mL">6.25 mL</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
-                <td>Tris-HCl pH 8.0 (aq)</td>
+                <td>Tris-HCl pH 8.0<sub class="state">(aq)</sub></td>
                 <td class="mono">50 mM</td>
                 <td class="mono">1 M</td>
                 <td class="col-num" data-amt="2.5" data-unit="mL">2.5 mL</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
-                <td>Triton X-100 (aq)</td>
+                <td>Triton X-100<sub class="state">(aq)</sub></td>
                 <td class="mono">0.1% (v/v)</td>
                 <td class="mono">10% (v/v)</td>
                 <td class="col-num" data-amt="500" data-unit="µL">500 µL</td>
@@ -309,21 +309,21 @@
             <tbody>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="PEG 8000" /></td>
-                <td>PEG 8000 (s)</td>
+                <td>PEG 8000<sub class="state">(s)</sub></td>
                 <td class="mono">20% (w/v)</td>
                 <td>Powder</td>
                 <td class="col-num" data-amt="10" data-unit="g">10 g</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
-                <td>Tris-HCl pH 8.0 (aq)</td>
+                <td>Tris-HCl pH 8.0<sub class="state">(aq)</sub></td>
                 <td class="mono">20 mM</td>
                 <td class="mono">1 M</td>
                 <td class="col-num" data-amt="1" data-unit="mL">1 mL</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl 5M" /></td>
-                <td>NaCl (aq)</td>
+                <td>NaCl<sub class="state">(aq)</sub></td>
                 <td class="mono">1 M</td>
                 <td class="mono">5 M</td>
                 <td class="col-num" data-amt="10" data-unit="mL">10 mL</td>
@@ -447,6 +447,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261225-1"></script>
+  <script src="protocol.js?v=20261226-4"></script>
 </body>
 </html>

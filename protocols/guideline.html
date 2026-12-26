@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-3" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
   <script>
     (function () {
       try {
@@ -106,7 +106,7 @@
           <span class="timing-label">Before starting</span>
         </div>
         <p style="margin:0 0 12px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
-          Reagents always appear <strong>before</strong> the procedure with interactive checkboxes (<code>☐</code>) so prep and inventory checks happen before thawing enzymes. Each item records its vendor &amp; catalog number (for reproducibility), storage condition (or <em>prepare fresh</em>), and safety hazards. Common substitutes are indented directly beneath with an <strong><em>or</em></strong> prefix:
+          Reagents always appear <strong>before</strong> the procedure with interactive checkboxes (<code>☐</code>) so prep and inventory checks happen before thawing enzymes. Each item records its vendor &amp; catalog number (for reproducibility), storage condition (or <em>prepare fresh</em>), and safety hazards. Physical states use small subscripts (e.g., <sub class="state">(s)</sub>, <sub class="state">(l)</sub>, <sub class="state">(aq)</sub>), and common substitutes sit directly beneath with an <strong><em>or</em></strong> prefix and their own checkbox:
         </p>
 
         <div class="table-wrap">
@@ -121,22 +121,30 @@
             <tbody>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Formaldehyde" /></td>
-                <td><strong>Formaldehyde (FMA, 16% aq)</strong> <span class="opt-badge warn">fume hood</span></td>
+                <td><strong>Formaldehyde (FMA, 16% <sub class="state">aq</sub>)</strong> <span class="opt-badge warn">fume hood</span></td>
                 <td class="mono" style="font-size:11.5px;">4 °C up to 6 mo after opening · polymerizes over time</td>
               </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="GlycoBlue or Glycogen" /></td>
+              <tr class="has-alt">
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="GlycoBlue" /></td>
                 <td>
-                  <strong>GlycoBlue (aq, 15 mg/mL)</strong>
-                  <span class="reagent-alt"><span class="reagent-alt-tag">or</span><strong>Glycogen (aq, 20 mg/mL)</strong> · Thermo Fisher 7012L · −20 °C</span>
+                  <span class="reagent-main"><strong>GlycoBlue<sub class="state">(aq)</sub> (15 mg/mL)</strong></span>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Glycogen" />
+                    <span class="reagent-alt-body"><strong>Glycogen<sub class="state">(aq)</sub> (20 mg/mL)</strong> · Thermo Fisher 7012L · −20 °C</span>
+                  </div>
                 </td>
                 <td class="mono" style="font-size:11.5px;">Thermo Fisher AM9515 · −20 °C (co-precipitant)</td>
               </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Methanol or Ethanol" /></td>
+              <tr class="has-alt">
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Methanol" /></td>
                 <td>
-                  <strong>Methanol (l)</strong> <span class="opt-badge warn">toxic · flammable</span>
-                  <span class="reagent-alt"><span class="reagent-alt-tag">or</span><strong>Ethanol (l)</strong> · less toxic substitute, shorter 1× transfer buffer shelf life</span>
+                  <span class="reagent-main"><strong>Methanol<sub class="state">(l)</sub></strong> <span class="opt-badge warn">toxic · flammable</span></span>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Ethanol" />
+                    <span class="reagent-alt-body"><strong>Ethanol<sub class="state">(l)</sub></strong> · less toxic substitute, shorter 1× transfer buffer shelf life</span>
+                  </div>
                 </td>
                 <td class="mono" style="font-size:11.5px;">Thermo L13255.AU · R.T. (flammable cabinet)</td>
               </tr>
@@ -214,7 +222,7 @@
                 <tr><th class="col-check"></th><th>Blocking Buffer</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 200 µL</th></tr>
               </thead>
               <tbody>
-                <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="10% BSA" /></td><td>BSA (aq)</td><td class="mono">3% (w/v)</td><td class="mono">10% (w/v)</td><td class="col-num">60 µL</td></tr>
+                <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="10% BSA" /></td><td>BSA<sub class="state">(aq)</sub></td><td class="mono">3% (w/v)</td><td class="mono">10% (w/v)</td><td class="col-num">60 µL</td></tr>
                 <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x PBSTx" /></td><td>1× PBSTx</td><td class="mono">—</td><td class="mono">1×</td><td class="col-num">140 µL</td></tr>
               </tbody>
             </table>
@@ -285,6 +293,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261225-1"></script>
+  <script src="protocol.js?v=20261226-4"></script>
 </body>
 </html>

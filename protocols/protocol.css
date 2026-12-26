@@ -282,10 +282,24 @@
   vertical-align: middle;
 }
 
-tr.is-checked td:not(.col-check) {
+.reagent-item.is-checked:not(.has-alt) .reagent-text,
+.reagent-item.is-checked.has-alt .reagent-main,
+.reagent-alt.is-checked .reagent-alt-body,
+tr.is-checked:not(.has-alt) td:not(.col-check),
+tr.is-checked.has-alt .reagent-main {
   opacity: 0.48;
   text-decoration: line-through;
   text-decoration-color: var(--border-strong);
+}
+
+sub.state {
+  font-size: 0.72em;
+  font-weight: 500;
+  line-height: 0;
+  vertical-align: -0.2em;
+  margin-left: 1px;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
 }
 
 .opt-badge {
@@ -335,11 +349,7 @@ tr.is-checked td:not(.col-check) {
   border-bottom: none;
 }
 
-.reagent-item.is-checked .reagent-text {
-  opacity: 0.48;
-  text-decoration: line-through;
-  text-decoration-color: var(--border-strong);
-}
+/* Keep non-alt rule consolidated above */
 
 .reagent-item strong {
   color: var(--ink);
@@ -483,12 +493,28 @@ tr.is-checked td:not(.col-check) {
   margin-right: 6px;
 }
 
-.reagent-alt {
+.reagent-main {
   display: block;
-  margin-top: 4px;
-  padding-left: 16px;
+}
+
+.reagent-alt {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 5px;
+  padding-left: 0;
   font-size: 12.5px;
   color: var(--ink-secondary);
+}
+
+.reagent-alt .proto-check {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.reagent-alt-body {
+  flex: 1;
+  min-width: 0;
 }
 
 .reagent-alt-tag {
@@ -496,7 +522,8 @@ tr.is-checked td:not(.col-check) {
   font-size: 10.5px;
   font-style: italic;
   color: var(--ink-muted);
-  margin-right: 5px;
+  line-height: 1.65;
+  flex-shrink: 0;
 }
 
 .inline-recipe {
@@ -962,12 +989,34 @@ html[data-theme="dark"] {
   }
 
   .reagent-item {
-    padding: 5px 0;
-    font-size: 8.6pt;
+    padding: 3.2px 0;
+    font-size: 8.3pt;
+    line-height: 1.28;
+  }
+
+  .reagent-alt {
+    margin-top: 2px;
+    gap: 4.5px;
+    font-size: 7.7pt;
+  }
+
+  .reagent-alt .proto-check {
+    margin-top: 1px;
+  }
+
+  .reagent-alt-tag {
+    font-size: 7pt;
+    line-height: 1.35;
+  }
+
+  sub.state {
+    color: #6B655D;
   }
 
   .cat-no {
-    font-size: 7.4pt;
+    font-size: 7.1pt;
+    line-height: 1.24;
+    margin-top: 1px;
   }
 
   .proto-section-heading {
@@ -1079,6 +1128,16 @@ html[data-theme="dark"] {
 
   .proto-part-divider:first-of-type {
     margin-top: 2px;
+  }
+
+  #reagents {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  #reagents .reagent-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .page-break-print {

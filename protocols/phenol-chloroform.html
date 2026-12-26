@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-3" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-4" />
   <script>
     (function () {
       try {
@@ -104,20 +104,38 @@
               <span class="cat-no mono">Thermo Fisher, cat. no. 15593031 · Store at 4 °C</span>
             </div>
           </li>
-          <li class="reagent-item">
-            <input class="proto-check" type="checkbox" aria-label="GlycoBlue or Glycogen" />
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="GlycoBlue" />
             <div class="reagent-text">
-              <strong>GlycoBlue (aq)</strong>, 15 mg/mL
-              <span class="cat-no mono">Thermo Fisher, cat. no. AM9515 · Store at −20 °C</span>
-              <span class="cat-no mono">or <strong>Glycogen (aq)</strong>, 20 mg/mL · Thermo Fisher, cat. no. 7012L · Store at −20 °C</span>
+              <div class="reagent-main">
+                <strong>GlycoBlue<sub class="state">(aq)</sub></strong>, 15 mg/mL
+                <span class="cat-no mono">Thermo Fisher, cat. no. AM9515 · Store at −20 °C</span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="Glycogen" />
+                <div class="reagent-alt-body">
+                  <strong>Glycogen<sub class="state">(aq)</sub></strong>, 20 mg/mL
+                  <span class="cat-no mono">Thermo Fisher, cat. no. 7012L · Store at −20 °C</span>
+                </div>
+              </div>
             </div>
           </li>
-          <li class="reagent-item">
-            <input class="proto-check" type="checkbox" aria-label="NH4OAc or NaOAc" />
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="NH4OAc" />
             <div class="reagent-text">
-              <strong>NH₄OAc (Ammonium Acetate)</strong>, 7.5 M
-              <span class="cat-no mono">MilliporeSigma, cat. no. A2706-100ML · Store at 4 °C</span>
-              <span class="cat-no mono">or <strong>NaOAc (Sodium Acetate)</strong>, 3 M · Invitrogen, cat. no. AM9740 · Store at R.T.</span>
+              <div class="reagent-main">
+                <strong>NH₄OAc (Ammonium Acetate)</strong>, 7.5 M
+                <span class="cat-no mono">MilliporeSigma, cat. no. A2706-100ML · Store at 4 °C</span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="NaOAc" />
+                <div class="reagent-alt-body">
+                  <strong>NaOAc (Sodium Acetate)</strong>, 3 M
+                  <span class="cat-no mono">Invitrogen, cat. no. AM9740 · Store at R.T.</span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
@@ -362,6 +380,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261225-1"></script>
+  <script src="protocol.js?v=20261226-4"></script>
 </body>
 </html>
