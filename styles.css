@@ -1569,6 +1569,18 @@ html[data-theme="dark"] .logo-box .logo-dark {
 @page {
   size: letter;
   margin: 0.5in 0.55in;
+  @bottom-left {
+    content: "Hongjiang Liu · Exported from liuhj.org — find the latest web version at https://liuhj.org";
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 6.8pt;
+    color: #7A756D;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 6.8pt;
+    color: #7A756D;
+  }
 }
 
 @media print {

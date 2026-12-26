@@ -1189,9 +1189,9 @@ html[data-theme="dark"] {
   size: letter;
   margin: 0.4in 0.48in 0.46in;
   @bottom-left {
-    content: "Hongjiang Liu · Wet Lab Protocols";
+    content: "Hongjiang Liu · Exported from liuhj.org — find the latest web version at https://liuhj.org";
     font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 7pt;
+    font-size: 6.8pt;
     color: #7A756D;
   }
   @bottom-right {

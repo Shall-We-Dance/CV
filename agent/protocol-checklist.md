@@ -12,6 +12,7 @@
 - [ ] Inline mini tables and PCR tables are compact and left-aligned; merged `Cycles` cells are vertically centered.
 - [ ] `Reagents` and `Protocol` separated by `.proto-part-divider`.
 - [ ] `?v=YYYYMMDD-N` bumped on all modified CSS/JS files across every referencing HTML page.
+- [ ] Print PDF `@bottom-left` footer includes `liuhj.org` export/latest-version note.
 - [ ] All affected PDFs regenerated and visually inspected (no blank page 1, no dark-mode bleed, no hidden-text overflow).
 - [ ] `files/Hongjiang_Liu_CV.pdf` untouched.
 - [ ] `/agent/` is NOT linked anywhere on the website.
