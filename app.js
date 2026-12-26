@@ -204,6 +204,7 @@ const PROTOCOLS = [
     desc: 'Extraction, purification, preparation, and analytical detection protocols (incl. homemade phase-lock tubes).',
     available: [
       { label: 'Phenol-Chloroform →', href: 'protocols/phenol-chloroform.html' },
+      { label: 'PEG Miniprep →', href: 'protocols/peg-miniprep.html' },
       { label: 'Western Blot →', href: 'protocols/western-blot.html' }
     ],
     upcoming: ['Flow Cytometry', 'Competent Cell Prep']
