@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-7" />
   <script>
     (function () {
       try {
@@ -45,9 +45,8 @@
       </div>
     </div>
   </header>
-
   <main class="proto-main">
-    <div class="proto-container">
+    <div class="proto-container has-sidebar">
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
         <a href="../index.html#protocols">← Back to Protocols</a>
         <span>/</span>
@@ -66,17 +65,25 @@
             </div>
           </div>
         </div>
-
-        <nav class="proto-jump" aria-label="Jump to section">
-          <a href="#header-meta">Metadata</a>
-          <a href="#reagents">Reagents</a>
-          <a href="#modules">Modules &amp; Timing</a>
-          <a href="#callouts">Color Callouts</a>
-          <a href="#inline-buffers">Inline Buffers</a>
-          <a href="#cycler">PCR / Incubation</a>
-          <a href="#acknowledgments">References</a>
-        </nav>
       </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#header-meta">Metadata</a>
+              <a href="#reagents">Reagents</a>
+              <a href="#modules">Modules &amp; Timing</a>
+              <a href="#callouts">Color Callouts</a>
+              <a href="#inline-buffers">Inline Buffers</a>
+              <a href="#cycler">PCR / Incubation</a>
+              <a href="#acknowledgments">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
 
       <!-- 1. Header & Metadata -->
       <section class="recipe-card" id="header-meta">
@@ -140,12 +147,12 @@
                     <span class="reagent-alt-body"><strong>Ethanol<sub class="state">(l)</sub></strong> · less toxic substitute, shorter 1× transfer buffer shelf life</span>
                   </div>
                 </td>
-                <td class="mono" style="font-size:11.5px;">Thermo L13255.AU · <span class="storage-tag">R.T.</span> (flammable cabinet)</td>
+                <td class="mono" style="font-size:11.5px;">Thermo L13255.AU · <span class="storage-tag">RT</span> (flammable cabinet)</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="APS" /></td>
                 <td><strong>APS (10% w/v)</strong> <span class="opt-badge">prepare fresh</span></td>
-                <td class="mono" style="font-size:11.5px;">Thermo 17874 · <span class="storage-tag">powder at R.T.</span></td>
+                <td class="mono" style="font-size:11.5px;">Thermo 17874 · <span class="storage-tag">powder at RT</span></td>
               </tr>
             </tbody>
           </table>
@@ -269,6 +276,8 @@
         <a href="../index.html#protocols">← All Protocols</a>
         <a href="buffers.html">Buffers &amp; Stock Recipes →</a>
       </nav>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -287,6 +296,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261226-4"></script>
+  <script src="protocol.js?v=20261226-5"></script>
 </body>
 </html>

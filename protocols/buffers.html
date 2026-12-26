@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-7" />
   <script>
     (function () {
       try {
@@ -45,9 +45,8 @@
       </div>
     </div>
   </header>
-
   <main class="proto-main">
-    <div class="proto-container">
+    <div class="proto-container has-sidebar">
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
         <a href="../index.html#protocols">← Back to Protocols</a>
         <span>/</span>
@@ -71,17 +70,25 @@
             <a class="btn-primary" href="../files/protocols/Buffers_Stock_Recipes.pdf" download="Buffers_Stock_Recipes.pdf">Download PDF</a>
           </div>
         </div>
-
-        <nav class="proto-jump" aria-label="Jump to buffer recipe">
-          <a href="#pbs">10× PBS</a>
-          <a href="#pbstx">PBSTx</a>
-          <a href="#tbst">10× TBST</a>
-          <a href="#tbst-alt">10× TBST (Alt)</a>
-          <a href="#tris-hcl">1 M Tris-HCl</a>
-          <a href="#te">1× TE</a>
-          <a href="#tae">50× TAE</a>
-        </nav>
       </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#pbs">10× PBS</a>
+              <a href="#pbstx">PBSTx</a>
+              <a href="#tbst">10× TBST</a>
+              <a href="#tbst-alt">10× TBST (Alt)</a>
+              <a href="#tris-hcl">1 M Tris-HCl</a>
+              <a href="#te">1× TE</a>
+              <a href="#tae">50× TAE</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
 
       <!-- 1. 10x PBS -->
       <section class="recipe-card" id="pbs" data-scale-group data-base-vol="1000">
@@ -89,9 +96,9 @@
           <div>
             <h2 class="recipe-title">10× PBS <span class="recipe-sub">Phosphate-Buffered Saline</span></h2>
             <div class="recipe-tags mono">
-              <span>pH 7.4 (<span class="storage-tag">R.T.</span>)</span>
+              <span>pH 7.4 (<span class="storage-tag">RT</span>)</span>
               <span>·</span>
-              <span><span class="storage-tag">Store at R.T.</span></span>
+              <span><span class="storage-tag">Store at RT</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -159,7 +166,7 @@
         </div>
         <ul class="proto-notes">
           <li><strong>Note:</strong> Use <strong>17.8 g/L</strong> for the dihydrate (Na₂HPO₄·2H₂O, MW 177.99), or <strong>14.4 g/L</strong> if substituting anhydrous Na₂HPO₄ (MW 141.96).</li>
-          <li>Dilute to 1× with ddH₂O and check pH 7.4 at R.T. before use.</li>
+          <li>Dilute to 1× with ddH₂O and check pH 7.4 at RT before use.</li>
         </ul>
       </section>
 
@@ -169,7 +176,7 @@
           <div>
             <h2 class="recipe-title">PBSTx <span class="recipe-sub">1× PBS + 0.05% Triton X-100</span></h2>
             <div class="recipe-tags mono">
-              <span><span class="storage-tag">Store at R.T.</span></span>
+              <span><span class="storage-tag">Store at RT</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -212,7 +219,7 @@
           </table>
         </div>
         <ul class="proto-notes">
-          <li>Prepare a <strong>10% (v/v)</strong> Triton X-100 intermediate stock solution before use (store at R.T.).</li>
+          <li>Prepare a <strong>10% (v/v)</strong> Triton X-100 intermediate stock solution before use (<span class="storage-tag">store at RT</span>).</li>
         </ul>
       </section>
 
@@ -224,7 +231,7 @@
             <div class="recipe-tags mono">
               <span>pH 7.4–8.0 (25°C)</span>
               <span>·</span>
-              <span><span class="storage-tag">Store at R.T.</span></span>
+              <span><span class="storage-tag">Store at RT</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -312,7 +319,7 @@
             <div class="recipe-tags mono">
               <span>pH 7.4–8.0 (25°C)</span>
               <span>·</span>
-              <span><span class="storage-tag">Store at R.T.</span></span>
+              <span><span class="storage-tag">Store at RT</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -393,7 +400,7 @@
           <div>
             <h2 class="recipe-title">Tris-HCl pH 7.9 <span class="recipe-sub">1 M Stock</span></h2>
             <div class="recipe-tags mono">
-              <span><span class="storage-tag">Store at R.T.</span></span>
+              <span><span class="storage-tag">Store at RT</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -450,7 +457,7 @@
           <div>
             <h2 class="recipe-title">1× TE Buffer <span class="recipe-sub">Tris-EDTA</span></h2>
             <div class="recipe-tags mono">
-              <span><span class="storage-tag">Store at R.T.</span></span>
+              <span><span class="storage-tag">Store at RT</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -504,9 +511,9 @@
           <div>
             <h2 class="recipe-title">50× TAE <span class="recipe-sub">Tris-Acetate-EDTA</span></h2>
             <div class="recipe-tags mono">
-              <span>pH 8.5 (<span class="storage-tag">R.T.</span>)</span>
+              <span>pH 8.5 (<span class="storage-tag">RT</span>)</span>
               <span>·</span>
-              <span><span class="storage-tag">Store at R.T.</span></span>
+              <span><span class="storage-tag">Store at RT</span></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -570,6 +577,8 @@
         <a href="../index.html#protocols">← All Protocols</a>
         <a href="dna-loading-buffer.html">6× DNA Loading Buffer →</a>
       </nav>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -588,6 +597,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261226-4"></script>
+  <script src="protocol.js?v=20261226-5"></script>
 </body>
 </html>

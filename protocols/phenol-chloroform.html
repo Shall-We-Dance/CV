@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-7" />
   <script>
     (function () {
       try {
@@ -45,9 +45,8 @@
       </div>
     </div>
   </header>
-
   <main class="proto-main">
-    <div class="proto-container">
+    <div class="proto-container has-sidebar">
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
         <a href="../index.html#protocols">← Back to Protocols</a>
         <span>/</span>
@@ -73,16 +72,24 @@
             <a class="btn-primary" href="../files/protocols/Phenol_Chloroform_DNA_Extraction.pdf" download="Phenol_Chloroform_DNA_Extraction.pdf">Download PDF</a>
           </div>
         </div>
-
-        <nav class="proto-jump" aria-label="Jump to section">
-          <a href="#reagents">Reagents</a>
-          <a href="#extraction">I. Extraction</a>
-          <a href="#back-extraction">II. Back Extraction</a>
-          <a href="#precipitation">III. Ethanol Precip.</a>
-          <a href="#phase-lock">DLC: Phase-Lock Tubes</a>
-          <a href="#references">References</a>
-        </nav>
       </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#extraction">I. Extraction</a>
+              <a href="#back-extraction">II. Back Extraction</a>
+              <a href="#precipitation">III. Ethanol Precip.</a>
+              <a href="#phase-lock">DLC: Phase-Lock Tubes</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
 
       <!-- Reagents -->
       <div class="proto-part-divider">Reagents</div>
@@ -127,7 +134,7 @@
                 <input class="proto-check" type="checkbox" aria-label="NaOAc" />
                 <div class="reagent-alt-body">
                   <strong>NaOAc (Sodium Acetate)</strong>, 3 M
-                  <span class="cat-no mono">Invitrogen, cat. no. AM9740 · <span class="storage-tag">Store at R.T.</span></span>
+                  <span class="cat-no mono">Invitrogen, cat. no. AM9740 · <span class="storage-tag">Store at RT</span></span>
                 </div>
               </div>
             </div>
@@ -136,7 +143,7 @@
             <input class="proto-check" type="checkbox" aria-label="Ethanol 100%" />
             <div class="reagent-text">
               <strong>Ethanol (100%)</strong>
-              <span class="cat-no mono">Thermo Fisher, cat. no. T038181000 · <span class="storage-tag">Store at R.T.</span> · Also prepare fresh 80% (v/v) EtOH with ddH₂O</span>
+              <span class="cat-no mono">Thermo Fisher, cat. no. T038181000 · <span class="storage-tag">Store at RT</span> · Also prepare fresh 80% (v/v) EtOH with ddH₂O</span>
             </div>
           </li>
           <li class="reagent-item">
@@ -150,7 +157,7 @@
             <input class="proto-check" type="checkbox" aria-label="1x TE Buffer" />
             <div class="reagent-text">
               <strong>1× TE Buffer (Tris-EDTA)</strong> <span class="opt-badge">optional</span>
-              <span class="cat-no mono">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · <span class="storage-tag">Store at R.T.</span> · <a href="buffers.html#te">See recipe in Buffers →</a></span>
+              <span class="cat-no mono">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · <span class="storage-tag">Store at RT</span> · <a href="buffers.html#te">See recipe in Buffers →</a></span>
             </div>
           </li>
         </ul>
@@ -356,6 +363,8 @@
         <a href="dna-loading-buffer.html">← 6× DNA Loading Buffer</a>
         <a href="western-blot.html">Western Blot →</a>
       </nav>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -374,6 +383,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261226-4"></script>
+  <script src="protocol.js?v=20261226-5"></script>
 </body>
 </html>

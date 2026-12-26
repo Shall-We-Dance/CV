@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-7" />
   <script>
     (function () {
       try {
@@ -45,9 +45,8 @@
       </div>
     </div>
   </header>
-
   <main class="proto-main">
-    <div class="proto-container">
+    <div class="proto-container has-sidebar">
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
         <a href="../index.html#protocols">← Back to Protocols</a>
         <span>/</span>
@@ -73,24 +72,32 @@
             <a class="btn-primary" href="../files/protocols/Smart_seq2.pdf" download="Smart_seq2.pdf">Download PDF</a>
           </div>
         </div>
-
-        <nav class="proto-jump" aria-label="Jump to section">
-          <a href="#reagents">Reagents</a>
-          <a href="#lysis-buffer">Lysis Buffer</a>
-          <a href="#primers">Primers</a>
-          <a href="#cell-lysis">I. Lysis</a>
-          <a href="#annealing">II. Annealing</a>
-          <a href="#rt-ssiv">II.A. SSIV</a>
-          <a href="#rt-ssii">II.B. SSII</a>
-          <a href="#preamp">III. Preamp</a>
-          <a href="#purification">IV. Beads</a>
-          <a href="#frag-vazyme">V.A. Vazyme</a>
-          <a href="#frag-neb">V.B. NEB E3340</a>
-          <a href="#lib-pcr">VI. Lib PCR</a>
-          <a href="#size-selection">VII. Size Select</a>
-          <a href="#references">Reference</a>
-        </nav>
       </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#lysis-buffer">Lysis Buffer</a>
+              <a href="#primers">Primers</a>
+              <a href="#cell-lysis">I. Lysis</a>
+              <a href="#annealing">II. Annealing</a>
+              <a href="#rt-ssiv">II.A. SSIV</a>
+              <a href="#rt-ssii">II.B. SSII</a>
+              <a href="#preamp">III. Preamp</a>
+              <a href="#purification">IV. Beads</a>
+              <a href="#frag-vazyme">V.A. Vazyme</a>
+              <a href="#frag-neb">V.B. NEB E3340</a>
+              <a href="#lib-pcr">VI. Lib PCR</a>
+              <a href="#size-selection">VII. Size Select</a>
+              <a href="#references">Reference</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
 
       <!-- Reagents -->
       <div class="proto-part-divider">Reagents, Buffers &amp; Primers</div>
@@ -706,6 +713,8 @@
         <a href="gibson-assembly.html">← Enhanced Gibson Assembly</a>
         <a href="immunofluorescence.html">Immunofluorescence →</a>
       </nav>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -724,6 +733,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261226-4"></script>
+  <script src="protocol.js?v=20261226-5"></script>
 </body>
 </html>

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-7" />
   <script>
     (function () {
       try {
@@ -45,9 +45,8 @@
       </div>
     </div>
   </header>
-
   <main class="proto-main">
-    <div class="proto-container">
+    <div class="proto-container has-sidebar">
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
         <a href="../index.html#protocols">← Back to Protocols</a>
         <span>/</span>
@@ -73,17 +72,25 @@
             <a class="btn-primary" href="../files/protocols/Immunofluorescence.pdf" download="Immunofluorescence.pdf">Download PDF</a>
           </div>
         </div>
-
-        <nav class="proto-jump" aria-label="Jump to section">
-          <a href="#reagents">Reagents</a>
-          <a href="#buffers">IF Buffers</a>
-          <a href="#fixation">I. Fix &amp; Block</a>
-          <a href="#primary">II. Primary Ab</a>
-          <a href="#secondary">III. Secondary Ab</a>
-          <a href="#mounting">IV. Mounting</a>
-          <a href="#references">References</a>
-        </nav>
       </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#buffers">IF Buffers</a>
+              <a href="#fixation">I. Fix &amp; Block</a>
+              <a href="#primary">II. Primary Ab</a>
+              <a href="#secondary">III. Secondary Ab</a>
+              <a href="#mounting">IV. Mounting</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
 
       <!-- General Reagents -->
       <div class="proto-part-divider">Reagents &amp; Buffers</div>
@@ -103,7 +110,7 @@
             <input class="proto-check" type="checkbox" aria-label="10x PBS" />
             <div class="reagent-text">
               <strong>10× PBS (pH 7.4)</strong> &amp; <strong>1× PBSTx (0.05% Triton X-100)</strong>
-              <span class="cat-no mono"><span class="storage-tag">Store at R.T.</span> · Triton X-100: Thermo Fisher, cat. no. 85111 · <a href="buffers.html#pbs">See PBS</a> / <a href="buffers.html#pbstx">PBSTx recipes →</a></span>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span> · Triton X-100: Thermo Fisher, cat. no. 85111 · <a href="buffers.html#pbs">See PBS</a> / <a href="buffers.html#pbstx">PBSTx recipes →</a></span>
             </div>
           </li>
           <li class="reagent-item">
@@ -148,7 +155,7 @@
             <input class="proto-check" type="checkbox" aria-label="Mounting medium" />
             <div class="reagent-text">
               <strong>Antifade Mounting Medium</strong> &amp; <strong>Nail Polish</strong>
-              <span class="cat-no mono">Vector Laboratories, cat. no. H-1900 (<span class="storage-tag">4 °C</span>) · Clear nail polish (<span class="storage-tag">R.T.</span>)</span>
+              <span class="cat-no mono">Vector Laboratories, cat. no. H-1900 (<span class="storage-tag">4 °C</span>) · Clear nail polish (<span class="storage-tag">RT</span>)</span>
             </div>
           </li>
         </ul>
@@ -394,6 +401,8 @@
         <a href="smart-seq2.html">← Smart-seq2</a>
         <a href="../index.html#protocols">All Protocols →</a>
       </nav>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -412,6 +421,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261226-4"></script>
+  <script src="protocol.js?v=20261226-5"></script>
 </body>
 </html>

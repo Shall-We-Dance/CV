@@ -101,6 +101,52 @@
     });
   });
 
+  // Left-side TOC sidebar: collapse on <=1024px, scroll-spy active section
+  const tocDetails = document.querySelector('.proto-toc-details');
+  const tocLinks = Array.from(document.querySelectorAll('.proto-toc a[href^="#"]'));
+  if (tocDetails) {
+    const syncTocOpen = () => {
+      tocDetails.open = window.innerWidth > 1024;
+    };
+    syncTocOpen();
+    let wasDesktop = window.innerWidth > 1024;
+    window.addEventListener('resize', () => {
+      const isDesktop = window.innerWidth > 1024;
+      if (isDesktop !== wasDesktop) {
+        tocDetails.open = isDesktop;
+        wasDesktop = isDesktop;
+      }
+    });
+    tocLinks.forEach((a) => {
+      a.addEventListener('click', () => {
+        if (window.innerWidth <= 1024) tocDetails.open = false;
+      });
+    });
+  }
+
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const sections = tocLinks
+      .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+      .filter(Boolean);
+    const linkById = new Map(tocLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+    const setActive = (id) => {
+      tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    };
+    if (sections[0]) setActive(sections[0].id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length && linkById.has(visible[0].target.id)) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-88px 0px -65% 0px', threshold: 0 }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
   // Recipe batch volume scaler
   document.querySelectorAll('[data-scale-group]').forEach((card) => {
     const baseVol = Number(card.dataset.baseVol);

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261223-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-6" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-7" />
   <script>
     (function () {
       try {
@@ -45,9 +45,8 @@
       </div>
     </div>
   </header>
-
   <main class="proto-main">
-    <div class="proto-container">
+    <div class="proto-container has-sidebar">
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
         <a href="../index.html#protocols">← Back to Protocols</a>
         <span>/</span>
@@ -73,25 +72,33 @@
             <a class="btn-primary" href="../files/protocols/Western_Blot.pdf" download="Western_Blot.pdf">Download PDF</a>
           </div>
         </div>
-
-        <nav class="proto-jump" aria-label="Jump to section">
-          <a href="#reagents">Reagents</a>
-          <a href="#lysis-buffers">Lysis Buffers</a>
-          <a href="#wb-buffers">WB Buffers</a>
-          <a href="#sds-page">SDS-PAGE Gels</a>
-          <a href="#preliminary">Calculations</a>
-          <a href="#lysis">I. Lysis</a>
-          <a href="#quantitate">II. DC Assay</a>
-          <a href="#sample-prep">III. Sample Prep</a>
-          <a href="#electrophoresis">IV. Gel Run</a>
-          <a href="#tce-staining">V. TCE</a>
-          <a href="#transfer">VI. Transfer</a>
-          <a href="#ponceau">VII. Ponceau S</a>
-          <a href="#blotting">VIII. Blotting</a>
-          <a href="#imaging">IX. Imaging</a>
-          <a href="#references">References</a>
-        </nav>
       </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#lysis-buffers">Lysis Buffers</a>
+              <a href="#wb-buffers">WB Buffers</a>
+              <a href="#sds-page">SDS-PAGE Gels</a>
+              <a href="#preliminary">Calculations</a>
+              <a href="#lysis">I. Lysis</a>
+              <a href="#quantitate">II. DC Assay</a>
+              <a href="#sample-prep">III. Sample Prep</a>
+              <a href="#electrophoresis">IV. Gel Run</a>
+              <a href="#tce-staining">V. TCE</a>
+              <a href="#transfer">VI. Transfer</a>
+              <a href="#ponceau">VII. Ponceau S</a>
+              <a href="#blotting">VIII. Blotting</a>
+              <a href="#imaging">IX. Imaging</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
 
       <!-- Reagents & Materials -->
       <div class="proto-part-divider">Reagents &amp; Buffers</div>
@@ -104,56 +111,56 @@
             <input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" />
             <div class="reagent-text">
               <strong>Tris-HCl pH 8.0<sub class="state">(aq)</sub> (1 M)</strong>
-              <span class="cat-no mono">Invitrogen, cat. no. 15568025 · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Invitrogen, cat. no. 15568025 · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Tris Base" />
             <div class="reagent-text">
               <strong>Tris Base<sub class="state">(s)</sub></strong>
-              <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. J65594.A7 · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. J65594.A7 · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="NaCl 5 M" />
             <div class="reagent-text">
               <strong>NaCl<sub class="state">(aq)</sub> (5 M)</strong>
-              <span class="cat-no mono">Invitrogen, cat. no. AM9760G · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Invitrogen, cat. no. AM9760G · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="NaCl solid" />
             <div class="reagent-text">
               <strong>NaCl<sub class="state">(s)</sub></strong>
-              <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. 194090010 · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. 194090010 · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="KCl" />
             <div class="reagent-text">
               <strong>KCl<sub class="state">(s)</sub></strong>
-              <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. J64189.A1 · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. J64189.A1 · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="SDS solid" />
             <div class="reagent-text">
               <strong>SDS (Sodium Dodecyl Sulfate)<sub class="state">(s)</sub></strong>
-              <span class="cat-no mono">Invitrogen, cat. no. 15525017 · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Invitrogen, cat. no. 15525017 · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="SDS 10%" />
             <div class="reagent-text">
               <strong>SDS<sub class="state">(aq)</sub> (10% w/v)</strong>
-              <span class="cat-no mono">Invitrogen, cat. no. 15553027 · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Invitrogen, cat. no. 15553027 · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="EDTA 0.5 M" />
             <div class="reagent-text">
               <strong>EDTA (Ethylenediaminetetraacetic Acid)<sub class="state">(aq)</sub> (0.5 M)</strong>
-              <span class="cat-no mono">Invitrogen, cat. no. 15575020 · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Invitrogen, cat. no. 15575020 · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item has-alt">
@@ -161,14 +168,14 @@
             <div class="reagent-text">
               <div class="reagent-main">
                 <strong>NP-40<sub class="state">(aq)</sub> (10% w/v)</strong>
-                <span class="cat-no mono">Thermo Scientific, cat. no. 85124 · <span class="storage-tag">Store at R.T.</span></span>
+                <span class="cat-no mono">Thermo Scientific, cat. no. 85124 · <span class="storage-tag">Store at RT</span></span>
               </div>
               <div class="reagent-alt">
                 <span class="reagent-alt-tag">or</span>
                 <input class="proto-check" type="checkbox" aria-label="IGEPAL CA-630" />
                 <div class="reagent-alt-body">
                   <strong>IGEPAL CA-630</strong>
-                  <span class="cat-no mono">Thermo Scientific, cat. no. J61055.AE · <span class="storage-tag">Store at R.T.</span></span>
+                  <span class="cat-no mono">Thermo Scientific, cat. no. J61055.AE · <span class="storage-tag">Store at RT</span></span>
                 </div>
               </div>
             </div>
@@ -177,14 +184,14 @@
             <input class="proto-check" type="checkbox" aria-label="Glycerol" />
             <div class="reagent-text">
               <strong>Glycerol<sub class="state">(l)</sub></strong>
-              <span class="cat-no mono">Invitrogen, cat. no. 15514011 · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Invitrogen, cat. no. 15514011 · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Tween-20" />
             <div class="reagent-text">
               <strong>Tween-20<sub class="state">(l)</sub></strong>
-              <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. J20605.AP · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. J20605.AP · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item has-alt">
@@ -209,7 +216,7 @@
             <div class="reagent-text">
               <div class="reagent-main">
                 <strong>Non-Fat Milk<sub class="state">(s)</sub></strong>
-                <span class="cat-no mono"><span class="storage-tag">Store at R.T.</span></span>
+                <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
               </div>
               <div class="reagent-alt">
                 <span class="reagent-alt-tag">or</span>
@@ -225,7 +232,7 @@
             <input class="proto-check" type="checkbox" aria-label="Bromophenol Blue" />
             <div class="reagent-text">
               <strong>Bromophenol Blue<sub class="state">(s)</sub></strong>
-              <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. A18469.09 · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. A18469.09 · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item has-alt">
@@ -233,14 +240,14 @@
             <div class="reagent-text">
               <div class="reagent-main">
                 <strong>MeOH (Methanol)<sub class="state">(l)</sub></strong> <span class="opt-badge warn">toxic · flammable</span>
-                <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. L13255.AU · <span class="storage-tag">Store at R.T.</span></span>
+                <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. L13255.AU · <span class="storage-tag">Store at RT</span></span>
               </div>
               <div class="reagent-alt">
                 <span class="reagent-alt-tag">or</span>
                 <input class="proto-check" type="checkbox" aria-label="Ethanol" />
                 <div class="reagent-alt-body">
                   <strong>EtOH (Ethanol)<sub class="state">(l)</sub></strong>
-                  <span class="cat-no mono"><span class="storage-tag">Store at R.T.</span> · Less toxic, but MeOH is theoretically more effective and gives 1× Transfer Buffer a longer shelf life</span>
+                  <span class="cat-no mono"><span class="storage-tag">Store at RT</span> · Less toxic, but MeOH is theoretically more effective and gives 1× Transfer Buffer a longer shelf life</span>
                 </div>
               </div>
             </div>
@@ -265,7 +272,7 @@
             <input class="proto-check" type="checkbox" aria-label="Filter Paper" />
             <div class="reagent-text">
               <strong>Filter Paper (12×14 cm)</strong>
-              <span class="cat-no mono">Whatman, cat. no. 3030-6132 · <span class="storage-tag">Store at R.T.</span></span>
+              <span class="cat-no mono">Whatman, cat. no. 3030-6132 · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item has-alt">
@@ -273,14 +280,14 @@
             <div class="reagent-text">
               <div class="reagent-main">
                 <strong>PVDF (Polyvinylidene Difluoride) Membrane</strong>
-                <span class="cat-no mono">Thermo Scientific, cat. no. 88518 · <span class="storage-tag">Store at R.T.</span></span>
+                <span class="cat-no mono">Thermo Scientific, cat. no. 88518 · <span class="storage-tag">Store at RT</span></span>
               </div>
               <div class="reagent-alt">
                 <span class="reagent-alt-tag">or</span>
                 <input class="proto-check" type="checkbox" aria-label="NC Membrane" />
                 <div class="reagent-alt-body">
                   <strong>NC (Nitrocellulose) Membrane</strong>
-                  <span class="cat-no mono">Thermo Scientific, cat. no. 88025 · <span class="storage-tag">Store at R.T.</span> · Better for very small proteins</span>
+                  <span class="cat-no mono">Thermo Scientific, cat. no. 88025 · <span class="storage-tag">Store at RT</span> · Better for very small proteins</span>
                 </div>
               </div>
             </div>
@@ -327,7 +334,7 @@
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">RIPA Lysis Buffer (Original) <span class="recipe-sub">“Total cell lysate” without releasing most histones</span> <span class="opt-badge warn">add PI before use</span></h2>
-            <div class="recipe-tags mono"><span><span class="storage-tag">Store aliquots at −20 °C</span></span><span>·</span><span>NaDOC: Thermo 89905 (<span class="storage-tag">R.T.</span>)</span></div>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store aliquots at −20 °C</span></span><span>·</span><span>NaDOC: Thermo 89905 (<span class="storage-tag">RT</span>)</span></div>
           </div>
         </div>
         <div class="table-wrap">
@@ -671,7 +678,7 @@
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">Ponceau S Staining Buffer</h2>
-            <div class="recipe-tags mono"><span><span class="storage-tag">Store at R.T.</span></span><span>·</span><span>Thermo J60744.18</span></div>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at RT</span></span><span>·</span><span>Thermo J60744.18</span></div>
           </div>
         </div>
         <div class="table-wrap">
@@ -986,6 +993,8 @@
         <a href="phenol-chloroform.html">← Phenol-Chloroform DNA Extraction</a>
         <a href="peg-miniprep.html">PEG Precipitation Miniprep →</a>
       </nav>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -1004,6 +1013,6 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261226-4"></script>
+  <script src="protocol.js?v=20261226-5"></script>
 </body>
 </html>
