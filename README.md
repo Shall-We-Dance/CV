@@ -22,18 +22,18 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 ### Layout, Theme & Navigation
 - **Light / dark mode toggle** persisted in `localStorage['cv-theme']`, respecting `prefers-color-scheme` with an inline pre-paint script to prevent wrong-theme flash.
 - **Custom `HL` monogram SVG favicon** (`assets/favicon.svg`) and crisp minimalist header navigation.
-- **Scroll-spy active indicator** tracking the current section accurately across both short and tall bands.
+- **Scroll-spy active indicator** tracking the current section accurately across both short and tall bands, paired with a minimal floating left-margin side rail (`About` through `Links`) shown only on wide/tall viewports (`≥ 1320 × 500 px`).
 - **Mobile-first responsive fixes**: Tested with zero horizontal overflow across `360–430 px` viewports; single-row sticky navigation bar (`About` through `Skills`) and compact side-by-side avatar + title header on mobile.
 - **Toast feedback** for theme switching and one-click copy actions (BibTeX, citations, email, protocol section anchors).
 
 ### Hero & Social Links
 - Concise two-paragraph academic bio with inline links to advisors and labs.
-- Direct **CV** PDF download button (`files/Hongjiang_Liu_CV.pdf`) aligned inline with bordered SVG icon buttons for **Email**, **Google Scholar**, **ORCID**, **GitHub**, **ResearchGate**, **Bluesky**, and **LinkedIn**.
+- Direct **CV** PDF button (`files/Hongjiang_Liu_CV.pdf`, opens in a new tab) aligned inline with bordered SVG icon buttons for **Email**, **Google Scholar**, **ORCID**, **GitHub**, **ResearchGate**, **Bluesky**, and **LinkedIn**.
 
 ### Publications
 - Driven by the `PUBLICATIONS` array in `app.js` (9 papers and preprints).
 - Defaults to **`Selected (2)`** (`ONT-LibQC` preprint and *Nature Chemistry* 2023) to keep the landing page focused.
-- Synced filter pills (**`Selected`**, **`All`**, **`First Author`**, **`Journal`**) paired with a bottom **`Show other publications (7) ↓`** / **`Show selected only ↑`** toggle.
+- Synced filter pills (**`Selected (2)`**, **`All (9)`**, **`First Author (1)`**) paired with a bottom **`Show other publications (7) ↓`** / **`Show selected only ↑`** toggle.
 - Direct **PubMed (`PMID`)**, **Web Server**, and **Code** chips, plus one-click **`Copy BibTeX`** / **`Copy Citation`**.
 
 ### Software & Pipelines
@@ -46,25 +46,29 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   - `NodePeek`
 - Each card includes a concise description, 1–2 action chips, tag, and language indicator.
 
-### Wet Lab & Protocols (7 Interactive Pages)
+### Wet Lab & Protocols (9 Interactive Protocols + 1 Writing Guide)
 - Homepage index organized into a **6-category 2×3 grid** ordered from general solutions to specialized assays:
   - Available protocols appear as crimson buttons **above** the dashed divider; local protocols not yet formatted appear **below**.
+  - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Organize & Write Protocols`** (`protocols/guideline.html`).
   - Compact reach-out card with direct `mailto:` and one-click **`Copy email`**.
-- **7 standalone interactive protocol pages** under `protocols/`, sharing `protocol.css` and `protocol.js`:
+- **10 standalone pages** under `protocols/`, sharing `protocol.css` and `protocol.js`:
   | Page | Version | Highlights |
   | --- | --- | --- |
   | `protocols/buffers.html` | `rev.1.2` | 10× PBS, PBSTx, 10× TBST (standard & alt), 1 M Tris-HCl pH 7.9, 1× TE, 50× TAE; batch volume scalers & section anchors |
   | `protocols/dna-loading-buffer.html` | `rev.1.3` | 6× glycerol-based DNA loading buffer; synced recipe & procedure batch scaler |
+  | `protocols/peg-miniprep.html` | `rev.1.0` | PEG 8000 precipitation plasmid miniprep with 7.5 M NH₄OAc, `13,000 × g` wash/air-dry steps, and catalog numbers |
   | `protocols/phenol-chloroform.html` | `rev.1.8` | PCI extraction, chloroform back extraction, live ethanol precipitation calculator, collapsible homemade phase-lock tubes DLC |
-  | `protocols/western-blot.html` | `rev.1.10` | Lysis buffer matrix, WB working buffers, interactive SDS-PAGE % gel calculator, wet & semi-dry transfer sandwich diagrams, validated antibodies, separate cards for sections I–IX |
+  | `protocols/western-blot.html` | `rev.1.10` | Individual reagent rows, standalone cards for each lysis/WB buffer + comparison matrix, interactive SDS-PAGE % gel calculator, wet & semi-dry transfer sandwich diagrams, validated antibodies, separate cards for sections I–IX |
   | `protocols/gibson-assembly.html` | `rev.1.5` | 5× IRM & 2× Gibson Mix (w/ ET SSB) scalers, live vector/insert reaction calculator |
   | `protocols/smart-seq2.html` | `rev.2.9` | Bulk Cell Lysis & 5× SSII Buffer scalers, `1 / 4 / 8 / 12 rxns` master-mix scalers for Pre-mix 1–3, SuperScript IV & II RT options, Vazyme TTE & NEB E3340 library prep sections |
   | `protocols/immunofluorescence.html` | `rev.1.8` | Buffer P & 3% BSA Blocking Buffer scalers, step-by-step wholemount/cell fixation, staining, and mounting |
+  | `protocols/dna-fish.html` | `rev.1.2` | IF-FISH workflow, In-tube / On-slide mode badges, mouse & *Drosophila* probe oligo table, scaled buffers (`mL` & `µL`) |
+  | `protocols/guideline.html` | `rev.1.0` | Authoring guide covering Nature Protocols–style layout, reagent checklists, physical-state subscripts, color callouts, inline mini buffer recipes, and thermal cycler tables |
 - **Shared interactive & print capabilities**:
-  - Reagent checklists with strikethrough and **`Reset checks`** button.
-  - Every protocol step/stage separated into its own standalone bordered card with jump navigation.
-  - Vector PDF downloads under `files/protocols/` (7 PDFs matching every HTML page).
-  - `@media print` overrides `html[data-theme="dark"]` explicitly so printing or saving PDFs always renders crisp dark ink on white paper even when invoked from dark mode.
+  - Simplified `Hongjiang Liu Protocols` header (`← Home` + theme toggle) and sticky left-side **`ON THIS PAGE`** TOC sidebar (scroll-spy; collapsible dropdown at `≤ 1024 px`; hidden in print) on all 10 pages.
+  - Separated **`Reagents`** and **`Protocol`** sections, compact `(s)/(l)/(aq)` state subscripts, independent `or ☐` substitute checkboxes, purple `Store at RT / 4 °C / −20 °C` badges, color-coded `Pause Point` (purple), `QC` (teal), and `Critical` (crimson) callouts, and **`Reset checks`** on all 9 protocol pages.
+  - **`PDF`** pill opens the matching vector PDF in a new tab (10 PDFs under `files/protocols/`; Print button removed).
+  - `@media print` overrides `html[data-theme="dark"]` explicitly so exported PDFs always render crisp dark ink on white paper even from dark mode, with a bottom-left footer linking back to `https://liuhj.org` for the latest web version.
 
 ### Academic Background, Recognition, Skills & Links
 - **Pure vector SVG university seals** (`cornell`, `thu`, `nku`, `ucsf`) with dedicated light and native dark (`*-dark.svg`) variants—no white background boxes, no raster blur.
@@ -99,9 +103,12 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │   ├── protocol.css         # Shared protocol page & @media print styles
 │   ├── protocol.js          # Checklists, batch/rxn scalers, live bench calculators
 │   ├── buffers.html
+│   ├── dna-fish.html
 │   ├── dna-loading-buffer.html
 │   ├── gibson-assembly.html
+│   ├── guideline.html
 │   ├── immunofluorescence.html
+│   ├── peg-miniprep.html
 │   ├── phenol-chloroform.html
 │   ├── smart-seq2.html
 │   └── western-blot.html
@@ -110,11 +117,15 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │   └── protocols/           # Vector PDFs rendered from protocols/*.html
 │       ├── 6x_DNA_Loading_Buffer.pdf
 │       ├── Buffers_Stock_Recipes.pdf
+│       ├── DNA_FISH.pdf
 │       ├── Enhanced_Gibson_Assembly.pdf
 │       ├── Immunofluorescence.pdf
+│       ├── PEG_Precipitation_Miniprep.pdf
 │       ├── Phenol_Chloroform_DNA_Extraction.pdf
+│       ├── Protocol_Writing_Guideline.pdf
 │       ├── Smart_seq2.pdf
 │       └── Western_Blot.pdf
+├── agent/                   # Internal maintenance docs (unlinked on site)
 └── scripts/
     └── build_pdfs.sh        # Headless Chrome helper for regenerating PDFs (macOS)
 ```
