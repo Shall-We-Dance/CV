@@ -22,7 +22,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 ### Layout, Theme & Navigation
 - **Light / dark mode toggle** persisted in `localStorage['cv-theme']`, respecting `prefers-color-scheme` with an inline pre-paint script to prevent wrong-theme flash.
 - **Custom `HL` monogram SVG favicon** (`assets/favicon.svg`) and crisp minimalist header navigation.
-- **Scroll-spy active indicator** tracking the current section accurately across both short and tall bands, paired with a minimal floating left-margin side rail (`About` through `Links`) shown only on wide/tall viewports (`≥ 1320 × 500 px`).
+- **Scroll-spy active indicator** tracking the current section accurately across both short and tall bands, paired with a minimal floating left-margin side rail (`About` through `Skills`, synced with the top header) shown only on wide/tall viewports (`≥ 1320 × 500 px`).
 - **Mobile-first responsive fixes**: Tested with zero horizontal overflow across `360–430 px` viewports; single-row sticky navigation bar (`About` through `Skills`) and compact side-by-side avatar + title header on mobile.
 - **Toast feedback** for theme switching and one-click copy actions (BibTeX, citations, email, protocol section anchors).
 
