@@ -762,6 +762,25 @@ html[data-theme="dark"] {
   opacity: 0.88;
 }
 
+.proto-license-badge {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.proto-license-badge:hover {
+  opacity: 0.85;
+}
+
+.proto-license-badge img {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
 .proto-part-divider {
   display: flex;
   align-items: center;
@@ -1281,6 +1300,12 @@ html[data-theme="dark"] {
 
   .proto-meta-pill {
     padding: 1px 6px;
+  }
+
+  .proto-license-badge img {
+    height: 13.5pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .recipe-card {
