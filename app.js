@@ -700,25 +700,42 @@ function setupControls() {
     });
   }
 
-  // Scroll-spy active nav link (reliable for both short and tall sections)
+  // Scroll-spy active nav link & floating side-rail link (reliable for both short and tall sections)
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const sections = navLinks
+  const railLinks = Array.from(document.querySelectorAll('.side-rail-link'));
+  const navSections = navLinks
+    .map((l) => ({ link: l, el: document.querySelector(l.getAttribute('href')) }))
+    .filter((item) => item.el);
+  const railSections = railLinks
     .map((l) => ({ link: l, el: document.querySelector(l.getAttribute('href')) }))
     .filter((item) => item.el);
 
-  function updateActiveNav() {
+  function pickCurrent(list) {
     const marker = window.scrollY + 140;
-    let current = sections[0];
-    for (const item of sections) {
+    let current = list[0];
+    for (const item of list) {
       if (item.el.offsetTop <= marker) current = item;
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      current = sections[sections.length - 1];
+      current = list[list.length - 1];
     }
-    navLinks.forEach((l) => l.classList.toggle('active', current && l === current.link));
+    return current;
+  }
+
+  function updateActiveNav() {
+    const currentNav = pickCurrent(navSections);
+    navLinks.forEach((l) => l.classList.toggle('active', currentNav && l === currentNav.link));
+    if (railSections.length) {
+      const currentRail = pickCurrent(railSections);
+      railLinks.forEach((l) => l.classList.toggle('active', currentRail && l === currentRail.link));
+    }
   }
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
+  window.addEventListener('resize', updateActiveNav, { passive: true });
+  window.addEventListener('hashchange', updateActiveNav);
+  window.addEventListener('load', updateActiveNav);
+  window.addEventListener('pageshow', updateActiveNav);
   updateActiveNav();
 }
 

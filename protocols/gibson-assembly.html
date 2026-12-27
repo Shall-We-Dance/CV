@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261226-2" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-4" />
   <link rel="stylesheet" href="protocol.css?v=20261226-9" />
   <script>
     (function () {
@@ -47,7 +47,7 @@
   </header>
 
   <main class="proto-main">
-    <div class="proto-container">
+    <div class="proto-container has-sidebar">
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
         <a href="../index.html#protocols">← Back to Protocols</a>
         <span>/</span>
@@ -73,6 +73,20 @@
           </div>
         </div>
       </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#irm">5× IRM</a>
+              <a href="#master-mix">2× Assembly Mix</a>
+              <a href="#reaction">Reaction &amp; Incubation</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
 
       <!-- 5x IRM -->
       <div class="proto-part-divider">Reagents &amp; Master Mixes</div>
@@ -376,6 +390,8 @@
         <a href="peg-miniprep.html">← PEG Precipitation Miniprep</a>
         <a href="smart-seq2.html">Smart-seq2 →</a>
       </nav>
+        </div>
+      </div>
     </div>
   </main>
 

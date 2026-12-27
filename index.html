@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261226-2" />
+  <link rel="stylesheet" href="styles.css?v=20261226-4" />
 
   <!-- Prevent flash of wrong theme before CSS paints -->
   <script>
@@ -46,7 +46,7 @@
 
       <div class="header-right">
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#about" class="nav-link active">About</a>
+          <a href="#about" class="nav-link">About</a>
           <a href="#publications" class="nav-link">Publications</a>
           <a href="#software" class="nav-link">Software</a>
           <a href="#protocols" class="nav-link">Protocols</a>
@@ -376,6 +376,17 @@
     </div>
   </footer>
 
+  <!-- Floating minimal side navigation (wide viewports only) -->
+  <nav class="home-side-rail" aria-label="Page sections">
+    <a href="#about" class="side-rail-link"><span class="side-rail-tick" aria-hidden="true"></span><span class="side-rail-label">About</span></a>
+    <a href="#publications" class="side-rail-link"><span class="side-rail-tick" aria-hidden="true"></span><span class="side-rail-label">Publications</span></a>
+    <a href="#software" class="side-rail-link"><span class="side-rail-tick" aria-hidden="true"></span><span class="side-rail-label">Software</span></a>
+    <a href="#protocols" class="side-rail-link"><span class="side-rail-tick" aria-hidden="true"></span><span class="side-rail-label">Protocols</span></a>
+    <a href="#experience" class="side-rail-link"><span class="side-rail-tick" aria-hidden="true"></span><span class="side-rail-label">Background</span></a>
+    <a href="#skills" class="side-rail-link"><span class="side-rail-tick" aria-hidden="true"></span><span class="side-rail-label">Skills</span></a>
+    <a href="#links" class="side-rail-link"><span class="side-rail-tick" aria-hidden="true"></span><span class="side-rail-label">Links</span></a>
+  </nav>
+
   <!-- Toast feedback for copy actions -->
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
@@ -388,6 +399,6 @@
     gtag('config', 'G-94EQNHMBQF');
   </script>
 
-  <script src="app.js?v=20261226-2"></script>
+  <script src="app.js?v=20261226-4"></script>
 </body>
 </html>
