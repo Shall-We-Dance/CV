@@ -267,7 +267,7 @@
 
         <div class="pause-box">
           <strong>Stability · Storage</strong>
-          Because ascorbate continuously reduces Cu²⁺ and decomposes H₂O₂ via Fenton-like reactions, the mixed reagent gradually loses activity. Prepare fresh or use promptly, and avoid sealing tightly immediately after mixing if gas evolution occurs. For longer shelf life, keep an aqueous <strong>100 mM CuSO₄</strong> stock at <strong>RT</strong> and add <strong>L-ascorbic acid</strong> + <strong>H₂O₂</strong> just before use.
+          Because ascorbate continuously reduces Cu²⁺ and decomposes H₂O₂ via Fenton-like reactions, the mixed reagent gradually loses activity (the unbuffered acidic pH ~2–3 slows oxidation relative to neutral pH, so it does not fail instantly, but it is not shelf-stable long-term). Prepare fresh or use promptly, and avoid sealing tightly immediately after mixing if gas evolution occurs. For longer shelf life, keep an aqueous <strong>100 mM CuSO₄</strong> stock at <strong>RT</strong> and add <strong>L-ascorbic acid</strong> + <strong>H₂O₂</strong> just before use.
         </div>
       </section>
       </div>
@@ -279,10 +279,63 @@
         <ul class="proto-notes">
           <li><strong>Mechanism:</strong> Ascorbate reduces Cu²⁺ to Cu⁺, which reacts with H₂O₂ in a Fenton-like cycle to generate hydroxyl radicals (·OH) and related reactive oxygen species that oxidatively cleave the nucleic acid backbone at RT.</li>
           <li><strong>Effective DNA size range:</strong> In the source author’s test, this reagent rapidly degrades DNA fragments <strong>below ~800 bp</strong> at RT. That covers most PCR and probe-based qPCR amplicons (typically short carryover fragments), though longer DNA templates (&gt;800 bp) may only be partially cleaved.</li>
+          <li><strong>RNA vs. RNase:</strong> Chemically, Cu²⁺ / ascorbate / H₂O₂ also oxidatively cleaves <strong>RNA</strong> (single-stranded RNA is generally even more solvent-accessible to ·OH than dsDNA). However, this formulation is <strong>not validated for RNase inactivation</strong> — do not use it in place of RNaseZap™ (<code>AM9780</code>), and rinse surfaces thoroughly with ddH₂O so trace Cu²⁺ does not degrade your own RNA samples or inhibit reverse transcriptase.</li>
           <li><strong>Aerosol contamination caveat:</strong> Most PCR false positives stem from <strong>amplicon aerosols</strong>, which surface sprays alone cannot completely eliminate. Prioritize <strong>strong ventilation / airflow exchange</strong>, physical separation of pre-PCR and post-PCR zones, filtered pipette tips, and unidirectional workflow. (Per the source author’s tongue-in-cheek advice: running PCR outdoors would be safest — if only you could convince your PI to move the lab out of the sealed negative-pressure suite.)</li>
           <li><strong>Residue &amp; compatibility:</strong> Copper sulfate leaves faint blue/green deposits upon drying, can corrode bare metal surfaces, and inhibits downstream enzymes if carried over into reactions. Always rinse treated pipettors, racks, and contact surfaces with ddH₂O.</li>
           <li><strong>Waste disposal:</strong> Copper(II) sulfate is <strong>toxic to aquatic life with long-lasting effects</strong> (GHS H400/H410). <strong>Never pour down the sink</strong> — collect unused solution and contaminated rinsates as hazardous heavy-metal chemical waste per institutional EHS rules.</li>
         </ul>
+
+        <h3 style="margin:18px 0 8px;font-family:var(--font-display);font-size:14.5px;font-weight:600;color:var(--ink);">Comparison with Commercial Decontaminants</h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>This Recipe</th>
+                <th>DNA AWAY™ (<code>7010</code>)</th>
+                <th>DNAZap™ (<code>AM9890</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Active chemistry</strong><span class="cat-no mono">per SDS</span></td>
+                <td>100 mM CuSO₄, 25 mM L-ascorbate, ~8.8 mM H₂O₂</td>
+                <td>Water, &lt;1% NaClO, &lt;1% NaOH, &lt;1% surfactant</td>
+                <td>Soln 1: CuSO₄ + H₂O₂; Soln 2: alkaline NaClO + surfactant</td>
+              </tr>
+              <tr>
+                <td><strong>Mechanism</strong></td>
+                <td>Fenton-like ·OH oxidative cleavage</td>
+                <td>Alkaline denaturation / hydrolysis + mild bleach + detergent</td>
+                <td>Two-part Cu-catalyzed radical oxidation + base damage</td>
+              </tr>
+              <tr>
+                <td><strong>Stability &amp; workflow</strong></td>
+                <td>Gradually self-reacts; prepare fresh (single bottle)</td>
+                <td>Stable; ready-to-use single bottle</td>
+                <td>Stable separately; sequential 2-step spray</td>
+              </tr>
+              <tr>
+                <td><strong>Targets</strong></td>
+                <td>DNA (&lt;800 bp tested) &amp; RNA chemically; not RNase-validated</td>
+                <td>DNA &amp; DNases</td>
+                <td>High-load DNA &amp; RNA (not RNaseZap™)</td>
+              </tr>
+              <tr>
+                <td><strong>Residue &amp; odor</strong></td>
+                <td>No chlorine odor; blue/green Cu residue, corrodes bare metal</td>
+                <td>Mild bleach odor; corrodes steel/Al if unrinsed</td>
+                <td>Cu residue; rinse thoroughly with ddH₂O</td>
+              </tr>
+              <tr>
+                <td><strong>Waste &amp; cost</strong></td>
+                <td>Heavy-metal waste (no drain) · ~¥0.1/L (source)</td>
+                <td>Dilute bleach/base handling · high cost</td>
+                <td>Cu-containing waste · high cost</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="recipe-card" id="references">
