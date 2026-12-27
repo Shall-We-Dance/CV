@@ -967,8 +967,7 @@ html[data-theme="dark"] {
   padding: 20px 24px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  background: var(--bg-subtle);
+  background: var(--surface);
   margin-bottom: 22px;
   scroll-margin-top: calc(var(--header-h) + 18px);
 }
@@ -981,8 +980,9 @@ html[data-theme="dark"] {
 
 .epigraph-zh {
   margin: 0;
-  font-family: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "BiauKai", "Songti SC", "STSong", "Noto Serif SC", serif;
-  font-size: clamp(17.5px, 1.9vw, 19.5px);
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "Kaiti SC", serif;
+  font-size: clamp(16.5px, 1.8vw, 18.5px);
+  font-weight: 500;
   line-height: 1.6;
   letter-spacing: 0.02em;
   color: var(--ink);
@@ -993,22 +993,24 @@ html[data-theme="dark"] {
   text-align: right;
   font-family: "Noto Serif SC", "Songti SC", "STSong", "Kaiti SC", serif;
   font-size: 13px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--ink-muted);
 }
 
 .epigraph-trans {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   font-size: 13px;
   line-height: 1.6;
   font-style: italic;
   color: var(--ink-secondary);
 }
 
-.epigraph-trans-cite {
+.epigraph-trans-source {
+  margin: 4px 0 0;
+  text-align: right;
+  font-size: 12.5px;
   font-style: normal;
   color: var(--ink-muted);
-  white-space: nowrap;
 }
 
 .epigraph-note {
@@ -1597,8 +1599,7 @@ html[data-theme="dark"] {
     margin-bottom: 9px;
     border-radius: 6px;
     border: 0.75pt solid #D9D4CB;
-    border-left: 2.5pt solid var(--accent);
-    background: #F6F5F2;
+    background: #FFFFFF;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -1608,9 +1609,9 @@ html[data-theme="dark"] {
   }
 
   .epigraph-zh {
-    font-size: 12.6pt;
+    font-size: 11.2pt;
     line-height: 1.42;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
   }
 
   .epigraph-zh-source {
@@ -1619,9 +1620,14 @@ html[data-theme="dark"] {
   }
 
   .epigraph-trans {
-    margin: 4px 0 0;
+    margin: 5px 0 0;
     font-size: 7.5pt;
     line-height: 1.38;
+  }
+
+  .epigraph-trans-source {
+    margin: 2px 0 0;
+    font-size: 7.3pt;
   }
 
   .epigraph-note {
@@ -1636,49 +1642,59 @@ html[data-theme="dark"] {
   }
 
   body.proto-guideline .epigraph-card {
-    padding: 7px 11px;
-    margin-bottom: 7px;
+    padding: 6px 11px;
+    margin-bottom: 6px;
   }
 
   body.proto-guideline .epigraph-quote {
-    padding: 0 0 5px;
+    padding: 0 0 4px;
   }
 
   body.proto-guideline .epigraph-zh {
-    font-size: 12pt;
-    line-height: 1.38;
+    font-size: 10.6pt;
+    line-height: 1.34;
+  }
+
+  body.proto-guideline .epigraph-zh-source {
+    margin: 1px 0 0;
+    font-size: 7.4pt;
   }
 
   body.proto-guideline .epigraph-trans {
     margin: 3px 0 0;
-    font-size: 7.4pt;
-    line-height: 1.34;
+    font-size: 7.3pt;
+    line-height: 1.3;
+  }
+
+  body.proto-guideline .epigraph-trans-source {
+    margin: 1px 0 0;
+    font-size: 7pt;
   }
 
   body.proto-guideline .epigraph-note {
-    margin: 5px 0 0;
-    font-size: 7.6pt;
-    line-height: 1.35;
+    margin: 4px 0 0;
+    font-size: 7.5pt;
+    line-height: 1.32;
   }
 
   body.proto-guideline .recipe-card {
-    padding: 7px 11px;
-    margin-bottom: 7px;
+    padding: 6px 11px;
+    margin-bottom: 6px;
   }
 
   body.proto-guideline .proto-section-heading {
-    margin: 0 0 6px;
-    padding-bottom: 3px;
+    margin: 0 0 5px;
+    padding-bottom: 2.5px;
   }
 
   body.proto-guideline .recipe-card p {
-    font-size: 8.1pt !important;
-    line-height: 1.36 !important;
-    margin-bottom: 6px !important;
+    font-size: 8pt !important;
+    line-height: 1.33 !important;
+    margin-bottom: 5px !important;
   }
 
   body.proto-guideline .proto-table td {
-    padding: 3.5px 6px;
+    padding: 3px 6px;
   }
 
   body.proto-guideline .steps-list {
