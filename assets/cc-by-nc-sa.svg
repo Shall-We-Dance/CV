@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="26" viewBox="0 0 138 26" role="img" aria-label="CC BY-NC-SA 4.0">
+  <title>Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</title>
+  <rect width="138" height="26" rx="2" fill="#525252"/>
+  <rect x="1.6" y="1.6" width="134.8" height="22.8" rx="1" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="2.2" y="2.2" width="32" height="21.6" fill="#c7c7c7"/>
+  <circle cx="18.2" cy="13" r="9.4" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.9"/>
+  <path d="M17.6 10.6a3.1 3.1 0 1 0 0 4.8" fill="none" stroke="#4a4a4a" stroke-width="1.85" stroke-linecap="butt"/>
+  <path d="M23.9 10.6a3.1 3.1 0 1 0 0 4.8" fill="none" stroke="#4a4a4a" stroke-width="1.85" stroke-linecap="butt"/>
+  <text x="85" y="17.5" text-anchor="middle" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="700" letter-spacing="0.3" fill="#ffffff">BY-NC-SA 4.0</text>
+</svg>
