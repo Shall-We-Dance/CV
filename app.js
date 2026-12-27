@@ -732,6 +732,10 @@ function setupControls() {
   }
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
+  window.addEventListener('resize', updateActiveNav, { passive: true });
+  window.addEventListener('hashchange', updateActiveNav);
+  window.addEventListener('load', updateActiveNav);
+  window.addEventListener('pageshow', updateActiveNav);
   updateActiveNav();
 }
 

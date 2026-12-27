@@ -164,7 +164,7 @@ html[data-theme="dark"] .site-header {
   align-items: center;
   justify-content: flex-start;
   gap: 20px;
-  overflow-x: auto;
+  overflow-x: visible;
   scrollbar-width: none;
   min-width: 0;
 }
@@ -174,14 +174,29 @@ html[data-theme="dark"] .site-header {
 }
 
 .nav-link {
+  position: relative;
   font-size: 13px;
   font-weight: 500;
   color: var(--ink-muted);
   text-decoration: none;
   white-space: nowrap;
-  padding: 4px 0;
-  border-bottom: 1.5px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  padding: 5px 0;
+  transition: color 0.15s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: center;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 .nav-link:hover,
@@ -189,8 +204,9 @@ html[data-theme="dark"] .site-header {
   color: var(--ink);
 }
 
-.nav-link.active {
-  border-bottom-color: var(--accent);
+.nav-link.active::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .icon-btn {
@@ -1571,6 +1587,7 @@ html[data-theme="dark"] .logo-box .logo-dark {
   .site-nav {
     gap: 10px;
     justify-content: space-between;
+    overflow-x: auto;
   }
 
   .nav-link {
