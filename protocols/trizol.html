@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIzol Reagent — Hongjiang Liu</title>
+  <meta name="description" content="Homemade TRIzol monophasic acid guanidinium thiocyanate-phenol reagent recipe (1.0 M GTC, 1.0 M NH4SCN, 0.1 M NaOAc, 5% glycerol, 40% acid phenol, pH 4.10) with batch scalers." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261226-4" />
+  <link rel="stylesheet" href="protocol.css?v=20261226-11" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Buffers &amp; Recipes</span>
+        <span>/</span>
+        <span>TRIzol</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Solutions &amp; Reagents</p>
+            <h1 class="proto-title">TRIzol Reagent</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Dec 15, 2025</span>
+              <span class="proto-meta-pill storage">Store at RT · pH 4.10</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/TRIzol.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#recipe">TRIzol Recipe</a>
+              <a href="#preparation">Preparation</a>
+              <a href="#notes">Notes</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+      <!-- Part 1: Reagents -->
+      <div class="proto-part-divider">Reagents</div>
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Stocks</h2>
+        </div>
+        <ul class="reagent-list">
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="GTC Guanidine thiocyanate" />
+            <div class="reagent-text">
+              <strong>GTC (Guanidine thiocyanate)<sub class="state">(s)</sub></strong> <span class="opt-badge warn">fume hood · toxic</span>
+              <span class="cat-no mono">Invitrogen, cat. no. 15535016 · MW 118.16 · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="NH4SCN Ammonium thiocyanate" />
+            <div class="reagent-text">
+              <strong>NH₄SCN (Ammonium thiocyanate)<sub class="state">(s)</sub></strong> <span class="opt-badge warn">toxic</span>
+              <span class="cat-no mono">Thermo Scientific, cat. no. A10632.30 · MW 76.12 · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Sodium acetate anhydrous" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>Sodium Acetate, anhydrous (NaOAc)<sub class="state">(s)</sub></strong>
+                <span class="cat-no mono">Thermo Scientific Chemicals, cat. no. J66397.36 · MW 82.03 · <span class="storage-tag">Store at RT</span></span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="Sodium acetate trihydrate" />
+                <div class="reagent-alt-body">
+                  <strong>Sodium Acetate Trihydrate (NaOAc·3H₂O)<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">MW 136.08 · <span class="storage-tag">Store at RT</span></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Glycerol" />
+            <div class="reagent-text">
+              <strong>Glycerol<sub class="state">(l)</sub></strong>
+              <span class="cat-no mono">Invitrogen, cat. no. 15514011 · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Acid phenol pH 4.3" />
+            <div class="reagent-text">
+              <strong>Acid Phenol (water-saturated, pH 4.3)<sub class="state">(l)</sub></strong> <span class="opt-badge warn">fume hood · corrosive · toxic</span>
+              <span class="cat-no mono">Fisher BioReagents, cat. no. BP1751I-100 · <span class="storage-tag">Store at 4 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Glacial acetic acid" />
+            <div class="reagent-text">
+              <strong>Glacial Acetic Acid<sub class="state">(l)</sub></strong> <span class="opt-badge">for pH</span> <span class="opt-badge warn">fume hood · corrosive</span>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span> · adjust aqueous salt solution to pH 4.10</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Optional indicator dye" />
+            <div class="reagent-text">
+              <strong>Indicator Dye</strong> <span class="opt-badge">optional</span>
+              <span class="cat-no mono">Trace dye for phase visibility (e.g., phenol red, rhodamine, or bromophenol blue) · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="RNase-free ddH2O" />
+            <div class="reagent-text">
+              <strong>RNase-free / DEPC-treated ddH₂O<sub class="state">(l)</sub></strong>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+        </ul>
+        <ul class="proto-notes">
+          <li><strong>Commercial reference:</strong> Invitrogen TRIzol™ Reagent (<code>cat. no. 15596026</code>, 100 mL).</li>
+        </ul>
+      </section>
+
+      <!-- Part 2: Recipe & Preparation synced via shared scale group -->
+      <div data-scale-group data-base-vol="1000">
+      <div class="proto-part-divider">Recipe &amp; Preparation</div>
+
+      <section class="recipe-card" id="recipe">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">TRIzol Composition</h2>
+            <div class="recipe-tags mono">
+              <span>pH 4.10 (RT)</span>
+              <span>·</span>
+              <span><span class="storage-tag">Store at RT</span> up to 3 years</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Component</th>
+                <th>Final Conc.</th>
+                <th>Stock</th>
+                <th class="col-num">for <span data-vol-label>1000 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="GTC" /></td>
+                <td>GTC (Guanidine thiocyanate)<sub class="state">(s)</sub></td>
+                <td class="mono">1.0 M</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="118.16" data-unit="g">118.2 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NH4SCN" /></td>
+                <td>NH₄SCN (Ammonium thiocyanate)<sub class="state">(s)</sub></td>
+                <td class="mono">1.0 M</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="76.12" data-unit="g">76.1 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaOAc anhydrous" /></td>
+                <td>
+                  NaOAc, anhydrous<sub class="state">(s)</sub>
+                  <span class="cat-no mono">or NaOAc·3H₂O<sub class="state">(s)</sub>: <span data-amt="13.61" data-unit="g">13.6 g</span></span>
+                </td>
+                <td class="mono">0.1 M</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="8.20" data-unit="g">8.2 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycerol" /></td>
+                <td>Glycerol<sub class="state">(l)</sub></td>
+                <td class="mono">5% (v/v)</td>
+                <td class="mono">100%</td>
+                <td class="col-num" data-amt="50" data-unit="mL">50 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Acid phenol" /></td>
+                <td>Acid Phenol (water-saturated, pH 4.3)<sub class="state">(l)</sub></td>
+                <td class="mono">40% (v/v)</td>
+                <td class="mono">100%</td>
+                <td class="col-num" data-amt="400" data-unit="mL">400 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glacial acetic acid" /></td>
+                <td>Glacial Acetic Acid<sub class="state">(l)</sub> <span class="opt-badge">for pH</span></td>
+                <td class="mono">pH 4.10</td>
+                <td class="mono">Conc.</td>
+                <td class="col-num mono">as needed</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Indicator dye" /></td>
+                <td>Indicator Dye <span class="opt-badge">optional</span></td>
+                <td class="mono">trace</td>
+                <td>—</td>
+                <td class="col-num mono">optional</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>RNase-free ddH₂O<sub class="state">(l)</sub></td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1000 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recipe-card" id="preparation">
+        <div class="proto-section-heading">
+          <h2>Preparation</h2>
+          <span class="timing-label">TIMING ~30–45 min · fume hood</span>
+        </div>
+
+        <div class="critical-box">
+          <strong>Safety</strong>
+          Perform weighing and mixing inside a certified <strong>chemical fume hood</strong> wearing lab coat, eye protection, and nitrile gloves. Phenol causes severe chemical burns; keep thiocyanate salts away from strong acids and bleach.
+        </div>
+
+        <ol class="steps-list">
+          <li>
+            <span class="step-key">Dissolve salts:</span> Add <strong data-amt="118.16" data-unit="g">118.2 g</strong> <strong>GTC</strong>, <strong data-amt="76.12" data-unit="g">76.1 g</strong> <strong>NH₄SCN</strong>, and <strong data-amt="8.20" data-unit="g">8.2 g</strong> anhydrous <strong>NaOAc</strong> (or <strong data-amt="13.61" data-unit="g">13.6 g</strong> NaOAc·3H₂O) to approximately <strong data-amt="300" data-unit="mL">300 mL</strong> RNase-free ddH₂O. Stir until completely dissolved (gentle warming to 30–37 °C speeds dissolution, then cool to RT).
+          </li>
+          <li>
+            <span class="step-key">Add glycerol:</span> Add <strong data-amt="50" data-unit="mL">50 mL</strong> <strong>Glycerol</strong> and mix thoroughly until homogeneous.
+          </li>
+          <li>
+            <span class="step-key">Adjust pH:</span> Adjust the pH of the aqueous solution to <strong>4.10</strong> (RT) with glacial acetic acid <em>before</em> adding phenol to protect standard pH electrodes.
+          </li>
+          <li>
+            <span class="step-key">Add acid phenol:</span> In the fume hood, add <strong data-amt="400" data-unit="mL">400 mL</strong> water-saturated <strong>Acid Phenol (pH 4.3)</strong>. Stir thoroughly until a single clear monophasic solution forms.
+          </li>
+          <li>
+            <span class="step-key">Optional dye:</span> If desired, dissolve a trace amount of indicator dye (e.g., phenol red, rhodamine, or bromophenol blue) for visual phase contrast during extraction.
+          </li>
+          <li>
+            <span class="step-key">Bring to volume:</span> Top up with RNase-free ddH₂O <strong data-kind="to-vol" data-prefix="to " data-unit="mL">to 1000 mL</strong> and mix well.
+          </li>
+        </ol>
+
+        <div class="pause-box">
+          <strong>Pause Point · Storage</strong>
+          Store tightly sealed at <strong>RT</strong> (stable for up to <strong>3 years</strong>; no light protection required per the source recipe). Using an amber bottle or storing at 4 °C can further reduce slow phenol oxidation/darkening over long-term storage.
+        </div>
+      </section>
+      </div>
+
+      <section class="recipe-card" id="notes">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Notes</h2>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Formulation note:</strong> Classic Chomczynski &amp; Mackey (1995) monophasic recipes use 0.8 M GTC, 0.4 M NH₄SCN, 0.1 M NaOAc, 5% glycerol, and 38% (v/v) acid phenol. This protocol keeps the higher-salt / 40% phenol ratio (<strong>1.0 M GTC, 1.0 M NH₄SCN, 0.1 M NaOAc, 5% glycerol, 40% acid phenol, pH 4.10</strong>) from the source recipe.</li>
+          <li><strong>Volume caution:</strong> Start with ~30% of the final volume in ddH₂O so the dissolved salts, glycerol, and 40% acid phenol do not overshoot the target volume.</li>
+          <li><strong>Waste disposal:</strong> Dispose of phenol- and thiocyanate-containing waste as regulated hazardous chemical waste — never down the sink or mixed with bleach.</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reference &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Source recipe note: “6 块钱成本配制 life 同款 trizol 试剂的方法” — <strong>麦田与地铁（问鼎科技&amp;赛乐美）</strong>, rednote.</li>
+          <li>Chomczynski, P. &amp; Sacchi, N. Single-step method of RNA isolation by acid guanidinium thiocyanate-phenol-chloroform extraction. <em>Anal. Biochem.</em> 162, 156–159 (1987).</li>
+          <li>Chomczynski, P. &amp; Mackey, K. Modification of the TRI Reagent procedure for isolation of RNA from polysaccharide- and proteoglycan-rich sources. <em>BioTechniques</em> 19, 942–945 (1995).</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="dna-loading-buffer.html">← 6× DNA Loading Buffer</a>
+        <a href="phenol-chloroform.html">Phenol-Chloroform DNA Extraction →</a>
+      </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261226-6"></script>
+</body>
+</html>
