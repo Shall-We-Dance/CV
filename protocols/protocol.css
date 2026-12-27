@@ -673,6 +673,12 @@ html[data-theme="dark"] .mode-badge {
   margin-right: 6px;
 }
 
+.pause-box:not(:last-child),
+.qc-box:not(:last-child),
+.critical-box:not(:last-child) {
+  margin-bottom: 16px;
+}
+
 .reagent-main {
   display: block;
 }
@@ -1470,6 +1476,12 @@ html[data-theme="dark"] {
     margin-top: 7px;
     padding: 6px 9px;
     font-size: 8pt;
+  }
+
+  .pause-box:not(:last-child),
+  .qc-box:not(:last-child),
+  .critical-box:not(:last-child) {
+    margin-bottom: 9px;
   }
 
   .pause-box > strong:first-child,
