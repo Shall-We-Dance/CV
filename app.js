@@ -194,7 +194,8 @@ const PROTOCOLS = [
     desc: 'Common stock solutions (10× PBS, PBSTx, 10× TBST, 1 M Tris-HCl, 1× TE, 50× TAE) and everyday lab reagents.',
     available: [
       { label: 'Buffers →', href: 'protocols/buffers.html' },
-      { label: '6× DNA Loading Buffer →', href: 'protocols/dna-loading-buffer.html' }
+      { label: '6× DNA Loading Buffer →', href: 'protocols/dna-loading-buffer.html' },
+      { label: 'TRIzol →', href: 'protocols/trizol.html' }
     ],
     upcoming: ['Lysis & wash buffers', 'Media recipes']
   },
