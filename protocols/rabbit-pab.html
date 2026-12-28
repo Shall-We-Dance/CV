@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rabbit Polyclonal Antibody Production — Hongjiang Liu</title>
+  <meta name="description" content="End-to-end rabbit polyclonal antibody workflow: recombinant antigen prep, Freund's complete/incomplete adjuvant immunization, CNBr-activated Sepharose 4B affinity purification, dialysis, and QC." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
+  <style>
+    /* Scoped palette for rabbit pAb workflow SVG */
+    .rpab-fig {
+      --r-bg: #FAF8F4;
+      --r-bd: #E5DFD5;
+      --r-ink: #1F1D1A;
+      --r-sub: #57534E;
+      --r-div: #CFC7BA;
+      --r-ag: #D97706;
+      --r-ag-soft: rgba(217, 119, 6, 0.14);
+      --r-ab: #2563EB;
+      --r-ab-soft: rgba(37, 99, 235, 0.12);
+      --r-resin: #0F766E;
+      --r-resin-soft: rgba(15, 118, 110, 0.13);
+      --r-cfa: #B31B1B;
+      --r-cfa-soft: rgba(179, 27, 27, 0.10);
+      --r-serum: #B45309;
+      --r-serum-soft: rgba(245, 158, 11, 0.22);
+      margin: 0;
+    }
+    html[data-theme="dark"] .rpab-fig {
+      --r-bg: #1B1917;
+      --r-bd: #332F2B;
+      --r-ink: #F5F2EC;
+      --r-sub: #B8B0A4;
+      --r-div: #443E38;
+      --r-ag: #F59E0B;
+      --r-ag-soft: rgba(245, 158, 11, 0.16);
+      --r-ab: #60A5FA;
+      --r-ab-soft: rgba(96, 165, 250, 0.14);
+      --r-resin: #2DD4BF;
+      --r-resin-soft: rgba(45, 212, 191, 0.14);
+      --r-cfa: #F87171;
+      --r-cfa-soft: rgba(248, 113, 113, 0.13);
+      --r-serum: #FBBF24;
+      --r-serum-soft: rgba(251, 191, 36, 0.20);
+    }
+    .rpab-svg-wrap {
+      background: var(--r-bg);
+      border: 1px solid var(--r-bd);
+      border-radius: 10px;
+      padding: 12px 14px 10px;
+      overflow-x: auto;
+    }
+    .rpab-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+    .rpab-caption {
+      margin: 8px 0 0;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .rpab-fig svg text { font-family: 'Inter', -apple-system, sans-serif; }
+    .rpab-fig svg .m { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    /* Side-by-side Step 5 column-prep cards */
+    .rpab-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 8px 0 10px;
+    }
+    .rpab-opt {
+      background: rgba(120, 113, 108, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    html[data-theme="dark"] .rpab-opt {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .rpab-opt-title {
+      margin: 0 0 5px;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rpab-opt-title span {
+      font-size: 10.8px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .rpab-opt ol {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.4px;
+      line-height: 1.46;
+      color: var(--ink-secondary);
+    }
+    .rpab-opt li { margin-bottom: 3.5px; }
+    .rpab-opt li:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) {
+      .rpab-opts { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .rpab-fig {
+        --r-bg: #FAF8F4 !important;
+        --r-bd: #D9D4CB !important;
+        --r-ink: #1F1D1A !important;
+        --r-sub: #57534E !important;
+        --r-div: #CFC7BA !important;
+        --r-ag: #B45309 !important;
+        --r-ag-soft: rgba(217, 119, 6, 0.14) !important;
+        --r-ab: #1D4ED8 !important;
+        --r-ab-soft: rgba(37, 99, 235, 0.12) !important;
+        --r-resin: #0F766E !important;
+        --r-resin-soft: rgba(15, 118, 110, 0.13) !important;
+        --r-cfa: #B31B1B !important;
+        --r-cfa-soft: rgba(179, 27, 27, 0.10) !important;
+        --r-serum: #B45309 !important;
+        --r-serum-soft: rgba(245, 158, 11, 0.22) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      #reagents .reagent-item { padding: 1.9px 0; }
+      #reagents .reagent-note { font-size: 6.7pt; line-height: 1.24; }
+      #reagents .chem-struct-sm img { height: 22pt; }
+      .recipe-card { padding: 6.5px 10px; margin-bottom: 5.5px; }
+      .proto-table td, .proto-table th { padding: 2.8px 6px; font-size: 7.3pt; }
+      .rpab-svg-wrap { overflow: visible; padding: 6px 8px 5px; border: 0.75pt solid #D9D4CB; }
+      .rpab-svg-wrap svg { min-width: 0; width: auto; max-width: 100%; max-height: 175pt; margin: 0 auto; }
+      .rpab-caption { margin-top: 3px; font-size: 6.7pt; line-height: 1.26; }
+      #protocol, #notes, #references { padding: 5.5px 9px; margin-bottom: 4.5px; }
+      #protocol .proto-section-heading { margin-bottom: 3px; }
+      #protocol .proto-section-heading h2, #notes .recipe-title, #references .recipe-title { font-size: 9.8pt; }
+      #notes .recipe-head, #references .recipe-head { margin-bottom: 2px; padding-bottom: 0; }
+      #protocol .steps-list { margin: 2.5px 0 3.5px; }
+      #protocol .steps-list li { margin-bottom: 2px; line-height: 1.26; font-size: 7.0pt; }
+      .rpab-opts { gap: 6px; margin: 3px 0 4px; break-inside: avoid; page-break-inside: avoid; }
+      .rpab-opt { background: #FAF8F4 !important; border: 0.75pt solid #D9D4CB; padding: 4px 6.5px; border-radius: 5px; }
+      .rpab-opt-title { font-size: 7.0pt; margin-bottom: 2px; color: #1F1D1A !important; }
+      .rpab-opt-title span { font-size: 6.0pt; }
+      .rpab-opt ol { padding-left: 11px; font-size: 6.35pt; line-height: 1.24; color: #333 !important; }
+      .rpab-opt li { margin-bottom: 1.5px; }
+      #protocol .critical-box, #protocol .qc-box, #protocol .pause-box { padding: 3px 6.5px; margin: 3px 0; font-size: 6.65pt; line-height: 1.23; }
+      #notes .proto-notes { margin: 0; }
+      #notes .proto-notes li { margin-bottom: 1.6px; font-size: 6.55pt; line-height: 1.23; }
+      #references .ref-list { margin: 0; }
+      #references .ref-list li { margin-bottom: 1.2px; font-size: 6.5pt; line-height: 1.22; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Core Benchwork</span>
+        <span>/</span>
+        <span>Rabbit pAb Production</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Core Benchwork · Nucleic Acid &amp; Protein</p>
+            <h1 class="proto-title">Rabbit Polyclonal Antibody Production</h1>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--ink-secondary);">Recombinant antigen preparation, Freund's adjuvant immunization, and CNBr-Sepharose 4B affinity purification</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Dec 28, 2026</span>
+              <span class="proto-meta-pill storage">Overall ~8–12 wk</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/Rabbit_Polyclonal_Antibody_Production.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#adjuvant">Adjuvant</a>
+              <a href="#cnbr-prep">CNBr Resin</a>
+              <a href="#schematic">Workflow</a>
+              <a href="#protocol">Procedure</a>
+              <a href="#notes">Notes</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+      <!-- Part 1: Reagents -->
+      <div class="proto-part-divider">Reagents</div>
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Materials</h2>
+        </div>
+        <ul class="reagent-list">
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Purified recombinant antigen" />
+            <div class="reagent-text">
+              <strong>Purified Recombinant Antigen<sub class="state">(aq)</sub></strong>
+              <span class="opt-badge">≥90% purity</span>
+              <span class="cat-no mono"><span class="storage-tag">Store at −80 °C</span></span>
+              <p class="reagent-note">Prokaryotically expressed protein (≥3 mg reserved for the affinity column plus immunization doses); keep in an amine-free buffer (e.g., 1× PBS).</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Mineral oil" />
+            <div class="reagent-text">
+              <strong>Mineral Oil (Light Paraffin Oil)<sub class="state">(l)</sub></strong>
+              <span class="cat-no mono">(Sigma-Aldrich, M5904) · <span class="storage-tag">Store at RT</span></span>
+              <p class="reagent-note">Continuous oil phase (6 parts) in homemade Freund's water-in-oil (W/O) adjuvant.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Lanolin" />
+            <div class="reagent-text">
+              <strong>Lanolin (Wool Fat)<sub class="state">(s)</sub></strong>
+              <span class="cat-no mono">(Sigma-Aldrich, L7387) · <span class="storage-tag">Store at RT</span></span>
+              <p class="reagent-note">Lipophilic emulsifier (4 parts) stabilizing the homemade W/O antigen emulsion.</p>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Heat-killed Mycobacterium tuberculosis" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>Heat-Killed <em>Mycobacterium tuberculosis</em><sub class="state">(s)</sub></strong>
+                <span class="opt-badge warn">primary dose only · IACUC</span>
+                <span class="cat-no mono"><span class="storage-tag">Store at 4 °C / RT</span> (dry)</span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="Commercial CFA and IFA" />
+                <div class="reagent-alt-body">
+                  <strong>Commercial CFA / IFA<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">sensitizer · irritant</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Respiratory sensitizer / chronic inflammatory granuloma hazard upon accidental injection" />
+                  </span>
+                  <span class="cat-no mono">CFA (Sigma-Aldrich, F5881) · IFA (Sigma-Aldrich, F5506) · <span class="storage-tag">Store at 2–8 °C</span></span>
+                </div>
+              </div>
+              <p class="reagent-note">CFA boosts innate/Th1 immunity for the <strong>first immunization only</strong>; all subsequent boosts use IFA (omitting mycobacteria) to avoid severe granulomas.</p>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Sepharose 4B" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>Sepharose 4B (Unactivated 4% Agarose)<sub class="state">(aq)</sub></strong>
+                <span class="cat-no mono">(Cytiva, 17012001) · <span class="storage-tag">Store at 4 °C</span></span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="CNBr-activated Sepharose 4B" />
+                <div class="reagent-alt-body">
+                  <strong>CNBr-Activated Sepharose 4B<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge">recommended (safer)</span>
+                  <span class="cat-no mono">(Cytiva, 17043001) · <span class="storage-tag">Store at 4 °C</span> (dry)</span>
+                </div>
+              </div>
+              <p class="reagent-note">Porous agarose affinity matrix for covalent immobilization of purified antigen via primary amines; commercial pre-activated resin skips free CNBr.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Cyanogen bromide" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Cyanogen Bromide (CNBr)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">fatal toxicity · fume hood</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Acute Toxicity" title="GHS06: Fatal if swallowed, in contact with skin, or inhaled (H300+H310+H330)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Very toxic to aquatic life (H410)" />
+                  </span>
+                  <span class="cat-no mono">(Sigma-Aldrich, C91492) · MW 105.92 · <span class="storage-tag">Store at 4 °C</span> (desiccated)</span>
+                  <p class="reagent-note">Activates agarose hydroxyls into cyanate esters for amine coupling. <strong>Liberates toxic HCN gas on contact with acids</strong> — handle strictly in a fume hood.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/cnbr.svg" alt="Cyanogen bromide structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Sodium bicarbonate" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Sodium Bicarbonate (NaHCO₃)<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, S5761) · MW 84.01 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Maintains mildly alkaline pH (~8.3) for nucleophilic coupling of antigen primary amines (water solubility ~1.14 M at 20 °C).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/nahco3.svg" alt="Sodium bicarbonate structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Tris-HCl 1 M pH 8.0" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <div class="reagent-main">
+                    <strong>Tris-HCl (1 M, pH 8.0)<sub class="state">(aq)</sub></strong>
+                    <span class="cat-no mono">(Invitrogen, 15568025) · <span class="storage-tag">Store at RT</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Tris-HCl 1 M pH 7.9" />
+                    <div class="reagent-alt-body">
+                      <strong>Tris-HCl (1 M, pH 7.9)<sub class="state">(aq)</sub></strong>
+                      <span class="cat-no mono"><a href="buffers.html#tris-hcl">See recipe in Buffers →</a> · <span class="storage-tag">Store at RT</span></span>
+                    </div>
+                  </div>
+                  <p class="reagent-note">Quenches/blocks unreacted active groups on the resin after antigen coupling; pH 8.5–9.0 stock neutralizes acidic glycine eluates.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/tris.svg" alt="Tris chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Glycine" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Glycine<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, G8898) · MW 75.07 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Prepares acidic affinity elution buffer (0.1 M glycine-HCl, pH 2.5–2.8) to dissociate antigen–IgG complexes reversibly.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/glycine.svg" alt="Glycine chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="1x PBS" />
+            <div class="reagent-text">
+              <strong>1× PBS (pH 7.4)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono"><a href="buffers.html#pbs">See recipe in Buffers →</a> · <span class="storage-tag">Store at RT / 4 °C</span></span>
+              <p class="reagent-note">Used for column equilibration, serum binding, washing (optionally +0.5 M NaCl), and purified antibody dialysis.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Rabbits" />
+            <div class="reagent-text">
+              <strong>New Zealand White Rabbits</strong>
+              <span class="opt-badge warn">IACUC required</span>
+              <span class="cat-no mono">2 rabbits per antigen</span>
+              <p class="reagent-note">Two outbred animals mitigate inter-individual immune variation and improve the chance of high-titer, specific serum.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 2: Formulations & Workflow Schematic -->
+      <div class="proto-part-divider page-break-print">Formulations &amp; Workflow</div>
+
+      <section class="recipe-card" id="adjuvant" data-scale-group data-base-vol="2">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Freund's Adjuvant W/O Emulsion <span class="recipe-sub">6 : 4 : 10 (oil : emulsifier : aqueous)</span></h2>
+            <div class="recipe-tags mono"><span>Prepare fresh before injection</span><span>·</span><span>1 : 1 (v/v) oil : aqueous</span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-target-vol="2">2 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="5">5 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="10">10 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="20">20 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Component</th>
+                <th>Ratio (parts)</th>
+                <th>Role</th>
+                <th class="col-num">for <span data-vol-label>2 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Adjuvant paraffin oil" /></td>
+                <td>Mineral / Paraffin Oil<sub class="state">(l)</sub></td>
+                <td class="mono">6</td>
+                <td>Oil phase</td>
+                <td class="col-num" data-amt="0.6" data-unit="mL">0.6 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Adjuvant lanolin" /></td>
+                <td>Lanolin<sub class="state">(s)</sub></td>
+                <td class="mono">4</td>
+                <td>W/O emulsifier</td>
+                <td class="col-num" data-amt="0.4" data-unit="mL">0.4 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Heat-killed M. tuberculosis" /></td>
+                <td>Heat-killed <em>M. tuberculosis</em><sub class="state">(s)</sub> <span class="opt-badge warn">CFA only</span></td>
+                <td class="mono">omit in IFA</td>
+                <td>Primary immunostimulant</td>
+                <td class="col-num">~1 mg/mL oil*</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Aqueous antigen" /></td>
+                <td>Antigen Solution (in PBS)<sub class="state">(aq)</sub></td>
+                <td class="mono">10</td>
+                <td>Aqueous phase (300 µg–1 mg/rabbit†)</td>
+                <td class="col-num" data-amt="1" data-unit="mL">1 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li>*Source recipe adds <code>3 mg</code> heat-killed <em>M. tuberculosis</em> per batch (without specifying exact mL per part); commercial CFA (Sigma F5881) contains <code>1 mg/mL</code>. †Primary dose; halve antigen mass for boosts (IFA only).</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card" id="cnbr-prep">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">CNBr-Activated Sepharose 4B &amp; Coupling <span class="recipe-sub">Source recipe (per ~2 g agarose)</span></h2>
+            <div class="recipe-tags mono"><span>Fume hood only</span><span>·</span><span>See safer pre-activated option below</span></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Step / Component</th>
+                <th>Amount / Conc.</th>
+                <th>Condition</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="CNBr agarose" /></td>
+                <td>Sepharose 4B<sub class="state">(aq)</sub></td>
+                <td class="mono">2 g</td>
+                <td>Pre-washed slurry in ddH₂O</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="CNBr NaHCO3" /></td>
+                <td>NaHCO₃<sub class="state">(aq)</sub> <em>(see solubility Note)</em></td>
+                <td class="mono">5 mL (2 M*)</td>
+                <td>Activation medium (classical: pH 10.5–11.5 w/ NaOH)</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="CNBr reagent" /></td>
+                <td>CNBr<sub class="state">(aq)</sub> <span class="opt-badge warn">HCN hazard</span></td>
+                <td class="mono">5 mL (2 M)</td>
+                <td>React <strong>10 min</strong> in fume hood; wash cold</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Coupling antigen" /></td>
+                <td>Purified Antigen (amine-free)<sub class="state">(aq)</sub></td>
+                <td class="mono">3 mg</td>
+                <td>Mix gently <strong>2 h</strong> (couples primary amines)</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris quenching" /></td>
+                <td>Tris-HCl (pH 8.0)<sub class="state">(aq)</sub></td>
+                <td class="mono">0.1–1 M (excess)</td>
+                <td>Block remaining active groups; pack column</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recipe-card" id="schematic">
+        <div class="proto-section-heading">
+          <h2>Workflow Schematic</h2>
+          <span class="timing-label">Antigen → Serum → Affinity-purified pAb</span>
+        </div>
+        <figure class="rpab-fig">
+          <div class="rpab-svg-wrap">
+            <svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rpab-svg-title rpab-svg-desc">
+              <title id="rpab-svg-title">Rabbit polyclonal antibody production and affinity purification workflow</title>
+              <desc id="rpab-svg-desc">Six-stage schematic covering recombinant antigen expression and purification above 90 percent purity, Freund's adjuvant water-in-oil emulsification, primary CFA and boost IFA rabbit subcutaneous immunizations over 6 to 10 weeks, blood collection and serum separation, CNBr-activated Sepharose 4B antigen-affinity column coupling, and antibody elution, dialysis, and ELISA/WB quality control.</desc>
+              <defs>
+                <marker id="rpab-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--r-sub)" />
+                </marker>
+                <g id="ab-y">
+                  <path d="M0,8 L0,3 M0,3 L-4.5,-2.5 M0,3 L4.5,-2.5" fill="none" stroke="var(--r-ab)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              </defs>
+
+              <!-- Row 1 Headers -->
+              <text class="m" x="130" y="18" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--r-sub)">1 · ANTIGEN PREP</text>
+              <text class="m" x="390" y="18" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--r-sub)">2 · W/O EMULSIFICATION</text>
+              <text class="m" x="650" y="18" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--r-sub)">3 · IMMUNIZE (2 RABBITS)</text>
+
+              <!-- Row 1 Dividers -->
+              <line x1="260" y1="26" x2="260" y2="50" stroke="var(--r-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="260" y1="78" x2="260" y2="108" stroke="var(--r-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="520" y1="26" x2="520" y2="50" stroke="var(--r-div)" stroke-dasharray="3 3" stroke-width="1" />
+              <line x1="520" y1="78" x2="520" y2="108" stroke="var(--r-div)" stroke-dasharray="3 3" stroke-width="1" />
+
+              <!-- Stage 1: Plasmid -> purified protein -->
+              <circle cx="74" cy="60" r="17" fill="none" stroke="var(--r-sub)" stroke-width="2" />
+              <path d="M74,43 A17,17 0 0,1 89.5,52" fill="none" stroke="var(--r-ag)" stroke-width="3.2" stroke-linecap="round" />
+              <text class="m" x="74" y="62.5" text-anchor="middle" font-size="6.1" fill="var(--r-sub)">E. coli</text>
+              <line x1="97" y1="60" x2="122" y2="60" stroke="var(--r-sub)" stroke-width="1.3" marker-end="url(#rpab-arr)" />
+              <rect x="130" y="42" width="60" height="36" rx="6" fill="var(--r-ag-soft)" stroke="var(--r-ag)" stroke-width="1.2" />
+              <circle cx="146" cy="54" r="4" fill="var(--r-ag)" />
+              <circle cx="163" cy="65" r="4" fill="var(--r-ag)" />
+              <circle cx="176" cy="52" r="3.6" fill="var(--r-ag)" />
+              <text x="130" y="93" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--r-ink)">Purified antigen ≥90%</text>
+              <text class="m" x="130" y="105" text-anchor="middle" font-size="7.6" fill="var(--r-sub)">or PAGE gel excision</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="210" y1="60" x2="296" y2="60" stroke="var(--r-sub)" stroke-width="1.3" marker-end="url(#rpab-arr)" />
+
+              <!-- Stage 2: Freund's W/O Emulsion droplets -->
+              <rect x="308" y="38" width="164" height="44" rx="8" fill="var(--r-serum-soft)" stroke="var(--r-ag)" stroke-width="1.1" />
+              <circle cx="332" cy="58" r="10" fill="var(--r-bg)" stroke="var(--r-ag)" stroke-width="1" />
+              <circle cx="332" cy="58" r="3.2" fill="var(--r-ag)" />
+              <circle cx="368" cy="54" r="8" fill="var(--r-bg)" stroke="var(--r-ag)" stroke-width="1" />
+              <circle cx="368" cy="54" r="2.6" fill="var(--r-ag)" />
+              <circle cx="404" cy="62" r="10" fill="var(--r-bg)" stroke="var(--r-ag)" stroke-width="1" />
+              <circle cx="404" cy="62" r="3.2" fill="var(--r-ag)" />
+              <circle cx="442" cy="55" r="8.5" fill="var(--r-bg)" stroke="var(--r-ag)" stroke-width="1" />
+              <circle cx="442" cy="55" r="2.6" fill="var(--r-ag)" />
+              <text x="390" y="93" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--r-ink)">6 oil : 4 lanolin : 10 Aq</text>
+              <text class="m" x="390" y="105" text-anchor="middle" font-size="7.6" fill="var(--r-sub)">W/O emulsion (drop test)</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="482" y1="60" x2="554" y2="60" stroke="var(--r-sub)" stroke-width="1.3" marker-end="url(#rpab-arr)" />
+
+              <!-- Stage 3: Immunization timeline -->
+              <line x1="566" y1="60" x2="736" y2="60" stroke="var(--r-div)" stroke-width="2" />
+              <circle cx="584" cy="60" r="8" fill="var(--r-cfa-soft)" stroke="var(--r-cfa)" stroke-width="1.6" />
+              <text class="m" x="584" y="45" text-anchor="middle" font-size="7" font-weight="700" fill="var(--r-cfa)">CFA</text>
+              <text class="m" x="584" y="79" text-anchor="middle" font-size="6.8" fill="var(--r-sub)">D0 (1×)</text>
+              <circle cx="634" cy="60" r="6.5" fill="var(--r-ab-soft)" stroke="var(--r-ab)" stroke-width="1.5" />
+              <text class="m" x="634" y="45" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--r-ab)">IFA</text>
+              <text class="m" x="634" y="79" text-anchor="middle" font-size="6.8" fill="var(--r-sub)">+2–3w (½)</text>
+              <circle cx="680" cy="60" r="6.5" fill="var(--r-ab-soft)" stroke="var(--r-ab)" stroke-width="1.5" />
+              <text class="m" x="680" y="45" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--r-ab)">IFA</text>
+              <text class="m" x="680" y="79" text-anchor="middle" font-size="6.8" fill="var(--r-sub)">+4–6w (½)</text>
+              <circle cx="726" cy="60" r="6.5" fill="var(--r-ab-soft)" stroke="var(--r-ab)" stroke-width="1.5" />
+              <text class="m" x="726" y="45" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--r-ab)">IFA</text>
+              <text class="m" x="726" y="79" text-anchor="middle" font-size="6.8" fill="var(--r-sub)">+6–9w (½)</text>
+              <text x="650" y="93" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--r-ink)">Multi-site SC boosts</text>
+              <text class="m" x="650" y="105" text-anchor="middle" font-size="7.6" fill="var(--r-sub)">3–4 doses · IACUC required</text>
+
+              <!-- Connector Row 1 -> Row 2 (clear gap below labels) -->
+              <path d="M650,115 L650,126 L130,126 L130,138" fill="none" stroke="var(--r-div)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#rpab-arr)" />
+
+              <!-- Row 2 Headers -->
+              <text class="m" x="130" y="155" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--r-sub)">4 · BLEED &amp; SERUM</text>
+              <text class="m" x="390" y="155" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--r-sub)">5 · ANTIGEN-AFFINITY COLUMN</text>
+              <text class="m" x="650" y="155" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--r-sub)">6 · ELUTE, DIALYZE &amp; QC</text>
+
+              <!-- Row 2 Dividers -->
+              <line x1="260" y1="162" x2="260" y2="188" stroke="var(--r-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="260" y1="214" x2="260" y2="242" stroke="var(--r-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="520" y1="162" x2="520" y2="188" stroke="var(--r-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="520" y1="214" x2="520" y2="242" stroke="var(--r-div)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Stage 4: Serum tube -->
+              <rect x="114" y="166" width="32" height="50" rx="3" fill="var(--r-bg)" stroke="var(--r-sub)" stroke-width="1.5" />
+              <rect x="115" y="176" width="30" height="23" fill="var(--r-serum-soft)" />
+              <rect x="115" y="199" width="30" height="16" rx="1" fill="var(--r-cfa)" opacity="0.7" />
+              <use href="#ab-y" x="124" y="184" />
+              <use href="#ab-y" x="136" y="187" />
+              <text class="m" x="155" y="187" font-size="7.2" fill="var(--r-serum)">serum</text>
+              <text class="m" x="155" y="210" font-size="7.2" fill="var(--r-cfa)">clot</text>
+              <text x="130" y="230" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--r-ink)">Isolate polyclonal serum</text>
+              <text class="m" x="130" y="242" text-anchor="middle" font-size="7.6" fill="var(--r-sub)">1,500–3,000 × g · −80 °C</text>
+
+              <!-- Arrow 4->5 -->
+              <line x1="210" y1="196" x2="296" y2="196" stroke="var(--r-sub)" stroke-width="1.3" marker-end="url(#rpab-arr)" />
+
+              <!-- Stage 5: CNBr-Sepharose column w/ antigen gripped by IgG Fab arms -->
+              <rect x="332" y="166" width="116" height="48" rx="6" fill="var(--r-resin-soft)" stroke="var(--r-resin)" stroke-width="1.3" />
+              <circle cx="352" cy="189" r="9.5" fill="var(--r-bg)" stroke="var(--r-resin)" stroke-width="1.4" />
+              <circle cx="364" cy="189" r="3" fill="var(--r-ag)" />
+              <g transform="translate(373,189) rotate(-90)"><use href="#ab-y" x="0" y="0" /></g>
+              <circle cx="400" cy="195" r="9.5" fill="var(--r-bg)" stroke="var(--r-resin)" stroke-width="1.4" />
+              <circle cx="412" cy="195" r="3" fill="var(--r-ag)" />
+              <g transform="translate(421,195) rotate(-90)"><use href="#ab-y" x="0" y="0" /></g>
+              <text x="390" y="230" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--r-ink)">CNBr-Sepharose 4B column</text>
+              <text class="m" x="390" y="242" text-anchor="middle" font-size="7.6" fill="var(--r-sub)">3 mg Ag · Tris block · PBS wash</text>
+
+              <!-- Arrow 5->6 -->
+              <line x1="482" y1="196" x2="554" y2="196" stroke="var(--r-sub)" stroke-width="1.3" marker-end="url(#rpab-arr)" />
+
+              <!-- Stage 6: Purified pAb & QC box -->
+              <rect x="576" y="166" width="148" height="48" rx="7" fill="var(--r-ab-soft)" stroke="var(--r-ab)" stroke-width="1.3" />
+              <use href="#ab-y" x="602" y="186" />
+              <use href="#ab-y" x="622" y="190" />
+              <use href="#ab-y" x="642" y="186" />
+              <text class="m" x="687" y="186" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--r-ab)">Pure pAb</text>
+              <text class="m" x="687" y="199" text-anchor="middle" font-size="6.8" fill="var(--r-ink)">in 1× PBS</text>
+              <text x="650" y="230" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--r-ink)">Glycine pH 2.5 → dialyze</text>
+              <text class="m" x="650" y="242" text-anchor="middle" font-size="7.6" fill="var(--r-sub)">QC: ELISA · WB · IF / IP</text>
+            </svg>
+          </div>
+          <figcaption class="rpab-caption"><strong>Figure 1 | Rabbit polyclonal antibody production and affinity-purification workflow.</strong> Recombinant antigen (≥90% purity) is emulsified 1:1 (v/v) in Freund's adjuvant (CFA for Day 0 primary only; IFA for 2–3 boosts at half dose) and injected subcutaneously into two rabbits. Collected serum is affinity-purified over antigen-coupled CNBr-Sepharose 4B, eluted at low pH with immediate Tris neutralization, dialyzed into 1× PBS, and validated by small-scale ELISA/WB.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Part 3: Procedure, Notes & References -->
+      <div class="proto-part-divider page-break-print">Procedure</div>
+
+      <section class="recipe-card" id="protocol">
+        <div class="proto-section-heading">
+          <h2>End-to-End Procedure</h2>
+          <span class="timing-label">TIMING ~8–12 wk total</span>
+        </div>
+
+        <div class="critical-box">
+          <strong>Safety &amp; Ethics</strong>
+          All animal procedures require prior <strong>IACUC / institutional animal ethics approval</strong>. Use <strong>CFA strictly once</strong> (primary SC only; boosts use IFA). Free <strong>CNBr is fatally toxic</strong> and releases HCN on acid contact — work exclusively in a certified fume hood or use commercial pre-activated resin (Cytiva 17043001).
+        </div>
+
+        <ol class="steps-list">
+          <li><span class="step-key">Construct expression plasmid:</span> Clone the target antigen coding sequence into a prokaryotic expression vector (e.g., pET His-/GST-tag) and sequence-verify.</li>
+          <li><span class="step-key">Express &amp; purify antigen:</span> Induce bacterial expression and purify the protein to <strong>≥90% purity</strong> (antigen purity dictates antibody specificity). If poorly pure or insoluble, excise the target band via preparative <strong>SDS-PAGE gel slicing</strong>; exchange into an amine-free buffer (e.g., 1× PBS).</li>
+          <li><span class="step-key">Emulsify &amp; immunize (2 rabbits / antigen):</span> Mix <strong>6 parts mineral oil + 4 parts lanolin</strong> (add mycobacteria for CFA; omit for IFA) with <strong>10 parts aqueous antigen</strong> until a thick, stable <strong>W/O emulsion</strong> forms (confirm a droplet stays intact on cold water). Inject subcutaneously at multiple dorsal sites:
+            <strong>Primary (Day 0, CFA):</strong> <strong>300 µg–1 mg</strong> antigen per rabbit (use less if purity is lower to limit off-target antibodies).
+            <strong>Boosts (every 2–3 wk, 2–3×, IFA only):</strong> <strong>half dose</strong> per rabbit. <em>(Optional: small ear-vein test bleed 7–10 d post-boost to check titer before terminal collection.)</em></li>
+          <li><span class="step-key">Harvest blood &amp; separate serum:</span> Collect blood under approved terminal protocol; clot at RT (1–2 h) or 4 °C (O/N), centrifuge <strong>1,500–3,000 × g, 15 min, 4 °C</strong>, and transfer clear serum to fresh tubes.</li>
+          <li><span class="step-key">Prepare antigen column &amp; affinity-purify antibody:</span> Choose <strong>Option A</strong> (source CNBr activation) or <strong>Option B</strong> (recommended pre-activated resin), then run affinity purification:</li>
+        </ol>
+
+        <div class="rpab-opts">
+          <div class="rpab-opt">
+            <h3 class="rpab-opt-title">Option A · Homemade CNBr Activation <span class="mono">fume hood only</span></h3>
+            <ol>
+              <li>Wash <strong>2 g Sepharose 4B</strong> with ddH₂O; add <strong>5 mL NaHCO₃ (2 M*)</strong> + <strong>5 mL CNBr (2 M)</strong> and react <strong>10 min</strong> <em>(*see Note on pH 10.5–11.5 &amp; solubility)</em>.</li>
+              <li>Wash rapidly with cold ddH₂O / coupling buffer in fume hood (collect alkaline CNBr waste safely).</li>
+              <li>Add <strong>3 mg purified antigen</strong> and rotate gently for <strong>2 h</strong> to couple primary amines.</li>
+              <li>Quench unreacted groups with <strong>Tris-HCl (pH 8.0)</strong> (1–2 h) and pack into a gravity column.</li>
+            </ol>
+          </div>
+          <div class="rpab-opt">
+            <h3 class="rpab-opt-title">Option B · Pre-Activated Resin <span class="mono">recommended (Cytiva 17043001)</span></h3>
+            <ol>
+              <li>Swell <strong>CNBr-activated Sepharose 4B</strong> in cold <strong>1 mM HCl</strong> for 15 min and rinse thoroughly (no free CNBr required).</li>
+              <li>Dissolve <strong>3 mg antigen</strong> in <strong>0.1 M NaHCO₃, 0.5 M NaCl, pH 8.3</strong>; rotate with resin <strong>2 h RT</strong> (or O/N 4 °C).</li>
+              <li>Block remaining active sites with <strong>0.1 M Tris-HCl, pH 8.0</strong> for 2 h RT.</li>
+              <li>Wash with 3 alternating cycles of <code>0.1 M acetate (pH 4)</code> and <code>0.1 M Tris (pH 8)</code> (each +0.5 M NaCl), then pack column.</li>
+            </ol>
+          </div>
+        </div>
+
+        <ol class="steps-list" start="6" style="margin-top:2px;">
+          <li><span class="step-key">Bind, elute, dialyze &amp; test:</span> Equilibrate column with <strong>1× PBS</strong>; pass cleared serum 2–3× to capture target IgG. Wash with 1× PBS (and optionally <code>PBS + 0.5 M NaCl</code>) until A<sub>280</sub> &lt; 0.05. Elute with <strong>0.1 M glycine-HCl (pH 2.5–2.8)</strong> directly into tubes containing <strong>1/10 vol. 1 M Tris-HCl (pH 8.5–9.0)</strong> to neutralize immediately. Dialyze pooled fractions against <strong>1× PBS</strong> (4 °C, 2–3 exchanges) and run small-scale QC (<strong>ELISA titer, Western blot</strong> vs pre-immune serum, and target IP/IF).</li>
+        </ol>
+
+        <div class="qc-box"><strong>QC Checkpoint</strong>Before immunization, confirm antigen purity ≥90% by Coomassie-stained SDS-PAGE. After elution, confirm specificity and titer by Western blot (recombinant &amp; endogenous lysate) with pre-immune serum as negative control.</div>
+        <div class="pause-box"><strong>Pause Point</strong>Separated serum can be stored at <strong>−20 °C / −80 °C</strong> before purification. Aliquoted affinity-purified antibody is stable at <strong>−20 °C</strong> (in 50% glycerol) or <strong>4 °C</strong> short-term (with preservative such as 0.02% NaN₃ where compatible).</div>
+      </section>
+
+      <section class="recipe-card" id="notes">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Notes</h2>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>CNBr activation chemistry &amp; NaHCO₃ solubility:</strong> Sodium bicarbonate saturates near <code>1.14 M</code> (96 g/L) in water at 20 °C, so a true <code>2 M NaHCO₃</code> solution cannot dissolve completely at RT. Classical CNBr activation maintains <strong>pH 10.5–11.5</strong> with NaOH during the 10 min activation step (to form reactive cyanate esters), while antigen <strong>coupling</strong> uses <code>0.1 M NaHCO₃, 0.5 M NaCl, pH 8.3</code>. Commercial pre-activated CNBr- or NHS-Sepharose eliminates this hazardous activation step.</li>
+          <li><strong>CNBr waste neutralization:</strong> Never mix CNBr solutions or washings with acid (generates lethal HCN gas). Decontaminate strictly under alkaline oxidizing conditions per institutional EHS SOP and collect as hazardous chemical waste.</li>
+          <li><strong>Immunization dose &amp; adjuvant welfare:</strong> Many modern IACUC guidelines recommend lower primary rabbit SC doses (<strong>100–500 µg</strong>/rabbit, ≤0.5–1.0 mL total emulsion, ≤0.1–0.25 mL/site) and strictly prohibit repeat CFA injections to prevent ulceration/granulomas.</li>
+          <li><strong>Amine-free antigen buffer:</strong> Avoid Tris, glycine, or ammonium salts prior to coupling — primary amines quench activated Sepharose and compete with antigen attachment. For PAGE gel-eluted antigen, dialyze out excess SDS before injection or coupling.</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Source workflow note: “兔多抗制备流程” — <strong>麦田与地铁（问鼎科技&amp;赛乐美）</strong>, rednote (山东).</li>
+          <li>Axén, R., Porath, J. &amp; Ernback, S. Chemical coupling of peptides and proteins to polysaccharides by means of cyanogen halides. <em>Nature</em> <strong>214</strong>, 1302–1304 (1967).</li>
+          <li>Harlow, E. &amp; Lane, D. <em>Antibodies: A Laboratory Manual</em> (Cold Spring Harbor Laboratory Press, 1988).</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="western-blot.html">← Western Blot</a>
+        <a href="peg-miniprep.html">PEG Precipitation Miniprep →</a>
+      </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261227-1"></script>
+  <script src="../section-nav.js?v=20261227-1"></script>
+</body>
+</html>
