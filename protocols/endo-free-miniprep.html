@@ -71,6 +71,49 @@
     }
     .ef-fig svg text { font-family: 'Inter', -apple-system, sans-serif; }
     .ef-fig svg .m { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    /* Side-by-side Step 6 purification options */
+    .ef-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+    .ef-opt {
+      background: rgba(120, 113, 108, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    html[data-theme="dark"] .ef-opt {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .ef-opt-title {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ef-opt-title span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .ef-opt ol {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+    .ef-opt li { margin-bottom: 4px; }
+    .ef-opt li:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) {
+      .ef-opts { grid-template-columns: 1fr; }
+    }
     @media print {
       .ef-fig {
         --e-bg: #FAF8F4 !important;
@@ -101,22 +144,32 @@
         min-width: 0;
         width: auto;
         max-width: 100%;
-        max-height: 126pt;
+        max-height: 102pt;
         margin: 0 auto;
       }
-      .ef-caption { margin-top: 3px; font-size: 6.7pt; line-height: 1.26; }
+      .ef-caption { margin-top: 2px; font-size: 6.3pt; line-height: 1.22; }
       #reagents .reagent-item { padding: 2.3px 0; }
       #reagents .chem-struct-sm img { height: 24pt; }
       .recipe-card { padding: 7px 11px; margin-bottom: 6px; }
       .proto-table td { padding: 3px 6px; }
       .proto-table th { padding: 3px 6px; }
-      #mechanism, #protocol, #notes, #references { padding: 6px 10px; margin-bottom: 5.5px; }
-      #mechanism .proto-section-heading, #protocol .proto-section-heading { margin-bottom: 4px; }
-      #protocol .steps-list { margin: 4px 0 5px; }
-      #protocol .steps-list li { margin-bottom: 2.5px; line-height: 1.32; font-size: 7.7pt; }
-      #protocol .critical-box, #protocol .qc-box, #protocol .pause-box { padding: 4px 8px; margin: 4px 0; font-size: 7.3pt; line-height: 1.28; }
-      #notes .proto-notes li { margin-bottom: 2px; font-size: 7.3pt; line-height: 1.28; }
-      #references .ref-list li { margin-bottom: 1.5px; font-size: 7.2pt; line-height: 1.26; }
+      #mechanism, #protocol, #notes, #references { padding: 5px 9px; margin-bottom: 4.5px; }
+      #mechanism .proto-section-heading, #protocol .proto-section-heading { margin-bottom: 2.5px; }
+      #mechanism .proto-section-heading h2, #protocol .proto-section-heading h2, #notes .recipe-title, #references .recipe-title { font-size: 9.8pt; }
+      #notes .recipe-head, #references .recipe-head { margin-bottom: 2px; padding-bottom: 0; }
+      #protocol .steps-list { margin: 2.5px 0 3.5px; }
+      #protocol .steps-list li { margin-bottom: 1.8px; line-height: 1.25; font-size: 7.0pt; }
+      .ef-opts { gap: 6px; margin: 3px 0 4px; break-inside: avoid; page-break-inside: avoid; }
+      .ef-opt { background: #FAF8F4 !important; border: 0.75pt solid #D9D4CB; padding: 4px 6.5px; border-radius: 5px; }
+      .ef-opt-title { font-size: 7.0pt; margin-bottom: 2px; color: #1F1D1A !important; }
+      .ef-opt-title span { font-size: 6.0pt; }
+      .ef-opt ol { padding-left: 11px; font-size: 6.25pt; line-height: 1.23; color: #333 !important; }
+      .ef-opt li { margin-bottom: 1.4px; }
+      #protocol .critical-box, #protocol .qc-box, #protocol .pause-box { padding: 3px 6.5px; margin: 3px 0; font-size: 6.6pt; line-height: 1.22; }
+      #notes .proto-notes { margin: 0; }
+      #notes .proto-notes li { margin-bottom: 1.4px; font-size: 6.5pt; line-height: 1.22; }
+      #references .ref-list { margin: 0; }
+      #references .ref-list li { margin-bottom: 1.2px; font-size: 6.4pt; line-height: 1.21; }
     }
   </style>
   <script>
@@ -737,8 +790,31 @@
           <li><span class="step-key">Neutralize:</span> Add 1.4× vol. (relative to P1) of <strong>Solution N3</strong>, invert gently until a crisp white flocculent precipitate forms, then centrifuge at <strong>13,000 × g, 10 min, RT</strong>. Transfer the cleared supernatant to a fresh tube.</li>
           <li><span class="step-key">Add ETR cold:</span> Chill supernatant on ice, add <strong>0.1× vol. cold ETR (10% Triton X-114, blue)</strong> (1% v/v final detergent), and invert/mix gently until completely clear and homogeneous blue. Incubate <strong>on ice for 10 min</strong> (inverting once or twice).</li>
           <li><span class="step-key">Cloud-point separation:</span> Warm the tube in a <strong>37–42 °C water bath for 5 min</strong> until visibly turbid. Centrifuge at <strong>13,000 × g, 3–5 min, RT (or 37 °C)</strong> to separate into an upper clear aqueous phase and a lower dark-blue Triton X-114 oil phase.</li>
-          <li><span class="step-key">Recover &amp; purify:</span> Carefully pipette the <strong>upper clear aqueous phase</strong> into a fresh tube — <em>avoid the blue lower layer</em>. (Optional: repeat Steps 4–5 once for stricter endotoxin depletion.) Proceed to silica spin-column binding/washing (e.g., HBC / EtOH wash) or isopropanol/ethanol precipitation and elute in endotoxin-free TE or ddH₂O.</li>
+          <li><span class="step-key">Recover &amp; purify:</span> Carefully pipette the <strong>upper clear aqueous phase</strong> into a fresh tube — <em>avoid the blue lower layer</em>. (Optional: repeat Steps 4–5 once for stricter endotoxin depletion.) Then purify using <strong>Option A</strong> (spin column) or <strong>Option B</strong> (column-free precipitation) below:</li>
         </ol>
+
+        <div class="ef-opts">
+          <div class="ef-opt">
+            <h3 class="ef-opt-title">Option A · Silica Spin-Column <span class="mono">Omega D6950–style</span></h3>
+            <ol>
+              <li><strong>Bind:</strong> Load cleared upper phase (≤700–800 µL/load) onto a silica miniprep column; spin <strong>13,000 × g, 1 min, RT</strong>, discard flow-through. <em>Tip:</em> <code>1 M GuHCl</code> is mild for silica binding — if yield is low, mix with 0.5–1× vol. isopropanol or a 3–5 M GuHCl binding buffer first.</li>
+              <li><strong>HBC wash:</strong> Add <strong>500 µL HBC Buffer</strong> (chaotropic ~5 M GuHCl / ~30% isopropanol) to strip residual protein, detergent &amp; trace endotoxin; spin <strong>1 min</strong>, discard flow-through.</li>
+              <li><strong>EtOH wash:</strong> Add <strong>700 µL DNA Wash Buffer</strong> (low-salt Tris-HCl + 75–80% EtOH) to remove salts; spin <strong>1 min</strong>, discard flow-through. <em>(Repeat once for higher A<sub>260/230</sub>.)</em></li>
+              <li><strong>Dry spin:</strong> Spin empty column <strong>13,000 × g, 2–3 min</strong> to remove all ethanol carryover.</li>
+              <li><strong>Elute:</strong> Move to a clean tube; add <strong>30–50 µL</strong> endotoxin-free Elution Buffer (<code>10 mM Tris-HCl, pH 8.5</code>) or ddH₂O (60 °C improves yield), stand <strong>1 min</strong>, spin <strong>1 min</strong>.</li>
+            </ol>
+          </div>
+          <div class="ef-opt">
+            <h3 class="ef-opt-title">Option B · Isopropanol / EtOH Precipitation <span class="mono">column-free</span></h3>
+            <ol>
+              <li><strong>Precipitate:</strong> Add <strong>0.7× vol. RT 100% isopropanol</strong> to the cleared upper phase and invert well (RT reduces salt co-precipitation).</li>
+              <li><strong>Pellet:</strong> Spin <strong>13,000–16,000 × g, 15–30 min, 4 °C</strong> (or RT if excess salt crashes out); carefully discard supernatant.</li>
+              <li><strong>EtOH wash (2×):</strong> Gently rinse pellet with <strong>500 µL cold 70–75% EtOH</strong> (do not vortex), spin <strong>13,000 × g, 5 min</strong>, remove supernatant. Repeat once to clear GuHCl, KOAc &amp; trace Triton X-114.</li>
+              <li><strong>Air-dry:</strong> Leave lid open <strong>5–10 min</strong> until ethanol evaporates completely (<em>do not over-dry</em>, or the pellet is slow to dissolve).</li>
+              <li><strong>Resuspend:</strong> Dissolve gently in <strong>30–50 µL</strong> endotoxin-free TE (<code>pH 8.0</code>) or ddH₂O (optional <strong>50–55 °C, 5 min</strong>).</li>
+            </ol>
+          </div>
+        </div>
 
         <div class="qc-box"><strong>QC Checkpoint</strong>Check yield/purity on NanoDrop (A<sub>260/280</sub> ≈ 1.8–1.9; A<sub>260/230</sub> ≥ 2.0) and verify absence of residual blue dye tint before sensitive mammalian cell transfection or viral packaging.</div>
         <div class="pause-box"><strong>Pause Point</strong>Purified endotoxin-free plasmid DNA can be stored at <strong>−20 °C</strong> long-term (or 4 °C short-term).</div>
@@ -752,7 +828,7 @@
           <li><strong>Why Triton X-114 (and not X-100):</strong> Triton X-114 has a shorter polyoxyethylene chain (~7–8 EO units) giving a low cloud point (~22–25 °C in water; slightly shifted by salt). Triton X-100 clouds near ~65 °C, making bench-top phase separation impractical for DNA.</li>
           <li><strong>Source buffer notes (P1 &amp; N3):</strong> The source recipe keeps P1 minimal (<code>20 mM Tris-HCl, 50 mM glucose</code>) and N3 at <code>1 M GuHCl, 1 M KOAc</code>. If chromosomal DNA precipitation or silica binding efficiency drops, verify N3 pH (4.8–5.5 with glacial acetic acid) and consider adding standard <code>10 mM EDTA + 100 µg/mL RNase A</code> to P1.</li>
           <li><strong>Bromophenol blue tracking:</strong> Because the clear detergent layer is hard to distinguish from aqueous supernatant at small volumes, trace BPB strongly partitions into the Triton X-114 oil phase, turning it dark blue so you avoid carrying over endotoxin-rich oil.</li>
-          <li><strong>Waste disposal:</strong> Triton X-114 is hazardous to aquatic life and GuHCl is incompatible with bleach — collect spent lower oil phases and N3 flow-through as hazardous chemical waste per institutional EHS guidelines.</li>
+          <li><strong>Waste disposal:</strong> Triton X-114 is hazardous to aquatic life and GuHCl is incompatible with bleach — collect spent lower oil phases, N3, and HBC flow-through as hazardous chemical waste per institutional EHS guidelines.</li>
         </ul>
       </section>
 
