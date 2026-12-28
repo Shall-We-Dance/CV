@@ -656,7 +656,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
   margin-top: 18px;
 }
 
-.btn-secondary {
+.btn-secondary:not([hidden]) {
   display: inline-flex;
   align-items: center;
   gap: 6px;

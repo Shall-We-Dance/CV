@@ -24,7 +24,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 - **Custom `HL` monogram SVG favicon** (`assets/favicon.svg`) and crisp minimalist header navigation.
 - **Scroll-spy active indicator** tracking the current section accurately across both short and tall bands, paired with a minimal floating left-margin side rail (`About` through `Skills`, plus `Links`) shown only on wide/tall viewports (`≥ 1320 × 500 px`).
 - **Mobile-first responsive fixes**: Tested with zero horizontal overflow across `360–430 px` viewports; single-row sticky navigation bar (`About` through `Skills`) and compact side-by-side avatar + title header on mobile.
-- **Toast feedback** for theme switching and one-click copy actions (BibTeX, citations, email, protocol section anchors).
+- **Toast feedback** for theme switching and one-click copy actions (email and protocol section anchors).
 
 ### Hero & Social Links
 - Concise two-paragraph academic bio with inline links to advisors and labs.
@@ -34,7 +34,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 - Driven by the `PUBLICATIONS` array in `app.js` (9 papers and preprints).
 - Defaults to **`Selected (2)`** (`ONT-LibQC` preprint and *Nature Chemistry* 2023) to keep the landing page focused.
 - Synced filter pills (**`Selected (2)`**, **`All (9)`**, **`First Author (1)`**) paired with a bottom **`Show other publications (7) ↓`** / **`Show selected only ↑`** toggle.
-- Direct **PubMed (`PMID`)**, **Web Server**, and **Code** chips, plus one-click **`Copy BibTeX`** / **`Copy Citation`**.
+- Direct **PubMed (`PMID`)**, **Web Server**, and **GitHub** links. The two selected papers link to ONT-LibQC and GRIP-seq_smk.
 
 ### Software & Pipelines
 - Balanced **3×2 card grid** covering both open-source Snakemake workflows/utilities and live web tools:
@@ -81,7 +81,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 ### Domain, Caching & Analytics
 - Custom domain **`liuhj.org`** with canonical URL and Open Graph metadata (`og:title`, `og:description`, `og:url`).
 - Cloudflare 301 Redirect Rules forwarding `www.liuhj.org` (and legacy `cv.greysea.cc`) to `https://liuhj.org` with path and query string preserved.
-- Query-string **cache busting** (`?v=YYYYMMDD-N`) on `styles.css`, `app.js`, `protocol.css`, and `protocol.js` so Cloudflare and visitor browsers immediately fetch updated assets.
+- Query-string **cache busting** (`?v=YYYYMMDD-N`) on `styles.css`, `app.js`, `section-nav.js`, `protocol.css`, and `protocol.js` so Cloudflare and visitor browsers immediately fetch updated assets.
 - Google Analytics 4 (`G-94EQNHMBQF`) embedded at the end of `index.html`.
 
 ---
@@ -97,6 +97,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 ├── index.html               # Main single-page academic website
 ├── styles.css               # Design tokens, light/dark themes, responsive & print CSS
 ├── app.js                   # Structured data arrays + rendering & interactions
+├── section-nav.js           # Shared homepage and protocol navigation
 ├── cv-pdf.html              # Optional HTML template for generating a CV PDF
 ├── assets/
 │   ├── favicon.svg          # Custom HL monogram icon
@@ -137,7 +138,10 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │       └── Western_Blot.pdf
 ├── agent/                   # Internal maintenance docs (unlinked on site)
 └── scripts/
-    └── build_pdfs.sh        # Headless Chrome helper for regenerating PDFs (macOS)
+    ├── build_pdfs.sh        # Protocol PDF export entry point
+    ├── build_pdfs.py        # Local HTTP preview and Chromium export
+    ├── requirements.txt     # Playwright dependency
+    └── test_site.py         # Browser and export regression tests
 ```
 
 ---
@@ -148,9 +152,20 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 - **Publications, software, protocol cards, education, experience, awards, teaching, conferences, skills, links**: Edit the structured arrays at the top of `app.js`.
 - **Protocol pages & PDFs**:
   - Edit the HTML under `protocols/` (and shared behavior in `protocols/protocol.js` / `protocols/protocol.css`).
-  - Regenerate individual protocol PDFs via headless Chrome on macOS (e.g., `--headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=...`).
-  - *Note*: `scripts/build_pdfs.sh` also overwrites `files/Hongjiang_Liu_CV.pdf` from `cv-pdf.html`. If you maintain your own compiled LaTeX CV PDF in `files/Hongjiang_Liu_CV.pdf`, regenerate only the modified protocol PDFs rather than running the full script.
-- **Cache busting**: Whenever modifying `styles.css`, `app.js`, `protocols/protocol.css`, or `protocols/protocol.js`, bump the `?v=YYYYMMDD-N` query string in the corresponding HTML files so Cloudflare and browsers immediately serve the new version.
+  - Run `bash scripts/build_pdfs.sh` to regenerate the PDFs linked by `protocols/*.html`. Each page needs one unique `../files/protocols/<name>.pdf` link. The script stages the complete set before replacing any exports. It leaves `files/Hongjiang_Liu_CV.pdf` alone.
+- **Cache busting**: Whenever modifying `styles.css`, `app.js`, `section-nav.js`, `protocols/protocol.css`, or `protocols/protocol.js`, bump the `?v=YYYYMMDD-N` query string in the corresponding HTML files so Cloudflare and browsers immediately serve the new version.
+
+## Regression tests and PDF tooling
+
+Only the tests and PDF exporter need Python 3.11+ and Playwright. The website still runs as static files.
+
+```bash
+python3 -m pip install -r scripts/requirements.txt
+python3 -m playwright install chromium
+python3 scripts/test_site.py
+```
+
+If Chromium is already installed, set `CHROMIUM_PATH` to its executable path and skip the browser install. The tests start a temporary local server, block external page requests and render PDFs in a temporary copy. GitHub Actions runs them on pull requests and pushes to `master`.
 
 ## Local Preview
 

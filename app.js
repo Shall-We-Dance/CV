@@ -17,19 +17,7 @@ const PUBLICATIONS = [
     details: '2026 Oct 24 · Preprint',
     pmid: '42996023',
     web: 'https://ontlibqc.org',
-    code: 'https://github.com/Shall-We-Dance/ONT-LibQC',
-    bibtex: `@article{liu_kim_2026_ontlibqc,
-  author    = {Liu, Hongjiang and Kim, Jongmin J},
-  title     = {{ONT-LibQC}: rapid quality control of chromatin assay libraries using shallow nanopore sequencing},
-  journal   = {bioRxiv},
-  publisher = {openRxiv},
-  date      = {2026-10-24},
-  year      = {2026},
-  month     = oct,
-  note      = {Preprint},
-  doi       = {10.64898/2026.10.19.760194},
-  url       = {https://doi.org/10.64898/2026.10.19.760194}
-}`
+    github: 'https://github.com/Shall-We-Dance/ONT-LibQC'
   },
   {
     year: '2026',
@@ -85,7 +73,8 @@ const PUBLICATIONS = [
     authors: 'Sun W*, Wang N*, Liu H, Yu B, Jin L, Ren X, Shen Y, Wang L',
     venue: 'Nature Chemistry',
     details: '2023; 15(1):21–32',
-    pmid: '36202986'
+    pmid: '36202986',
+    github: 'https://github.com/Shall-We-Dance/GRIP-seq_smk'
   },
   {
     year: '2023',
@@ -430,15 +419,14 @@ function fallbackCopy(text, successMsg) {
   document.body.appendChild(ta);
   ta.select();
   try {
-    document.execCommand('copy');
-    showToast(successMsg);
+    showToast(document.execCommand('copy') ? successMsg : 'Copy failed — please copy manually');
   } catch (e) {
     showToast('Copy failed — please copy manually');
   }
   document.body.removeChild(ta);
 }
 
-function buildPubItemHtml(p, originalIndex) {
+function buildPubItemHtml(p) {
   const chips = [];
   if (p.doi) {
     chips.push(`<a class="pub-chip accent" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI ↗</a>`);
@@ -449,13 +437,9 @@ function buildPubItemHtml(p, originalIndex) {
   if (p.web) {
     chips.push(`<a class="pub-chip" href="${p.web}" target="_blank" rel="noopener">Web Server ↗</a>`);
   }
-  if (p.code) {
-    chips.push(`<a class="pub-chip" href="${p.code}" target="_blank" rel="noopener">Code ↗</a>`);
+  if (p.github) {
+    chips.push(`<a class="pub-chip" href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a>`);
   }
-  chips.push(
-    `<button type="button" class="pub-chip" data-copy-idx="${originalIndex}">${p.bibtex ? 'Copy BibTeX' : 'Copy Citation'}</button>`
-  );
-
   return `
     <li class="pub-item">
       <div class="pub-meta-rail">
@@ -472,20 +456,6 @@ function buildPubItemHtml(p, originalIndex) {
   `;
 }
 
-function bindCopyButtons(container) {
-  container.querySelectorAll('[data-copy-idx]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const pub = PUBLICATIONS[Number(btn.dataset.copyIdx)];
-      if (pub.bibtex) {
-        copyText(pub.bibtex, 'Copied BibTeX for ' + pub.title.split(':')[0]);
-      } else {
-        const cite = `${pub.authors}. ${pub.title}. ${pub.venue}. ${pub.details}.${pub.pmid ? ' PMID: ' + pub.pmid + '.' : ''}`;
-        copyText(cite, 'Copied formatted citation');
-      }
-    });
-  });
-}
-
 function syncPubFilterPills() {
   document.querySelectorAll('[data-pub-filter]').forEach((b) => {
     const isActive = b.dataset.pubFilter === activePubFilter;
@@ -497,43 +467,20 @@ function syncPubFilterPills() {
 function renderPublications() {
   const selectedList = document.getElementById('pub-list');
   const moreList = document.getElementById('pub-more-list');
-  const moreWrap = document.getElementById('pub-more-wrap');
   const toggleBtn = document.getElementById('pub-toggle-btn');
+  const selected = PUBLICATIONS.filter((p) => p.selected);
+  const others = PUBLICATIONS.filter((p) => !p.selected);
+  const expanded = activePubFilter === 'all';
+  const visible = expanded ? PUBLICATIONS
+    : activePubFilter === 'first' ? PUBLICATIONS.filter((p) => p.firstAuthor)
+    : selected;
 
-  const indexed = PUBLICATIONS.map((p, idx) => ({ p, idx }));
-
-  if (activePubFilter === 'selected') {
-    const selected = indexed.filter(({ p }) => p.selected);
-    const others = indexed.filter(({ p }) => !p.selected);
-
-    selectedList.innerHTML = selected.map(({ p, idx }) => buildPubItemHtml(p, idx)).join('');
-    moreList.innerHTML = others.map(({ p, idx }) => buildPubItemHtml(p, idx)).join('');
-
-    bindCopyButtons(selectedList);
-    bindCopyButtons(moreList);
-
-    moreWrap.hidden = true;
-    toggleBtn.hidden = others.length === 0;
-    toggleBtn.setAttribute('aria-expanded', 'false');
-    toggleBtn.textContent = `Show other publications (${others.length}) ↓`;
-  } else {
-    const filtered = indexed.filter(({ p }) => {
-      if (activePubFilter === 'all') return true;
-      if (activePubFilter === 'first') return p.firstAuthor;
-      if (activePubFilter === 'article') return p.type === 'article';
-      return true;
-    });
-
-    selectedList.innerHTML = filtered.map(({ p, idx }) => buildPubItemHtml(p, idx)).join('');
-    moreList.innerHTML = '';
-    bindCopyButtons(selectedList);
-
-    moreWrap.hidden = true;
-    toggleBtn.hidden = activePubFilter !== 'all';
-    toggleBtn.setAttribute('aria-expanded', 'true');
-    toggleBtn.textContent = 'Show selected only ↑';
-  }
-
+  selectedList.innerHTML = visible.map(buildPubItemHtml).join('');
+  // The print stylesheet reveals the remaining papers in the default view.
+  moreList.innerHTML = activePubFilter === 'selected' ? others.map(buildPubItemHtml).join('') : '';
+  toggleBtn.hidden = activePubFilter === 'first' || others.length === 0;
+  toggleBtn.setAttribute('aria-expanded', String(expanded));
+  toggleBtn.textContent = expanded ? 'Show selected only ↑' : `Show other publications (${others.length}) ↓`;
   syncPubFilterPills();
 }
 
@@ -702,51 +649,6 @@ function setupControls() {
       copyText('hl2522@cornell.edu', 'Copied hl2522@cornell.edu');
     });
   }
-
-  // Scroll-spy active nav link & floating side-rail link (reliable for both short and tall sections)
-  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const railLinks = Array.from(document.querySelectorAll('.side-rail-link'));
-  const navSections = navLinks
-    .map((l) => ({ link: l, el: document.querySelector(l.getAttribute('href')) }))
-    .filter((item) => item.el);
-  const railSections = railLinks
-    .map((l) => ({ link: l, el: document.querySelector(l.getAttribute('href')) }))
-    .filter((item) => item.el);
-
-  function pickCurrent(list) {
-    // Use ~42% down the viewport (clamped 140–400 px) so shorter lower sections like
-    // #skills stay active over a meaningful scroll range before #links takes over at the bottom.
-    const anchor = Math.max(140, Math.min(400, Math.round(window.innerHeight * 0.42)));
-    const marker = window.scrollY + anchor;
-    let current = list[0];
-    for (const item of list) {
-      if (item.el.offsetTop <= marker) current = item;
-    }
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    if (atBottom) {
-      const last = list[list.length - 1];
-      if (last.el.offsetTop <= window.scrollY + window.innerHeight * 0.8) {
-        current = last;
-      }
-    }
-    return current;
-  }
-
-  function updateActiveNav() {
-    const currentNav = pickCurrent(navSections);
-    navLinks.forEach((l) => l.classList.toggle('active', currentNav && l === currentNav.link));
-    if (railSections.length) {
-      const currentRail = pickCurrent(railSections);
-      railLinks.forEach((l) => l.classList.toggle('active', currentRail && l === currentRail.link));
-    }
-  }
-
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  window.addEventListener('resize', updateActiveNav, { passive: true });
-  window.addEventListener('hashchange', updateActiveNav);
-  window.addEventListener('load', updateActiveNav);
-  window.addEventListener('pageshow', updateActiveNav);
-  updateActiveNav();
 }
 
 /* Boot */

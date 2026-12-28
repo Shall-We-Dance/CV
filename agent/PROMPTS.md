@@ -46,7 +46,7 @@ Follow all repository protocol conventions strictly:
 ```text
 Apply the requested visual/content update to `Shall-We-Dance/CV`:
 - Keep light mode, dark mode (`html[data-theme="dark"]`), responsive breakpoints (`<=1024px`, `<=720px`, `<=640px`), and `@media print` consistent.
-- Whenever modifying `styles.css`, `app.js`, `protocols/protocol.css`, or `protocols/protocol.js`, bump the `?v=YYYYMMDD-N` query string in every referencing HTML file (Cloudflare caches CSS/JS for 4 hours on `liuhj.org`).
+- Whenever modifying `styles.css`, `app.js`, `section-nav.js`, `protocols/protocol.css`, or `protocols/protocol.js`, bump the `?v=YYYYMMDD-N` query string in every referencing HTML file (Cloudflare caches CSS/JS for 4 hours on `liuhj.org`).
 - Standardize storage text as purple `<span class="storage-tag">Store at ...</span>` using `RT` (not `R.T.`), and do not tag pH measurement temperatures like `pH 7.4 (RT)` as storage.
 - Re-render all affected PDFs under `files/protocols/` via headless Chrome and visually check pagination before pushing to the PR branch.
 ```
