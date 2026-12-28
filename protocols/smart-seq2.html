@@ -139,6 +139,13 @@
       #rt-ssii, #purification, #lib-pcr { break-before: auto; }
       #frag-vazyme .proto-part-divider { margin-top: 6px !important; }
     }
+    .abbr-key {
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1.4px;
+      text-underline-offset: 2px;
+      color: var(--ink);
+    }
   </style>
   <script>
     (function () {
@@ -189,7 +196,7 @@
           <div>
             <p class="proto-eyebrow mono">Sequencing · RNA &amp; Single-Cell</p>
             <h1 class="proto-title">Smart-seq2</h1>
-            <p class="proto-subtitle">Switching Mechanism at 5′ End of RNA Template sequencing version 2</p>
+            <p class="proto-subtitle"><span class="abbr-key">S</span>witching <span class="abbr-key">M</span>echanism <span class="abbr-key">a</span>t 5′ End of <span class="abbr-key">R</span>NA <span class="abbr-key">T</span>emplate <span class="abbr-key">seq</span>uencing version <span class="abbr-key">2</span></p>
             <div class="proto-meta mono">
               <span class="proto-meta-pill accent">rev.2.9</span>
               <span class="proto-meta-pill">Updated Jan 12, 2026</span>
@@ -576,10 +583,15 @@
               <!-- Arrow 1->2 -->
               <line x1="184" y1="69" x2="207" y2="69" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#ss2-arr)" />
 
-              <!-- Stage 2: MMLV RT + CCC overhang -->
-              <line x1="238" y1="58" x2="314" y2="58" stroke="var(--s-mrna)" stroke-width="3" stroke-linecap="round" />
+              <!-- Stage 2: MMLV RT + cap-triggered CCC overhang -->
+              <circle cx="238" cy="58" r="3.4" fill="var(--s-mrna)" />
+              <text class="m" x="238" y="47" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--s-mrna)">5′ cap</text>
+              <line x1="241" y1="58" x2="314" y2="58" stroke="var(--s-mrna)" stroke-width="3" stroke-linecap="round" />
               <text class="m" x="317" y="61" font-size="8.5" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+              <!-- Cap -> +CCC dashed trigger arrow -->
+              <path d="M 235,61 Q 226,65 225,70" fill="none" stroke="var(--s-mrna)" stroke-width="1" stroke-dasharray="2 1.5" />
               <text class="m" x="216" y="80" font-size="9" font-weight="700" fill="var(--s-cdna)">CCC</text>
+              <text class="m" x="225" y="92" text-anchor="middle" font-size="6.5" fill="var(--s-mrna)">cap → +CCC</text>
               <line x1="238" y1="77" x2="314" y2="77" stroke="var(--s-cdna)" stroke-width="3" stroke-linecap="round" />
               <text class="m" x="317" y="80" font-size="8.5" font-weight="600" fill="var(--s-adp)">TTTT</text>
               <line x1="341" y1="77" x2="365" y2="77" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
@@ -592,15 +604,17 @@
               <!-- Arrow 2->3 -->
               <line x1="376" y1="69" x2="399" y2="69" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#ss2-arr)" />
 
-              <!-- Stage 3: Template switching w/ TSO -->
+              <!-- Stage 3: Template switching w/ TSO linked via 5' cap -> CCC bridge -->
               <text class="m" x="421" y="42" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G)</text>
               <line x1="400" y1="54" x2="426" y2="54" stroke="var(--s-tso)" stroke-width="2.6" stroke-linecap="round" />
               <text class="m" x="428" y="57" font-size="8.2" font-weight="700" fill="var(--s-tso)">GGG</text>
               <!-- Visible gap + 5' cap dot separating TSO from mRNA -->
-              <circle cx="461" cy="54" r="3" fill="var(--s-mrna)" />
-              <line x1="463" y1="54" x2="508" y2="54" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="461" cy="54" r="3.4" fill="var(--s-mrna)" />
+              <line x1="464" y1="54" x2="508" y2="54" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
               <text class="m" x="511" y="57" font-size="7.8" font-weight="600" fill="var(--s-mrna)">AAAA</text>
               <text class="m" x="498" y="42" text-anchor="middle" font-size="6.8" fill="var(--s-mrna)">5′ cap · mRNA</text>
+              <!-- Dashed amber bridge: cap triggers +CCC which recruits TSO right next to the 5' end -->
+              <path d="M 459,57 Q 454,67 446,71" fill="none" stroke="var(--s-mrna)" stroke-width="1.1" stroke-dasharray="2 1.5" />
               <!-- Pairing ticks GGG/CCC -->
               <g stroke="var(--s-tso)" stroke-width="1">
                 <line x1="432" y1="59" x2="432" y2="68" /><line x1="438" y1="59" x2="438" y2="68" /><line x1="444" y1="59" x2="444" y2="68" />
@@ -611,8 +625,9 @@
               <line x1="448" y1="73" x2="508" y2="73" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
               <text class="m" x="511" y="76" font-size="7.8" font-weight="600" fill="var(--s-adp)">TTTT</text>
               <line x1="534" y1="73" x2="560" y2="73" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
-              <text class="m" x="413" y="88" text-anchor="middle" font-size="6.8" fill="var(--s-adp)">← RT copies TSO</text>
-              <text class="m" x="547" y="88" text-anchor="middle" font-size="6.8" fill="var(--s-adp)">5′ adp</text>
+              <text x="413" y="88" text-anchor="middle" font-size="6.6" fill="var(--s-adp)">← RT copies TSO</text>
+              <text x="484" y="96" text-anchor="middle" font-size="6.2" fill="var(--s-mrna)">cap→+CCC bridges TSO</text>
+              <text x="547" y="88" text-anchor="middle" font-size="6.6" fill="var(--s-adp)">5′ adp</text>
               <text x="484" y="109" text-anchor="middle" font-size="9.5" fill="var(--s-ink)" font-weight="600">LNA template switch</text>
               <text class="m" x="484" y="120" text-anchor="middle" font-size="8" fill="var(--s-sub)">5′ &amp; 3′ adaptors added</text>
 
@@ -706,7 +721,7 @@
               <text class="m" x="642" y="268" text-anchor="middle" font-size="8" fill="var(--s-sub)">1× AMPure XP → pool &amp; NGS</text>
             </svg>
           </div>
-          <figcaption class="ss2-caption"><strong>Figure 1 | Smart-seq2 full-length cDNA and NGS library workflow.</strong> Oligo-dT<sub>30</sub>VN primes poly(A)<sup>+</sup> mRNA; MMLV reverse transcriptase (SuperScript IV or II) appends a non-templated 3′-CCC overhang, enabling template switching onto the LNA-modified TSO (rGrG+G) so both ends share the IS PCR adaptor. After preamplification and bead cleanup, Tn5/TTE tagmentation and dual-index PCR (N5/N7) append P5/i5 and i7/P7 handles for Illumina sequencing. Adapted from Picelli et al. (2014) and the Illumina Smart-seq2 schematic.</figcaption>
+          <figcaption class="ss2-caption"><strong>Figure 1 | Smart-seq2 full-length cDNA and NGS library workflow.</strong> Oligo-dT<sub>30</sub>VN primes poly(A)<sup>+</sup> mRNA. When MMLV reverse transcriptase (SuperScript IV or II) reaches the mRNA <strong>5′ cap</strong> (m<sup>7</sup>G), it stalls and adds ~3 non-templated cytosines (<strong>+CCC</strong>) to the cDNA 3′ end. That CCC overhang base-pairs with the 3′-<strong>rGrG+G</strong> of the LNA-modified <strong>TSO</strong> immediately adjacent to the cap (dashed amber bridge), allowing RT to switch templates onto the TSO and append a matching 5′ adaptor sequence. After preamplification and bead cleanup, Tn5/TTE tagmentation and dual-index PCR (N5/N7) append P5/i5 and i7/P7 handles for Illumina sequencing. Adapted from Picelli et al. (2014) and the Illumina Smart-seq2 schematic.</figcaption>
         </figure>
       </section>
 
@@ -856,15 +871,18 @@
                 </defs>
                 <!-- Stage 2 -->
                 <text class="m" x="104" y="12" text-anchor="middle" font-size="7.2" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">2 · 1ST-STRAND RT (+CCC)</text>
-                <line x1="36" y1="30" x2="112" y2="30" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="36" cy="30" r="3" fill="var(--s-mrna)" />
+                <text class="m" x="36" y="22" text-anchor="middle" font-size="6.4" font-weight="600" fill="var(--s-mrna)">5′ cap</text>
+                <line x1="39" y1="30" x2="112" y2="30" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
                 <text class="m" x="115" y="33" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+                <path d="M 33,32 Q 25,35 23,41" fill="none" stroke="var(--s-mrna)" stroke-width="1" stroke-dasharray="2 1.5" />
                 <text class="m" x="13" y="49" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
                 <line x1="36" y1="46" x2="112" y2="46" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
                 <text class="m" x="115" y="49" font-size="8" font-weight="600" fill="var(--s-adp)">TTTT</text>
                 <line x1="139" y1="46" x2="178" y2="46" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
                 <ellipse cx="66" cy="38" rx="13" ry="7.5" fill="var(--s-cdna-soft)" stroke="var(--s-cdna)" stroke-width="1" />
                 <text class="m" x="66" y="40.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--s-cdna)">RT</text>
-                <text class="m" x="104" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">MMLV (SSIV) + Mg²⁺</text>
+                <text class="m" x="104" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">5′ cap triggers +CCC (SSIV)</text>
                 <!-- Transition -->
                 <line x1="190" y1="38" x2="218" y2="38" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#ss2-arr-s2)" />
                 <line x1="204" y1="12" x2="204" y2="27" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
@@ -879,6 +897,7 @@
                 <text class="m" x="378" y="23" text-anchor="middle" font-size="6.8" fill="var(--s-mrna)">5′ cap · mRNA</text>
                 <line x1="341" y1="31" x2="424" y2="31" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
                 <text class="m" x="428" y="34" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+                <path d="M 336,34 Q 330,42 320,46" fill="none" stroke="var(--s-mrna)" stroke-width="1.1" stroke-dasharray="2 1.5" />
                 <g stroke="var(--s-tso)" stroke-width="1">
                   <line x1="304" y1="36" x2="304" y2="43" /><line x1="310" y1="36" x2="310" y2="43" /><line x1="316" y1="36" x2="316" y2="43" />
                 </g>
@@ -889,7 +908,7 @@
                 <text class="m" x="428" y="51" font-size="8" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
                 <line x1="464" y1="48" x2="512" y2="48" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
                 <text class="m" x="516" y="51" font-size="6.8" fill="var(--s-adp)">5′ adp</text>
-                <text class="m" x="392" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">← RT switches template onto TSO to append the 5′ adaptor sequence</text>
+                <text class="m" x="392" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">← cap→+CCC recruits TSO right at the 5′ cap; RT switches template</text>
               </svg>
             </div>
           </li>
@@ -966,15 +985,18 @@
                   </marker>
                 </defs>
                 <text class="m" x="104" y="12" text-anchor="middle" font-size="7.2" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">2 · 1ST-STRAND RT (+CCC)</text>
-                <line x1="36" y1="30" x2="112" y2="30" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="36" cy="30" r="3" fill="var(--s-mrna)" />
+                <text class="m" x="36" y="22" text-anchor="middle" font-size="6.4" font-weight="600" fill="var(--s-mrna)">5′ cap</text>
+                <line x1="39" y1="30" x2="112" y2="30" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
                 <text class="m" x="115" y="33" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+                <path d="M 33,32 Q 25,35 23,41" fill="none" stroke="var(--s-mrna)" stroke-width="1" stroke-dasharray="2 1.5" />
                 <text class="m" x="13" y="49" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
                 <line x1="36" y1="46" x2="112" y2="46" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
                 <text class="m" x="115" y="49" font-size="8" font-weight="600" fill="var(--s-adp)">TTTT</text>
                 <line x1="139" y1="46" x2="178" y2="46" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
                 <ellipse cx="66" cy="38" rx="13" ry="7.5" fill="var(--s-cdna-soft)" stroke="var(--s-cdna)" stroke-width="1" />
                 <text class="m" x="66" y="40.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--s-cdna)">RT</text>
-                <text class="m" x="104" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">MMLV (SSII) + Mg²⁺</text>
+                <text class="m" x="104" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">5′ cap triggers +CCC (SSII)</text>
                 <line x1="190" y1="38" x2="218" y2="38" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#ss2-arr-s2b)" />
                 <line x1="204" y1="12" x2="204" y2="27" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
                 <line x1="204" y1="49" x2="204" y2="66" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
@@ -987,6 +1009,7 @@
                 <text class="m" x="378" y="23" text-anchor="middle" font-size="6.8" fill="var(--s-mrna)">5′ cap · mRNA</text>
                 <line x1="341" y1="31" x2="424" y2="31" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
                 <text class="m" x="428" y="34" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+                <path d="M 336,34 Q 330,42 320,46" fill="none" stroke="var(--s-mrna)" stroke-width="1.1" stroke-dasharray="2 1.5" />
                 <g stroke="var(--s-tso)" stroke-width="1">
                   <line x1="304" y1="36" x2="304" y2="43" /><line x1="310" y1="36" x2="310" y2="43" /><line x1="316" y1="36" x2="316" y2="43" />
                 </g>
@@ -997,7 +1020,7 @@
                 <text class="m" x="428" y="51" font-size="8" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
                 <line x1="464" y1="48" x2="512" y2="48" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
                 <text class="m" x="516" y="51" font-size="6.8" fill="var(--s-adp)">5′ adp</text>
-                <text class="m" x="392" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">← RT switches template onto TSO to append the 5′ adaptor sequence</text>
+                <text class="m" x="392" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">← cap→+CCC recruits TSO right at the 5′ cap; RT switches template</text>
               </svg>
             </div>
           </li>
