@@ -196,7 +196,8 @@ const PROTOCOLS = [
       { label: 'Buffers →', href: 'protocols/buffers.html' },
       { label: '6× DNA Loading Buffer →', href: 'protocols/dna-loading-buffer.html' },
       { label: 'TRIzol →', href: 'protocols/trizol.html' },
-      { label: 'Nucleic Acid Decontaminant →', href: 'protocols/nucleic-acid-decontaminant.html' }
+      { label: 'Nucleic Acid Decontaminant →', href: 'protocols/nucleic-acid-decontaminant.html' },
+      { label: 'RT-Stable Proteinase K →', href: 'protocols/proteinase-k.html' }
     ],
     upcoming: ['Lysis & wash buffers', 'Media recipes']
   },
