@@ -21,8 +21,8 @@ Internal maintenance documentation for AI agents working on this repository.
 ## Non-Negotiable Constraints
 
 1. **Pull Requests only**: Never push directly to `master`. Open/update a feature branch PR and wait for explicit user approval (`merge`) before merging.
-2. **Protect `files/Hongjiang_Liu_CV.pdf`**: Do not run `scripts/build_pdfs.sh` verbatim because it overwrites the real CV PDF.
-3. **Cache-busting query strings**: Cloudflare proxies `liuhj.org` with a 4-hour cache on CSS/JS. Whenever editing `styles.css`, `app.js`, `protocols/protocol.css`, or `protocols/protocol.js`, bump `?v=YYYYMMDD-N` in every referencing HTML file.
+2. **Protect `files/Hongjiang_Liu_CV.pdf`**: Keep the compiled CV separate from automated exports. `scripts/build_pdfs.sh` must only write protocol PDFs under `files/protocols/`.
+3. **Cache-busting query strings**: Cloudflare proxies `liuhj.org` with a 4-hour cache on CSS/JS. Whenever editing `styles.css`, `app.js`, `section-nav.js`, `protocols/protocol.css`, or `protocols/protocol.js`, bump `?v=YYYYMMDD-N` in every referencing HTML file.
 4. **No `corrected` / `adjusted` badges**: Fix stoichiometric or draft typos cleanly without flagging them inline.
 5. **No private repo links**: Never link private repositories or internal local paths on public pages or in `/agent/`.
 6. **Personal name convention**: Show the Chinese name only in the hero intro line on `index.html`.

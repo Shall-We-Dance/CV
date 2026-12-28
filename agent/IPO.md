@@ -54,7 +54,7 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 ## Workflow 2: Shared Style / Script Update & Cache Busting
 
 ### Input
-- Requested CSS/JS change affecting homepage (`styles.css`, `app.js`) or protocol pages (`protocols/protocol.css`, `protocols/protocol.js`).
+- Requested CSS/JS change affecting shared navigation (`section-nav.js`), the homepage (`styles.css`, `app.js`) or protocol pages (`protocols/protocol.css`, `protocols/protocol.js`).
 
 ### Process
 1. Edit the shared CSS/JS file(s) keeping light mode, dark mode (`html[data-theme="dark"]`), responsive breakpoints (`<=1024px`, `<=720px`, `<=640px`), and `@media print` consistent.
