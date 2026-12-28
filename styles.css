@@ -1021,7 +1021,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
   padding: 15px 20px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
   background: var(--bg-subtle);
   display: flex;
   flex-wrap: wrap;
