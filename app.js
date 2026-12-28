@@ -197,6 +197,7 @@ const PROTOCOLS = [
     available: [
       { label: 'Phenol-Chloroform →', href: 'protocols/phenol-chloroform.html' },
       { label: 'PEG Miniprep →', href: 'protocols/peg-miniprep.html' },
+      { label: 'Plasmid Endotoxin Removal Buffers →', href: 'protocols/plasmid-endotoxin.html' },
       { label: 'Western Blot →', href: 'protocols/western-blot.html' }
     ],
     upcoming: ['Flow Cytometry', 'Competent Cell Prep']
