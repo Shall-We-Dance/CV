@@ -46,12 +46,12 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   - `NodePeek`
 - Each card includes a concise description, 1–2 action chips, tag, and language indicator.
 
-### Wet Lab & Protocols (13 Interactive Protocols + 1 Writing Guide)
+### Wet Lab & Protocols (14 Interactive Protocols + 1 Writing Guide)
 - Homepage index organized into a **6-category 2×3 grid** ordered from general solutions to specialized assays:
   - Available protocols appear as crimson buttons **above** the dashed divider; local protocols not yet formatted appear **below**.
   - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Organize & Write Protocols`** (`protocols/guideline.html`).
   - Compact reach-out card with direct `mailto:` and one-click **`Copy email`**.
-- **14 standalone pages** under `protocols/`, sharing `protocol.css` and `protocol.js`:
+- **15 standalone pages** under `protocols/`, sharing `protocol.css` and `protocol.js`:
   | Page | Version | Highlights |
   | --- | --- | --- |
   | `protocols/buffers.html` | `rev.1.2` | 10× PBS, PBSTx, 10× TBST (standard & alt), 1 M Tris-HCl pH 7.9, 1× TE, 50× TAE; batch volume scalers & section anchors |
@@ -63,15 +63,16 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   | `protocols/endo-free-miniprep.html` | `rev.1.0` | Homemade P1 / P2 / N3 / blue 10% Triton X-114 ETR buffer set with cloud-point phase-separation SVG, GHS/RDKit reagent cards, and live batch scalers |
   | `protocols/phenol-chloroform.html` | `rev.1.8` | PCI extraction, chloroform back extraction, live ethanol precipitation calculator, collapsible homemade phase-lock tubes DLC |
   | `protocols/western-blot.html` | `rev.1.10` | Individual reagent rows, standalone cards for each lysis/WB buffer + comparison matrix, interactive SDS-PAGE % gel calculator, wet & semi-dry transfer sandwich diagrams, validated antibodies, separate cards for sections I–IX |
+  | `protocols/rabbit-pab.html` | `rev.1.0` | Rabbit polyclonal antibody production: recombinant antigen prep, 6:4:10 Freund's CFA/IFA W/O emulsion scaler, CNBr-Sepharose 4B & pre-activated resin coupling, affinity purification, workflow SVG |
   | `protocols/gibson-assembly.html` | `rev.1.5` | 5× IRM & 2× Gibson Mix (w/ ET SSB) scalers, live vector/insert reaction calculator |
   | `protocols/smart-seq2.html` | `rev.2.9` | Bulk Cell Lysis & 5× SSII Buffer scalers, `1 / 4 / 8 / 12 rxns` master-mix scalers for Pre-mix 1–3, SuperScript IV & II RT options, Vazyme TTE & NEB E3340 library prep sections |
   | `protocols/immunofluorescence.html` | `rev.1.8` | Buffer P & 3% BSA Blocking Buffer scalers, step-by-step wholemount/cell fixation, staining, and mounting |
   | `protocols/dna-fish.html` | `rev.1.2` | IF-FISH workflow, In-tube / On-slide mode badges, mouse & *Drosophila* probe oligo table, scaled buffers (`mL` & `µL`) |
   | `protocols/guideline.html` | `rev.1.0` | Authoring guide covering Nature Protocols–style layout, reagent checklists, physical-state subscripts, color callouts, inline mini buffer recipes, and thermal cycler tables |
 - **Shared interactive & print capabilities**:
-  - Simplified `Hongjiang Liu Protocols` header (`← Home` + theme toggle) and sticky left-side **`ON THIS PAGE`** TOC sidebar (scroll-spy; collapsible dropdown at `≤ 1024 px`; hidden in print) on all 14 pages.
-  - Separated **`Reagents`** and **`Protocol`** sections, compact `(s)/(l)/(aq)` state subscripts, independent `or ☐` substitute checkboxes, purple `Store at RT / 4 °C / −20 °C` badges, symbol-coded `Pause Point` (purple `■`), `QC` (green `●`), and `Critical` (red `▲`) callouts, and **`Reset checks`** on all 13 protocol pages.
-  - **`PDF`** pill opens the matching vector PDF in a new tab (14 PDFs under `files/protocols/`; Print button removed).
+  - Simplified `Hongjiang Liu Protocols` header (`← Home` + theme toggle) and sticky left-side **`ON THIS PAGE`** TOC sidebar (scroll-spy; collapsible dropdown at `≤ 1024 px`; hidden in print) on all 15 pages.
+  - Separated **`Reagents`** and **`Protocol`** sections, compact `(s)/(l)/(aq)` state subscripts, independent `or ☐` substitute checkboxes, purple `Store at RT / 4 °C / −20 °C` badges, symbol-coded `Pause Point` (purple `■`), `QC` (green `●`), and `Critical` (red `▲`) callouts, and **`Reset checks`** on all 14 protocol pages.
+  - **`PDF`** pill opens the matching vector PDF in a new tab (15 PDFs under `files/protocols/`; Print button removed).
   - `@media print` overrides `html[data-theme="dark"]` explicitly so exported PDFs always render crisp dark ink on white paper even from dark mode, with a bottom-left footer linking back to `https://liuhj.org` for the latest web version.
 
 ### Academic Background, Recognition, Skills & Links
@@ -119,6 +120,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │   ├── peg-miniprep.html
 │   ├── phenol-chloroform.html
 │   ├── proteinase-k.html
+│   ├── rabbit-pab.html
 │   ├── smart-seq2.html
 │   ├── trizol.html
 │   └── western-blot.html
@@ -136,6 +138,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │       ├── Phenol_Chloroform_DNA_Extraction.pdf
 │       ├── Proteinase_K.pdf
 │       ├── Protocol_Writing_Guideline.pdf
+│       ├── Rabbit_Polyclonal_Antibody_Production.pdf
 │       ├── Smart_seq2.pdf
 │       ├── TRIzol.pdf
 │       └── Western_Blot.pdf

@@ -198,7 +198,8 @@ const PROTOCOLS = [
       { label: 'Phenol-Chloroform →', href: 'protocols/phenol-chloroform.html' },
       { label: 'PEG Miniprep →', href: 'protocols/peg-miniprep.html' },
       { label: 'Endo-Free Miniprep →', href: 'protocols/endo-free-miniprep.html' },
-      { label: 'Western Blot →', href: 'protocols/western-blot.html' }
+      { label: 'Western Blot →', href: 'protocols/western-blot.html' },
+      { label: 'Rabbit pAb Production →', href: 'protocols/rabbit-pab.html' }
     ],
     upcoming: ['Flow Cytometry', 'Competent Cell Prep']
   },
