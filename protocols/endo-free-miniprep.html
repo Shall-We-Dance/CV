@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endotoxin-Free Plasmid Miniprep (Triton X-114) — Hongjiang Liu</title>
+  <meta name="description" content="Homemade endotoxin-free plasmid miniprep buffer set (P1, P2, N3, and blue Triton X-114 ETR reagent) using cloud-point phase separation, equivalent to Omega D6950 Endo-Free Plasmid Mini Kit II." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
+  <style>
+    /* Scoped palette for Triton X-114 cloud-point phase-separation SVG */
+    .ef-fig {
+      --e-bg: #FAF8F4;
+      --e-bd: #E5DFD5;
+      --e-ink: #1F1D1A;
+      --e-sub: #57534E;
+      --e-div: #CFC7BA;
+      --e-tube: #57534E;
+      --e-aq: rgba(59, 130, 246, 0.12);
+      --e-aq-line: #3B82F6;
+      --e-mix: rgba(37, 99, 235, 0.22);
+      --e-turbid: rgba(29, 78, 216, 0.28);
+      --e-oil: rgba(29, 78, 216, 0.72);
+      --e-oil-dark: #1E40AF;
+      --e-lps: #B31B1B;
+      --e-plasmid: #0F766E;
+      --e-ok-bg: rgba(15, 118, 110, 0.10);
+      --e-ok-bd: #0F766E;
+      margin: 0;
+    }
+    html[data-theme="dark"] .ef-fig {
+      --e-bg: #1B1917;
+      --e-bd: #332F2B;
+      --e-ink: #F5F2EC;
+      --e-sub: #B8B0A4;
+      --e-div: #443E38;
+      --e-tube: #A8A29E;
+      --e-aq: rgba(96, 165, 250, 0.14);
+      --e-aq-line: #60A5FA;
+      --e-mix: rgba(96, 165, 250, 0.22);
+      --e-turbid: rgba(59, 130, 246, 0.30);
+      --e-oil: rgba(59, 130, 246, 0.78);
+      --e-oil-dark: #93C5FD;
+      --e-lps: #F87171;
+      --e-plasmid: #2DD4BF;
+      --e-ok-bg: rgba(45, 212, 191, 0.12);
+      --e-ok-bd: #2DD4BF;
+    }
+    .ef-svg-wrap {
+      background: var(--e-bg);
+      border: 1px solid var(--e-bd);
+      border-radius: 10px;
+      padding: 12px 14px 10px;
+      overflow-x: auto;
+    }
+    .ef-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 660px;
+      height: auto;
+    }
+    .ef-caption {
+      margin: 8px 0 0;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .ef-fig svg text { font-family: 'Inter', -apple-system, sans-serif; }
+    .ef-fig svg .m { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    @media print {
+      .ef-fig {
+        --e-bg: #FAF8F4 !important;
+        --e-bd: #D9D4CB !important;
+        --e-ink: #1F1D1A !important;
+        --e-sub: #57534E !important;
+        --e-div: #CFC7BA !important;
+        --e-tube: #57534E !important;
+        --e-aq: rgba(59, 130, 246, 0.12) !important;
+        --e-aq-line: #2563EB !important;
+        --e-mix: rgba(37, 99, 235, 0.20) !important;
+        --e-turbid: rgba(29, 78, 216, 0.26) !important;
+        --e-oil: rgba(29, 78, 216, 0.72) !important;
+        --e-oil-dark: #1E40AF !important;
+        --e-lps: #B31B1B !important;
+        --e-plasmid: #0F766E !important;
+        --e-ok-bg: rgba(15, 118, 110, 0.10) !important;
+        --e-ok-bd: #0F766E !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .ef-svg-wrap {
+        overflow: visible;
+        padding: 5px 8px 4px;
+        border: 0.75pt solid #D9D4CB;
+      }
+      .ef-svg-wrap svg {
+        min-width: 0;
+        width: auto;
+        max-width: 100%;
+        max-height: 126pt;
+        margin: 0 auto;
+      }
+      .ef-caption { margin-top: 3px; font-size: 6.7pt; line-height: 1.26; }
+      #reagents .reagent-item { padding: 2.3px 0; }
+      #reagents .chem-struct-sm img { height: 24pt; }
+      .recipe-card { padding: 7px 11px; margin-bottom: 6px; }
+      .proto-table td { padding: 3px 6px; }
+      .proto-table th { padding: 3px 6px; }
+      #mechanism, #protocol, #notes, #references { padding: 6px 10px; margin-bottom: 5.5px; }
+      #mechanism .proto-section-heading, #protocol .proto-section-heading { margin-bottom: 4px; }
+      #protocol .steps-list { margin: 4px 0 5px; }
+      #protocol .steps-list li { margin-bottom: 2.5px; line-height: 1.32; font-size: 7.7pt; }
+      #protocol .critical-box, #protocol .qc-box, #protocol .pause-box { padding: 4px 8px; margin: 4px 0; font-size: 7.3pt; line-height: 1.28; }
+      #notes .proto-notes li { margin-bottom: 2px; font-size: 7.3pt; line-height: 1.28; }
+      #references .ref-list li { margin-bottom: 1.5px; font-size: 7.2pt; line-height: 1.26; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Core Benchwork</span>
+        <span>/</span>
+        <span>Endotoxin-Free Plasmid Miniprep</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Core Benchwork · Nucleic Acid &amp; Protein</p>
+            <h1 class="proto-title">Endotoxin-Free Plasmid Miniprep</h1>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--ink-secondary);">Homemade P1 / P2 / N3 / Triton X-114 ETR buffer set (Omega D6950–style cloud-point removal)</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Dec 28, 2026</span>
+              <span class="proto-meta-pill storage">ETR: Store at 4 °C</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/Endotoxin_Free_Plasmid_Miniprep.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#buffer-p1">P1</a>
+              <a href="#buffer-p2">P2</a>
+              <a href="#buffer-n3">N3</a>
+              <a href="#buffer-etr">ETR</a>
+              <a href="#mechanism">Mechanism</a>
+              <a href="#protocol">Procedure</a>
+              <a href="#notes">Notes</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+      <!-- Part 1: Reagents -->
+      <div class="proto-part-divider">Reagents</div>
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Stocks</h2>
+        </div>
+        <ul class="reagent-list">
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Tris-HCl 1 M pH 8.0" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <div class="reagent-main">
+                    <strong>Tris-HCl (1 M, pH 8.0)<sub class="state">(aq)</sub></strong>
+                    <span class="cat-no mono">(Invitrogen, 15568025) · <span class="storage-tag">Store at RT</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Tris-HCl 1 M pH 7.9" />
+                    <div class="reagent-alt-body">
+                      <strong>Tris-HCl (1 M, pH 7.9)<sub class="state">(aq)</sub></strong>
+                      <span class="cat-no mono"><a href="buffers.html#tris-hcl">See recipe in Buffers →</a> · <span class="storage-tag">Store at RT</span></span>
+                    </div>
+                  </div>
+                  <p class="reagent-note">Maintains buffering capacity during bacterial resuspension (Solution P1).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/tris.svg" alt="Tris chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="D-(+)-Glucose" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>D-(+)-Glucose (Dextrose, C₆H₁₂O₆)<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, G8270) · MW 180.16 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Maintains osmotic pressure in P1 to prevent premature lysis before P2 is added.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/glucose.svg" alt="D-Glucose chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="NaOH" />
+            <div class="reagent-text">
+              <strong>NaOH (Sodium Hydroxide pellets)<sub class="state">(s)</sub></strong>
+              <span class="opt-badge warn">corrosive</span>
+              <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314); corrosive to metals (H290)" /></span>
+              <span class="cat-no mono">(Sigma-Aldrich, S5881) · MW 40.00 · <span class="storage-tag">Store at RT</span></span>
+              <p class="reagent-note">Denatures genomic DNA and plasmid DNA transiently in P2; dissolution is strongly exothermic — add pellets to water, never reverse.</p>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="SDS solid" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <div class="reagent-main">
+                    <strong>SDS (Sodium Dodecyl Sulfate)<sub class="state">(s)</sub></strong>
+                    <span class="opt-badge warn">flammable solid · irritant</span>
+                    <span class="ghs-strip">
+                      <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Flammable solid" />
+                      <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Harmful if swallowed/inhaled; skin/eye/respiratory irritation" />
+                    </span>
+                    <span class="cat-no mono">(Invitrogen, 15525017) · <span class="storage-tag">Store at RT</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="SDS 10%" />
+                    <div class="reagent-alt-body">
+                      <strong>SDS (10% w/v)<sub class="state">(aq)</sub></strong>
+                      <span class="cat-no mono">(Invitrogen, 15553027) · <span class="storage-tag">Store at RT</span></span>
+                    </div>
+                  </div>
+                  <p class="reagent-note">Solubilizes cell membranes and denatures proteins in P2; add last and mix gently to avoid foaming.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/sds.svg" alt="SDS chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Guanidine-HCl" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Guanidine-HCl (GuHCl)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">harmful · irritant</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Harmful / Irritant" title="GHS07: Harmful if swallowed/inhaled (H302+H332); skin/eye irritation (H315, H319)" /></span>
+                  <span class="cat-no mono">(Sigma-Aldrich, G3272) · MW 95.53 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Chaotropic salt promoting plasmid binding to silica membranes while disrupting protein complexes. Never mix with bleach.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/guhcl.svg" alt="Guanidine hydrochloride structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Potassium acetate" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Potassium Acetate (KOAc)<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, P1190) · MW 98.14 · <span class="storage-tag">Store at RT</span> (dry)</span>
+                  <p class="reagent-note">Forms insoluble potassium dodecyl sulfate (KDS) with SDS, co-precipitating proteins and chromosomal DNA during neutralization.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/koac.svg" alt="Potassium acetate structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Triton X-114" />
+            <div class="reagent-text">
+              <strong>Triton X-114<sub class="state">(l)</sub></strong>
+              <span class="opt-badge warn">eye damage · harmful · aquatic hazard</span>
+              <span class="ghs-strip">
+                <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Serious eye damage (H318)" />
+                <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Harmful" title="GHS07: Harmful if swallowed (H302)" />
+                <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Toxic to aquatic life with long-lasting effects" />
+              </span>
+              <span class="cat-no mono">(Sigma-Aldrich, X114 / 93422) · <span class="storage-tag">Store at RT</span> (dissolve cold for ETR)</span>
+              <p class="reagent-note">Non-ionic detergent with a low cloud point (~22–25 °C); extracts hydrophobic LPS/endotoxin lipid A tails into a separable lower detergent-rich phase.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Bromophenol Blue" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Bromophenol Blue<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">(Thermo Scientific Chemicals, A18469.09) · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Trace indicator tinting ETR blue so the lower Triton X-114/endotoxin oil phase is clearly visible when aspirating the aqueous layer.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/bpb.svg" alt="Bromophenol Blue chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="ddH2O" />
+            <div class="reagent-text">
+              <strong>ddH₂O (ultrapure / endotoxin-free)<sub class="state">(l)</sub></strong>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+        </ul>
+        <ul class="proto-notes">
+          <li><strong>Commercial benchmark:</strong> Analogous buffer system and Triton X-114 cloud-point endotoxin-removal principle to Omega Bio-tek E.Z.N.A.® Endo-Free Plasmid Mini Kit II (D6950).</li>
+        </ul>
+      </section>
+
+      <!-- Part 2: Buffer Recipes -->
+      <div class="proto-part-divider page-break-print">Buffer Recipes</div>
+
+      <section class="recipe-card" id="buffer-p1" data-scale-group data-base-vol="100">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Solution P1 <span class="recipe-sub">Resuspension Buffer</span></h2>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at RT (or 4 °C w/ RNase A)</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Component</th>
+                <th>Final Conc.</th>
+                <th>Stock</th>
+                <th class="col-num">for <span data-vol-label>100 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="P1 Tris-HCl" /></td>
+                <td>Tris-HCl (pH 8.0)<sub class="state">(aq)</sub></td>
+                <td class="mono">20 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="2" data-unit="mL">2 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="P1 Glucose" /></td>
+                <td>D-(+)-Glucose<sub class="state">(s)</sub></td>
+                <td class="mono">50 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="0.9" data-unit="g">0.9 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="P1 ddH2O" /></td>
+                <td>ddH₂O<sub class="state">(l)</sub></td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 100 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Optional standard additives:</strong> Classical alkaline-lysis P1 / Solution I also includes <strong>EDTA (10 mM, pH 8.0)</strong> (chelating divalent cations to inhibit DNases) and <strong>RNase A (100 µg/mL)</strong> added just before storing at 4 °C.</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card" id="buffer-p2" data-scale-group data-base-vol="100">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Solution P2 <span class="recipe-sub">Alkaline Lysis Buffer</span></h2>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store tightly capped at RT</span> (do not chill)</span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Component</th>
+                <th>Final Conc.</th>
+                <th>Stock</th>
+                <th class="col-num">for <span data-vol-label>100 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="P2 NaOH" /></td>
+                <td>
+                  NaOH<sub class="state">(s)</sub>
+                  <span class="cat-no mono">or NaOH (10 M)<sub class="state">(aq)</sub>: <span data-amt="2" data-unit="mL">2 mL</span></span>
+                </td>
+                <td class="mono">200 mM</td>
+                <td>Pellets</td>
+                <td class="col-num" data-amt="0.8" data-unit="g">0.8 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="P2 SDS" /></td>
+                <td>
+                  SDS<sub class="state">(s)</sub>
+                  <span class="cat-no mono">or SDS (10% w/v)<sub class="state">(aq)</sub>: <span data-amt="10" data-unit="mL">10 mL</span></span>
+                </td>
+                <td class="mono">1% (w/v)</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="1" data-unit="g">1 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="P2 ddH2O" /></td>
+                <td>ddH₂O<sub class="state">(l)</sub></td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 100 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li>Dissolve NaOH first in ~80% volume ddH₂O, cool to RT, then add SDS last to avoid excessive foaming. If SDS precipitates in a cold room, warm gently at 37 °C until clear.</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card" id="buffer-n3" data-scale-group data-base-vol="100">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Solution N3 <span class="recipe-sub">Neutralization &amp; Binding Buffer</span></h2>
+            <div class="recipe-tags mono"><span><span class="storage-tag">Store at RT</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Component</th>
+                <th>Final Conc.</th>
+                <th>Stock</th>
+                <th class="col-num">for <span data-vol-label>100 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="N3 GuHCl" /></td>
+                <td>Guanidine-HCl (GuHCl)<sub class="state">(s)</sub></td>
+                <td class="mono">1 M</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="9.55" data-unit="g">9.55 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="N3 KOAc" /></td>
+                <td>Potassium Acetate (KOAc)<sub class="state">(s)</sub></td>
+                <td class="mono">1 M</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="9.81" data-unit="g">9.81 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="N3 ddH2O" /></td>
+                <td>ddH₂O<sub class="state">(l)</sub></td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 100 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>pH check:</strong> Because P2 is strongly alkaline (200 mM NaOH), check the pH of N3 after dissolving (and adjust to <strong>pH 4.8–5.5</strong> with glacial acetic acid if needed for crisp KDS/gDNA flocculation and silica column binding).</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card" id="buffer-etr" data-scale-group data-base-vol="50">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">ETR Reagent <span class="recipe-sub">Endotoxin Removal (10% Triton X-114)</span></h2>
+            <div class="recipe-tags mono"><span>Prepare cold (&lt;20 °C)</span><span>·</span><span><span class="storage-tag">Store at 4 °C</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="10">10 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="25">25 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Component</th>
+                <th>Final Conc.</th>
+                <th>Stock</th>
+                <th class="col-num">for <span data-vol-label>50 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ETR Triton X-114" /></td>
+                <td>Triton X-114<sub class="state">(l)</sub> <span class="opt-badge warn">dissolve on ice</span></td>
+                <td class="mono">10% (v/v)</td>
+                <td class="mono">100% (neat)</td>
+                <td class="col-num" data-amt="5" data-unit="mL">5 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ETR BPB" /></td>
+                <td>Bromophenol Blue<sub class="state">(s)</sub></td>
+                <td class="mono">trace (~0.005–0.01%)</td>
+                <td>Powder / 1% stock</td>
+                <td class="col-num">to blue</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ETR ddH2O" /></td>
+                <td>Cold ddH₂O (&lt;15 °C)<sub class="state">(l)</sub></td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pause-box"><strong>Pause Point · Storage</strong>Mix slowly at <strong>4 °C</strong> (or on ice) until completely clear and uniformly blue. Store at <strong>4 °C</strong> so Triton X-114 stays below its cloud point (~22–25 °C) as a single homogeneous phase.</div>
+      </section>
+
+      <!-- Part 3: Mechanism & Procedure -->
+      <div class="proto-part-divider page-break-print">Mechanism &amp; Procedure</div>
+
+      <section class="recipe-card" id="mechanism">
+        <div class="proto-section-heading">
+          <h2>Triton X-114 Cloud-Point Phase Separation</h2>
+          <span class="timing-label">Endotoxin (LPS) partitioning</span>
+        </div>
+        <figure class="ef-fig">
+          <div class="ef-svg-wrap">
+            <svg viewBox="0 0 760 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ef-svg-title ef-svg-desc">
+              <title id="ef-svg-title">Triton X-114 cloud-point phase separation for endotoxin removal</title>
+              <desc id="ef-svg-desc">Four-stage microcentrifuge tube schematic showing mixing cold blue Triton X-114 ETR with cleared lysate below 20 degrees Celsius, warming past the cloud point to form a turbid emulsion, centrifuging into an upper clear DNA aqueous phase and lower dark-blue endotoxin-rich Triton X-114 oil phase, and recovering endotoxin-depleted plasmid DNA.</desc>
+              <defs>
+                <marker id="ef-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--e-sub)" />
+                </marker>
+                <clipPath id="clip-ef1"><path d="M74,62 L126,62 L126,120 L105,168 Q100,175 95,168 L74,120 Z" /></clipPath>
+                <clipPath id="clip-ef2"><path d="M254,62 L306,62 L306,120 L285,168 Q280,175 275,168 L254,120 Z" /></clipPath>
+                <clipPath id="clip-ef3"><path d="M434,62 L486,62 L486,120 L465,168 Q460,175 455,168 L434,120 Z" /></clipPath>
+              </defs>
+
+              <!-- Headers -->
+              <text class="m" x="100" y="20" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--e-sub)">1 · MIX COLD (&lt;20 °C)</text>
+              <text class="m" x="280" y="20" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--e-sub)">2 · WARM (37–42 °C)</text>
+              <text class="m" x="460" y="20" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--e-sub)">3 · SPIN &amp; SPLIT</text>
+              <text class="m" x="655" y="20" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--e-sub)">4 · RECOVER DNA</text>
+
+              <!-- Broken vertical dividers -->
+              <line x1="190" y1="30" x2="190" y2="86" stroke="var(--e-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="190" y1="138" x2="190" y2="198" stroke="var(--e-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="370" y1="30" x2="370" y2="86" stroke="var(--e-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="370" y1="138" x2="370" y2="198" stroke="var(--e-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="550" y1="30" x2="550" y2="86" stroke="var(--e-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="550" y1="138" x2="550" y2="198" stroke="var(--e-div)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Tube 1: Clear cold homogeneous blue -->
+              <g clip-path="url(#clip-ef1)">
+                <rect x="70" y="80" width="60" height="98" fill="var(--e-mix)" />
+                <!-- Plasmid rings -->
+                <circle cx="90" cy="96" r="5" fill="none" stroke="var(--e-plasmid)" stroke-width="1.6" />
+                <circle cx="111" cy="121" r="5" fill="none" stroke="var(--e-plasmid)" stroke-width="1.6" />
+                <circle cx="97" cy="145" r="4.5" fill="none" stroke="var(--e-plasmid)" stroke-width="1.6" />
+                <!-- LPS dots (soluble inside micelles) -->
+                <circle cx="110" cy="93" r="2.6" fill="var(--e-lps)" />
+                <circle cx="88" cy="120" r="2.6" fill="var(--e-lps)" />
+                <circle cx="104" cy="160" r="2.4" fill="var(--e-lps)" />
+              </g>
+              <path d="M74,56 L126,56 L126,120 L105,168 Q100,175 95,168 L74,120 Z" fill="none" stroke="var(--e-tube)" stroke-width="1.8" />
+              <rect x="70" y="50" width="60" height="6" rx="2" fill="var(--e-bg)" stroke="var(--e-tube)" stroke-width="1.8" />
+              <text x="100" y="191" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--e-ink)">Clear blue 1-phase</text>
+              <text class="m" x="100" y="204" text-anchor="middle" font-size="8" fill="var(--e-sub)">on ice 10 min · miscible</text>
+
+              <!-- Arrow 1->2 -->
+              <text class="m" x="190" y="102" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--e-sub)">&gt;25 °C</text>
+              <line x1="146" y1="112" x2="232" y2="112" stroke="var(--e-sub)" stroke-width="1.4" marker-end="url(#ef-arr)" />
+              <text class="m" x="190" y="125" text-anchor="middle" font-size="7.2" fill="var(--e-sub)">5 min bath</text>
+
+              <!-- Tube 2: Turbid dispersed droplets -->
+              <g clip-path="url(#clip-ef2)">
+                <rect x="250" y="80" width="60" height="98" fill="var(--e-turbid)" />
+                <!-- Evenly dispersed detergent/LPS droplets -->
+                <circle cx="268" cy="94" r="3.4" fill="var(--e-oil)" opacity="0.65" />
+                <circle cx="291" cy="98" r="2.8" fill="var(--e-oil)" opacity="0.65" />
+                <circle cx="277" cy="112" r="3.6" fill="var(--e-oil)" opacity="0.65" />
+                <circle cx="295" cy="122" r="3" fill="var(--e-oil)" opacity="0.65" />
+                <circle cx="266" cy="128" r="2.6" fill="var(--e-oil)" opacity="0.65" />
+                <circle cx="282" cy="138" r="3.8" fill="var(--e-oil)" opacity="0.65" />
+                <circle cx="274" cy="154" r="3" fill="var(--e-oil)" opacity="0.65" />
+                <circle cx="288" cy="159" r="2.8" fill="var(--e-oil)" opacity="0.65" />
+                <!-- Trapped red LPS specks -->
+                <circle cx="268" cy="94" r="1.4" fill="var(--e-lps)" />
+                <circle cx="277" cy="112" r="1.5" fill="var(--e-lps)" />
+                <circle cx="282" cy="138" r="1.5" fill="var(--e-lps)" />
+                <circle cx="288" cy="159" r="1.3" fill="var(--e-lps)" />
+              </g>
+              <path d="M254,56 L306,56 L306,120 L285,168 Q280,175 275,168 L254,120 Z" fill="none" stroke="var(--e-tube)" stroke-width="1.8" />
+              <rect x="250" y="50" width="60" height="6" rx="2" fill="var(--e-bg)" stroke="var(--e-tube)" stroke-width="1.8" />
+              <text x="280" y="191" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--e-ink)">Turbid emulsion</text>
+              <text class="m" x="280" y="204" text-anchor="middle" font-size="8" fill="var(--e-sub)">above cloud point</text>
+
+              <!-- Arrow 2->3 -->
+              <text class="m" x="370" y="102" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--e-sub)">13,000 × g</text>
+              <line x1="326" y1="112" x2="412" y2="112" stroke="var(--e-sub)" stroke-width="1.4" marker-end="url(#ef-arr)" />
+              <text class="m" x="370" y="125" text-anchor="middle" font-size="7.2" fill="var(--e-sub)">3–5 min, RT</text>
+
+              <!-- Tube 3: Sharp 2-phase split -->
+              <g clip-path="url(#clip-ef3)">
+                <!-- Upper clear aqueous DNA phase -->
+                <rect x="430" y="80" width="60" height="58" fill="var(--e-aq)" />
+                <circle cx="449" cy="98" r="5" fill="none" stroke="var(--e-plasmid)" stroke-width="1.7" />
+                <circle cx="470" cy="109" r="5" fill="none" stroke="var(--e-plasmid)" stroke-width="1.7" />
+                <circle cx="456" cy="124" r="4.5" fill="none" stroke="var(--e-plasmid)" stroke-width="1.7" />
+                <!-- Lower dark-blue Triton X-114 oil phase w/ LPS -->
+                <rect x="430" y="138" width="60" height="40" fill="var(--e-oil)" />
+                <line x1="430" y1="138" x2="490" y2="138" stroke="var(--e-oil-dark)" stroke-width="1.3" />
+                <circle cx="452" cy="148" r="2.1" fill="var(--e-oil-dark)" opacity="0.55" />
+                <circle cx="468" cy="149" r="2.3" fill="var(--e-lps)" />
+                <circle cx="455" cy="158" r="2.3" fill="var(--e-lps)" />
+                <circle cx="463" cy="166" r="2.1" fill="var(--e-lps)" />
+              </g>
+              <path d="M434,56 L486,56 L486,120 L465,168 Q460,175 455,168 L434,120 Z" fill="none" stroke="var(--e-tube)" stroke-width="1.8" />
+              <!-- Open-mouth rim so upward aspiration arrow exits cleanly -->
+              <rect x="430" y="51" width="60" height="5" rx="2" fill="var(--e-bg)" stroke="var(--e-tube)" stroke-width="1.6" />
+              <line x1="452" y1="51" x2="468" y2="51" stroke="var(--e-bg)" stroke-width="2.4" />
+              <line x1="452" y1="56" x2="468" y2="56" stroke="var(--e-bg)" stroke-width="2.4" />
+              <!-- Upward pipette arrow -->
+              <line x1="460" y1="90" x2="460" y2="38" stroke="var(--e-plasmid)" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ef-arr)" />
+              <text x="460" y="191" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--e-ink)">Blue oil bottom layer</text>
+              <text class="m" x="460" y="204" text-anchor="middle" font-size="8" fill="var(--e-sub)">BPB marks LPS phase</text>
+
+              <!-- Arrow 3->4 -->
+              <text class="m" x="550" y="102" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--e-sub)">aspirate</text>
+              <line x1="506" y1="112" x2="578" y2="112" stroke="var(--e-sub)" stroke-width="1.4" marker-end="url(#ef-arr)" />
+              <text class="m" x="550" y="125" text-anchor="middle" font-size="7.2" fill="var(--e-sub)">top layer</text>
+
+              <!-- Stage 4: Outcome legend & summary box -->
+              <rect x="586" y="54" width="146" height="90" rx="8" fill="var(--e-ok-bg)" stroke="var(--e-ok-bd)" stroke-width="1.2" />
+              <text x="659" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="var(--e-plasmid)">Endo-Free Plasmid</text>
+              <circle cx="606" cy="96" r="4.5" fill="none" stroke="var(--e-plasmid)" stroke-width="1.7" />
+              <text x="617" y="99" font-size="8.6" fill="var(--e-ink)">Upper clear: DNA</text>
+              <circle cx="606" cy="115" r="3.4" fill="var(--e-lps)" />
+              <text x="617" y="118" font-size="8.6" fill="var(--e-ink)">LPS trapped below</text>
+              <rect x="601" y="128" width="10" height="7" rx="2" fill="var(--e-oil)" />
+              <text x="617" y="135" font-size="8.6" fill="var(--e-ink)">Discard blue oil</text>
+              <text class="m" x="659" y="168" text-anchor="middle" font-size="7.6" fill="var(--e-sub)">Repeat ETR 1× if needed</text>
+              <text class="m" x="659" y="182" text-anchor="middle" font-size="7.6" fill="var(--e-sub)">→ Bind / wash / elute</text>
+            </svg>
+          </div>
+          <figcaption class="ef-caption"><strong>Figure 1 | Triton X-114 cloud-point phase separation for plasmid endotoxin removal.</strong> Below its cloud point (~22–25 °C), Triton X-114 dissolves clear in cold lysate and solubilizes lipopolysaccharide (LPS) lipid A tails inside mixed micelles. Warming above the cloud point turns the solution turbid; brief centrifugation partitions plasmid DNA into the upper clear aqueous phase while concentrating LPS and Triton X-114 into the dense lower oil phase visually tracked by bromophenol blue (BPB).</figcaption>
+        </figure>
+      </section>
+
+      <section class="recipe-card" id="protocol">
+        <div class="proto-section-heading">
+          <h2>Extraction &amp; Endotoxin Removal Procedure</h2>
+          <span class="timing-label">TIMING ~35–45 min</span>
+        </div>
+
+        <div class="critical-box">
+          <strong>Safety</strong>
+          Wear nitrile gloves and eye protection when preparing <strong>P2</strong> (corrosive NaOH) and handling <strong>N3</strong> (GuHCl) or neat <strong>Triton X-114</strong> (serious eye damage, aquatic hazard). <strong>Never mix GuHCl-containing waste with bleach.</strong>
+        </div>
+
+        <ol class="steps-list">
+          <li><span class="step-key">Resuspend:</span> Pellet 5–15 mL overnight bacterial culture and resuspend completely in <strong>Solution P1</strong> (e.g., 250–500 µL; optionally supplemented with 10 mM EDTA and 100 µg/mL RNase A).</li>
+          <li><span class="step-key">Alkaline lysis:</span> Add an equal volume of <strong>Solution P2</strong>, invert gently 6–8 times until clear and viscous (≤5 min at RT). <em>Do not vortex</em> (avoids shearing genomic DNA).</li>
+          <li><span class="step-key">Neutralize:</span> Add 1.4× vol. (relative to P1) of <strong>Solution N3</strong>, invert gently until a crisp white flocculent precipitate forms, then centrifuge at <strong>13,000 × g, 10 min, RT</strong>. Transfer the cleared supernatant to a fresh tube.</li>
+          <li><span class="step-key">Add ETR cold:</span> Chill supernatant on ice, add <strong>0.1× vol. cold ETR (10% Triton X-114, blue)</strong> (1% v/v final detergent), and invert/mix gently until completely clear and homogeneous blue. Incubate <strong>on ice for 10 min</strong> (inverting once or twice).</li>
+          <li><span class="step-key">Cloud-point separation:</span> Warm the tube in a <strong>37–42 °C water bath for 5 min</strong> until visibly turbid. Centrifuge at <strong>13,000 × g, 3–5 min, RT (or 37 °C)</strong> to separate into an upper clear aqueous phase and a lower dark-blue Triton X-114 oil phase.</li>
+          <li><span class="step-key">Recover &amp; purify:</span> Carefully pipette the <strong>upper clear aqueous phase</strong> into a fresh tube — <em>avoid the blue lower layer</em>. (Optional: repeat Steps 4–5 once for stricter endotoxin depletion.) Proceed to silica spin-column binding/washing (e.g., HBC / EtOH wash) or isopropanol/ethanol precipitation and elute in endotoxin-free TE or ddH₂O.</li>
+        </ol>
+
+        <div class="qc-box"><strong>QC Checkpoint</strong>Check yield/purity on NanoDrop (A<sub>260/280</sub> ≈ 1.8–1.9; A<sub>260/230</sub> ≥ 2.0) and verify absence of residual blue dye tint before sensitive mammalian cell transfection or viral packaging.</div>
+        <div class="pause-box"><strong>Pause Point</strong>Purified endotoxin-free plasmid DNA can be stored at <strong>−20 °C</strong> long-term (or 4 °C short-term).</div>
+      </section>
+
+      <section class="recipe-card" id="notes">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Notes</h2>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Why Triton X-114 (and not X-100):</strong> Triton X-114 has a shorter polyoxyethylene chain (~7–8 EO units) giving a low cloud point (~22–25 °C in water; slightly shifted by salt). Triton X-100 clouds near ~65 °C, making bench-top phase separation impractical for DNA.</li>
+          <li><strong>Source buffer notes (P1 &amp; N3):</strong> The source recipe keeps P1 minimal (<code>20 mM Tris-HCl, 50 mM glucose</code>) and N3 at <code>1 M GuHCl, 1 M KOAc</code>. If chromosomal DNA precipitation or silica binding efficiency drops, verify N3 pH (4.8–5.5 with glacial acetic acid) and consider adding standard <code>10 mM EDTA + 100 µg/mL RNase A</code> to P1.</li>
+          <li><strong>Bromophenol blue tracking:</strong> Because the clear detergent layer is hard to distinguish from aqueous supernatant at small volumes, trace BPB strongly partitions into the Triton X-114 oil phase, turning it dark blue so you avoid carrying over endotoxin-rich oil.</li>
+          <li><strong>Waste disposal:</strong> Triton X-114 is hazardous to aquatic life and GuHCl is incompatible with bleach — collect spent lower oil phases and N3 flow-through as hazardous chemical waste per institutional EHS guidelines.</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Source recipe note: “一种去除质粒内毒素的方法” (omega D6950 endo-free plasmid mini kit II 同款) — <strong>麦田与地铁（问鼎科技&amp;赛乐美）</strong>, rednote (Aug 27, 2025).</li>
+          <li>Bordier, C. Phase separation of integral membrane proteins in Triton X-114 solution. <em>J. Biol. Chem.</em> <strong>256</strong>, 1604–1607 (1981).</li>
+          <li>Aida, Y. &amp; Pabst, M. J. Removal of endotoxin from protein solutions by phase separation using Triton X-114. <em>J. Immunol. Methods</em> <strong>132</strong>, 191–195 (1990).</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="peg-miniprep.html">← PEG Precipitation Miniprep</a>
+        <a href="gibson-assembly.html">Enhanced Gibson Assembly →</a>
+      </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261227-1"></script>
+  <script src="../section-nav.js?v=20261227-1"></script>
+</body>
+</html>
