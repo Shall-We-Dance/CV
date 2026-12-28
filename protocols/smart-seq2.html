@@ -574,20 +574,26 @@
               <line x1="376" y1="69" x2="399" y2="69" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#ss2-arr)" />
 
               <!-- Stage 3: Template switching w/ TSO -->
-              <line x1="406" y1="54" x2="432" y2="54" stroke="var(--s-tso)" stroke-width="2.8" stroke-linecap="round" />
-              <text class="m" x="434" y="57" font-size="8.5" font-weight="700" fill="var(--s-tso)">GGG</text>
-              <text class="m" x="415" y="45" font-size="7.8" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G)</text>
-              <line x1="454" y1="54" x2="508" y2="54" stroke="var(--s-mrna)" stroke-width="2.8" stroke-linecap="round" />
-              <text class="m" x="511" y="57" font-size="8.2" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+              <text class="m" x="421" y="42" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G)</text>
+              <line x1="400" y1="54" x2="426" y2="54" stroke="var(--s-tso)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="428" y="57" font-size="8.2" font-weight="700" fill="var(--s-tso)">GGG</text>
+              <!-- Visible gap + 5' cap dot separating TSO from mRNA -->
+              <circle cx="461" cy="54" r="3" fill="var(--s-mrna)" />
+              <line x1="463" y1="54" x2="508" y2="54" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="511" y="57" font-size="7.8" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+              <text class="m" x="498" y="42" text-anchor="middle" font-size="6.8" fill="var(--s-mrna)">5′ cap · mRNA</text>
               <!-- Pairing ticks GGG/CCC -->
               <g stroke="var(--s-tso)" stroke-width="1">
-                <line x1="438" y1="59" x2="438" y2="68" /><line x1="444" y1="59" x2="444" y2="68" /><line x1="450" y1="59" x2="450" y2="68" />
+                <line x1="432" y1="59" x2="432" y2="68" /><line x1="438" y1="59" x2="438" y2="68" /><line x1="444" y1="59" x2="444" y2="68" />
               </g>
-              <line x1="406" y1="73" x2="432" y2="73" stroke="var(--s-adp)" stroke-width="2.6" stroke-dasharray="3 2" stroke-linecap="round" />
-              <text class="m" x="434" y="76" font-size="8.5" font-weight="700" fill="var(--s-cdna)">CCC</text>
-              <line x1="454" y1="73" x2="508" y2="73" stroke="var(--s-cdna)" stroke-width="2.8" stroke-linecap="round" />
-              <text class="m" x="511" y="76" font-size="8.2" font-weight="600" fill="var(--s-adp)">TTTT</text>
-              <line x1="534" y1="73" x2="560" y2="73" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
+              <!-- Solid teal newly copied adaptor with leftward RT arrow -->
+              <line x1="426" y1="73" x2="404" y2="73" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ss2-arr)" />
+              <text class="m" x="428" y="76" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
+              <line x1="448" y1="73" x2="508" y2="73" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="511" y="76" font-size="7.8" font-weight="600" fill="var(--s-adp)">TTTT</text>
+              <line x1="534" y1="73" x2="560" y2="73" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="413" y="88" text-anchor="middle" font-size="6.8" fill="var(--s-adp)">← RT copies TSO</text>
+              <text class="m" x="547" y="88" text-anchor="middle" font-size="6.8" fill="var(--s-adp)">5′ adp</text>
               <text x="484" y="109" text-anchor="middle" font-size="9.5" fill="var(--s-ink)" font-weight="600">LNA template switch</text>
               <text class="m" x="484" y="120" text-anchor="middle" font-size="8" fill="var(--s-sub)">5′ &amp; 3′ adaptors added</text>
 
@@ -818,21 +824,35 @@
               </table>
             </div>
             <div class="ss2-fig ss2-mini-wrap">
-              <svg viewBox="0 0 292 54" width="292" height="54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Template switching via LNA-modified TSO">
-                <text class="m" x="34" y="12" font-size="7.2" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G, LNA)</text>
-                <line x1="12" y1="20" x2="62" y2="20" stroke="var(--s-tso)" stroke-width="2.5" stroke-linecap="round" />
-                <text class="m" x="65" y="23" font-size="8.5" font-weight="700" fill="var(--s-tso)">GGG</text>
-                <line x1="88" y1="20" x2="180" y2="20" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
-                <text class="m" x="183" y="23" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+              <svg viewBox="0 0 340 62" width="340" height="62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Template switching via LNA-modified TSO">
+                <defs>
+                  <marker id="ss2-marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-adp)" />
+                  </marker>
+                </defs>
+                <!-- Top: TSO (5'->3') separated by a visible gap from mRNA (5' cap -> 3' poly(A)) -->
+                <text class="m" x="4" y="25" font-size="7" fill="var(--s-tso)">5′</text>
+                <text class="m" x="44" y="12" text-anchor="middle" font-size="7" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G, LNA)</text>
+                <line x1="17" y1="22" x2="68" y2="22" stroke="var(--s-tso)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="72" y="25" font-size="8.4" font-weight="700" fill="var(--s-tso)">GGG</text>
+                <!-- Gap + mRNA 5' cap -->
+                <circle cx="114" cy="22" r="3.4" fill="var(--s-mrna)" />
+                <text class="m" x="155" y="12" text-anchor="middle" font-size="7" fill="var(--s-mrna)">5′ cap · mRNA · 3′</text>
+                <line x1="117" y1="22" x2="205" y2="22" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="209" y="25" font-size="8.2" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+                <!-- Pairing ticks GGG/CCC -->
                 <g stroke="var(--s-tso)" stroke-width="1">
-                  <line x1="69" y1="25" x2="69" y2="33" /><line x1="75" y1="25" x2="75" y2="33" /><line x1="81" y1="25" x2="81" y2="33" />
+                  <line x1="76" y1="27" x2="76" y2="35" /><line x1="82" y1="27" x2="82" y2="35" /><line x1="88" y1="27" x2="88" y2="35" />
                 </g>
-                <line x1="12" y1="38" x2="62" y2="38" stroke="var(--s-adp)" stroke-width="2.5" stroke-dasharray="3 2" stroke-linecap="round" />
-                <text class="m" x="65" y="41" font-size="8.5" font-weight="700" fill="var(--s-cdna)">CCC</text>
-                <line x1="88" y1="38" x2="180" y2="38" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
-                <text class="m" x="183" y="41" font-size="8" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
-                <line x1="220" y1="38" x2="274" y2="38" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
-                <text class="m" x="134" y="50" text-anchor="middle" font-size="7.2" fill="var(--s-sub)">1st-strand cDNA flanked by symmetric adaptors</text>
+                <!-- Bottom: 1st-strand cDNA (3'<-5') with SOLID teal adaptor synthesized leftward -->
+                <text class="m" x="4" y="43" font-size="7" fill="var(--s-adp)">3′</text>
+                <line x1="68" y1="40" x2="21" y2="40" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ss2-marr)" />
+                <text class="m" x="72" y="43" font-size="8.4" font-weight="700" fill="var(--s-cdna)">CCC</text>
+                <line x1="96" y1="40" x2="205" y2="40" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="209" y="43" font-size="8.2" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
+                <line x1="246" y1="40" x2="300" y2="40" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="304" y="43" font-size="7" fill="var(--s-adp)">5′ adp</text>
+                <text class="m" x="158" y="56" text-anchor="middle" font-size="7" fill="var(--s-sub)">← RT switches template onto TSO to append the 5′ adaptor sequence</text>
               </svg>
             </div>
           </li>
@@ -899,21 +919,35 @@
               </table>
             </div>
             <div class="ss2-fig ss2-mini-wrap">
-              <svg viewBox="0 0 292 54" width="292" height="54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Template switching via LNA-modified TSO">
-                <text class="m" x="34" y="12" font-size="7.2" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G, LNA)</text>
-                <line x1="12" y1="20" x2="62" y2="20" stroke="var(--s-tso)" stroke-width="2.5" stroke-linecap="round" />
-                <text class="m" x="65" y="23" font-size="8.5" font-weight="700" fill="var(--s-tso)">GGG</text>
-                <line x1="88" y1="20" x2="180" y2="20" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
-                <text class="m" x="183" y="23" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+              <svg viewBox="0 0 340 62" width="340" height="62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Template switching via LNA-modified TSO">
+                <defs>
+                  <marker id="ss2-marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-adp)" />
+                  </marker>
+                </defs>
+                <!-- Top: TSO (5'->3') separated by a visible gap from mRNA (5' cap -> 3' poly(A)) -->
+                <text class="m" x="4" y="25" font-size="7" fill="var(--s-tso)">5′</text>
+                <text class="m" x="44" y="12" text-anchor="middle" font-size="7" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G, LNA)</text>
+                <line x1="17" y1="22" x2="68" y2="22" stroke="var(--s-tso)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="72" y="25" font-size="8.4" font-weight="700" fill="var(--s-tso)">GGG</text>
+                <!-- Gap + mRNA 5' cap -->
+                <circle cx="114" cy="22" r="3.4" fill="var(--s-mrna)" />
+                <text class="m" x="155" y="12" text-anchor="middle" font-size="7" fill="var(--s-mrna)">5′ cap · mRNA · 3′</text>
+                <line x1="117" y1="22" x2="205" y2="22" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="209" y="25" font-size="8.2" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+                <!-- Pairing ticks GGG/CCC -->
                 <g stroke="var(--s-tso)" stroke-width="1">
-                  <line x1="69" y1="25" x2="69" y2="33" /><line x1="75" y1="25" x2="75" y2="33" /><line x1="81" y1="25" x2="81" y2="33" />
+                  <line x1="76" y1="27" x2="76" y2="35" /><line x1="82" y1="27" x2="82" y2="35" /><line x1="88" y1="27" x2="88" y2="35" />
                 </g>
-                <line x1="12" y1="38" x2="62" y2="38" stroke="var(--s-adp)" stroke-width="2.5" stroke-dasharray="3 2" stroke-linecap="round" />
-                <text class="m" x="65" y="41" font-size="8.5" font-weight="700" fill="var(--s-cdna)">CCC</text>
-                <line x1="88" y1="38" x2="180" y2="38" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
-                <text class="m" x="183" y="41" font-size="8" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
-                <line x1="220" y1="38" x2="274" y2="38" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
-                <text class="m" x="134" y="50" text-anchor="middle" font-size="7.2" fill="var(--s-sub)">1st-strand cDNA flanked by symmetric adaptors</text>
+                <!-- Bottom: 1st-strand cDNA (3'<-5') with SOLID teal adaptor synthesized leftward -->
+                <text class="m" x="4" y="43" font-size="7" fill="var(--s-adp)">3′</text>
+                <line x1="68" y1="40" x2="21" y2="40" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ss2-marr)" />
+                <text class="m" x="72" y="43" font-size="8.4" font-weight="700" fill="var(--s-cdna)">CCC</text>
+                <line x1="96" y1="40" x2="205" y2="40" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="209" y="43" font-size="8.2" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
+                <line x1="246" y1="40" x2="300" y2="40" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="304" y="43" font-size="7" fill="var(--s-adp)">5′ adp</text>
+                <text class="m" x="158" y="56" text-anchor="middle" font-size="7" fill="var(--s-sub)">← RT switches template onto TSO to append the 5′ adaptor sequence</text>
               </svg>
             </div>
           </li>
