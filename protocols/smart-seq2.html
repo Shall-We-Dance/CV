@@ -117,8 +117,27 @@
         max-height: 185pt;
       }
       .ss2-caption { font-size: 7.2pt; line-height: 1.32; margin-top: 4px; }
-      .ss2-mini-wrap { padding: 4px 8px; margin: 5px 0 2px; border: 0.6pt solid #D9D4CB; }
-      .ss2-mini-wrap svg { max-height: 46pt; width: auto; }
+      .ss2-mini-wrap { padding: 3px 6px; margin: 3.5px 0 1px; border: 0.6pt solid #D9D4CB; }
+      .ss2-mini-wrap svg { max-height: 36pt; width: auto; }
+      .ss2-mini-wrap.is-wide svg { max-height: 40pt; width: 100%; max-width: 390pt; }
+      .recipe-card { padding: 5.5px 10px !important; margin-bottom: 5.5px !important; }
+      .proto-section-heading { margin: 0 0 4px !important; padding-bottom: 2px !important; }
+      .proto-section-heading h2 { font-size: 9.9pt !important; }
+      .recipe-head { margin-bottom: 4px !important; }
+      .proto-table { font-size: 7.6pt !important; }
+      .proto-table th { padding: 2px 5px !important; font-size: 6.6pt !important; }
+      .proto-table td { padding: 2px 5px !important; line-height: 1.24 !important; }
+      .steps-list { font-size: 7.6pt !important; line-height: 1.28 !important; gap: 2.5px !important; }
+      .pause-box, .qc-box, .critical-box { margin-top: 3.5px !important; padding: 3.5px 8px !important; font-size: 7.2pt !important; line-height: 1.26 !important; }
+      .pause-box:not(:last-child), .qc-box:not(:last-child), .critical-box:not(:last-child) { margin-bottom: 4px !important; }
+      .proto-notes { margin-top: 3.5px !important; font-size: 7pt !important; line-height: 1.26 !important; gap: 1.5px !important; }
+      .step-note { margin-top: 1.5px !important; font-size: 6.9pt !important; line-height: 1.24 !important; }
+      .proto-part-divider { margin: 7px 0 4px !important; }
+      #rt-ssiv .table-wrap, #rt-ssii .table-wrap, #annealing .table-wrap, #preamp .table-wrap, #frag-vazyme .table-wrap, #frag-neb .table-wrap, #lib-pcr .table-wrap { margin-top: 3px !important; }
+      #reagents .reagent-item { padding: 2.2px 0 !important; }
+      #reagents .chem-struct-sm img { height: 23pt !important; }
+      #rt-ssii, #purification, #lib-pcr { break-before: auto; }
+      #frag-vazyme .proto-part-divider { margin-top: 6px !important; }
     }
   </style>
   <script>
@@ -749,18 +768,20 @@
           <li>Incubate at <strong>72 °C for 3 min</strong>, then immediately return to ice. Spin down and keep on ice.
             <p class="step-note">The oligo-dT primer is now hybridized to the poly(A) tail of mRNA molecules.</p>
             <div class="ss2-fig ss2-mini-wrap">
-              <svg viewBox="0 0 265 48" width="265" height="48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oligo-dT30VN annealing to mRNA poly(A) tail">
-                <line x1="16" y1="16" x2="122" y2="16" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
-                <text class="m" x="6" y="19" font-size="8" fill="var(--s-mrna)">5′</text>
-                <text class="m" x="126" y="19" font-size="8.5" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
-                <text class="m" x="166" y="19" font-size="7.5" fill="var(--s-sub)">3′ mRNA</text>
+              <svg viewBox="0 0 285 60" width="285" height="60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 1: Oligo-dT30VN annealing to mRNA poly(A) tail">
+                <text class="m" x="142" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">1 · ANNEALING</text>
+                <circle cx="24" cy="28" r="3.2" fill="var(--s-mrna)" />
+                <line x1="27" y1="28" x2="128" y2="28" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="6" y="31" font-size="7.2" fill="var(--s-mrna)">5′</text>
+                <text class="m" x="132" y="31" font-size="8.4" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+                <text class="m" x="172" y="31" font-size="7.2" fill="var(--s-sub)">3′ mRNA</text>
                 <g stroke="var(--s-div)" stroke-width="1">
-                  <line x1="129" y1="21" x2="129" y2="28" /><line x1="136" y1="21" x2="136" y2="28" /><line x1="143" y1="21" x2="143" y2="28" />
-                  <line x1="150" y1="21" x2="150" y2="28" /><line x1="157" y1="21" x2="157" y2="28" />
+                  <line x1="135" y1="33" x2="135" y2="40" /><line x1="142" y1="33" x2="142" y2="40" /><line x1="149" y1="33" x2="149" y2="40" />
+                  <line x1="156" y1="33" x2="156" y2="40" /><line x1="163" y1="33" x2="163" y2="40" />
                 </g>
-                <text class="m" x="126" y="37" font-size="8.5" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
-                <line x1="162" y1="34" x2="210" y2="34" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
-                <text class="m" x="215" y="37" font-size="7.5" font-weight="600" fill="var(--s-adp)">5′ Adaptor</text>
+                <text class="m" x="132" y="49" font-size="8.4" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
+                <line x1="168" y1="46" x2="216" y2="46" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="221" y="49" font-size="7.2" font-weight="600" fill="var(--s-adp)">5′ Adaptor</text>
               </svg>
             </div>
           </li>
@@ -823,36 +844,52 @@
                 </tbody>
               </table>
             </div>
-            <div class="ss2-fig ss2-mini-wrap">
-              <svg viewBox="0 0 340 62" width="340" height="62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Template switching via LNA-modified TSO">
+            <div class="ss2-fig ss2-mini-wrap is-wide">
+              <svg viewBox="0 0 560 72" width="560" height="72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stages 2 and 3: First-strand RT with CCC overhang followed by LNA-modified TSO template switching">
                 <defs>
-                  <marker id="ss2-marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <marker id="ss2-arr-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-sub)" />
+                  </marker>
+                  <marker id="ss2-arr-rt1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                     <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-adp)" />
                   </marker>
                 </defs>
-                <!-- Top: TSO (5'->3') separated by a visible gap from mRNA (5' cap -> 3' poly(A)) -->
-                <text class="m" x="4" y="25" font-size="7" fill="var(--s-tso)">5′</text>
-                <text class="m" x="44" y="12" text-anchor="middle" font-size="7" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G, LNA)</text>
-                <line x1="17" y1="22" x2="68" y2="22" stroke="var(--s-tso)" stroke-width="2.6" stroke-linecap="round" />
-                <text class="m" x="72" y="25" font-size="8.4" font-weight="700" fill="var(--s-tso)">GGG</text>
-                <!-- Gap + mRNA 5' cap -->
-                <circle cx="114" cy="22" r="3.4" fill="var(--s-mrna)" />
-                <text class="m" x="155" y="12" text-anchor="middle" font-size="7" fill="var(--s-mrna)">5′ cap · mRNA · 3′</text>
-                <line x1="117" y1="22" x2="205" y2="22" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
-                <text class="m" x="209" y="25" font-size="8.2" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
-                <!-- Pairing ticks GGG/CCC -->
+                <!-- Stage 2 -->
+                <text class="m" x="104" y="12" text-anchor="middle" font-size="7.2" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">2 · 1ST-STRAND RT (+CCC)</text>
+                <line x1="36" y1="30" x2="112" y2="30" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="115" y="33" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+                <text class="m" x="13" y="49" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
+                <line x1="36" y1="46" x2="112" y2="46" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="115" y="49" font-size="8" font-weight="600" fill="var(--s-adp)">TTTT</text>
+                <line x1="139" y1="46" x2="178" y2="46" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="66" cy="38" rx="13" ry="7.5" fill="var(--s-cdna-soft)" stroke="var(--s-cdna)" stroke-width="1" />
+                <text class="m" x="66" y="40.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--s-cdna)">RT</text>
+                <text class="m" x="104" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">MMLV (SSIV) + Mg²⁺</text>
+                <!-- Transition -->
+                <line x1="190" y1="38" x2="218" y2="38" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#ss2-arr-s2)" />
+                <line x1="204" y1="12" x2="204" y2="27" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="204" y1="49" x2="204" y2="66" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+                <!-- Stage 3 -->
+                <text class="m" x="392" y="12" text-anchor="middle" font-size="7.2" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">3 · LNA TEMPLATE SWITCH</text>
+                <text class="m" x="234" y="34" font-size="6.8" fill="var(--s-tso)">5′</text>
+                <text class="m" x="274" y="23" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G)</text>
+                <line x1="246" y1="31" x2="296" y2="31" stroke="var(--s-tso)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="300" y="34" font-size="8.2" font-weight="700" fill="var(--s-tso)">GGG</text>
+                <circle cx="338" cy="31" r="3" fill="var(--s-mrna)" />
+                <text class="m" x="378" y="23" text-anchor="middle" font-size="6.8" fill="var(--s-mrna)">5′ cap · mRNA</text>
+                <line x1="341" y1="31" x2="424" y2="31" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="428" y="34" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
                 <g stroke="var(--s-tso)" stroke-width="1">
-                  <line x1="76" y1="27" x2="76" y2="35" /><line x1="82" y1="27" x2="82" y2="35" /><line x1="88" y1="27" x2="88" y2="35" />
+                  <line x1="304" y1="36" x2="304" y2="43" /><line x1="310" y1="36" x2="310" y2="43" /><line x1="316" y1="36" x2="316" y2="43" />
                 </g>
-                <!-- Bottom: 1st-strand cDNA (3'<-5') with SOLID teal adaptor synthesized leftward -->
-                <text class="m" x="4" y="43" font-size="7" fill="var(--s-adp)">3′</text>
-                <line x1="68" y1="40" x2="21" y2="40" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ss2-marr)" />
-                <text class="m" x="72" y="43" font-size="8.4" font-weight="700" fill="var(--s-cdna)">CCC</text>
-                <line x1="96" y1="40" x2="205" y2="40" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
-                <text class="m" x="209" y="43" font-size="8.2" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
-                <line x1="246" y1="40" x2="300" y2="40" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
-                <text class="m" x="304" y="43" font-size="7" fill="var(--s-adp)">5′ adp</text>
-                <text class="m" x="158" y="56" text-anchor="middle" font-size="7" fill="var(--s-sub)">← RT switches template onto TSO to append the 5′ adaptor sequence</text>
+                <text class="m" x="234" y="51" font-size="6.8" fill="var(--s-adp)">3′</text>
+                <line x1="296" y1="48" x2="250" y2="48" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ss2-arr-rt1)" />
+                <text class="m" x="300" y="51" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
+                <line x1="322" y1="48" x2="424" y2="48" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="428" y="51" font-size="8" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
+                <line x1="464" y1="48" x2="512" y2="48" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="516" y="51" font-size="6.8" fill="var(--s-adp)">5′ adp</text>
+                <text class="m" x="392" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">← RT switches template onto TSO to append the 5′ adaptor sequence</text>
               </svg>
             </div>
           </li>
@@ -918,36 +955,49 @@
                 </tbody>
               </table>
             </div>
-            <div class="ss2-fig ss2-mini-wrap">
-              <svg viewBox="0 0 340 62" width="340" height="62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Template switching via LNA-modified TSO">
+            <div class="ss2-fig ss2-mini-wrap is-wide">
+              <svg viewBox="0 0 560 72" width="560" height="72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stages 2 and 3: First-strand RT with CCC overhang followed by LNA-modified TSO template switching">
                 <defs>
-                  <marker id="ss2-marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <marker id="ss2-arr-s2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-sub)" />
+                  </marker>
+                  <marker id="ss2-arr-rt2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                     <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-adp)" />
                   </marker>
                 </defs>
-                <!-- Top: TSO (5'->3') separated by a visible gap from mRNA (5' cap -> 3' poly(A)) -->
-                <text class="m" x="4" y="25" font-size="7" fill="var(--s-tso)">5′</text>
-                <text class="m" x="44" y="12" text-anchor="middle" font-size="7" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G, LNA)</text>
-                <line x1="17" y1="22" x2="68" y2="22" stroke="var(--s-tso)" stroke-width="2.6" stroke-linecap="round" />
-                <text class="m" x="72" y="25" font-size="8.4" font-weight="700" fill="var(--s-tso)">GGG</text>
-                <!-- Gap + mRNA 5' cap -->
-                <circle cx="114" cy="22" r="3.4" fill="var(--s-mrna)" />
-                <text class="m" x="155" y="12" text-anchor="middle" font-size="7" fill="var(--s-mrna)">5′ cap · mRNA · 3′</text>
-                <line x1="117" y1="22" x2="205" y2="22" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
-                <text class="m" x="209" y="25" font-size="8.2" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
-                <!-- Pairing ticks GGG/CCC -->
+                <text class="m" x="104" y="12" text-anchor="middle" font-size="7.2" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">2 · 1ST-STRAND RT (+CCC)</text>
+                <line x1="36" y1="30" x2="112" y2="30" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="115" y="33" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+                <text class="m" x="13" y="49" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
+                <line x1="36" y1="46" x2="112" y2="46" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="115" y="49" font-size="8" font-weight="600" fill="var(--s-adp)">TTTT</text>
+                <line x1="139" y1="46" x2="178" y2="46" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="66" cy="38" rx="13" ry="7.5" fill="var(--s-cdna-soft)" stroke="var(--s-cdna)" stroke-width="1" />
+                <text class="m" x="66" y="40.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--s-cdna)">RT</text>
+                <text class="m" x="104" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">MMLV (SSII) + Mg²⁺</text>
+                <line x1="190" y1="38" x2="218" y2="38" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#ss2-arr-s2b)" />
+                <line x1="204" y1="12" x2="204" y2="27" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="204" y1="49" x2="204" y2="66" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+                <text class="m" x="392" y="12" text-anchor="middle" font-size="7.2" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">3 · LNA TEMPLATE SWITCH</text>
+                <text class="m" x="234" y="34" font-size="6.8" fill="var(--s-tso)">5′</text>
+                <text class="m" x="274" y="23" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G)</text>
+                <line x1="246" y1="31" x2="296" y2="31" stroke="var(--s-tso)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="300" y="34" font-size="8.2" font-weight="700" fill="var(--s-tso)">GGG</text>
+                <circle cx="338" cy="31" r="3" fill="var(--s-mrna)" />
+                <text class="m" x="378" y="23" text-anchor="middle" font-size="6.8" fill="var(--s-mrna)">5′ cap · mRNA</text>
+                <line x1="341" y1="31" x2="424" y2="31" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="428" y="34" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
                 <g stroke="var(--s-tso)" stroke-width="1">
-                  <line x1="76" y1="27" x2="76" y2="35" /><line x1="82" y1="27" x2="82" y2="35" /><line x1="88" y1="27" x2="88" y2="35" />
+                  <line x1="304" y1="36" x2="304" y2="43" /><line x1="310" y1="36" x2="310" y2="43" /><line x1="316" y1="36" x2="316" y2="43" />
                 </g>
-                <!-- Bottom: 1st-strand cDNA (3'<-5') with SOLID teal adaptor synthesized leftward -->
-                <text class="m" x="4" y="43" font-size="7" fill="var(--s-adp)">3′</text>
-                <line x1="68" y1="40" x2="21" y2="40" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ss2-marr)" />
-                <text class="m" x="72" y="43" font-size="8.4" font-weight="700" fill="var(--s-cdna)">CCC</text>
-                <line x1="96" y1="40" x2="205" y2="40" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
-                <text class="m" x="209" y="43" font-size="8.2" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
-                <line x1="246" y1="40" x2="300" y2="40" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
-                <text class="m" x="304" y="43" font-size="7" fill="var(--s-adp)">5′ adp</text>
-                <text class="m" x="158" y="56" text-anchor="middle" font-size="7" fill="var(--s-sub)">← RT switches template onto TSO to append the 5′ adaptor sequence</text>
+                <text class="m" x="234" y="51" font-size="6.8" fill="var(--s-adp)">3′</text>
+                <line x1="296" y1="48" x2="250" y2="48" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ss2-arr-rt2)" />
+                <text class="m" x="300" y="51" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
+                <line x1="322" y1="48" x2="424" y2="48" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="428" y="51" font-size="8" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
+                <line x1="464" y1="48" x2="512" y2="48" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="516" y="51" font-size="6.8" fill="var(--s-adp)">5′ adp</text>
+                <text class="m" x="392" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">← RT switches template onto TSO to append the 5′ adaptor sequence</text>
               </svg>
             </div>
           </li>
@@ -1002,6 +1052,26 @@
                   <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
                 </tbody>
               </table>
+            </div>
+            <div class="ss2-fig ss2-mini-wrap">
+              <svg viewBox="0 0 264 60" width="264" height="60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 4: Full-length ds-cDNA PCR amplification">
+                <defs>
+                  <marker id="ss2-arr-s4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-tso)" />
+                  </marker>
+                </defs>
+                <text class="m" x="132" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">4 · FULL-LENGTH ds-cDNA &amp; PCR</text>
+                <line x1="24" y1="22" x2="54" y2="22" stroke="var(--s-tso)" stroke-width="1.8" marker-end="url(#ss2-arr-s4)" />
+                <text class="m" x="132" y="21" text-anchor="middle" font-size="6.8" fill="var(--s-tso)">IS PCR primers (17–18×)</text>
+                <line x1="24" y1="30" x2="58" y2="30" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="60" y1="30" x2="204" y2="30" stroke="var(--s-cdna)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="206" y1="30" x2="240" y2="30" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="24" y1="41" x2="58" y2="41" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="60" y1="41" x2="204" y2="41" stroke="var(--s-cdna)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="206" y1="41" x2="240" y2="41" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="240" y1="49" x2="210" y2="49" stroke="var(--s-tso)" stroke-width="1.8" marker-end="url(#ss2-arr-s4)" />
+                <text class="m" x="132" y="57" text-anchor="middle" font-size="6.5" fill="var(--s-sub)">KAPA HiFi · symmetric IS PCR adaptors</text>
+              </svg>
             </div>
             <div class="pause-box"><strong>Pause Point</strong>Preamplification product can be stored at <strong>−30 to −15 °C</strong> for at least <strong>6 months</strong>.</div>
           </li>
@@ -1072,21 +1142,22 @@
               </table>
             </div>
             <div class="ss2-fig ss2-mini-wrap">
-              <svg viewBox="0 0 236 48" width="236" height="48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tn5/TTE transposase tagmentation of ds-cDNA">
-                <line x1="12" y1="30" x2="36" y2="30" stroke="var(--s-adp)" stroke-width="2.4" stroke-linecap="round" />
-                <line x1="38" y1="30" x2="196" y2="30" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
-                <line x1="198" y1="30" x2="222" y2="30" stroke="var(--s-adp)" stroke-width="2.4" stroke-linecap="round" />
-                <line x1="12" y1="38" x2="36" y2="38" stroke="var(--s-adp)" stroke-width="2.4" stroke-linecap="round" />
-                <line x1="38" y1="38" x2="196" y2="38" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
-                <line x1="198" y1="38" x2="222" y2="38" stroke="var(--s-adp)" stroke-width="2.4" stroke-linecap="round" />
-                <circle cx="86" cy="14" r="9.5" fill="var(--s-adp-soft)" stroke="var(--s-tn5)" stroke-width="1.3" />
-                <text class="m" x="86" y="17" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--s-tn5)">TTE</text>
-                <path d="M79,22 L82,30" stroke="var(--s-p5)" stroke-width="2" stroke-linecap="round" />
-                <path d="M93,22 L90,30" stroke="var(--s-p7)" stroke-width="2" stroke-linecap="round" />
-                <circle cx="148" cy="14" r="9.5" fill="var(--s-adp-soft)" stroke="var(--s-tn5)" stroke-width="1.3" />
-                <text class="m" x="148" y="17" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--s-tn5)">TTE</text>
-                <path d="M141,22 L144,30" stroke="var(--s-p5)" stroke-width="2" stroke-linecap="round" />
-                <path d="M155,22 L152,30" stroke="var(--s-p7)" stroke-width="2" stroke-linecap="round" />
+              <svg viewBox="0 0 244 60" width="244" height="60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 5: Tn5/TTE transposase tagmentation of ds-cDNA">
+                <text class="m" x="122" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">5 · TAGMENTATION</text>
+                <line x1="14" y1="41" x2="40" y2="41" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="42" y1="41" x2="202" y2="41" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
+                <line x1="204" y1="41" x2="230" y2="41" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="14" y1="49" x2="40" y2="49" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="42" y1="49" x2="202" y2="49" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
+                <line x1="204" y1="49" x2="230" y2="49" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="90" cy="25" r="9.5" fill="var(--s-adp-soft)" stroke="var(--s-tn5)" stroke-width="1.3" />
+                <text class="m" x="90" y="28" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--s-tn5)">TTE</text>
+                <path d="M83,33 L86,41" stroke="var(--s-p5)" stroke-width="2" stroke-linecap="round" />
+                <path d="M97,33 L94,41" stroke="var(--s-p7)" stroke-width="2" stroke-linecap="round" />
+                <circle cx="154" cy="25" r="9.5" fill="var(--s-adp-soft)" stroke="var(--s-tn5)" stroke-width="1.3" />
+                <text class="m" x="154" y="28" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--s-tn5)">TTE</text>
+                <path d="M147,33 L150,41" stroke="var(--s-p5)" stroke-width="2" stroke-linecap="round" />
+                <path d="M161,33 L158,41" stroke="var(--s-p7)" stroke-width="2" stroke-linecap="round" />
               </svg>
             </div>
             <div class="critical-box"><strong>Critical</strong>Incubate for <strong>exactly 10 min</strong> — over-tagmentation shortens insert sizes irreversibly.</div>
@@ -1163,6 +1234,21 @@
                 </tbody>
               </table>
             </div>
+            <div class="ss2-fig ss2-mini-wrap">
+              <svg viewBox="0 0 264 56" width="264" height="56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 6: Gap repair and dual-index enrichment PCR">
+                <text class="m" x="132" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">6 · GAP REPAIR &amp; INDEX PCR</text>
+                <text class="m" x="45" y="25" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--s-p5)">P5 · i5</text>
+                <text class="m" x="132" y="25" text-anchor="middle" font-size="7" fill="var(--s-sub)">insert</text>
+                <text class="m" x="219" y="25" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--s-p7)">i7 · P7</text>
+                <line x1="20" y1="33" x2="70" y2="33" stroke="var(--s-p5)" stroke-width="3" stroke-linecap="round" />
+                <line x1="72" y1="33" x2="192" y2="33" stroke="var(--s-cdna)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="194" y1="33" x2="244" y2="33" stroke="var(--s-p7)" stroke-width="3" stroke-linecap="round" />
+                <line x1="20" y1="43" x2="70" y2="43" stroke="var(--s-p5)" stroke-width="3" stroke-linecap="round" />
+                <line x1="72" y1="43" x2="192" y2="43" stroke="var(--s-cdna)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="194" y1="43" x2="244" y2="43" stroke="var(--s-p7)" stroke-width="3" stroke-linecap="round" />
+                <text class="m" x="132" y="53" text-anchor="middle" font-size="6.5" fill="var(--s-sub)">N5 + N7 dual-index primers · 11–15 cycles</text>
+              </svg>
+            </div>
           </li>
         </ol>
       </section>
@@ -1175,6 +1261,21 @@
         </div>
         <ol class="steps-list" start="25">
           <li>Purify the amplified library using <strong>1:1 (1×) AMPure XP Beads</strong> (same procedure as <a href="#purification">Part IV</a>). The library is ready for NGS after pooling.
+            <div class="ss2-fig ss2-mini-wrap">
+              <svg viewBox="0 0 264 58" width="264" height="58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 7: Enrichment-ready dual-indexed NGS library">
+                <text class="m" x="132" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">7 · NGS-READY LIBRARY</text>
+                <rect x="18" y="18" width="228" height="32" rx="7" fill="var(--s-adp-soft)" stroke="var(--s-adp)" stroke-width="1.1" />
+                <text class="m" x="49" y="28" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--s-p5)">P5/i5</text>
+                <text class="m" x="132" y="28" text-anchor="middle" font-size="6.8" fill="var(--s-cdna)">cDNA frag.</text>
+                <text class="m" x="215" y="28" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--s-p7)">i7/P7</text>
+                <line x1="30" y1="34" x2="68" y2="34" stroke="var(--s-p5)" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="70" y1="34" x2="194" y2="34" stroke="var(--s-cdna)" stroke-width="3" stroke-linecap="round" />
+                <line x1="196" y1="34" x2="234" y2="34" stroke="var(--s-p7)" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="30" y1="42" x2="68" y2="42" stroke="var(--s-p5)" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="70" y1="42" x2="194" y2="42" stroke="var(--s-cdna)" stroke-width="3" stroke-linecap="round" />
+                <line x1="196" y1="42" x2="234" y2="42" stroke="var(--s-p7)" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
+            </div>
             <div class="pause-box"><strong>Pause Point</strong>Final library can be stored at <strong>−30 to −15 °C</strong> long-term.</div>
           </li>
         </ol>
