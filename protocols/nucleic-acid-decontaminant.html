@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nucleic Acid Decontaminant — Hongjiang Liu</title>
+  <meta name="description" content="Low-cost homemade CuSO4 / L-ascorbic acid / H2O2 Fenton-like nucleic acid decontamination spray recipe (100 mM CuSO4, 25 mM L-ascorbic acid, 8.8 mM H2O2) for PCR amplicon cleanup, with batch scalers, usage scope, and safety notes." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
+  <style>
+    .mech-fig {
+      margin: 0;
+      --m-canvas: #FAF9F6;
+      --m-box: #FFFFFF;
+      --m-ink: #1C1917;
+      --m-sub: #57534E;
+      --m-muted: #78716C;
+      --m-line: #CBC6BC;
+      --m-bond: #44403C;
+      --m-cu2-bg: rgba(37, 99, 235, 0.10);
+      --m-cu2-bd: #2563EB;
+      --m-cu2-tx: #1D4ED8;
+      --m-cu1-bg: rgba(15, 118, 110, 0.10);
+      --m-cu1-bd: #0F766E;
+      --m-cu1-tx: #0F766E;
+      --m-oh-bg: rgba(179, 27, 27, 0.10);
+      --m-oh-bd: #B31B1B;
+      --m-oh-tx: #B31B1B;
+      --m-sugar-bg: rgba(120, 113, 108, 0.08);
+      --m-base-bg: rgba(107, 70, 193, 0.09);
+      --m-base-bd: #6B46C1;
+      --m-base-tx: #553C9A;
+    }
+    html[data-theme="dark"] .mech-fig {
+      --m-canvas: #181715;
+      --m-box: #211F1C;
+      --m-ink: #ECEAE4;
+      --m-sub: #B8B2A8;
+      --m-muted: #8C857B;
+      --m-line: #3D3933;
+      --m-bond: #CFC9BE;
+      --m-cu2-bg: rgba(96, 165, 250, 0.16);
+      --m-cu2-bd: #60A5FA;
+      --m-cu2-tx: #93C5FD;
+      --m-cu1-bg: rgba(45, 212, 191, 0.14);
+      --m-cu1-bd: #2DD4BF;
+      --m-cu1-tx: #5EEAD4;
+      --m-oh-bg: rgba(224, 90, 90, 0.18);
+      --m-oh-bd: #E05A5A;
+      --m-oh-tx: #F87171;
+      --m-sugar-bg: rgba(255, 255, 255, 0.05);
+      --m-base-bg: rgba(183, 148, 244, 0.14);
+      --m-base-bd: #B794F4;
+      --m-base-tx: #D6BCFA;
+    }
+    .mech-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--m-canvas);
+      padding: 10px 8px 6px;
+    }
+    .mech-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+      font-family: var(--font-sans, Inter, -apple-system, sans-serif);
+    }
+    .mech-svg-wrap .mono-svg {
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    }
+    .mech-caption {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .mech-caption strong {
+      color: var(--ink);
+    }
+    @media print {
+      .mech-fig,
+      html[data-theme="dark"] .mech-fig {
+        --m-canvas: #FAF9F6 !important;
+        --m-box: #FFFFFF !important;
+        --m-ink: #1C1917 !important;
+        --m-sub: #57534E !important;
+        --m-muted: #78716C !important;
+        --m-line: #CBC6BC !important;
+        --m-bond: #44403C !important;
+        --m-cu2-bg: rgba(37, 99, 235, 0.10) !important;
+        --m-cu2-bd: #2563EB !important;
+        --m-cu2-tx: #1D4ED8 !important;
+        --m-cu1-bg: rgba(15, 118, 110, 0.10) !important;
+        --m-cu1-bd: #0F766E !important;
+        --m-cu1-tx: #0F766E !important;
+        --m-oh-bg: rgba(179, 27, 27, 0.10) !important;
+        --m-oh-bd: #B31B1B !important;
+        --m-oh-tx: #B31B1B !important;
+        --m-sugar-bg: rgba(120, 113, 108, 0.08) !important;
+        --m-base-bg: rgba(107, 70, 193, 0.09) !important;
+        --m-base-bd: #6B46C1 !important;
+        --m-base-tx: #553C9A !important;
+      }
+      .mech-svg-wrap {
+        overflow: visible;
+        padding: 6px 6px 4px;
+        border: 0.75pt solid #D9D4CB;
+      }
+      .mech-svg-wrap svg {
+        min-width: 0;
+        width: 100%;
+      }
+      .mech-caption {
+        margin-top: 6px;
+        font-size: 7.4pt;
+        line-height: 1.38;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Buffers &amp; Recipes</span>
+        <span>/</span>
+        <span>Nucleic Acid Decontaminant</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Solutions &amp; Reagents</p>
+            <h1 class="proto-title">Nucleic Acid Decontaminant</h1>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Dec 27, 2026</span>
+              <span class="proto-meta-pill storage">Prepare fresh · Use at RT</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/Nucleic_Acid_Decontaminant.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#recipe">Composition</a>
+              <a href="#preparation">Preparation &amp; Use</a>
+              <a href="#mechanism">Mechanism</a>
+              <a href="#notes">Notes &amp; Limits</a>
+              <a href="#comparison">Comparison</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+      <!-- Part 1: Reagents -->
+      <div class="proto-part-divider">Reagents</div>
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Stocks</h2>
+        </div>
+        <ul class="reagent-list">
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Copper(II) sulfate anhydrous" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>Copper(II) Sulfate, anhydrous (CuSO₄)<sub class="state">(s)</sub></strong>
+                <span class="opt-badge warn">irritant · aquatic hazard</span>
+                <span class="ghs-strip">
+                  <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant / Harmful" title="GHS07: Harmful if swallowed (H302); skin/eye irritation (H315, H319)" />
+                  <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Very toxic to aquatic life (H410)" />
+                </span>
+                <span class="cat-no mono">(Sigma-Aldrich, C1297) · MW 159.61 · <span class="storage-tag">Store at RT</span></span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="Copper(II) sulfate pentahydrate" />
+                <div class="reagent-alt-body">
+                  <strong>Copper(II) Sulfate Pentahydrate (CuSO₄·5H₂O)<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, C7631 / C8027) · MW 249.69 · <span class="storage-tag">Store at RT</span></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="L-Ascorbic acid" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>L-Ascorbic Acid (Vitamin C, C₆H₈O₆)<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, A92902 / A5960) · MW 176.12 · <span class="storage-tag">Store at RT</span> (dry, dark)</span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ascorbic.svg" alt="L-Ascorbic acid chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Hydrogen peroxide 3%" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <div class="reagent-main">
+                    <strong>H₂O₂ (3% w/v, medical grade)<sub class="state">(aq)</sub></strong> <span class="opt-badge warn">oxidizer</span>
+                    <span class="cat-no mono">OTC / medical grade · MW 34.01 · <span class="storage-tag">Store at RT</span> (dark bottle)</span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Hydrogen peroxide 30%" />
+                    <div class="reagent-alt-body">
+                      <strong>H₂O₂ (30% w/w)<sub class="state">(aq)</sub></strong>
+                      <span class="opt-badge warn">fume hood · corrosive · oxidizer</span>
+                      <span class="ghs-strip">
+                        <img class="ghs-icon" src="assets/ghs/ghs03.svg" alt="GHS03 Oxidizer" title="GHS03: Oxidizer" />
+                        <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Causes serious eye damage (H318)" />
+                      </span>
+                      <span class="cat-no mono">(Fisher Chemical, H325-500 / H1009) · <span class="storage-tag">Store at 4 °C</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/h2o2.svg" alt="Hydrogen peroxide chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="ddH2O" />
+            <div class="reagent-text">
+              <strong>ddH₂O (ultrapure / deionized water)<sub class="state">(l)</sub></strong>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Spray bottle" />
+            <div class="reagent-text">
+              <strong>Chemical-resistant spray bottle</strong> <span class="opt-badge">equipment</span>
+              <span class="cat-no mono">HDPE / PP trigger sprayer · label clearly as hazardous copper-containing oxidizer</span>
+            </div>
+          </li>
+        </ul>
+        <ul class="proto-notes">
+          <li><strong>Commercial benchmark:</strong> Analogous oxidative copper/peroxide principle to two-part commercial sprays such as DNAZap™ (Thermo Fisher, AM9890), made at minimal bench cost for routine surface decontamination.</li>
+        </ul>
+      </section>
+
+      <!-- Part 2: Recipe & Preparation synced via shared scale group -->
+      <div data-scale-group data-base-vol="1000">
+      <div class="proto-part-divider">Recipe &amp; Preparation</div>
+
+      <section class="recipe-card" id="recipe">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Decontaminant Composition</h2>
+            <div class="recipe-tags mono">
+              <span>Cu²⁺ / Ascorbate / H₂O₂</span>
+              <span>·</span>
+              <span><span class="storage-tag">Prepare fresh at RT</span></span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Component</th>
+                <th>Final Conc.</th>
+                <th>Stock</th>
+                <th class="col-num">for <span data-vol-label>1000 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="CuSO4 anhydrous" /></td>
+                <td>
+                  CuSO₄, anhydrous<sub class="state">(s)</sub>
+                  <span class="cat-no mono">or CuSO₄·5H₂O<sub class="state">(s)</sub>: <span data-amt="25" data-unit="g">25 g</span></span>
+                </td>
+                <td class="mono">100 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="16" data-unit="g">16 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="L-Ascorbic acid" /></td>
+                <td>L-Ascorbic Acid<sub class="state">(s)</sub></td>
+                <td class="mono">25 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="4.4" data-unit="g">4.4 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="H2O2 3%" /></td>
+                <td>
+                  H₂O₂<sub class="state">(aq)</sub>
+                  <span class="cat-no mono">or 30% (w/w) H₂O₂<sub class="state">(aq)</sub>: <span data-amt="0.9" data-unit="mL">900 µL</span> (1 mL if 30% w/v)</span>
+                </td>
+                <td class="mono">~8.8 mM (0.03%)</td>
+                <td class="mono">3% (w/v)</td>
+                <td class="col-num" data-amt="10" data-unit="mL">10 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O<sub class="state">(l)</sub></td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1000 mL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recipe-card" id="preparation">
+        <div class="proto-section-heading">
+          <h2>Preparation &amp; Use</h2>
+          <span class="timing-label">TIMING ~10–15 min</span>
+        </div>
+
+        <div class="critical-box">
+          <strong>Safety</strong>
+          Wear lab coat, eye protection, and nitrile gloves. Handle <strong>30% H₂O₂</strong> in a chemical fume hood (strong oxidizer, corrosive). Avoid inhaling spray mist — apply in a well-ventilated area or wipe with a dampened lint-free tissue instead of misting toward your face. Never mix with bleach, strong bases, or organic solvents.
+        </div>
+
+        <ol class="steps-list">
+          <li>
+            <span class="step-key">Dissolve CuSO₄:</span> Add <strong data-amt="16" data-unit="g">16 g</strong> anhydrous <strong>CuSO₄</strong> (or <strong data-amt="25" data-unit="g">25 g</strong> <strong>CuSO₄·5H₂O</strong>) to approximately <strong data-amt="750" data-unit="mL">750 mL</strong> ddH₂O. Stir until completely dissolved.
+            <p class="step-note">Hydration of anhydrous CuSO₄ is exothermic — add the powder slowly with stirring and let the solution cool back to RT before proceeding.</p>
+          </li>
+          <li>
+            <span class="step-key">Add ascorbate:</span> Add <strong data-amt="4.4" data-unit="g">4.4 g</strong> <strong>L-Ascorbic Acid</strong> and stir until dissolved.
+            <p class="step-note">Expect the blue Cu²⁺ solution to shift color as ascorbate reduces Cu²⁺ to Cu⁺.</p>
+          </li>
+          <li>
+            <span class="step-key">Add H₂O₂:</span> Add <strong data-amt="10" data-unit="mL">10 mL</strong> of <strong>3% (w/v) H₂O₂</strong> (or <strong data-amt="0.9" data-unit="mL">900 µL</strong> of 30% w/w H₂O₂ in a fume hood) and mix gently.
+          </li>
+          <li>
+            <span class="step-key">Bring to volume:</span> Top up with ddH₂O <strong data-kind="to-vol" data-prefix="to " data-unit="mL">to 1000 mL</strong>, mix gently, and transfer to a labeled chemical-resistant spray bottle.
+          </li>
+          <li>
+            <span class="step-key">Decontaminate surfaces:</span> Spray lightly onto benches, tube racks, or exterior instrument surfaces as needed and allow a brief contact time at <strong>RT</strong> for oxidative cleavage of surface DNA.
+          </li>
+          <li>
+            <span class="step-key">Wipe &amp; rinse:</span> Wipe dry with paper towels, then rinse metal-sensitive surfaces or equipment with <strong>ddH₂O</strong> (followed by <strong>70% EtOH</strong> if desired) to remove residual copper salts.
+          </li>
+        </ol>
+
+        <div class="pause-box">
+          <strong>Stability · Storage</strong>
+          Because ascorbate continuously reduces Cu²⁺ and decomposes H₂O₂ via Fenton-like reactions, the mixed reagent gradually loses activity (the unbuffered acidic pH ~2–3 slows oxidation relative to neutral pH, so it does not fail instantly, but it is not shelf-stable long-term). Prepare fresh or use promptly, and avoid sealing tightly immediately after mixing if gas evolution occurs. For longer shelf life, keep an aqueous <strong>100 mM CuSO₄</strong> stock at <strong>RT</strong> and add <strong>L-ascorbic acid</strong> + <strong>H₂O₂</strong> just before use.
+        </div>
+      </section>
+      </div>
+
+      <section class="recipe-card" id="mechanism">
+        <div class="proto-section-heading">
+          <h2>Reaction Mechanism</h2>
+          <span class="timing-label">Fenton-like ·OH cleavage</span>
+        </div>
+        <figure class="mech-fig">
+          <div class="mech-svg-wrap">
+            <svg viewBox="0 0 780 250" role="img" aria-labelledby="mech-svg-title mech-svg-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="mech-svg-title">Mechanism of Cu2+/ascorbate/H2O2 oxidative nucleic acid cleavage</title>
+              <desc id="mech-svg-desc">L-ascorbate reduces Cu2+ to Cu+, which reacts with H2O2 to generate hydroxyl radicals (·OH) that attack both the (deoxy)ribose-phosphate backbone and nucleobases of DNA and RNA, causing strand scission and base oxidation.</desc>
+              <defs>
+                <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--m-sub)" />
+                </marker>
+                <marker id="arr-cu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--m-cu1-bd)" />
+                </marker>
+                <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--m-oh-bd)" />
+                </marker>
+              </defs>
+
+              <!-- Stage headers -->
+              <text x="152" y="20" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="var(--m-muted)" class="mono-svg">1 · REDOX CYCLE (RT)</text>
+              <text x="488" y="20" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="var(--m-muted)" class="mono-svg">2 · NON-SPECIFIC ·OH ATTACK</text>
+              <text x="702" y="20" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="var(--m-muted)" class="mono-svg">3 · OUTCOME</text>
+
+              <!-- Subtle stage dividers -->
+              <line x1="302" y1="36" x2="302" y2="232" stroke="var(--m-line)" stroke-width="1" stroke-dasharray="3 4" />
+              <line x1="624" y1="36" x2="624" y2="232" stroke="var(--m-line)" stroke-width="1" stroke-dasharray="3 4" />
+
+              <!-- ===== Stage 1: Cu2+ / Ascorbate / H2O2 Redox Cycle ===== -->
+              <!-- Left curved arrow: Cu2+ -> Cu+ -->
+              <path d="M 122 86 A 48 48 0 0 0 122 168" fill="none" stroke="var(--m-cu1-bd)" stroke-width="1.8" marker-end="url(#arr-cu)" />
+              <!-- Right curved arrow: Cu+ -> Cu2+ -->
+              <path d="M 182 168 A 48 48 0 0 0 182 86" fill="none" stroke="var(--m-oh-bd)" stroke-width="1.8" marker-end="url(#arr-red)" />
+
+              <!-- Cu2+ pill -->
+              <rect x="122" y="66" width="60" height="26" rx="13" fill="var(--m-cu2-bg)" stroke="var(--m-cu2-bd)" stroke-width="1.5" />
+              <text x="152" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--m-cu2-tx)" class="mono-svg">Cu²⁺</text>
+
+              <!-- Cu+ pill -->
+              <rect x="122" y="162" width="60" height="26" rx="13" fill="var(--m-cu1-bg)" stroke="var(--m-cu1-bd)" stroke-width="1.5" />
+              <text x="152" y="179" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--m-cu1-tx)" class="mono-svg">Cu⁺</text>
+
+              <!-- Center subtle label -->
+              <text x="152" y="124" text-anchor="middle" font-size="9" fill="var(--m-muted)" class="mono-svg">Fenton-</text>
+              <text x="152" y="135" text-anchor="middle" font-size="9" fill="var(--m-muted)" class="mono-svg">like</text>
+
+              <!-- Left reagent: L-Ascorbate -> DHA -->
+              <text x="93" y="114" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--m-ink)">L-Ascorbate</text>
+              <text x="93" y="128" text-anchor="end" font-size="9.5" fill="var(--m-muted)" class="mono-svg">→ DHA + H⁺</text>
+              <text x="93" y="142" text-anchor="end" font-size="8.5" fill="var(--m-muted)" class="mono-svg">(25 mM)</text>
+
+              <!-- Right reagent: H2O2 -> OH- + ·OH -->
+              <text x="211" y="114" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--m-ink)">+ H₂O₂</text>
+              <text x="211" y="128" text-anchor="start" font-size="9.5" fill="var(--m-muted)" class="mono-svg">→ OH⁻ + <tspan font-weight="700" fill="var(--m-oh-tx)">·OH</tspan></text>
+              <text x="211" y="142" text-anchor="start" font-size="8.5" fill="var(--m-muted)" class="mono-svg">(~8.8 mM)</text>
+
+              <!-- Bottom note Stage 1 -->
+              <text x="152" y="218" text-anchor="middle" font-size="9" fill="var(--m-muted)" class="mono-svg">100 mM CuSO₄ · unbuffered pH ~2–3</text>
+              <text x="152" y="231" text-anchor="middle" font-size="8.5" fill="var(--m-muted)" class="mono-svg">(O₂ also regenerates trace H₂O₂)</text>
+
+              <!-- ===== Radical bridge: ·OH ===== -->
+              <line x1="286" y1="125" x2="313" y2="125" stroke="var(--m-oh-bd)" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arr-red)" />
+              <circle cx="342" cy="125" r="24" fill="none" stroke="var(--m-oh-bd)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6" />
+              <circle cx="342" cy="125" r="18" fill="var(--m-oh-bg)" stroke="var(--m-oh-bd)" stroke-width="1.7" />
+              <text x="342" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--m-oh-tx)" class="mono-svg">·OH</text>
+              <text x="342" y="162" text-anchor="middle" font-size="8.5" fill="var(--m-oh-tx)" class="mono-svg">t½ ~10⁻⁹ s</text>
+
+              <!-- Attack arrows from ·OH to DNA/RNA -->
+              <!-- 1. To Nucleobase (arch cleanly above Cu2+, 5', and PO4-) -->
+              <path d="M 350 103 C 362 28, 514 22, 560 91" fill="none" stroke="var(--m-oh-bd)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-red)" />
+              <text x="488" y="39" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--m-oh-tx)" class="mono-svg">Base oxidation</text>
+
+              <!-- 2. To (Deoxy)ribose C4' -->
+              <path d="M 366 123 L 444 123" fill="none" stroke="var(--m-oh-bd)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-red)" />
+              <text x="405" y="116" text-anchor="middle" font-size="8" font-weight="600" fill="var(--m-oh-tx)" class="mono-svg">H-abstr.</text>
+
+              <!-- 3. To C3'-O-P backbone -->
+              <path d="M 362 136 C 388 156, 412 167, 444 169" fill="none" stroke="var(--m-oh-bd)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-red)" />
+
+              <!-- ===== Stage 2: Nucleotide unit (DNA / RNA) ===== -->
+              <!-- 5' strand continuation -->
+              <line x1="428" y1="44" x2="428" y2="54" stroke="var(--m-bond)" stroke-width="1.8" stroke-dasharray="2 2" />
+              <text x="435" y="53" text-anchor="start" font-size="8.5" fill="var(--m-muted)" class="mono-svg">5′</text>
+
+              <!-- Upper Phosphate -->
+              <circle cx="428" cy="68" r="14" fill="var(--m-box)" stroke="var(--m-bond)" stroke-width="1.5" />
+              <text x="428" y="71.5" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--m-ink)" class="mono-svg">PO₄⁻</text>
+
+              <!-- Cu2+ electrostatic coordination dot (below-left of PO4-, clear of Base arrow) -->
+              <line x1="406" y1="86" x2="417" y2="78" stroke="var(--m-cu2-bd)" stroke-width="1.2" stroke-dasharray="2 2" />
+              <circle cx="398" cy="91" r="11" fill="var(--m-cu2-bg)" stroke="var(--m-cu2-bd)" stroke-width="1.1" />
+              <text x="398" y="94" text-anchor="middle" font-size="7.3" font-weight="700" fill="var(--m-cu2-tx)" class="mono-svg">Cu²⁺</text>
+
+              <!-- Bond PO4 -> C5' -> C4' -->
+              <polyline points="438,79 448,96 452,119" fill="none" stroke="var(--m-bond)" stroke-width="1.7" stroke-linejoin="round" />
+              <text x="454" y="96" font-size="7.5" fill="var(--m-muted)" class="mono-svg">C5′</text>
+
+              <!-- Pentagon (deoxy)ribose furanose ring -->
+              <polygon points="482,98 512,119 500,152 464,152 452,119" fill="var(--m-sugar-bg)" stroke="var(--m-bond)" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="482" cy="98" r="7.5" fill="var(--m-canvas)" />
+              <text x="482" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="var(--m-ink)" class="mono-svg">O</text>
+              <text x="482" y="131" text-anchor="middle" font-size="7.8" fill="var(--m-sub)" class="mono-svg">Sugar</text>
+              <text x="482" y="141" text-anchor="middle" font-size="7" fill="var(--m-muted)" class="mono-svg">ring</text>
+
+              <!-- C2' H / OH (DNA vs RNA) -->
+              <line x1="500" y1="152" x2="515" y2="170" stroke="var(--m-bond)" stroke-width="1.6" />
+              <text x="518" y="176" text-anchor="start" font-size="9.5" font-weight="600" fill="var(--m-ink)" class="mono-svg">H / OH</text>
+              <text x="518" y="188" text-anchor="start" font-size="7.6" fill="var(--m-muted)" class="mono-svg">DNA / RNA (2′)</text>
+
+              <!-- Bond C3' -> lower PO4 (with cleavage mark) -->
+              <polyline points="464,152 452,178 440,187" fill="none" stroke="var(--m-bond)" stroke-width="1.7" stroke-linejoin="round" />
+              <!-- Crimson break mark across phosphodiester bond -->
+              <line x1="450" y1="163" x2="466" y2="171" stroke="var(--m-oh-bd)" stroke-width="2" />
+              <line x1="464" y1="161" x2="452" y2="173" stroke="var(--m-oh-bd)" stroke-width="2" />
+              <text x="468" y="174" font-size="7.5" font-weight="600" fill="var(--m-oh-tx)" class="mono-svg">nick</text>
+
+              <!-- Lower Phosphate -->
+              <circle cx="428" cy="194" r="14" fill="var(--m-box)" stroke="var(--m-bond)" stroke-width="1.5" />
+              <text x="428" y="197.5" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--m-ink)" class="mono-svg">PO₄⁻</text>
+
+              <!-- 3' strand continuation -->
+              <line x1="428" y1="208" x2="428" y2="224" stroke="var(--m-bond)" stroke-width="1.8" stroke-dasharray="2 2" />
+              <text x="419" y="221" text-anchor="end" font-size="8.5" fill="var(--m-muted)" class="mono-svg">3′</text>
+
+              <!-- C1' glycosidic bond -> Nucleobase hexagon -->
+              <line x1="512" y1="119" x2="538" y2="119" stroke="var(--m-bond)" stroke-width="1.8" />
+              <polygon points="538,119 551,97 577,97 590,119 577,141 551,141" fill="var(--m-base-bg)" stroke="var(--m-base-bd)" stroke-width="1.6" stroke-linejoin="round" />
+              <text x="564" y="123" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--m-base-tx)">Base</text>
+              <text x="564" y="155" text-anchor="middle" font-size="8" fill="var(--m-muted)" class="mono-svg">A · G · C · T/U</text>
+
+              <!-- Oxidation starburst on base -->
+              <circle cx="585" cy="99" r="5" fill="var(--m-oh-bg)" stroke="var(--m-oh-bd)" stroke-width="1.2" />
+              <text x="585" y="102" text-anchor="middle" font-size="8" font-weight="700" fill="var(--m-oh-tx)" class="mono-svg">*</text>
+
+              <!-- Bottom note Stage 2 -->
+              <text x="488" y="231" text-anchor="middle" font-size="8.5" fill="var(--m-muted)" class="mono-svg">Backbone cleavage &amp; base damage</text>
+
+              <!-- ===== Stage 3: Fragmented Outcome ===== -->
+              <line x1="604" y1="125" x2="628" y2="125" stroke="var(--m-sub)" stroke-width="1.6" marker-end="url(#arr-ink)" />
+
+              <!-- Broken short strands -->
+              <line x1="646" y1="68" x2="686" y2="68" stroke="var(--m-bond)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="646" y1="76" x2="680" y2="76" stroke="var(--m-muted)" stroke-width="1.5" stroke-linecap="round" />
+              <text x="696" y="74" font-size="11" font-weight="700" fill="var(--m-oh-tx)" class="mono-svg">×</text>
+              <line x1="712" y1="68" x2="754" y2="68" stroke="var(--m-bond)" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="728" cy="61" r="3" fill="var(--m-oh-bd)" />
+
+              <line x1="654" y1="98" x2="692" y2="98" stroke="var(--m-bond)" stroke-width="2.5" stroke-linecap="round" />
+              <text x="702" y="102" font-size="11" font-weight="700" fill="var(--m-oh-tx)" class="mono-svg">×</text>
+              <line x1="718" y1="98" x2="746" y2="98" stroke="var(--m-muted)" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="670" cy="91" r="3" fill="var(--m-oh-bd)" />
+
+              <line x1="648" y1="124" x2="674" y2="124" stroke="var(--m-muted)" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="688" cy="124" r="3.5" fill="var(--m-base-bg)" stroke="var(--m-base-bd)" stroke-width="1" />
+              <line x1="704" y1="124" x2="744" y2="124" stroke="var(--m-bond)" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="755" cy="119" r="3" fill="var(--m-oh-bd)" />
+
+              <!-- Outcome summary box -->
+              <rect x="640" y="146" width="124" height="62" rx="6" fill="var(--m-box)" stroke="var(--m-line)" stroke-width="1.1" />
+              <text x="702" y="164" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--m-ink)">Strand scission</text>
+              <text x="702" y="177" text-anchor="middle" font-size="8.2" fill="var(--m-muted)" class="mono-svg">DNA &lt;800 bp · RNA</text>
+              <text x="702" y="191" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--m-ink)">Oxidized bases</text>
+              <text x="702" y="203" text-anchor="middle" font-size="8" fill="var(--m-oh-tx)" class="mono-svg">e.g. 8-oxo-G</text>
+
+              <text x="702" y="231" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--m-cu1-tx)" class="mono-svg">Non-amplifiable</text>
+            </svg>
+          </div>
+          <figcaption class="mech-caption">
+            <strong>Figure 1 | Oxidative nucleic acid cleavage by Cu²⁺ / L-ascorbate / H₂O₂.</strong>
+            Ascorbate reduces Cu²⁺ to Cu⁺ (forming dehydroascorbic acid, DHA), which reacts with H₂O₂ in a Fenton-like cycle to generate hydroxyl radicals (·OH). Because Cu²⁺ associates electrostatically with negatively charged phosphates, ·OH is produced directly near DNA/RNA and attacks both the (deoxy)ribose–phosphate backbone (H-abstraction and strand scission) and nucleobases (e.g., 8-oxo-G formation) non-specifically.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="recipe-card" id="notes">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Notes &amp; Limitations</h2>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Mechanism:</strong> Ascorbate reduces Cu²⁺ to Cu⁺, which reacts with H₂O₂ in a Fenton-like cycle to generate hydroxyl radicals (·OH) and related reactive oxygen species that oxidatively cleave the nucleic acid backbone at RT.</li>
+          <li><strong>Effective DNA size range:</strong> In the source author’s test, this reagent rapidly degrades DNA fragments <strong>below ~800 bp</strong> at RT. That covers most PCR and probe-based qPCR amplicons (typically short carryover fragments), though longer DNA templates (&gt;800 bp) may only be partially cleaved.</li>
+          <li><strong>RNA vs. RNase:</strong> Chemically, Cu²⁺ / ascorbate / H₂O₂ also oxidatively cleaves <strong>RNA</strong> (single-stranded RNA is generally even more solvent-accessible to ·OH than dsDNA). However, this formulation is <strong>not validated for RNase inactivation</strong> — do not use it in place of RNaseZap™ (<code>AM9780</code>), and rinse surfaces thoroughly with ddH₂O so trace Cu²⁺ does not degrade your own RNA samples or inhibit reverse transcriptase.</li>
+          <li><strong>Aerosol contamination caveat:</strong> Most PCR false positives stem from <strong>amplicon aerosols</strong>, which surface sprays alone cannot completely eliminate. Prioritize <strong>strong ventilation / airflow exchange</strong>, physical separation of pre-PCR and post-PCR zones, filtered pipette tips, and unidirectional workflow. (Per the source author’s tongue-in-cheek advice: running PCR outdoors would be safest — if only you could convince your PI to move the lab out of the sealed negative-pressure suite.)</li>
+          <li><strong>Residue &amp; compatibility:</strong> Copper sulfate leaves faint blue/green deposits upon drying, can corrode bare metal surfaces, and inhibits downstream enzymes if carried over into reactions. Always rinse treated pipettors, racks, and contact surfaces with ddH₂O.</li>
+          <li><strong>Waste disposal:</strong> Copper(II) sulfate is <strong>toxic to aquatic life with long-lasting effects</strong> (GHS H400/H410). <strong>Never pour down the sink</strong> — collect unused solution and contaminated rinsates as hazardous heavy-metal chemical waste per institutional EHS rules.</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card" id="comparison">
+        <div class="proto-section-heading">
+          <h2>Comparison with Commercial Decontaminants</h2>
+          <span class="timing-label">per SDS &amp; vendor docs</span>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>This Recipe</th>
+                <th>DNA AWAY™ (<code>7010</code>)</th>
+                <th>DNAZap™ (<code>AM9890</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Active chemistry</strong><span class="cat-no mono">per SDS</span></td>
+                <td>100 mM CuSO₄, 25 mM L-ascorbate, ~8.8 mM H₂O₂</td>
+                <td>Water, &lt;1% NaClO, &lt;1% NaOH, &lt;1% surfactant</td>
+                <td>Soln 1: CuSO₄ + H₂O₂; Soln 2: alkaline NaClO + surfactant</td>
+              </tr>
+              <tr>
+                <td><strong>Mechanism</strong></td>
+                <td>Fenton-like ·OH oxidative cleavage</td>
+                <td>Alkaline denaturation / hydrolysis + mild bleach + detergent</td>
+                <td>Two-part Cu-catalyzed radical oxidation + base damage</td>
+              </tr>
+              <tr>
+                <td><strong>Stability &amp; workflow</strong></td>
+                <td>Gradually self-reacts; prepare fresh (single bottle)</td>
+                <td>Stable; ready-to-use single bottle</td>
+                <td>Stable separately; sequential 2-step spray</td>
+              </tr>
+              <tr>
+                <td><strong>Targets</strong></td>
+                <td>DNA (&lt;800 bp tested) &amp; RNA chemically; not RNase-validated</td>
+                <td>DNA &amp; DNases</td>
+                <td>High-load DNA &amp; RNA (not RNaseZap™)</td>
+              </tr>
+              <tr>
+                <td><strong>Residue &amp; odor</strong></td>
+                <td>No chlorine odor; blue/green Cu residue, corrodes bare metal</td>
+                <td>Mild bleach odor; corrodes steel/Al if unrinsed</td>
+                <td>Cu residue; rinse thoroughly with ddH₂O</td>
+              </tr>
+              <tr>
+                <td><strong>Waste &amp; cost</strong></td>
+                <td>Heavy-metal waste (no drain) · ~¥0.1/L (source)</td>
+                <td>Dilute bleach/base handling · high cost</td>
+                <td>Cu-containing waste · high cost</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recipe-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reference &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Source recipe note: “手搓一毛钱一升的核酸清除剂” — <strong>麦田与地铁（问鼎科技&amp;赛乐美）</strong>, rednote (Dec 18, 2025).</li>
+          <li>Chiou, S.-H. DNA- and protein-scission activities of ascorbate in the presence of copper ion and a copper-peptide complex. <em>J. Biochem.</em> 94, 1259–1267 (1983).</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="trizol.html">← TRIzol Reagent</a>
+        <a href="proteinase-k.html">RT-Stable Proteinase K →</a>
+      </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261226-6"></script>
+</body>
+</html>

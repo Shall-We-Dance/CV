@@ -3,10 +3,17 @@
 - [ ] HTML tag balance verified (`div`, `aside`, `details`, `nav`, `section`, `main`).
 - [ ] Left TOC sidebar (`.proto-layout`) sits **inside** `.proto-container.has-sidebar`, **after** `<header class="proto-header">`.
 - [ ] Protocol header keeps `Hongjiang Liu` + `Protocols` subtitle + `← Home` + theme toggle on one row at `360px` and `1280px`.
-- [ ] Every reagent has its own row and checkbox; no merged reagent lines.
+- [ ] Standalone `Reagents` sections use `<ul class="reagent-list">` (not a 3-column table); every reagent has its own row and checkbox (no merged reagent lines), with per-reagent role/tips directly underneath (`<p class="reagent-note">`).
+- [ ] Hazardous reagents carry SDS-verified `.opt-badge.warn` text tags and matching GHS diamonds (`protocols/assets/ghs/ghs0*.svg`); small molecules include RDKit/PubChem-verified 2D structures (`protocols/assets/chem/*.svg`) inside `.chem-struct` (white background chip in dark mode, transparent in light/print).
+- [ ] Reagent names follow canonical order `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` across all protocols (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`).
+- [ ] Catalog numbers use concise `(Vendor, Catalog#)` format (zero `cat. no.` prefixes).
 - [ ] Physical states use `<sub class="state">(s)</sub>` / `(l)` / `(aq)`.
 - [ ] Every `or` alternative has its own independent `.proto-check` checkbox inside `.reagent-alt` (with `.has-alt` + `.reagent-main`).
 - [ ] All storage notes use purple `<span class="storage-tag">Store at ...</span>` with `RT` (zero `R.T.` left).
+- [ ] Zero purely decorative colored `border-left` stripes on cards, lists, or callouts; `.pause-box` (purple `■`), `.qc-box` (green `●`), and `.critical-box` (red `▲`) render via CSS `::before` with no duplicate manual symbols inside `<strong>`.
+- [ ] No redundant duplicate description text next to buttons/fields; no nested modals/dialogs/popups.
+- [ ] Inline SVG diagrams use scoped light/dark/`@media print` CSS tokens, closed tube rims, clipped contents (`<clipPath>`), broken dividers around arrow labels, accurate orientation (e.g., antiparallel 5′/3′), and zero label overlaps at `high` PDF resolution.
+- [ ] Homepage scroll-spy highlights every intermediate short section (including `#skills` before `#links`) across tall viewports (`>= 900px`).
 - [ ] `.step-key` crimson highlights used only on colon-terminated lead-in labels.
 - [ ] No `corrected` / `adjusted` inline badges.
 - [ ] Inline mini tables and PCR tables are compact and left-aligned; merged `Cycles` cells are vertically centered.

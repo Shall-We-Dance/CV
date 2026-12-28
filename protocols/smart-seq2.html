@@ -9,8 +9,144 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261226-4" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-11" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
+  <style>
+    /* Scoped palette for Smart-seq2 inline vector schematics */
+    .ss2-fig {
+      --s-bg: #FAF8F4;
+      --s-bd: #E5DFD5;
+      --s-ink: #1F1D1A;
+      --s-sub: #57534E;
+      --s-div: #CFC7BA;
+      --s-mrna: #D97706;
+      --s-mrna-soft: rgba(217, 119, 6, 0.14);
+      --s-cdna: #2563EB;
+      --s-cdna-soft: rgba(37, 99, 235, 0.12);
+      --s-adp: #0F766E;
+      --s-adp-soft: rgba(15, 118, 110, 0.12);
+      --s-tso: #6B46C1;
+      --s-tso-soft: rgba(107, 70, 193, 0.13);
+      --s-p5: #B31B1B;
+      --s-p7: #1D4ED8;
+      --s-tn5: #0F766E;
+      margin: 0;
+    }
+    html[data-theme="dark"] .ss2-fig {
+      --s-bg: #1B1917;
+      --s-bd: #332F2B;
+      --s-ink: #F5F2EC;
+      --s-sub: #B8B0A4;
+      --s-div: #443E38;
+      --s-mrna: #F59E0B;
+      --s-mrna-soft: rgba(245, 158, 11, 0.16);
+      --s-cdna: #60A5FA;
+      --s-cdna-soft: rgba(96, 165, 250, 0.14);
+      --s-adp: #2DD4BF;
+      --s-adp-soft: rgba(45, 212, 191, 0.14);
+      --s-tso: #B794F4;
+      --s-tso-soft: rgba(183, 148, 244, 0.16);
+      --s-p5: #F87171;
+      --s-p7: #60A5FA;
+      --s-tn5: #2DD4BF;
+    }
+    .ss2-svg-wrap {
+      background: var(--s-bg);
+      border: 1px solid var(--s-bd);
+      border-radius: 10px;
+      padding: 12px 14px 10px;
+      overflow-x: auto;
+    }
+    .ss2-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+    .ss2-caption {
+      margin: 8px 0 0;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .ss2-mini-wrap {
+      margin: 8px 0 2px;
+      display: inline-block;
+      max-width: 100%;
+      background: var(--s-bg);
+      border: 1px solid var(--s-bd);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .ss2-mini-wrap svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .ss2-fig svg text { font-family: 'Inter', -apple-system, sans-serif; }
+    .ss2-fig svg .m { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    @media print {
+      .ss2-fig {
+        --s-bg: #FAF8F4 !important;
+        --s-bd: #D9D4CB !important;
+        --s-ink: #1F1D1A !important;
+        --s-sub: #57534E !important;
+        --s-div: #CFC7BA !important;
+        --s-mrna: #B45309 !important;
+        --s-mrna-soft: rgba(217, 119, 6, 0.14) !important;
+        --s-cdna: #1D4ED8 !important;
+        --s-cdna-soft: rgba(37, 99, 235, 0.12) !important;
+        --s-adp: #0F766E !important;
+        --s-adp-soft: rgba(15, 118, 110, 0.12) !important;
+        --s-tso: #5B3A9E !important;
+        --s-tso-soft: rgba(107, 70, 193, 0.13) !important;
+        --s-p5: #B31B1B !important;
+        --s-p7: #1D4ED8 !important;
+        --s-tn5: #0F766E !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .ss2-svg-wrap {
+        overflow: visible;
+        padding: 6px 8px 5px;
+        border: 0.75pt solid #D9D4CB;
+      }
+      .ss2-svg-wrap svg {
+        min-width: 0;
+        width: 100%;
+        max-height: 185pt;
+      }
+      .ss2-caption { font-size: 7.2pt; line-height: 1.32; margin-top: 4px; }
+      .ss2-mini-wrap { padding: 3px 6px; margin: 3.5px 0 1px; border: 0.6pt solid #D9D4CB; }
+      .ss2-mini-wrap svg { max-height: 36pt; width: auto; }
+      .ss2-mini-wrap.is-wide svg { max-height: 40pt; width: 100%; max-width: 390pt; }
+      .recipe-card { padding: 5.5px 10px !important; margin-bottom: 5.5px !important; }
+      .proto-section-heading { margin: 0 0 4px !important; padding-bottom: 2px !important; }
+      .proto-section-heading h2 { font-size: 9.9pt !important; }
+      .recipe-head { margin-bottom: 4px !important; }
+      .proto-table { font-size: 7.6pt !important; }
+      .proto-table th { padding: 2px 5px !important; font-size: 6.6pt !important; }
+      .proto-table td { padding: 2px 5px !important; line-height: 1.24 !important; }
+      .steps-list { font-size: 7.6pt !important; line-height: 1.28 !important; gap: 2.5px !important; }
+      .pause-box, .qc-box, .critical-box { margin-top: 3.5px !important; padding: 3.5px 8px !important; font-size: 7.2pt !important; line-height: 1.26 !important; }
+      .pause-box:not(:last-child), .qc-box:not(:last-child), .critical-box:not(:last-child) { margin-bottom: 4px !important; }
+      .proto-notes { margin-top: 3.5px !important; font-size: 7pt !important; line-height: 1.26 !important; gap: 1.5px !important; }
+      .step-note { margin-top: 1.5px !important; font-size: 6.9pt !important; line-height: 1.24 !important; }
+      .proto-part-divider { margin: 7px 0 4px !important; }
+      #rt-ssiv .table-wrap, #rt-ssii .table-wrap, #annealing .table-wrap, #preamp .table-wrap, #frag-vazyme .table-wrap, #frag-neb .table-wrap, #lib-pcr .table-wrap { margin-top: 3px !important; }
+      #reagents .reagent-item { padding: 2.2px 0 !important; }
+      #reagents .chem-struct-sm img { height: 23pt !important; }
+      #rt-ssii, #purification, #lib-pcr { break-before: auto; }
+      #frag-vazyme .proto-part-divider { margin-top: 6px !important; }
+    }
+    .abbr-key {
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1.4px;
+      text-underline-offset: 2px;
+      color: var(--ink);
+    }
+  </style>
   <script>
     (function () {
       try {
@@ -60,6 +196,7 @@
           <div>
             <p class="proto-eyebrow mono">Sequencing · RNA &amp; Single-Cell</p>
             <h1 class="proto-title">Smart-seq2</h1>
+            <p class="proto-subtitle"><span class="abbr-key">S</span>witching <span class="abbr-key">M</span>echanism <span class="abbr-key">a</span>t 5′ End of <span class="abbr-key">R</span>NA <span class="abbr-key">T</span>emplate <span class="abbr-key">seq</span>uencing version <span class="abbr-key">2</span></p>
             <div class="proto-meta mono">
               <span class="proto-meta-pill accent">rev.2.9</span>
               <span class="proto-meta-pill">Updated Jan 12, 2026</span>
@@ -82,6 +219,7 @@
               <a href="#reagents">Reagents</a>
               <a href="#lysis-buffer">Lysis Buffer</a>
               <a href="#primers">Primers</a>
+              <a href="#workflow">Workflow</a>
               <a href="#cell-lysis">I. Lysis</a>
               <a href="#annealing">II. Annealing</a>
               <a href="#rt-ssiv">II.A. SSIV</a>
@@ -105,76 +243,138 @@
         <div class="recipe-head">
           <h2 class="recipe-title">Reagents &amp; Equipment</h2>
         </div>
-        <div class="table-wrap">
-          <table class="proto-table">
-            <thead>
-              <tr>
-                <th class="col-check"></th>
-                <th>Reagent / Item</th>
-                <th>Catalog Info &amp; Storage</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase Inhibitor" /></td>
-                <td><strong>RNase Inhibitor (40 U/µL)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Takara 2313A · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
-                <td><strong>Triton X-100 (0.2% v/v)</strong> · <strong>NF Water</strong></td>
-                <td class="mono" style="font-size:11.5px;">Nuclease-free</td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MgCl2" /></td>
-                <td><strong>MgCl₂ (1 M)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Invitrogen AM9530G</td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Reverse Transcriptase" /></td>
-                <td><strong>SuperScript IV or II Reverse Transcriptase</strong></td>
-                <td class="mono" style="font-size:11.5px;">Invitrogen 18090200 (SSIV) / 18064014 (SSII) · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KAPA HiFi" /></td>
-                <td><strong>KAPA HiFi HotStart ReadyMix (2×)</strong></td>
-                <td class="mono" style="font-size:11.5px;">KAPA Biosystems KK2601 · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="dNTP" /></td>
-                <td><strong>dNTP Mix (100 mM or 10 mM)</strong></td>
-                <td class="mono" style="font-size:11.5px;">NEB N0446S · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="DTT" /></td>
-                <td><strong>DTT (Dithiothreitol)</strong> <span class="opt-badge warn">fume hood</span></td>
-                <td class="mono" style="font-size:11.5px;">Thermo R0861 · <span class="storage-tag">Store at −20 °C</span> (1 M = 0.154 g/mL in NF water)</td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Betaine" /></td>
-                <td><strong>Betaine (5 M)</strong></td>
-                <td class="mono" style="font-size:11.5px;">BioUltra ≥99.0%, Sigma-Aldrich 61962 · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ethanol" /></td>
-                <td><strong>Ethanol (&gt;99.5% v/v)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Prepare fresh 80% EtOH for bead washes</td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ERCC Spike-in" /></td>
-                <td><strong>ERCC Spike-in</strong> <span class="opt-badge">optional</span></td>
-                <td class="mono" style="font-size:11.5px;"><span class="storage-tag">Store aliquots at −80 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="AMPure XP Beads" /></td>
-                <td><strong>AMPure XP Beads</strong> &amp; <strong>Magnetic Stand</strong></td>
-                <td class="mono" style="font-size:11.5px;">Beckman Coulter A63881 · <span class="storage-tag">Store at 4 °C</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <ul class="proto-notes">
-          <li>A HotStart polymerase is required to minimize background amplification from single cells and is practical for automated liquid-handling platforms.</li>
+        <ul class="reagent-list">
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="RNase Inhibitor" />
+            <div class="reagent-text">
+              <strong>RNase Inhibitor (40 U/µL)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Takara, 2313A) · <span class="storage-tag">Store at −20 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Triton X-100" />
+            <div class="reagent-text">
+              <strong>Triton X-100 (0.2% v/v)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">Nuclease-free</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="NF Water" />
+            <div class="reagent-text">
+              <strong>NF Water (nuclease-free)<sub class="state">(l)</sub></strong>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="MgCl2" />
+            <div class="reagent-text">
+              <strong>MgCl₂ (1 M)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Invitrogen, AM9530G) · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="SuperScript IV Reverse Transcriptase" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>SuperScript IV Reverse Transcriptase<sub class="state">(aq)</sub></strong>
+                <span class="cat-no mono">(Invitrogen, 18090200) · <span class="storage-tag">Store at −20 °C</span></span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="SuperScript II Reverse Transcriptase" />
+                <div class="reagent-alt-body">
+                  <strong>SuperScript II Reverse Transcriptase<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Invitrogen, 18064014) · <span class="storage-tag">Store at −20 °C</span></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="KAPA HiFi" />
+            <div class="reagent-text">
+              <strong>HotStart DNA Polymerase (<em>KAPA HiFi HotStart ReadyMix, 2×</em>)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(KAPA Biosystems, KK2601) · <span class="storage-tag">Store at −20 °C</span></span>
+              <p class="reagent-note">A HotStart DNA polymerase minimizes background amplification when working with single cells and is more practical for automated liquid-handling platforms.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="dNTP" />
+            <div class="reagent-text">
+              <strong>dNTP Mix (100 mM or 10 mM)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(NEB, N0446S) · <span class="storage-tag">Store at −20 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="DTT" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>DTT (Dithiothreitol)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">fume hood · irritant</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Harmful if swallowed (H302); skin/eye/respiratory irritation (H315, H319, H335)" /></span>
+                  <span class="cat-no mono">(Thermo Scientific, R0861) · <span class="storage-tag">Store at −20 °C</span></span>
+                  <p class="reagent-note">Dissolve DTT powder in NF water <strong>in a fume hood</strong> to prepare a 1 M stock (1 M = 0.154 g/mL). Store aliquots at −20 °C.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/dtt.svg" alt="DTT chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Betaine" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Betaine (5 M)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, 61962; BioUltra ≥99.0%) · <span class="storage-tag">Store at −20 °C</span></span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/betaine.svg" alt="Betaine chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Ethanol" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Ethanol (&gt;99.5% v/v)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">flammable · irritant</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Highly flammable liquid and vapor (H225)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" />
+                  </span>
+                  <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Prepare fresh 80% (v/v) EtOH for bead washes.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ethanol.svg" alt="Ethanol chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="ERCC Spike-in" />
+            <div class="reagent-text">
+              <strong>ERCC Spike-in</strong> <span class="opt-badge">optional</span>
+              <span class="cat-no mono"><span class="storage-tag">Store aliquots at −80 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="AMPure XP Beads" />
+            <div class="reagent-text">
+              <strong>AMPure XP Beads<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Beckman Coulter, A63881) · <span class="storage-tag">Store at 4 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Magnetic Stand" />
+            <div class="reagent-text">
+              <strong>Magnetic Stand</strong> <span class="opt-badge">equipment</span>
+            </div>
+          </li>
         </ul>
       </section>
 
@@ -255,7 +455,7 @@
             <tbody>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.3" /></td>
-                <td>Tris-HCl pH 8.3<sub class="state">(aq)</sub></td>
+                <td>Tris-HCl (pH 8.3)<sub class="state">(aq)</sub></td>
                 <td class="mono">250 mM</td>
                 <td class="mono">1 M</td>
                 <td class="col-num" data-amt="250" data-unit="µL">250 µL</td>
@@ -306,7 +506,7 @@
                 <td><strong>Oligo-dT₃₀VN</strong><br /><span class="cat-no mono">Working: 10 µM</span></td>
                 <td>
                   <span class="mono" style="font-size:11.5px;">5′-AAG CAG TGG TAT CAA CGC AGA GTA C T₃₀ VN-3′</span>
-                  <span class="cat-no">Working stock: 10 µL (100 µM) + 90 µL H₂O or TE. N = any base; V = A, C, or G. <span class="storage-tag">Store 100 µM stock at −80 °C (6 mo)</span>.</span>
+                  <span class="cat-no">Working stock: 10 µL (100 µM) + 90 µL H₂O or TE. Anneals to all poly(A)-tailed RNAs; N = any base, V = A, C, or G. <span class="storage-tag">Store 100 µM stock at −80 °C (6 mo)</span>.</span>
                 </td>
               </tr>
               <tr>
@@ -328,6 +528,201 @@
             </tbody>
           </table>
         </div>
+        <div class="pause-box"><strong>Pause Point · Oligos</strong>Store 100 µM <strong>Oligo-dT₃₀VN</strong> at <strong>−80 °C</strong> (6 mo); store <strong>TSO (100 µM)</strong> and <strong>IS PCR Primers</strong> at <strong>−20 °C</strong> (6 mo).</div>
+      </section>
+
+      <!-- Workflow Schematic (Figure 1) -->
+      <section class="recipe-card" id="workflow">
+        <div class="proto-section-heading">
+          <h2>Workflow Schematic</h2>
+          <span class="timing-label">Full-length cDNA → NGS library</span>
+        </div>
+        <figure class="ss2-fig">
+          <div class="ss2-svg-wrap">
+            <svg viewBox="0 0 780 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ss2-svg-title ss2-svg-desc">
+              <title id="ss2-svg-title">Smart-seq2 full-length cDNA synthesis and library preparation schematic</title>
+              <desc id="ss2-svg-desc">Seven-stage workflow showing poly(A) mRNA annealing with Oligo-dT30VN, MMLV first-strand reverse transcription adding a 3-prime CCC overhang, template switching with LNA-modified TSO (rGrG+G), full-length ds-cDNA PCR preamplification, Tn5/TTE tagmentation, gap repair and dual-index PCR (P5/i5 and i7/P7), and purification to yield an NGS-ready library.</desc>
+              <defs>
+                <marker id="ss2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-sub)" />
+                </marker>
+              </defs>
+
+              <!-- Row 1 stage headers -->
+              <text class="m" x="100" y="18" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">1 · ANNEALING</text>
+              <text class="m" x="292" y="18" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">2 · 1ST-STRAND RT</text>
+              <text class="m" x="484" y="18" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">3 · TEMPLATE SWITCH</text>
+              <text class="m" x="678" y="18" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">4 · cDNA &amp; PCR</text>
+
+              <!-- Vertical stage dividers Row 1 (gapped around arrows at y=68) -->
+              <line x1="196" y1="24" x2="196" y2="54" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="196" y1="84" x2="196" y2="118" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="388" y1="24" x2="388" y2="54" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="388" y1="84" x2="388" y2="118" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="580" y1="24" x2="580" y2="54" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="580" y1="84" x2="580" y2="118" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Stage 1: mRNA + Oligo-dT30VN -->
+              <line x1="30" y1="58" x2="118" y2="58" stroke="var(--s-mrna)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="28" cy="58" r="4" fill="var(--s-mrna)" />
+              <text class="m" x="22" y="47" font-size="8.5" fill="var(--s-mrna)">5′ cap</text>
+              <text class="m" x="122" y="61" font-size="9" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+              <text class="m" x="159" y="61" font-size="8" fill="var(--s-sub)">3′</text>
+              <!-- Pairing ticks -->
+              <g stroke="var(--s-div)" stroke-width="1">
+                <line x1="125" y1="63" x2="125" y2="71" /><line x1="131" y1="63" x2="131" y2="71" />
+                <line x1="137" y1="63" x2="137" y2="71" /><line x1="143" y1="63" x2="143" y2="71" />
+                <line x1="149" y1="63" x2="149" y2="71" />
+              </g>
+              <text class="m" x="122" y="80" font-size="9" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
+              <line x1="156" y1="77" x2="176" y2="85" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="159" y="96" font-size="8" fill="var(--s-adp)">5′ adp</text>
+              <text x="100" y="109" text-anchor="middle" font-size="9.5" fill="var(--s-ink)" font-weight="600">Oligo-dT₃₀VN</text>
+              <text class="m" x="100" y="120" text-anchor="middle" font-size="8" fill="var(--s-sub)">72 °C, 3 min → ice</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="184" y1="69" x2="207" y2="69" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#ss2-arr)" />
+
+              <!-- Stage 2: MMLV RT + cap-triggered CCC overhang -->
+              <circle cx="238" cy="58" r="3.4" fill="var(--s-mrna)" />
+              <text class="m" x="238" y="47" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--s-mrna)">5′ cap</text>
+              <line x1="241" y1="58" x2="314" y2="58" stroke="var(--s-mrna)" stroke-width="3" stroke-linecap="round" />
+              <text class="m" x="317" y="61" font-size="8.5" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+              <!-- Cap -> +CCC dashed trigger arrow -->
+              <path d="M 235,61 Q 226,65 225,70" fill="none" stroke="var(--s-mrna)" stroke-width="1" stroke-dasharray="2 1.5" />
+              <text class="m" x="216" y="80" font-size="9" font-weight="700" fill="var(--s-cdna)">CCC</text>
+              <text class="m" x="225" y="92" text-anchor="middle" font-size="6.5" fill="var(--s-mrna)">cap → +CCC</text>
+              <line x1="238" y1="77" x2="314" y2="77" stroke="var(--s-cdna)" stroke-width="3" stroke-linecap="round" />
+              <text class="m" x="317" y="80" font-size="8.5" font-weight="600" fill="var(--s-adp)">TTTT</text>
+              <line x1="341" y1="77" x2="365" y2="77" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
+              <!-- RT blob -->
+              <ellipse cx="268" cy="68" rx="14" ry="8" fill="var(--s-cdna-soft)" stroke="var(--s-cdna)" stroke-width="1" opacity="0.9" />
+              <text class="m" x="268" y="71" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--s-cdna)">RT</text>
+              <text x="292" y="109" text-anchor="middle" font-size="9.5" fill="var(--s-ink)" font-weight="600">MMLV + CCC tail</text>
+              <text class="m" x="292" y="120" text-anchor="middle" font-size="8" fill="var(--s-sub)">SSIV / SSII + Mg²⁺</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="376" y1="69" x2="399" y2="69" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#ss2-arr)" />
+
+              <!-- Stage 3: Template switching w/ TSO linked via 5' cap -> CCC bridge -->
+              <text class="m" x="421" y="42" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G)</text>
+              <line x1="400" y1="54" x2="426" y2="54" stroke="var(--s-tso)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="428" y="57" font-size="8.2" font-weight="700" fill="var(--s-tso)">GGG</text>
+              <!-- Visible gap + 5' cap dot separating TSO from mRNA -->
+              <circle cx="461" cy="54" r="3.4" fill="var(--s-mrna)" />
+              <line x1="464" y1="54" x2="508" y2="54" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="511" y="57" font-size="7.8" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+              <text class="m" x="498" y="42" text-anchor="middle" font-size="6.8" fill="var(--s-mrna)">5′ cap · mRNA</text>
+              <!-- Dashed amber bridge: cap triggers +CCC which recruits TSO right next to the 5' end -->
+              <path d="M 459,57 Q 454,67 446,71" fill="none" stroke="var(--s-mrna)" stroke-width="1.1" stroke-dasharray="2 1.5" />
+              <!-- Pairing ticks GGG/CCC -->
+              <g stroke="var(--s-tso)" stroke-width="1">
+                <line x1="432" y1="59" x2="432" y2="68" /><line x1="438" y1="59" x2="438" y2="68" /><line x1="444" y1="59" x2="444" y2="68" />
+              </g>
+              <!-- Solid teal newly copied adaptor with leftward RT arrow -->
+              <line x1="426" y1="73" x2="404" y2="73" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ss2-arr)" />
+              <text class="m" x="428" y="76" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
+              <line x1="448" y1="73" x2="508" y2="73" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="511" y="76" font-size="7.8" font-weight="600" fill="var(--s-adp)">TTTT</text>
+              <line x1="534" y1="73" x2="560" y2="73" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+              <text x="413" y="88" text-anchor="middle" font-size="6.6" fill="var(--s-adp)">← RT copies TSO</text>
+              <text x="484" y="96" text-anchor="middle" font-size="6.2" fill="var(--s-mrna)">cap→+CCC bridges TSO</text>
+              <text x="547" y="88" text-anchor="middle" font-size="6.6" fill="var(--s-adp)">5′ adp</text>
+              <text x="484" y="109" text-anchor="middle" font-size="9.5" fill="var(--s-ink)" font-weight="600">LNA template switch</text>
+              <text class="m" x="484" y="120" text-anchor="middle" font-size="8" fill="var(--s-sub)">5′ &amp; 3′ adaptors added</text>
+
+              <!-- Arrow 3->4 -->
+              <line x1="568" y1="69" x2="591" y2="69" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#ss2-arr)" />
+
+              <!-- Stage 4: Full-length ds-cDNA + PCR -->
+              <line x1="600" y1="57" x2="626" y2="57" stroke="var(--s-adp)" stroke-width="3" stroke-linecap="round" />
+              <line x1="628" y1="57" x2="724" y2="57" stroke="var(--s-cdna)" stroke-width="3" stroke-linecap="round" />
+              <line x1="726" y1="57" x2="752" y2="57" stroke="var(--s-adp)" stroke-width="3" stroke-linecap="round" />
+              <line x1="600" y1="71" x2="626" y2="71" stroke="var(--s-adp)" stroke-width="3" stroke-linecap="round" />
+              <line x1="628" y1="71" x2="724" y2="71" stroke="var(--s-cdna)" stroke-width="3" stroke-linecap="round" />
+              <line x1="726" y1="71" x2="752" y2="71" stroke="var(--s-adp)" stroke-width="3" stroke-linecap="round" />
+              <!-- IS PCR mini primers -->
+              <line x1="600" y1="49" x2="622" y2="49" stroke="var(--s-tso)" stroke-width="1.8" marker-end="url(#ss2-arr)" />
+              <line x1="752" y1="79" x2="730" y2="79" stroke="var(--s-tso)" stroke-width="1.8" marker-end="url(#ss2-arr)" />
+              <text class="m" x="678" y="45" text-anchor="middle" font-size="8" fill="var(--s-tso)">IS PCR (17–18×)</text>
+              <text x="678" y="109" text-anchor="middle" font-size="9.5" fill="var(--s-ink)" font-weight="600">Full-length ds-cDNA</text>
+              <text class="m" x="678" y="120" text-anchor="middle" font-size="8" fill="var(--s-sub)">KAPA HiFi · 98 / 67 / 72 °C</text>
+
+              <!-- Transition Row 1 -> Row 2 -->
+              <path d="M 678,128 L 678,142 L 146,142 L 146,154" fill="none" stroke="var(--s-sub)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ss2-arr)" />
+              <rect x="275" y="132" width="246" height="19" rx="9.5" fill="var(--s-bg)" stroke="var(--s-bd)" stroke-width="0.9" />
+              <text class="m" x="398" y="144.5" text-anchor="middle" font-size="8.2" font-weight="600" fill="var(--s-sub)">1× AMPure XP cleanup · Qubit QC → 1 ng/µL</text>
+
+              <!-- Row 2 stage headers -->
+              <text class="m" x="146" y="176" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">5 · TAGMENTATION</text>
+              <text class="m" x="396" y="176" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">6 · GAP REPAIR &amp; INDEX PCR</text>
+              <text class="m" x="642" y="176" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">7 · NGS-READY LIBRARY</text>
+
+              <!-- Dividers Row 2 -->
+              <line x1="272" y1="184" x2="272" y2="208" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="272" y1="236" x2="272" y2="272" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="520" y1="184" x2="520" y2="208" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="520" y1="236" x2="520" y2="272" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Stage 5: Tn5 / TTE tagmentation -->
+              <line x1="48" y1="220" x2="66" y2="220" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="68" y1="220" x2="224" y2="220" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="226" y1="220" x2="244" y2="220" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="48" y1="230" x2="66" y2="230" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="68" y1="230" x2="224" y2="230" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="226" y1="230" x2="244" y2="230" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+              <!-- Two Tn5 transposase dimers -->
+              <g>
+                <circle cx="114" cy="204" r="9.5" fill="var(--s-adp-soft)" stroke="var(--s-tn5)" stroke-width="1.3" />
+                <text class="m" x="114" y="207" text-anchor="middle" font-size="7" font-weight="700" fill="var(--s-tn5)">Tn5</text>
+                <path d="M107,212 L110,220" stroke="var(--s-p5)" stroke-width="2" stroke-linecap="round" />
+                <path d="M121,212 L118,220" stroke="var(--s-p7)" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <g>
+                <circle cx="178" cy="204" r="9.5" fill="var(--s-adp-soft)" stroke="var(--s-tn5)" stroke-width="1.3" />
+                <text class="m" x="178" y="207" text-anchor="middle" font-size="7" font-weight="700" fill="var(--s-tn5)">Tn5</text>
+                <path d="M171,212 L174,220" stroke="var(--s-p5)" stroke-width="2" stroke-linecap="round" />
+                <path d="M185,212 L182,220" stroke="var(--s-p7)" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <text x="146" y="256" text-anchor="middle" font-size="9.5" fill="var(--s-ink)" font-weight="600">Vazyme TTE / NEB FS</text>
+              <text class="m" x="146" y="268" text-anchor="middle" font-size="8" fill="var(--s-sub)">55 °C, exact 10 min → TS stop</text>
+
+              <!-- Arrow 5->6 -->
+              <line x1="258" y1="222" x2="284" y2="222" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#ss2-arr)" />
+
+              <!-- Stage 6: Gap repair & dual-index PCR -->
+              <line x1="296" y1="217" x2="342" y2="217" stroke="var(--s-p5)" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="344" y1="217" x2="448" y2="217" stroke="var(--s-cdna)" stroke-width="3" stroke-linecap="round" />
+              <line x1="450" y1="217" x2="496" y2="217" stroke="var(--s-p7)" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="296" y1="229" x2="342" y2="229" stroke="var(--s-p5)" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="344" y1="229" x2="448" y2="229" stroke="var(--s-cdna)" stroke-width="3" stroke-linecap="round" />
+              <line x1="450" y1="229" x2="496" y2="229" stroke="var(--s-p7)" stroke-width="3.2" stroke-linecap="round" />
+              <text class="m" x="319" y="207" text-anchor="middle" font-size="8.2" font-weight="600" fill="var(--s-p5)">P5 · i5</text>
+              <text class="m" x="473" y="207" text-anchor="middle" font-size="8.2" font-weight="600" fill="var(--s-p7)">i7 · P7</text>
+              <text class="m" x="396" y="207" text-anchor="middle" font-size="8" fill="var(--s-sub)">insert</text>
+              <text x="396" y="256" text-anchor="middle" font-size="9.5" fill="var(--s-ink)" font-weight="600">Dual-index enrichment</text>
+              <text class="m" x="396" y="268" text-anchor="middle" font-size="8" fill="var(--s-sub)">N5 + N7 · 11–15 cycles</text>
+
+              <!-- Arrow 6->7 -->
+              <line x1="506" y1="222" x2="532" y2="222" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#ss2-arr)" />
+
+              <!-- Stage 7: Final NGS library -->
+              <rect x="544" y="198" width="196" height="44" rx="8" fill="var(--s-adp-soft)" stroke="var(--s-adp)" stroke-width="1.2" />
+              <line x1="556" y1="216" x2="588" y2="216" stroke="var(--s-p5)" stroke-width="3.6" stroke-linecap="round" />
+              <line x1="590" y1="216" x2="694" y2="216" stroke="var(--s-cdna)" stroke-width="3.4" stroke-linecap="round" />
+              <line x1="696" y1="216" x2="728" y2="216" stroke="var(--s-p7)" stroke-width="3.6" stroke-linecap="round" />
+              <line x1="556" y1="226" x2="588" y2="226" stroke="var(--s-p5)" stroke-width="3.6" stroke-linecap="round" />
+              <line x1="590" y1="226" x2="694" y2="226" stroke="var(--s-cdna)" stroke-width="3.4" stroke-linecap="round" />
+              <line x1="696" y1="226" x2="728" y2="226" stroke="var(--s-p7)" stroke-width="3.6" stroke-linecap="round" />
+              <text class="m" x="572" y="210" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--s-p5)">P5/i5</text>
+              <text class="m" x="712" y="210" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--s-p7)">i7/P7</text>
+              <text class="m" x="642" y="210" text-anchor="middle" font-size="7.5" fill="var(--s-cdna)">cDNA frag.</text>
+              <text x="642" y="256" text-anchor="middle" font-size="9.5" fill="var(--s-ink)" font-weight="600">Enrichment-ready library</text>
+              <text class="m" x="642" y="268" text-anchor="middle" font-size="8" fill="var(--s-sub)">1× AMPure XP → pool &amp; NGS</text>
+            </svg>
+          </div>
+          <figcaption class="ss2-caption"><strong>Figure 1 | Smart-seq2 full-length cDNA and NGS library workflow.</strong> Oligo-dT<sub>30</sub>VN primes poly(A)<sup>+</sup> mRNA. When MMLV reverse transcriptase (SuperScript IV or II) reaches the mRNA <strong>5′ cap</strong> (m<sup>7</sup>G), it stalls and adds ~3 non-templated cytosines (<strong>+CCC</strong>) to the cDNA 3′ end. That CCC overhang base-pairs with the 3′-<strong>rGrG+G</strong> of the LNA-modified <strong>TSO</strong> immediately adjacent to the cap (dashed amber bridge), allowing RT to switch templates onto the TSO and append a matching 5′ adaptor sequence. After preamplification and bead cleanup, Tn5/TTE tagmentation and dual-index PCR (N5/N7) append P5/i5 and i7/P7 handles for Illumina sequencing. Adapted from Picelli et al. (2014) and the Illumina Smart-seq2 schematic.</figcaption>
+        </figure>
       </section>
 
       <!-- I. Cell Harvesting and Lysis -->
@@ -337,7 +732,10 @@
           <h2>I. Cell Harvesting and Lysis</h2>
           <span class="timing-label">TIMING ~30 min</span>
         </div>
-        <p class="step-note" style="color:var(--accent);margin-bottom:8px;">▲ Prepare an ice box. Clean the biosafety cabinet with RNase AWAY &amp; DNA AWAY (recommended for low-input; optional if well-practiced or &gt;10k cells).</p>
+        <div class="critical-box">
+          <strong>Prepare</strong>
+          Prepare an ice box. Clean the biosafety cabinet with RNase AWAY &amp; DNA AWAY (recommended for low-input readout; optional if well-practiced or &gt;10k cells).
+        </div>
         <ol class="steps-list">
           <li>Harvest <strong>50–1,000 cells</strong> into an 8-strip nuclease-free PCR tube.</li>
           <li>Centrifuge at <strong>1,000 g (rcf), 3 min</strong>, and withdraw liquid (preferably ≤0.5 µL, ideally ~0.3 µL).</li>
@@ -384,6 +782,23 @@
           </li>
           <li>Incubate at <strong>72 °C for 3 min</strong>, then immediately return to ice. Spin down and keep on ice.
             <p class="step-note">The oligo-dT primer is now hybridized to the poly(A) tail of mRNA molecules.</p>
+            <div class="ss2-fig ss2-mini-wrap">
+              <svg viewBox="0 0 285 60" width="285" height="60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 1: Oligo-dT30VN annealing to mRNA poly(A) tail">
+                <text class="m" x="142" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">1 · ANNEALING</text>
+                <circle cx="24" cy="28" r="3.2" fill="var(--s-mrna)" />
+                <line x1="27" y1="28" x2="128" y2="28" stroke="var(--s-mrna)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="6" y="31" font-size="7.2" fill="var(--s-mrna)">5′</text>
+                <text class="m" x="132" y="31" font-size="8.4" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+                <text class="m" x="172" y="31" font-size="7.2" fill="var(--s-sub)">3′ mRNA</text>
+                <g stroke="var(--s-div)" stroke-width="1">
+                  <line x1="135" y1="33" x2="135" y2="40" /><line x1="142" y1="33" x2="142" y2="40" /><line x1="149" y1="33" x2="149" y2="40" />
+                  <line x1="156" y1="33" x2="156" y2="40" /><line x1="163" y1="33" x2="163" y2="40" />
+                </g>
+                <text class="m" x="132" y="49" font-size="8.4" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
+                <line x1="168" y1="46" x2="216" y2="46" stroke="var(--s-adp)" stroke-width="2.6" stroke-linecap="round" />
+                <text class="m" x="221" y="49" font-size="7.2" font-weight="600" fill="var(--s-adp)">5′ Adaptor</text>
+              </svg>
+            </div>
           </li>
         </ol>
       </section>
@@ -422,6 +837,7 @@
                   <tr><td>MgCl₂</td><td class="mono">1 M</td><td class="mono">6 mM</td><td class="col-num" data-rxn-amt="0.06" data-rxn-unit="µL">0.06 µL</td></tr>
                   <tr><td>TSO</td><td class="mono">100 µM</td><td class="mono">1 µM</td><td class="col-num" data-rxn-amt="0.1" data-rxn-unit="µL">0.1 µL</td></tr>
                   <tr><td>Nuclease-free water</td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="0.29" data-rxn-unit="µL">0.29 µL</td></tr>
+                  <tr><td><strong>Pre-mix 2 subtotal</strong></td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="4.95" data-rxn-unit="µL">4.95 µL</td></tr>
                   <tr><td><em>SuperScript IV</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td></tr>
                   <tr><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td></tr>
                   <tr><td><strong>RT Pre-mix total</strong></td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="5.7" data-rxn-unit="µL">5.7 µL</td></tr>
@@ -442,6 +858,58 @@
                   <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
                 </tbody>
               </table>
+            </div>
+            <div class="ss2-fig ss2-mini-wrap is-wide">
+              <svg viewBox="0 0 560 72" width="560" height="72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stages 2 and 3: First-strand RT with CCC overhang followed by LNA-modified TSO template switching">
+                <defs>
+                  <marker id="ss2-arr-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-sub)" />
+                  </marker>
+                  <marker id="ss2-arr-rt1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-adp)" />
+                  </marker>
+                </defs>
+                <!-- Stage 2 -->
+                <text class="m" x="104" y="12" text-anchor="middle" font-size="7.2" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">2 · 1ST-STRAND RT (+CCC)</text>
+                <circle cx="36" cy="30" r="3" fill="var(--s-mrna)" />
+                <text class="m" x="36" y="22" text-anchor="middle" font-size="6.4" font-weight="600" fill="var(--s-mrna)">5′ cap</text>
+                <line x1="39" y1="30" x2="112" y2="30" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="115" y="33" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+                <path d="M 33,32 Q 25,35 23,41" fill="none" stroke="var(--s-mrna)" stroke-width="1" stroke-dasharray="2 1.5" />
+                <text class="m" x="13" y="49" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
+                <line x1="36" y1="46" x2="112" y2="46" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="115" y="49" font-size="8" font-weight="600" fill="var(--s-adp)">TTTT</text>
+                <line x1="139" y1="46" x2="178" y2="46" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="66" cy="38" rx="13" ry="7.5" fill="var(--s-cdna-soft)" stroke="var(--s-cdna)" stroke-width="1" />
+                <text class="m" x="66" y="40.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--s-cdna)">RT</text>
+                <text class="m" x="104" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">5′ cap triggers +CCC (SSIV)</text>
+                <!-- Transition -->
+                <line x1="190" y1="38" x2="218" y2="38" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#ss2-arr-s2)" />
+                <line x1="204" y1="12" x2="204" y2="27" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="204" y1="49" x2="204" y2="66" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+                <!-- Stage 3 -->
+                <text class="m" x="392" y="12" text-anchor="middle" font-size="7.2" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">3 · LNA TEMPLATE SWITCH</text>
+                <text class="m" x="234" y="34" font-size="6.8" fill="var(--s-tso)">5′</text>
+                <text class="m" x="274" y="23" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G)</text>
+                <line x1="246" y1="31" x2="296" y2="31" stroke="var(--s-tso)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="300" y="34" font-size="8.2" font-weight="700" fill="var(--s-tso)">GGG</text>
+                <circle cx="338" cy="31" r="3" fill="var(--s-mrna)" />
+                <text class="m" x="378" y="23" text-anchor="middle" font-size="6.8" fill="var(--s-mrna)">5′ cap · mRNA</text>
+                <line x1="341" y1="31" x2="424" y2="31" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="428" y="34" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+                <path d="M 336,34 Q 330,42 320,46" fill="none" stroke="var(--s-mrna)" stroke-width="1.1" stroke-dasharray="2 1.5" />
+                <g stroke="var(--s-tso)" stroke-width="1">
+                  <line x1="304" y1="36" x2="304" y2="43" /><line x1="310" y1="36" x2="310" y2="43" /><line x1="316" y1="36" x2="316" y2="43" />
+                </g>
+                <text class="m" x="234" y="51" font-size="6.8" fill="var(--s-adp)">3′</text>
+                <line x1="296" y1="48" x2="250" y2="48" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ss2-arr-rt1)" />
+                <text class="m" x="300" y="51" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
+                <line x1="322" y1="48" x2="424" y2="48" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="428" y="51" font-size="8" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
+                <line x1="464" y1="48" x2="512" y2="48" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="516" y="51" font-size="6.8" fill="var(--s-adp)">5′ adp</text>
+                <text class="m" x="392" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">← cap→+CCC recruits TSO right at the 5′ cap; RT switches template</text>
+              </svg>
             </div>
           </li>
           <li>Proceed to <strong>Part III</strong>.</li>
@@ -482,6 +950,7 @@
                   <tr><td>MgCl₂</td><td class="mono">1 M</td><td class="mono">6 mM</td><td class="col-num" data-rxn-amt="0.06" data-rxn-unit="µL">0.06 µL</td></tr>
                   <tr><td>TSO</td><td class="mono">100 µM</td><td class="mono">1 µM</td><td class="col-num" data-rxn-amt="0.1" data-rxn-unit="µL">0.1 µL</td></tr>
                   <tr><td>Nuclease-free water</td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="0.29" data-rxn-unit="µL">0.29 µL</td></tr>
+                  <tr><td><strong>Pre-mix 2 subtotal</strong></td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="4.95" data-rxn-unit="µL">4.95 µL</td></tr>
                   <tr><td><em>SuperScript II</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td></tr>
                   <tr><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td></tr>
                   <tr><td><strong>RT Pre-mix total</strong></td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="5.7" data-rxn-unit="µL">5.7 µL</td></tr>
@@ -498,11 +967,61 @@
                 </thead>
                 <tbody>
                   <tr><td class="mono">42 °C</td><td class="mono">90 min</td><td class="mono">1</td><td>RT &amp; template-switching</td></tr>
-                  <tr><td class="mono">50 °C / 42 °C</td><td class="mono">2 min / 2 min</td><td class="mono">10</td><td>Unfold RNA secondary structures &amp; complete RT</td></tr>
+                  <tr><td class="mono">50 °C</td><td class="mono">2 min</td><td class="mono" rowspan="2">10</td><td>Unfolding of RNA secondary structures</td></tr>
+                  <tr><td class="mono">42 °C</td><td class="mono">2 min</td><td>Completion/continuation of RT &amp; template-switching</td></tr>
                   <tr><td class="mono">70 °C</td><td class="mono">15 min</td><td class="mono">1</td><td>Enzyme inactivation</td></tr>
                   <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
                 </tbody>
               </table>
+            </div>
+            <div class="ss2-fig ss2-mini-wrap is-wide">
+              <svg viewBox="0 0 560 72" width="560" height="72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stages 2 and 3: First-strand RT with CCC overhang followed by LNA-modified TSO template switching">
+                <defs>
+                  <marker id="ss2-arr-s2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-sub)" />
+                  </marker>
+                  <marker id="ss2-arr-rt2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-adp)" />
+                  </marker>
+                </defs>
+                <text class="m" x="104" y="12" text-anchor="middle" font-size="7.2" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">2 · 1ST-STRAND RT (+CCC)</text>
+                <circle cx="36" cy="30" r="3" fill="var(--s-mrna)" />
+                <text class="m" x="36" y="22" text-anchor="middle" font-size="6.4" font-weight="600" fill="var(--s-mrna)">5′ cap</text>
+                <line x1="39" y1="30" x2="112" y2="30" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="115" y="33" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAA</text>
+                <path d="M 33,32 Q 25,35 23,41" fill="none" stroke="var(--s-mrna)" stroke-width="1" stroke-dasharray="2 1.5" />
+                <text class="m" x="13" y="49" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
+                <line x1="36" y1="46" x2="112" y2="46" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="115" y="49" font-size="8" font-weight="600" fill="var(--s-adp)">TTTT</text>
+                <line x1="139" y1="46" x2="178" y2="46" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="66" cy="38" rx="13" ry="7.5" fill="var(--s-cdna-soft)" stroke="var(--s-cdna)" stroke-width="1" />
+                <text class="m" x="66" y="40.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--s-cdna)">RT</text>
+                <text class="m" x="104" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">5′ cap triggers +CCC (SSII)</text>
+                <line x1="190" y1="38" x2="218" y2="38" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#ss2-arr-s2b)" />
+                <line x1="204" y1="12" x2="204" y2="27" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="204" y1="49" x2="204" y2="66" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+                <text class="m" x="392" y="12" text-anchor="middle" font-size="7.2" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">3 · LNA TEMPLATE SWITCH</text>
+                <text class="m" x="234" y="34" font-size="6.8" fill="var(--s-tso)">5′</text>
+                <text class="m" x="274" y="23" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--s-tso)">TSO (rGrG+G)</text>
+                <line x1="246" y1="31" x2="296" y2="31" stroke="var(--s-tso)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="300" y="34" font-size="8.2" font-weight="700" fill="var(--s-tso)">GGG</text>
+                <circle cx="338" cy="31" r="3" fill="var(--s-mrna)" />
+                <text class="m" x="378" y="23" text-anchor="middle" font-size="6.8" fill="var(--s-mrna)">5′ cap · mRNA</text>
+                <line x1="341" y1="31" x2="424" y2="31" stroke="var(--s-mrna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="428" y="34" font-size="8" font-weight="600" fill="var(--s-mrna)">AAAAAA</text>
+                <path d="M 336,34 Q 330,42 320,46" fill="none" stroke="var(--s-mrna)" stroke-width="1.1" stroke-dasharray="2 1.5" />
+                <g stroke="var(--s-tso)" stroke-width="1">
+                  <line x1="304" y1="36" x2="304" y2="43" /><line x1="310" y1="36" x2="310" y2="43" /><line x1="316" y1="36" x2="316" y2="43" />
+                </g>
+                <text class="m" x="234" y="51" font-size="6.8" fill="var(--s-adp)">3′</text>
+                <line x1="296" y1="48" x2="250" y2="48" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ss2-arr-rt2)" />
+                <text class="m" x="300" y="51" font-size="8.2" font-weight="700" fill="var(--s-cdna)">CCC</text>
+                <line x1="322" y1="48" x2="424" y2="48" stroke="var(--s-cdna)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="428" y="51" font-size="8" font-weight="600" fill="var(--s-adp)">TTTTTT</text>
+                <line x1="464" y1="48" x2="512" y2="48" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <text class="m" x="516" y="51" font-size="6.8" fill="var(--s-adp)">5′ adp</text>
+                <text class="m" x="392" y="64" text-anchor="middle" font-size="6.8" fill="var(--s-sub)">← cap→+CCC recruits TSO right at the 5′ cap; RT switches template</text>
+              </svg>
             </div>
           </li>
           <li>Proceed to <strong>Part III</strong>.</li>
@@ -557,12 +1076,35 @@
                 </tbody>
               </table>
             </div>
+            <div class="ss2-fig ss2-mini-wrap">
+              <svg viewBox="0 0 264 60" width="264" height="60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 4: Full-length ds-cDNA PCR amplification">
+                <defs>
+                  <marker id="ss2-arr-s4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-tso)" />
+                  </marker>
+                </defs>
+                <text class="m" x="132" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">4 · FULL-LENGTH ds-cDNA &amp; PCR</text>
+                <line x1="24" y1="22" x2="54" y2="22" stroke="var(--s-tso)" stroke-width="1.8" marker-end="url(#ss2-arr-s4)" />
+                <text class="m" x="132" y="21" text-anchor="middle" font-size="6.8" fill="var(--s-tso)">IS PCR primers (17–18×)</text>
+                <line x1="24" y1="30" x2="58" y2="30" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="60" y1="30" x2="204" y2="30" stroke="var(--s-cdna)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="206" y1="30" x2="240" y2="30" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="24" y1="41" x2="58" y2="41" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="60" y1="41" x2="204" y2="41" stroke="var(--s-cdna)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="206" y1="41" x2="240" y2="41" stroke="var(--s-adp)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="240" y1="49" x2="210" y2="49" stroke="var(--s-tso)" stroke-width="1.8" marker-end="url(#ss2-arr-s4)" />
+                <text class="m" x="132" y="57" text-anchor="middle" font-size="6.5" fill="var(--s-sub)">KAPA HiFi · symmetric IS PCR adaptors</text>
+              </svg>
+            </div>
             <div class="pause-box"><strong>Pause Point</strong>Preamplification product can be stored at <strong>−30 to −15 °C</strong> for at least <strong>6 months</strong>.</div>
           </li>
         </ol>
+        <div class="critical-box">
+          <strong>Critical · Cycle Count</strong>
+          Adjust PCR cycles to the input amount of RNA. Typically <strong>18 cycles</strong> for single eukaryotic cells yields ~1–30 ng of amplified cDNA; increase for smaller cells (less RNA) or lower for larger cells (more RNA).
+        </div>
         <ul class="proto-notes">
-          <li><strong>▲ Cycle count:</strong> Adjust PCR cycles to input RNA amount (~17–18 cycles for single eukaryotic cells yields ~1–30 ng cDNA; increase for smaller cells or decrease for larger inputs).</li>
-          <li><strong>KAPA HiFi buffer:</strong> Higher salt concentration raises DNA melting temperature — denature at <strong>98 °C</strong> (not 95 °C). Annealing between <strong>64–68 °C</strong> performs robustly with IS PCR primers.</li>
+          <li><strong>KAPA HiFi buffer:</strong> Higher salt concentration raises DNA melting temperature — denature at <strong>98 °C</strong> (not 95 °C). Annealing between <strong>64–68 °C</strong> performs robustly with IS PCR primers with no relevant differences in cDNA yield or length.</li>
         </ul>
       </section>
 
@@ -578,15 +1120,17 @@
               <li><strong>16.1</strong> · Add <strong>25 µL beads</strong> to each <strong>25 µL sample</strong>, mix gently, incubate at <strong>RT for 5 min</strong>.</li>
               <li><strong>16.2</strong> · Spin down, place on magnetic stand until clear, and remove supernatant.</li>
               <li><strong>16.3</strong> · Wash <strong>2×</strong> on the magnetic stand with <strong>~150 µL fresh 80% EtOH</strong>.</li>
-              <li><strong>16.4</strong> · Remove from stand, elute in <strong>20 µL ddH₂O</strong>, incubate <strong>RT 5 min</strong>, return to stand, collect supernatant, and quantify by <strong>Qubit</strong>.</li>
+              <li><strong>16.4</strong> · Remove from stand, elute in <strong>20 µL ddH₂O</strong>, incubate <strong>RT 5 min</strong>, return to stand, and collect the supernatant.</li>
             </ul>
+            <div class="qc-box"><strong>QC Checkpoint</strong>Quantify purified cDNA by <strong>Qubit</strong> (expect ~1–30 ng from a single eukaryotic cell) before diluting an aliquot to <strong>1 ng/µL</strong> for library construction.</div>
             <div class="pause-box"><strong>Pause Point</strong>Purified cDNA can be stored at <strong>−30 to −15 °C</strong> for at least <strong>6 months</strong>.</div>
           </li>
           <li>Take an aliquot of purified cDNA (usually <strong>1 µL</strong>) and dilute to <strong>1 ng/µL</strong> for NGS library construction.</li>
         </ol>
       </section>
 
-      <!-- V.A. Fragmentation (Vazyme TTE) -->
+      <!-- NGS Library Construction -->
+      <div class="proto-part-divider">NGS Library Construction</div>
       <section class="recipe-card" id="frag-vazyme">
         <div class="proto-section-heading">
           <h2>V.A. NGS Library Fragmentation — Vazyme TTE</h2>
@@ -609,7 +1153,38 @@
               </table>
             </div>
           </li>
-          <li>Spin down and incubate at <strong>55 °C for exactly 10 min</strong> (1 cycle). <strong>▲ CRITICAL: Exactly 10 min.</strong></li>
+          <li>Spin down and incubate at <strong>55 °C for exactly 10 min</strong>:
+            <div class="table-wrap" style="margin-top:8px;">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">55 °C</td><td class="mono">10 min</td><td class="mono">1</td><td>DNA fragmentation (tagmentation)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ss2-fig ss2-mini-wrap">
+              <svg viewBox="0 0 244 60" width="244" height="60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 5: Tn5/TTE transposase tagmentation of ds-cDNA">
+                <text class="m" x="122" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">5 · TAGMENTATION</text>
+                <line x1="14" y1="41" x2="40" y2="41" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="42" y1="41" x2="202" y2="41" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
+                <line x1="204" y1="41" x2="230" y2="41" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="14" y1="49" x2="40" y2="49" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="42" y1="49" x2="202" y2="49" stroke="var(--s-cdna)" stroke-width="2.6" stroke-linecap="round" />
+                <line x1="204" y1="49" x2="230" y2="49" stroke="var(--s-adp)" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="90" cy="25" r="9.5" fill="var(--s-adp-soft)" stroke="var(--s-tn5)" stroke-width="1.3" />
+                <text class="m" x="90" y="28" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--s-tn5)">TTE</text>
+                <path d="M83,33 L86,41" stroke="var(--s-p5)" stroke-width="2" stroke-linecap="round" />
+                <path d="M97,33 L94,41" stroke="var(--s-p7)" stroke-width="2" stroke-linecap="round" />
+                <circle cx="154" cy="25" r="9.5" fill="var(--s-adp-soft)" stroke="var(--s-tn5)" stroke-width="1.3" />
+                <text class="m" x="154" y="28" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--s-tn5)">TTE</text>
+                <path d="M147,33 L150,41" stroke="var(--s-p5)" stroke-width="2" stroke-linecap="round" />
+                <path d="M161,33 L158,41" stroke="var(--s-p7)" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="critical-box"><strong>Critical</strong>Incubate for <strong>exactly 10 min</strong> — over-tagmentation shortens insert sizes irreversibly.</div>
+          </li>
           <li><strong>Immediately</strong> add <strong>2.5 µL 5× TS Buffer</strong>, vortex, spin down, and incubate at <strong>RT for 5 min</strong> to stop tagmentation (12.5 µL total). Proceed to <strong>Part VI</strong>.</li>
         </ol>
       </section>
@@ -682,6 +1257,21 @@
                 </tbody>
               </table>
             </div>
+            <div class="ss2-fig ss2-mini-wrap">
+              <svg viewBox="0 0 264 56" width="264" height="56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 6: Gap repair and dual-index enrichment PCR">
+                <text class="m" x="132" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">6 · GAP REPAIR &amp; INDEX PCR</text>
+                <text class="m" x="45" y="25" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--s-p5)">P5 · i5</text>
+                <text class="m" x="132" y="25" text-anchor="middle" font-size="7" fill="var(--s-sub)">insert</text>
+                <text class="m" x="219" y="25" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--s-p7)">i7 · P7</text>
+                <line x1="20" y1="33" x2="70" y2="33" stroke="var(--s-p5)" stroke-width="3" stroke-linecap="round" />
+                <line x1="72" y1="33" x2="192" y2="33" stroke="var(--s-cdna)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="194" y1="33" x2="244" y2="33" stroke="var(--s-p7)" stroke-width="3" stroke-linecap="round" />
+                <line x1="20" y1="43" x2="70" y2="43" stroke="var(--s-p5)" stroke-width="3" stroke-linecap="round" />
+                <line x1="72" y1="43" x2="192" y2="43" stroke="var(--s-cdna)" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="194" y1="43" x2="244" y2="43" stroke="var(--s-p7)" stroke-width="3" stroke-linecap="round" />
+                <text class="m" x="132" y="53" text-anchor="middle" font-size="6.5" fill="var(--s-sub)">N5 + N7 dual-index primers · 11–15 cycles</text>
+              </svg>
+            </div>
           </li>
         </ol>
       </section>
@@ -694,6 +1284,21 @@
         </div>
         <ol class="steps-list" start="25">
           <li>Purify the amplified library using <strong>1:1 (1×) AMPure XP Beads</strong> (same procedure as <a href="#purification">Part IV</a>). The library is ready for NGS after pooling.
+            <div class="ss2-fig ss2-mini-wrap">
+              <svg viewBox="0 0 264 58" width="264" height="58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 7: Enrichment-ready dual-indexed NGS library">
+                <text class="m" x="132" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">7 · NGS-READY LIBRARY</text>
+                <rect x="18" y="18" width="228" height="32" rx="7" fill="var(--s-adp-soft)" stroke="var(--s-adp)" stroke-width="1.1" />
+                <text class="m" x="49" y="28" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--s-p5)">P5/i5</text>
+                <text class="m" x="132" y="28" text-anchor="middle" font-size="6.8" fill="var(--s-cdna)">cDNA frag.</text>
+                <text class="m" x="215" y="28" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--s-p7)">i7/P7</text>
+                <line x1="30" y1="34" x2="68" y2="34" stroke="var(--s-p5)" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="70" y1="34" x2="194" y2="34" stroke="var(--s-cdna)" stroke-width="3" stroke-linecap="round" />
+                <line x1="196" y1="34" x2="234" y2="34" stroke="var(--s-p7)" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="30" y1="42" x2="68" y2="42" stroke="var(--s-p5)" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="70" y1="42" x2="194" y2="42" stroke="var(--s-cdna)" stroke-width="3" stroke-linecap="round" />
+                <line x1="196" y1="42" x2="234" y2="42" stroke="var(--s-p7)" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
+            </div>
             <div class="pause-box"><strong>Pause Point</strong>Final library can be stored at <strong>−30 to −15 °C</strong> long-term.</div>
           </li>
         </ol>
@@ -706,6 +1311,7 @@
         </div>
         <ol class="ref-list">
           <li>Picelli, S. et al. Full-length RNA-seq from single cells using Smart-seq2. <em>Nat Protoc</em> <strong>9</strong>, 171–181 (2014).</li>
+          <li>Workflow schematic (Figure 1) adapted from the Smart-seq2 mechanism and the Illumina Smart-seq2 illustration.</li>
         </ol>
       </section>
 

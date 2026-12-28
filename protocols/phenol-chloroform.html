@@ -9,8 +9,154 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261226-4" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-11" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
+  <style>
+    .pc-fig {
+      margin: 14px 0 0;
+      --p-canvas: #FAF9F6;
+      --p-tube: #FFFFFF;
+      --p-tube-stroke: #57534E;
+      --p-ink: #1C1917;
+      --p-sub: #57534E;
+      --p-muted: #78716C;
+      --p-line: #CBC6BC;
+      --p-aq-bg: rgba(37, 99, 235, 0.14);
+      --p-aq-bd: #2563EB;
+      --p-aq-tx: #1D4ED8;
+      --p-mix-bg: rgba(180, 145, 70, 0.16);
+      --p-inter-bg: rgba(255, 255, 255, 0.92);
+      --p-inter-bd: #A8A29E;
+      --p-org-bg: rgba(217, 119, 6, 0.18);
+      --p-org-bd: #B45309;
+      --p-org-tx: #92400E;
+      --p-gel-bg: rgba(107, 70, 193, 0.22);
+      --p-gel-bd: #6B46C1;
+      --p-gel-tx: #553C9A;
+      --p-ok-bg: rgba(15, 118, 110, 0.11);
+      --p-ok-bd: #0F766E;
+      --p-ok-tx: #0F766E;
+    }
+    html[data-theme="dark"] .pc-fig {
+      --p-canvas: #181715;
+      --p-tube: #211F1C;
+      --p-tube-stroke: #A8A29E;
+      --p-ink: #ECEAE4;
+      --p-sub: #B8B2A8;
+      --p-muted: #8C857B;
+      --p-line: #3D3933;
+      --p-aq-bg: rgba(96, 165, 250, 0.22);
+      --p-aq-bd: #60A5FA;
+      --p-aq-tx: #93C5FD;
+      --p-mix-bg: rgba(217, 169, 78, 0.22);
+      --p-inter-bg: rgba(236, 234, 228, 0.85);
+      --p-inter-bd: #A8A29E;
+      --p-org-bg: rgba(245, 158, 11, 0.24);
+      --p-org-bd: #F59E0B;
+      --p-org-tx: #FCD34D;
+      --p-gel-bg: rgba(183, 148, 244, 0.28);
+      --p-gel-bd: #B794F4;
+      --p-gel-tx: #D6BCFA;
+      --p-ok-bg: rgba(45, 212, 191, 0.15);
+      --p-ok-bd: #2DD4BF;
+      --p-ok-tx: #5EEAD4;
+    }
+    .pc-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--p-canvas);
+      padding: 10px 8px 6px;
+    }
+    .pc-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+      font-family: var(--font-sans, Inter, -apple-system, sans-serif);
+    }
+    .pc-svg-wrap .mono-svg {
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    }
+    .pc-caption {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: var(--ink-muted);
+    }
+    .pc-caption strong {
+      color: var(--ink);
+    }
+    @media print {
+      .pc-fig,
+      html[data-theme="dark"] .pc-fig {
+        --p-canvas: #FAF9F6 !important;
+        --p-tube: #FFFFFF !important;
+        --p-tube-stroke: #57534E !important;
+        --p-ink: #1C1917 !important;
+        --p-sub: #57534E !important;
+        --p-muted: #78716C !important;
+        --p-line: #CBC6BC !important;
+        --p-aq-bg: rgba(37, 99, 235, 0.14) !important;
+        --p-aq-bd: #2563EB !important;
+        --p-aq-tx: #1D4ED8 !important;
+        --p-mix-bg: rgba(180, 145, 70, 0.16) !important;
+        --p-inter-bg: rgba(255, 255, 255, 0.92) !important;
+        --p-inter-bd: #A8A29E !important;
+        --p-org-bg: rgba(217, 119, 6, 0.18) !important;
+        --p-org-bd: #B45309 !important;
+        --p-org-tx: #92400E !important;
+        --p-gel-bg: rgba(107, 70, 193, 0.22) !important;
+        --p-gel-bd: #6B46C1 !important;
+        --p-gel-tx: #553C9A !important;
+        --p-ok-bg: rgba(15, 118, 110, 0.11) !important;
+        --p-ok-bd: #0F766E !important;
+        --p-ok-tx: #0F766E !important;
+      }
+      .pc-fig {
+        margin-top: 6px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .pc-svg-wrap {
+        overflow: visible;
+        padding: 4px 5px 3px;
+        border: 0.75pt solid #D9D4CB;
+      }
+      .pc-svg-wrap svg {
+        min-width: 0;
+        width: auto;
+        max-width: 100%;
+        max-height: 136pt;
+        margin: 0 auto;
+      }
+      .pc-caption {
+        margin-top: 3px;
+        font-size: 6.9pt;
+        line-height: 1.26;
+      }
+      #reagents .reagent-item {
+        padding: 1.8px 0;
+      }
+      #reagents .chem-struct-sm img {
+        height: 20pt;
+      }
+      #reagents .ghs-icon {
+        width: 11.5pt;
+        height: 11.5pt;
+      }
+      #reagents .reagent-note {
+        margin-top: 1px;
+        font-size: 6.8pt;
+        line-height: 1.2;
+      }
+      #reagents .opt-badge {
+        font-size: 6.5pt;
+        padding: 0 4px;
+      }
+    }
+  </style>
   <script>
     (function () {
       try {
@@ -101,23 +247,41 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Phenol:Chloroform:Isoamyl" />
             <div class="reagent-text">
-              <strong>Phenol:Chloroform:Isoamyl Alcohol (25:24:1, v/v)</strong>, pH 7.8–8.2
-              <span class="cat-no mono">Thermo Fisher, cat. no. 15593031 · <span class="storage-tag">Store at 4 °C</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Phenol:Chloroform:Isoamyl Alcohol (25:24:1, pH 7.8–8.2)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">fume hood · toxic · corrosive</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Acute Toxicity" title="GHS06: Toxic if swallowed or inhaled (H301+H331)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Mutagen/carcinogen suspect; organ toxicity (H341, H351, H361d, H372)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Toxic to aquatic life" />
+                  </span>
+                  <span class="cat-no mono">(Thermo Fisher, 15593031) · <span class="storage-tag">Store at 4 °C</span></span>
+                  <p class="reagent-note">Wear nitrile/neoprene gloves in a fume hood; dispose in halogenated organic waste.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct-pair">
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/phenol.svg" alt="Phenol structure" /><span class="chem-struct-caption">Phenol</span></span>
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/chloroform.svg" alt="Chloroform structure" /><span class="chem-struct-caption">CHCl₃</span></span>
+                  </span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item has-alt">
             <input class="proto-check" type="checkbox" aria-label="GlycoBlue" />
             <div class="reagent-text">
               <div class="reagent-main">
-                <strong>GlycoBlue<sub class="state">(aq)</sub></strong>, 15 mg/mL
-                <span class="cat-no mono">Thermo Fisher, cat. no. AM9515 · <span class="storage-tag">Store at −20 °C</span></span>
+                <strong>GlycoBlue (15 mg/mL)<sub class="state">(aq)</sub></strong>
+                <span class="cat-no mono">(Thermo Fisher, AM9515) · <span class="storage-tag">Store at −20 °C</span></span>
               </div>
               <div class="reagent-alt">
                 <span class="reagent-alt-tag">or</span>
                 <input class="proto-check" type="checkbox" aria-label="Glycogen" />
                 <div class="reagent-alt-body">
-                  <strong>Glycogen<sub class="state">(aq)</sub></strong>, 20 mg/mL
-                  <span class="cat-no mono">Thermo Fisher, cat. no. 7012L · <span class="storage-tag">Store at −20 °C</span></span>
+                  <strong>Glycogen (20 mg/mL)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Thermo Fisher, 7012L) · <span class="storage-tag">Store at −20 °C</span></span>
                 </div>
               </div>
             </div>
@@ -126,15 +290,15 @@
             <input class="proto-check" type="checkbox" aria-label="NH4OAc" />
             <div class="reagent-text">
               <div class="reagent-main">
-                <strong>NH₄OAc (Ammonium Acetate)</strong>, 7.5 M
-                <span class="cat-no mono">MilliporeSigma, cat. no. A2706-100ML · <span class="storage-tag">Store at 4 °C</span></span>
+                <strong>NH₄OAc (7.5 M)<sub class="state">(aq)</sub></strong>
+                <span class="cat-no mono">(MilliporeSigma, A2706-100ML) · <span class="storage-tag">Store at 4 °C</span></span>
               </div>
               <div class="reagent-alt">
                 <span class="reagent-alt-tag">or</span>
                 <input class="proto-check" type="checkbox" aria-label="NaOAc" />
                 <div class="reagent-alt-body">
-                  <strong>NaOAc (Sodium Acetate)</strong>, 3 M
-                  <span class="cat-no mono">Invitrogen, cat. no. AM9740 · <span class="storage-tag">Store at RT</span></span>
+                  <strong>NaOAc (3 M)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Invitrogen, AM9740) · <span class="storage-tag">Store at RT</span></span>
                 </div>
               </div>
             </div>
@@ -142,22 +306,47 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Ethanol 100%" />
             <div class="reagent-text">
-              <strong>Ethanol (100%)</strong>
-              <span class="cat-no mono">Thermo Fisher, cat. no. T038181000 · <span class="storage-tag">Store at RT</span> · Also prepare fresh 80% (v/v) EtOH with ddH₂O</span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Ethanol (100%)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">flammable · irritant</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Highly flammable liquid and vapor (H225)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" />
+                  </span>
+                  <span class="cat-no mono">(Thermo Fisher, T038181000) · <span class="storage-tag">Store at RT</span> · Also prepare fresh 80% (v/v) EtOH with ddH₂O</span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ethanol.svg" alt="Ethanol structure" /></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Chloroform:Isoamyl" />
             <div class="reagent-text">
-              <strong>Chloroform:Isoamyl Alcohol (24:1, v/v)</strong> <span class="opt-badge">optional</span>
-              <span class="cat-no mono">MilliporeSigma, cat. no. C0549-1PT · <span class="storage-tag">Store at 4 °C</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Chloroform:Isoamyl Alcohol (24:1, v/v)<sub class="state">(l)</sub></strong> <span class="opt-badge">optional</span>
+                  <span class="opt-badge warn">fume hood · toxic · corrosive</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Acute Toxicity" title="GHS06: Toxic if inhaled (H331)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Serious eye damage (H318)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Carcinogen/reproductive suspect; organ toxicity (H351, H361, H372)" />
+                  </span>
+                  <span class="cat-no mono">(MilliporeSigma, C0549-1PT) · <span class="storage-tag">Store at 4 °C</span></span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/isoamyl_alcohol.svg" alt="Isoamyl alcohol structure" /><span class="chem-struct-caption">Isoamyl OH</span></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="1x TE Buffer" />
             <div class="reagent-text">
               <strong>1× TE Buffer (Tris-EDTA)</strong> <span class="opt-badge">optional</span>
-              <span class="cat-no mono">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · <span class="storage-tag">Store at RT</span> · <a href="buffers.html#te">See recipe in Buffers →</a></span>
+              <span class="cat-no mono">Tris-HCl (10 mM, pH 8.0), EDTA (1 mM, pH 8.0) · <span class="storage-tag">Store at RT</span> · <a href="buffers.html#te">See recipe in Buffers →</a></span>
             </div>
           </li>
         </ul>
@@ -183,6 +372,181 @@
           </li>
         </ol>
 
+        <figure class="pc-fig" aria-label="Phenol-chloroform phase separation schematic">
+          <div class="pc-svg-wrap">
+            <svg viewBox="0 0 780 248" role="img" aria-labelledby="pc-svg-title pc-svg-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="pc-svg-title">Phenol-Chloroform DNA Extraction and Phase Separation Schematic</title>
+              <desc id="pc-svg-desc">Mixing aqueous sample with 1 volume of Phenol:Chloroform:Isoamyl Alcohol (25:24:1, pH 7.8-8.2) followed by centrifugation at 16,000 rcf for 5 min at RT separates DNA into the upper aqueous phase, denatured proteins at the interphase, and lipids in the lower organic phase. Homemade phase-lock vacuum grease traps the interphase and organic layer below a physical barrier. Optional chloroform back extraction and ethanol precipitation yield a purified DNA pellet.</desc>
+              <defs>
+                <marker id="pc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--p-sub)" />
+                </marker>
+                <marker id="pc-arr-aq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--p-aq-bd)" />
+                </marker>
+                <clipPath id="clip-mix">
+                  <path d="M 55 58 L 99 58 L 99 140 L 81 186 Q 77 192 73 186 L 55 140 Z" />
+                </clipPath>
+                <clipPath id="clip-std">
+                  <path d="M 225 58 L 269 58 L 269 140 L 251 186 Q 247 192 243 186 L 225 140 Z" />
+                </clipPath>
+                <clipPath id="clip-plt">
+                  <path d="M 425 58 L 469 58 L 469 140 L 451 186 Q 447 192 443 186 L 425 140 Z" />
+                </clipPath>
+                <clipPath id="clip-pel">
+                  <path d="M 562 58 L 606 58 L 606 140 L 588 186 Q 584 192 580 186 L 562 140 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Stage headers -->
+              <text x="77" y="20" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="var(--p-muted)" class="mono-svg">1 · MIX (20 s)</text>
+              <text x="347" y="20" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="var(--p-muted)" class="mono-svg">2 · PHASE SEPARATION</text>
+              <text x="660" y="20" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="var(--p-muted)" class="mono-svg">3 · PRECIPITATE &amp; PELLET</text>
+
+              <!-- Subtle stage dividers (broken cleanly around transition labels) -->
+              <line x1="161" y1="34" x2="161" y2="96" stroke="var(--p-line)" stroke-width="1" stroke-dasharray="3 4" />
+              <line x1="161" y1="152" x2="161" y2="234" stroke="var(--p-line)" stroke-width="1" stroke-dasharray="3 4" />
+              <line x1="518" y1="34" x2="518" y2="96" stroke="var(--p-line)" stroke-width="1" stroke-dasharray="3 4" />
+              <line x1="518" y1="152" x2="518" y2="234" stroke="var(--p-line)" stroke-width="1" stroke-dasharray="3 4" />
+
+              <!-- ===== Stage 1: Mix Sample + PCI ===== -->
+              <g clip-path="url(#clip-mix)">
+                <rect x="55" y="84" width="44" height="108" fill="var(--p-mix-bg)" />
+                <!-- Evenly dispersed emulsion droplets (aqueous + organic) -->
+                <circle cx="66" cy="98" r="3" fill="var(--p-aq-bd)" opacity="0.55" />
+                <circle cx="84" cy="96" r="2.2" fill="var(--p-org-bd)" opacity="0.5" />
+                <circle cx="75" cy="110" r="2.6" fill="var(--p-org-bd)" opacity="0.55" />
+                <circle cx="89" cy="116" r="3" fill="var(--p-aq-bd)" opacity="0.5" />
+                <circle cx="64" cy="121" r="2.2" fill="var(--p-org-bd)" opacity="0.5" />
+                <circle cx="78" cy="130" r="3.2" fill="var(--p-aq-bd)" opacity="0.5" />
+                <circle cx="67" cy="141" r="2.6" fill="var(--p-org-bd)" opacity="0.55" />
+                <circle cx="87" cy="141" r="2.1" fill="var(--p-org-bd)" opacity="0.5" />
+                <circle cx="76" cy="153" r="2.6" fill="var(--p-aq-bd)" opacity="0.52" />
+                <circle cx="69" cy="165" r="2.2" fill="var(--p-org-bd)" opacity="0.52" />
+                <circle cx="82" cy="169" r="2" fill="var(--p-aq-bd)" opacity="0.5" />
+                <circle cx="77" cy="180" r="2" fill="var(--p-org-bd)" opacity="0.55" />
+              </g>
+              <!-- Tube outline + closed rim -->
+              <path d="M 55 58 L 99 58 L 99 140 L 81 186 Q 77 192 73 186 L 55 140 Z" fill="none" stroke="var(--p-tube-stroke)" stroke-width="1.6" stroke-linejoin="round" />
+              <rect x="51" y="54" width="52" height="5" rx="2" fill="var(--p-tube)" stroke="var(--p-tube-stroke)" stroke-width="1.4" />
+              <text x="77" y="209" text-anchor="middle" font-size="9" font-weight="600" fill="var(--p-ink)">Sample + 1× PCI</text>
+              <text x="77" y="221" text-anchor="middle" font-size="7.8" fill="var(--p-muted)" class="mono-svg">25:24:1 · pH 7.8–8.2</text>
+              <text x="77" y="233" text-anchor="middle" font-size="7.6" fill="var(--p-muted)" class="mono-svg">(&gt;50 kb: rotate gently)</text>
+
+              <!-- Arrow 1 -> 2 (centrifuge) -->
+              <line x1="118" y1="125" x2="205" y2="125" stroke="var(--p-sub)" stroke-width="1.6" marker-end="url(#pc-arr)" />
+              <text x="161" y="114" text-anchor="middle" font-size="8.2" font-weight="600" fill="var(--p-ink)" class="mono-svg">16,000 rcf</text>
+              <text x="161" y="139" text-anchor="middle" font-size="8" fill="var(--p-muted)" class="mono-svg">5 min, RT</text>
+
+              <!-- ===== Stage 2A: Standard Tube ===== -->
+              <g clip-path="url(#clip-std)">
+                <!-- Upper aqueous phase (DNA) -->
+                <rect x="225" y="80" width="44" height="44" fill="var(--p-aq-bg)" />
+                <!-- Tiny DNA wavy strands -->
+                <path d="M 235 94 Q 241 90 247 94 T 259 94" fill="none" stroke="var(--p-aq-bd)" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M 233 108 Q 239 104 245 108 T 257 108" fill="none" stroke="var(--p-aq-bd)" stroke-width="1.4" stroke-linecap="round" />
+                <!-- Interphase (denatured protein) -->
+                <rect x="225" y="124" width="44" height="10" fill="var(--p-inter-bg)" />
+                <path d="M 225 124 Q 236 121 247 124 T 269 124" fill="none" stroke="var(--p-inter-bd)" stroke-width="0.9" />
+                <path d="M 225 134 Q 236 137 247 134 T 269 134" fill="none" stroke="var(--p-inter-bd)" stroke-width="0.9" />
+                <circle cx="234" cy="129" r="1.4" fill="var(--p-muted)" opacity="0.7" />
+                <circle cx="244" cy="128" r="1.6" fill="var(--p-muted)" opacity="0.7" />
+                <circle cx="255" cy="130" r="1.4" fill="var(--p-muted)" opacity="0.7" />
+                <!-- Lower organic phase (lipids + PCI) -->
+                <rect x="225" y="134" width="44" height="60" fill="var(--p-org-bg)" />
+                <circle cx="239" cy="152" r="2.6" fill="var(--p-org-bd)" opacity="0.55" />
+                <circle cx="254" cy="160" r="2.2" fill="var(--p-org-bd)" opacity="0.5" />
+                <circle cx="246" cy="174" r="2.8" fill="var(--p-org-bd)" opacity="0.55" />
+              </g>
+              <path d="M 225 58 L 269 58 L 269 140 L 251 186 Q 247 192 243 186 L 225 140 Z" fill="none" stroke="var(--p-tube-stroke)" stroke-width="1.6" stroke-linejoin="round" />
+              <rect x="221" y="54" width="52" height="5" rx="2" fill="var(--p-tube)" stroke="var(--p-tube-stroke)" stroke-width="1.4" />
+              <text x="247" y="209" text-anchor="middle" font-size="9" font-weight="600" fill="var(--p-ink)">Standard tube</text>
+              <text x="247" y="221" text-anchor="middle" font-size="7.6" fill="var(--p-muted)" class="mono-svg">avoid interphase</text>
+
+              <!-- Shared phase labels between Standard & Phase-Lock tubes -->
+              <!-- Aqueous -->
+              <line x1="272" y1="101" x2="296" y2="101" stroke="var(--p-aq-bd)" stroke-width="1.1" stroke-dasharray="2 2" />
+              <line x1="398" y1="101" x2="422" y2="101" stroke="var(--p-aq-bd)" stroke-width="1.1" stroke-dasharray="2 2" />
+              <text x="347" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="var(--p-aq-tx)">Aqueous phase</text>
+              <text x="347" y="109" text-anchor="middle" font-size="7.7" fill="var(--p-aq-tx)" class="mono-svg">DNA (hydrophilic)</text>
+
+              <!-- Interphase / grease barrier -->
+              <line x1="272" y1="129" x2="296" y2="129" stroke="var(--p-inter-bd)" stroke-width="1.1" stroke-dasharray="2 2" />
+              <line x1="398" y1="129" x2="422" y2="129" stroke="var(--p-gel-bd)" stroke-width="1.1" stroke-dasharray="2 2" />
+              <text x="347" y="128" text-anchor="middle" font-size="8.6" font-weight="600" fill="var(--p-ink)">Interphase / <tspan fill="var(--p-gel-tx)">gel</tspan></text>
+              <text x="347" y="139" text-anchor="middle" font-size="7.5" fill="var(--p-muted)" class="mono-svg">proteins · grease</text>
+
+              <!-- Organic -->
+              <line x1="272" y1="162" x2="296" y2="162" stroke="var(--p-org-bd)" stroke-width="1.1" stroke-dasharray="2 2" />
+              <line x1="398" y1="162" x2="422" y2="162" stroke="var(--p-org-bd)" stroke-width="1.1" stroke-dasharray="2 2" />
+              <text x="347" y="160" text-anchor="middle" font-size="9" font-weight="700" fill="var(--p-org-tx)">Organic phase</text>
+              <text x="347" y="171" text-anchor="middle" font-size="7.7" fill="var(--p-org-tx)" class="mono-svg">lipids · PCI</text>
+
+              <!-- ===== Stage 2B: Phase-Lock Tube (DLC) ===== -->
+              <g clip-path="url(#clip-plt)">
+                <!-- Upper aqueous phase -->
+                <rect x="425" y="80" width="44" height="40" fill="var(--p-aq-bg)" />
+                <path d="M 435 94 Q 441 90 447 94 T 459 94" fill="none" stroke="var(--p-aq-bd)" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M 433 108 Q 439 104 445 108 T 457 108" fill="none" stroke="var(--p-aq-bd)" stroke-width="1.4" stroke-linecap="round" />
+                <!-- Vacuum grease barrier (~50 uL) -->
+                <rect x="425" y="120" width="44" height="14" fill="var(--p-gel-bg)" />
+                <line x1="425" y1="120" x2="469" y2="120" stroke="var(--p-gel-bd)" stroke-width="1.3" />
+                <line x1="425" y1="134" x2="469" y2="134" stroke="var(--p-gel-bd)" stroke-width="1.3" />
+                <!-- Trapped protein + organic layer -->
+                <rect x="425" y="134" width="44" height="6" fill="var(--p-inter-bg)" />
+                <rect x="425" y="140" width="44" height="54" fill="var(--p-org-bg)" />
+                <circle cx="439" cy="156" r="2.6" fill="var(--p-org-bd)" opacity="0.55" />
+                <circle cx="454" cy="166" r="2.2" fill="var(--p-org-bd)" opacity="0.5" />
+                <circle cx="445" cy="177" r="2.4" fill="var(--p-org-bd)" opacity="0.55" />
+              </g>
+              <path d="M 425 58 L 469 58 L 469 140 L 451 186 Q 447 192 443 186 L 425 140 Z" fill="none" stroke="var(--p-tube-stroke)" stroke-width="1.6" stroke-linejoin="round" />
+              <rect x="421" y="54" width="52" height="5" rx="2" fill="var(--p-tube)" stroke="var(--p-tube-stroke)" stroke-width="1.4" />
+              <!-- Pipet tip aspirating upper phase cleanly -->
+              <polygon points="443,39 451,39 448.5,87 445.5,87" fill="var(--p-tube)" stroke="var(--p-aq-bd)" stroke-width="1.2" />
+              <line x1="447" y1="36" x2="447" y2="28" stroke="var(--p-aq-bd)" stroke-width="1.2" marker-end="url(#pc-arr-aq)" />
+              <text x="447" y="209" text-anchor="middle" font-size="9" font-weight="600" fill="var(--p-ink)">Phase-Lock (DLC)</text>
+              <text x="447" y="221" text-anchor="middle" font-size="7.6" fill="var(--p-gel-tx)" class="mono-svg">~50 µL grease seal</text>
+
+              <!-- Arrow 2 -> 3 (optional CI + EtOH) -->
+              <line x1="484" y1="125" x2="549" y2="125" stroke="var(--p-sub)" stroke-width="1.6" marker-end="url(#pc-arr)" />
+              <text x="518" y="114" text-anchor="middle" font-size="7.6" font-weight="600" fill="var(--p-sub)" class="mono-svg">opt. CI (24:1)</text>
+              <text x="518" y="139" text-anchor="middle" font-size="7.6" fill="var(--p-muted)" class="mono-svg">+ salt / EtOH</text>
+
+              <!-- ===== Stage 3: Ethanol Precipitation & Pellet ===== -->
+              <g clip-path="url(#clip-pel)">
+                <rect x="562" y="96" width="44" height="96" fill="var(--p-aq-bg)" opacity="0.35" />
+                <!-- Supernatant top line -->
+                <line x1="562" y1="96" x2="606" y2="96" stroke="var(--p-aq-bd)" stroke-width="1" stroke-dasharray="2 2" opacity="0.6" />
+                <!-- GlycoBlue DNA pellet clinging neatly inside the conical wall -->
+                <ellipse cx="589" cy="175" rx="3.4" ry="5.2" transform="rotate(21 589 175)" fill="var(--p-aq-bd)" />
+              </g>
+              <path d="M 562 58 L 606 58 L 606 140 L 588 186 Q 584 192 580 186 L 562 140 Z" fill="none" stroke="var(--p-tube-stroke)" stroke-width="1.6" stroke-linejoin="round" />
+              <rect x="558" y="54" width="52" height="5" rx="2" fill="var(--p-tube)" stroke="var(--p-tube-stroke)" stroke-width="1.4" />
+              <text x="584" y="209" text-anchor="middle" font-size="9" font-weight="600" fill="var(--p-ink)">DNA pellet</text>
+              <text x="584" y="221" text-anchor="middle" font-size="7.5" fill="var(--p-aq-tx)" class="mono-svg">blue w/ GlycoBlue</text>
+              <text x="584" y="232" text-anchor="middle" font-size="7.5" fill="var(--p-muted)" class="mono-svg">(white w/ Glycogen)</text>
+
+              <!-- Stage 3 steps summary box -->
+              <rect x="622" y="54" width="146" height="140" rx="6" fill="var(--p-tube)" stroke="var(--p-line)" stroke-width="1.1" />
+              <text x="633" y="74" font-size="8.6" font-weight="600" fill="var(--p-ink)" class="mono-svg">1. 1 µL GlycoBlue</text>
+              <text x="647" y="86" font-size="7.5" fill="var(--p-muted)" class="mono-svg">(or Glycogen)</text>
+              <text x="633" y="104" font-size="8.6" font-weight="600" fill="var(--p-ink)" class="mono-svg">2. 0.5× 7.5 M NH₄OAc</text>
+              <text x="633" y="122" font-size="8.6" font-weight="600" fill="var(--p-ink)" class="mono-svg">3. 2.5× 100% EtOH</text>
+              <text x="647" y="134" font-size="7.5" fill="var(--p-muted)" class="mono-svg">−20 °C O/N or −80 °C</text>
+              <text x="633" y="152" font-size="8.6" font-weight="600" fill="var(--p-ink)" class="mono-svg">4. 2× 80% EtOH wash</text>
+              <text x="633" y="170" font-size="8.6" font-weight="600" fill="var(--p-ink)" class="mono-svg">5. Air-dry &amp; resuspend</text>
+              <text x="647" y="182" font-size="7.4" fill="var(--p-muted)" class="mono-svg">Tris pH 8.0 / H₂O / TE</text>
+
+              <!-- Purified badge -->
+              <rect x="642" y="206" width="106" height="22" rx="11" fill="var(--p-ok-bg)" stroke="var(--p-ok-bd)" stroke-width="1.2" />
+              <text x="695" y="220.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--p-ok-tx)" class="mono-svg">Purified DNA</text>
+            </svg>
+          </div>
+          <figcaption class="pc-caption">
+            <strong>Figure 1 | Phenol-chloroform phase separation and DNA recovery workflow.</strong>
+            At alkaline pH (7.8–8.2), DNA remains negatively charged in the upper aqueous phase while denatured proteins collect at the interphase and lipids partition into the lower organic phase (PCI). A homemade vacuum-grease barrier (<strong>Phase-Lock DLC</strong>) seals the interphase and organic layer below the aqueous phase for phenol-free pipetting before optional chloroform back extraction and ethanol precipitation.
+          </figcaption>
+        </figure>
       </section>
 
       <!-- Step II -->
@@ -282,7 +646,7 @@
             Remove remaining EtOH droplets and <strong>air-dry</strong> the pellet at RT (or 37 °C) for <strong>5–10 min</strong>.
           </li>
           <li>
-            Resuspend the pellet in an appropriate volume of <strong>10 mM Tris-HCl pH 8.0</strong>, <strong>ddH₂O</strong>, or <strong>TE Buffer</strong>.
+            Resuspend the pellet in an appropriate volume of <strong>Tris-HCl (10 mM, pH 8.0)</strong>, <strong>ddH₂O</strong>, or <strong>TE Buffer</strong>.
             <p class="step-note">10 mM Tris-HCl pH 8.0 stabilizes DNA (especially long fragments). EDTA in TE may inhibit downstream enzymes — dilute to 0.1× TE if needed.</p>
           </li>
         </ol>

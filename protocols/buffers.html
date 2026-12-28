@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buffers &amp; Stock Recipes — Hongjiang Liu</title>
-  <meta name="description" content="Common wet-lab buffer recipes: 10× PBS, PBSTx, 10× TBST, 1 M Tris-HCl pH 7.9, 1× TE Buffer, and 50× TAE." />
+  <meta name="description" content="Common wet-lab buffer recipes: 10× PBS, PBSTx, 10× TBST, Tris-HCl (1 M, pH 7.9), 1× TE Buffer, and 50× TAE." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261226-4" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-11" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
   <script>
     (function () {
       try {
@@ -81,7 +81,7 @@
               <a href="#pbstx">PBSTx</a>
               <a href="#tbst">10× TBST</a>
               <a href="#tbst-alt">10× TBST (Alt)</a>
-              <a href="#tris-hcl">1 M Tris-HCl</a>
+              <a href="#tris-hcl">Tris-HCl (1 M)</a>
               <a href="#te">1× TE</a>
               <a href="#tae">50× TAE</a>
             </nav>
@@ -208,8 +208,8 @@
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
                 <td>
-                  Triton X-100<sub class="state">(aq)</sub>
-                  <span class="cat-no mono">Thermo Fisher, cat. no. 85111</span>
+                  Triton X-100<sub class="state">(aq)</sub> <span class="opt-badge warn">eye damage · aquatic hazard</span> <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Serious eye damage (10% stock)" /><img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Toxic to aquatic life" /></span>
+                  <span class="cat-no mono">(Thermo Fisher, 85111)</span>
                 </td>
                 <td class="mono">0.05% (v/v)</td>
                 <td class="mono">10% (v/v)</td>
@@ -280,7 +280,7 @@
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="HCl 5M" /></td>
-                <td>HCl<sub class="state">(aq)</sub> <span class="opt-badge">for pH</span></td>
+                <td>HCl<sub class="state">(aq)</sub> <span class="opt-badge">for pH</span> <span class="opt-badge warn">fume hood · corrosive</span></td>
                 <td class="mono">~175 mM</td>
                 <td class="mono">~17.5 mM</td>
                 <td>5 M</td>
@@ -394,11 +394,11 @@
         </div>
       </section>
 
-      <!-- 5. Tris-HCl pH 7.9 (1M) -->
+      <!-- 5. Tris-HCl (1 M, pH 7.9) -->
       <section class="recipe-card" id="tris-hcl" data-scale-group data-base-vol="50">
         <div class="recipe-head">
           <div>
-            <h2 class="recipe-title">Tris-HCl pH 7.9 <span class="recipe-sub">1 M Stock</span></h2>
+            <h2 class="recipe-title">Tris-HCl (pH 7.9) <span class="recipe-sub">1 M Stock</span></h2>
             <div class="recipe-tags mono">
               <span><span class="storage-tag">Store at RT</span></span>
             </div>
@@ -431,7 +431,7 @@
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="HCl 37%" /></td>
-                <td>HCl<sub class="state">(aq)</sub></td>
+                <td>HCl<sub class="state">(aq)</sub> <span class="opt-badge warn">fume hood · corrosive</span> <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage; corrosive to metals" /><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Respiratory irritation" /></span></td>
                 <td class="mono">1.85% (v/v)</td>
                 <td>37% (conc.)</td>
                 <td class="col-num" data-amt="2.5" data-unit="mL">2.5 mL</td>
@@ -481,14 +481,14 @@
             <tbody>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
-                <td>Tris-HCl pH 8.0<sub class="state">(aq)</sub></td>
+                <td>Tris-HCl (pH 8.0)<sub class="state">(aq)</sub></td>
                 <td class="mono">10 mM</td>
                 <td class="mono">1 M</td>
                 <td class="col-num" data-amt="500" data-unit="µL">500 µL</td>
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA pH 8.0" /></td>
-                <td>EDTA pH 8.0<sub class="state">(aq)</sub></td>
+                <td>EDTA (pH 8.0)<sub class="state">(aq)</sub></td>
                 <td class="mono">1 mM</td>
                 <td class="mono">0.5 M</td>
                 <td class="col-num" data-amt="100" data-unit="µL">100 µL</td>
@@ -546,7 +546,7 @@
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glacial Acetic Acid" /></td>
-                <td>Glacial Acetic Acid<sub class="state">(l)</sub></td>
+                <td>Glacial Acetic Acid<sub class="state">(l)</sub> <span class="opt-badge warn">fume hood · flammable · corrosive</span> <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Flammable liquid and vapor" /><img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage" /></span></td>
                 <td class="mono">1 M</td>
                 <td class="mono">20 mM</td>
                 <td>Liquid</td>
@@ -554,7 +554,7 @@
               </tr>
               <tr>
                 <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA pH 8.0" /></td>
-                <td>EDTA pH 8.0<sub class="state">(aq)</sub></td>
+                <td>EDTA (pH 8.0)<sub class="state">(aq)</sub></td>
                 <td class="mono">50 mM</td>
                 <td class="mono">1 mM</td>
                 <td>0.5 M</td>

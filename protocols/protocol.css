@@ -508,6 +508,111 @@ html[data-theme="dark"] .mode-badge {
   margin-top: 2px;
 }
 
+/* Per-reagent notes, GHS pictograms & 2D chemical structures */
+.reagent-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.reagent-info {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.reagent-visuals {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ghs-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.ghs-icon {
+  width: 23px;
+  height: 23px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.chem-struct {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: transparent;
+}
+
+.chem-struct img {
+  display: block;
+  height: 58px;
+  width: auto;
+  max-width: 195px;
+}
+
+.chem-struct-sm img {
+  height: 44px;
+  max-width: 138px;
+}
+
+.chem-struct-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chem-struct-caption {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.1;
+  color: var(--ink-muted);
+}
+
+html[data-theme="dark"] .chem-struct {
+  background: #FFFFFF;
+  padding: 3px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] .chem-struct-caption {
+  color: #57534E;
+}
+
+.reagent-note {
+  margin: 3px 0 0;
+  padding-left: 12px;
+  position: relative;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+.reagent-note::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  color: var(--ink-muted);
+}
+
+.reagent-text {
+  flex: 1;
+  min-width: 0;
+}
+
 /* Checklist list (non-tabular) */
 .reagent-list {
   list-style: none;
@@ -615,7 +720,6 @@ html[data-theme="dark"] .mode-badge {
   padding: 12px 15px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--pause, #5b4b8a);
   background: var(--bg-subtle);
   font-size: 13px;
   line-height: 1.5;
@@ -631,12 +735,22 @@ html[data-theme="dark"] .mode-badge {
   margin-right: 6px;
 }
 
+.pause-box > strong:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 0.64em;
+  height: 0.64em;
+  margin-right: 0.45em;
+  vertical-align: -0.04em;
+  border-radius: 1px;
+  background: var(--pause, #5b4b8a);
+}
+
 .qc-box {
   margin-top: 14px;
   padding: 12px 15px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--qc, #0f766e);
   background: var(--bg-subtle);
   font-size: 13px;
   line-height: 1.5;
@@ -652,12 +766,22 @@ html[data-theme="dark"] .mode-badge {
   margin-right: 6px;
 }
 
+.qc-box > strong:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 0.66em;
+  height: 0.66em;
+  margin-right: 0.45em;
+  vertical-align: -0.04em;
+  border-radius: 50%;
+  background: var(--qc, #0f766e);
+}
+
 .critical-box {
   margin-top: 14px;
   padding: 12px 15px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
   background: var(--accent-soft);
   font-size: 13px;
   line-height: 1.5;
@@ -671,6 +795,18 @@ html[data-theme="dark"] .mode-badge {
   text-transform: uppercase;
   color: var(--accent);
   margin-right: 6px;
+}
+
+.critical-box > strong:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 0.45em;
+  vertical-align: -0.04em;
+  border-left: 0.37em solid transparent;
+  border-right: 0.37em solid transparent;
+  border-bottom: 0.65em solid var(--accent);
 }
 
 .pause-box:not(:last-child),
@@ -1461,6 +1597,50 @@ html[data-theme="dark"] {
     font-size: 7.1pt;
     line-height: 1.24;
     margin-top: 1px;
+  }
+
+  .reagent-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .reagent-info {
+    flex: 1 1 auto;
+  }
+
+  .ghs-icon {
+    width: 15pt;
+    height: 15pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .chem-struct {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 2px;
+  }
+
+  .chem-struct img {
+    height: 40pt;
+    max-width: 132pt;
+  }
+
+  .chem-struct-sm img {
+    height: 31pt;
+    max-width: 96pt;
+  }
+
+  .chem-struct-caption {
+    font-size: 6pt;
+    color: #57534E;
+  }
+
+  .reagent-note {
+    font-size: 7.1pt;
+    line-height: 1.3;
+    margin-top: 1.5px;
+    padding-left: 9px;
   }
 
   .proto-section-heading {

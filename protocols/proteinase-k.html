@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RT-Stable Proteinase K — Hongjiang Liu</title>
+  <meta name="description" content="Room-temperature-stable 20 mg/mL Proteinase K storage solution (25 mM Tris-HCl pH 7.8, 5 mM CaCl2, 0.2 M trehalose, 50% glycerol, 0.05% ProClin 300) validated for >=18 months at RT with live batch scalers." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Buffers &amp; Recipes</span>
+        <span>/</span>
+        <span>RT-Stable Proteinase K</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Solutions &amp; Reagents</p>
+            <h1 class="proto-title">RT-Stable Proteinase K</h1>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--ink-secondary);">20 mg/mL room-temperature Proteinase K storage solution</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Dec 27, 2026</span>
+              <span class="proto-meta-pill storage">Store at RT ≥18 mo</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/Proteinase_K.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#recipe">Composition</a>
+              <a href="#preparation">Preparation</a>
+              <a href="#notes">Notes</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+      <!-- Part 1: Reagents -->
+      <div class="proto-part-divider">Reagents</div>
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Stocks</h2>
+        </div>
+        <ul class="reagent-list">
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.8 1 M" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <div class="reagent-main">
+                    <strong>Tris-HCl (1 M, pH 7.8)<sub class="state">(aq)</sub></strong>
+                    <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.9" />
+                    <div class="reagent-alt-body">
+                      <strong>Tris-HCl (1 M, pH 7.9)<sub class="state">(aq)</sub></strong>
+                      <span class="cat-no mono"><a href="buffers.html#tris-hcl">See recipe in Buffers →</a> · <span class="storage-tag">Store at RT</span></span>
+                    </div>
+                  </div>
+                  <p class="reagent-note">Buffers near the enzyme’s stability optimum (pH 7.8).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct"><img src="assets/chem/tris.svg" alt="Tris chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="CaCl2 1 M" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>CaCl₂ (1 M)<sub class="state">(aq)</sub></strong>
+                <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="CaCl2 dihydrate" />
+                <div class="reagent-alt-body">
+                  <strong>CaCl₂·2H₂O<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">eye irritant</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" /></span>
+                  <span class="cat-no mono">MW 147.01 · <span class="storage-tag">Store at RT</span> (dry)</span>
+                </div>
+              </div>
+              <p class="reagent-note">Occupies structural Ca²⁺-binding sites (5 mM final) that suppress unfolding and autolysis.</p>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Trehalose dihydrate" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <div class="reagent-main">
+                    <strong>D-(+)-Trehalose Dihydrate (C₁₂H₂₂O₁₁·2H₂O)<sub class="state">(s)</sub></strong>
+                    <span class="cat-no mono">(Sigma-Aldrich, T9531 / T0167) · MW 378.33 · <span class="storage-tag">Store at RT</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Trehalose anhydrous" />
+                    <div class="reagent-alt-body">
+                      <strong>D-(+)-Trehalose, anhydrous<sub class="state">(s)</sub></strong>
+                      <span class="cat-no mono">MW 342.30 · <span class="storage-tag">Store at RT</span></span>
+                    </div>
+                  </div>
+                  <p class="reagent-note">Non-reducing osmolyte/stabilizer (0.2 M final) that protects against aggregation.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct"><img src="assets/chem/trehalose.svg" alt="D-(+)-Trehalose chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Glycerol" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Glycerol<sub class="state">(l)</sub></strong>
+                  <span class="cat-no mono">(Invitrogen, 15514011) · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Lowers water activity and stabilizes folding (50% v/v final; stays liquid at −20 °C).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/glycerol.svg" alt="Glycerol chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="ProClin 300" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>ProClin™ 300 (PC300)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">corrosive · sensitizer · toxic · aquatic hazard</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant / Sensitizer" title="GHS07: Harmful if swallowed/inhaled (H302+H332), skin sensitizer (H317)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Very toxic to aquatic life (H410)" />
+                  </span>
+                  <span class="cat-no mono">(Supelco, 48912-U / 48914-U) · ~3% active CMIT/MIT · <span class="storage-tag">Store at 4 °C</span></span>
+                  <p class="reagent-note">At 0.05% v/v (~15 ppm total CMIT/MIT), inhibits bacterial and fungal growth at RT without inhibiting serine proteases such as Proteinase K.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct-pair">
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/cmit.svg" alt="CMIT chemical structure" /><span class="chem-struct-caption">CMIT</span></span>
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/mit.svg" alt="MIT chemical structure" /><span class="chem-struct-caption">MIT</span></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Proteinase K powder" />
+            <div class="reagent-text">
+              <strong>Proteinase K (lyophilized powder)<sub class="state">(s)</sub></strong>
+              <span class="opt-badge warn">respiratory sensitizer · irritant</span>
+              <span class="ghs-strip">
+                <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye irritation (H315, H319)" />
+                <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Respiratory sensitizer (H334)" />
+              </span>
+              <span class="cat-no mono">(Thermo Fisher, 25530015; alt: Sigma-Aldrich, P2308 / P6556) · <span class="storage-tag">Store at −20 °C</span></span>
+              <p class="reagent-note">Avoid inhaling dry powder when weighing; dissolve gently to prevent foaming.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="ddH2O" />
+            <div class="reagent-text">
+              <strong>ddH₂O (nuclease-free / ultrapure)<sub class="state">(l)</sub></strong>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="0.22 um PES syringe filter" />
+            <div class="reagent-text">
+              <strong>0.22 µm PES syringe filter</strong> <span class="opt-badge">equipment</span>
+              <span class="cat-no mono">Low-protein-binding polyethersulfone (PES) membrane (e.g., 25 mm)</span>
+            </div>
+          </li>
+        </ul>
+        <ul class="proto-notes">
+          <li><strong>Why this formulation:</strong> Standard commercial 20 mg/mL Proteinase K solutions require −20 °C storage and aliquoting to prevent freeze–thaw loss. Adding trehalose, Ca²⁺, 50% glycerol, and PC300 enables bench-top <strong>RT</strong> storage and ice-pack-free shipping.</li>
+        </ul>
+      </section>
+
+      <!-- Part 2: Recipe & Preparation synced via shared scale group -->
+      <div data-scale-group data-base-vol="50">
+      <div class="proto-part-divider">Recipe &amp; Preparation</div>
+
+      <section class="recipe-card" id="recipe">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">PrK Storage Buffer &amp; 20 mg/mL Stock</h2>
+            <div class="recipe-tags mono">
+              <span>pH 7.8</span>
+              <span>·</span>
+              <span><span class="storage-tag">Store at RT ≥18 mo</span></span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="10">10 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="25">25 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Component</th>
+                <th>Final Conc.</th>
+                <th>Stock</th>
+                <th class="col-num">for <span data-vol-label>50 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.8" /></td>
+                <td>Tris-HCl (pH 7.8)<sub class="state">(aq)</sub></td>
+                <td class="mono">25 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="1.25" data-unit="mL">1.25 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="CaCl2" /></td>
+                <td>
+                  CaCl₂<sub class="state">(aq)</sub>
+                  <span class="cat-no mono">or CaCl₂·2H₂O<sub class="state">(s)</sub>: <span data-amt="36.75" data-unit="mg">36.8 mg</span></span>
+                </td>
+                <td class="mono">5 mM</td>
+                <td class="mono">1 M</td>
+                <td class="col-num" data-amt="250" data-unit="µL">250 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Trehalose" /></td>
+                <td>
+                  D-(+)-Trehalose Dihydrate<sub class="state">(s)</sub>
+                  <span class="cat-no mono">or anhydrous trehalose<sub class="state">(s)</sub>: <span data-amt="3.42" data-unit="g">3.42 g</span></span>
+                </td>
+                <td class="mono">0.2 M</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="3.78" data-unit="g">3.78 g</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycerol" /></td>
+                <td>Glycerol<sub class="state">(l)</sub></td>
+                <td class="mono">50% (v/v)</td>
+                <td class="mono">100%</td>
+                <td class="col-num" data-amt="25" data-unit="mL">25 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ProClin 300" /></td>
+                <td>ProClin™ 300 (PC300)<sub class="state">(l)</sub></td>
+                <td class="mono">0.05% (v/v)</td>
+                <td class="mono">100% (neat)</td>
+                <td class="col-num" data-amt="25" data-unit="µL">25 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O<sub class="state">(l)</sub></td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Proteinase K powder" /></td>
+                <td><strong>Proteinase K</strong><sub class="state">(s)</sub> <span class="opt-badge">working stock</span></td>
+                <td class="mono">20 mg/mL</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="1" data-unit="g">1 g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recipe-card" id="preparation">
+        <div class="proto-section-heading">
+          <h2>Preparation</h2>
+          <span class="timing-label">TIMING ~20–30 min</span>
+        </div>
+
+        <div class="critical-box">
+          <strong>Safety</strong>
+          Wear nitrile gloves and eye protection when pipetting neat <strong>ProClin™ 300 (PC300)</strong> — it is a corrosive skin sensitizer (CMIT/MIT) and hazardous to aquatic life. Collect excess concentrated reagent as hazardous chemical waste.
+        </div>
+
+        <ol class="steps-list">
+          <li>
+            <span class="step-key">Dissolve aqueous components:</span> Add <strong data-amt="3.78" data-unit="g">3.78 g</strong> <strong>Trehalose Dihydrate</strong> (or <strong data-amt="3.42" data-unit="g">3.42 g</strong> anhydrous), <strong data-amt="1.25" data-unit="mL">1.25 mL</strong> <strong>Tris-HCl (1 M, pH 7.8)</strong>, and <strong data-amt="250" data-unit="µL">250 µL</strong> <strong>CaCl₂ (1 M)</strong> (or <strong data-amt="36.75" data-unit="mg">36.8 mg</strong> CaCl₂·2H₂O) to approximately <strong data-amt="15" data-unit="mL">15 mL</strong> ddH₂O. Mix until fully dissolved.
+            <p class="step-note">Start with ~30% of the final volume so trehalose dissolves easily before viscous glycerol is added and the target volume is not overshot.</p>
+          </li>
+          <li>
+            <span class="step-key">Add glycerol:</span> Add <strong data-amt="25" data-unit="mL">25 mL</strong> <strong>Glycerol</strong> and mix gently (slow stirring or repeated inversion) until completely homogeneous with minimal air bubbles.
+          </li>
+          <li>
+            <span class="step-key">Add preservative:</span> Add <strong data-amt="25" data-unit="µL">25 µL</strong> <strong>ProClin™ 300 (PC300)</strong> and mix gently.
+          </li>
+          <li>
+            <span class="step-key">Bring buffer to volume:</span> Top up with ddH₂O <strong data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</strong> and mix well. This is the <strong>PrK Storage Buffer</strong>.
+          </li>
+          <li>
+            <span class="step-key">Dissolve Proteinase K:</span> Add <strong data-amt="1" data-unit="g">1 g</strong> lyophilized <strong>Proteinase K</strong> powder to <strong data-amt="45" data-unit="mL">45 mL</strong> (~90%) PrK Storage Buffer. Swirl or invert gently until completely dissolved — <em>avoid vigorous vortexing</em> (foaming denatures the enzyme). Top up with PrK Storage Buffer <strong data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</strong> for an exact <strong>20 mg/mL</strong> final stock.
+          </li>
+          <li>
+            <span class="step-key">Sterile-filter:</span> Pass through a <strong>0.22 µm PES syringe filter</strong> (low protein binding) into a clean, tightly capped labeled bottle.
+          </li>
+        </ol>
+
+        <div class="pause-box">
+          <strong>Pause Point · Storage</strong>
+          Store the finished <strong>20 mg/mL Proteinase K</strong> solution directly on the bench at <strong>RT</strong> (validated for <strong>≥18 months</strong> with no noticeable activity loss or microbial growth; no aliquots or ice packs required). May also be stored at 4 °C or −20 °C (remains liquid in 50% glycerol).
+        </div>
+      </section>
+      </div>
+
+      <section class="recipe-card" id="notes">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Notes</h2>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Filter choice:</strong> Use a <strong>PES</strong> membrane filter rather than nitrocellulose or nylon to minimize Proteinase K binding loss during filtration.</li>
+          <li><strong>Downstream compatibility:</strong> At typical lysis concentrations (e.g., 100–200 µg/mL, a 1:200 to 1:100 dilution), carry-over of trehalose (1–2 mM), glycerol (0.25–0.5%), Ca²⁺ (25–50 µM), and PC300 (0.00025–0.0005%) is negligible for standard tissue/cell digestion and is removed by phenol-chloroform, column, or ethanol cleanup.</li>
+          <li><strong>Validation note:</strong> Per the source author’s bench test, the solution remained active and free of microbial contamination for at least 18 months at RT. For critical applications using older lots, confirm digestion activity on a small control sample.</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reference &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Source recipe note: “如何制作室温保存的蛋白酶 k 溶液？” — <strong>麦田与地铁（问鼎科技&amp;赛乐美）</strong>, rednote.</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="nucleic-acid-decontaminant.html">← Nucleic Acid Decontaminant</a>
+        <a href="phenol-chloroform.html">Phenol-Chloroform DNA Extraction →</a>
+      </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261226-6"></script>
+</body>
+</html>

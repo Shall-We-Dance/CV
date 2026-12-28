@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261226-4" />
-  <link rel="stylesheet" href="protocol.css?v=20261226-11" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
   <script>
     (function () {
       try {
@@ -102,36 +102,57 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Formaldehyde" />
             <div class="reagent-text">
-              <strong>Formaldehyde (FMA)<sub class="state">(aq)</sub> (16%)</strong> <span class="opt-badge warn">fume hood</span>
-              <span class="cat-no mono"><span class="storage-tag">Store at 4 °C up to 6 mo after opening</span> · Polymerizes over time (effective concentration decreases)</span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Formaldehyde (FMA) (16%)<sub class="state">(aq)</sub></strong>
+                  <span class="opt-badge warn">fume hood · irritant · carcinogen</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye/respiratory irritation; skin sensitizer (H315, H317, H319, H335)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Carcinogen (H350), suspected mutagen (H341)" />
+                  </span>
+                  <span class="cat-no mono"><span class="storage-tag">Store at 4 °C up to 6 mo after opening</span> · Polymerizes over time (effective concentration decreases)</span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/formaldehyde.svg" alt="Formaldehyde structure" /></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="10x PBS" />
             <div class="reagent-text">
               <strong>10× PBS (pH 7.4)</strong> &amp; <strong>1× PBSTx (0.05% Triton X-100)</strong>
-              <span class="cat-no mono"><span class="storage-tag">Store at RT</span> · Triton X-100: Thermo Fisher, cat. no. 85111 · <a href="buffers.html#pbs">See PBS</a> / <a href="buffers.html#pbstx">PBSTx recipes →</a></span>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span> · Triton X-100 (Thermo Fisher, 85111) · <a href="buffers.html#pbs">See PBS</a> / <a href="buffers.html#pbstx">PBSTx recipes →</a></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.9" />
             <div class="reagent-text">
-              <strong>Tris-HCl pH 7.9 (1 M)</strong>
-              <span class="cat-no mono">For quenching formaldehyde · <a href="buffers.html#tris-hcl">See recipe in Buffers →</a></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Tris-HCl (1 M, pH 7.9)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">For quenching formaldehyde · <a href="buffers.html#tris-hcl">See recipe in Buffers →</a></span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/tris.svg" alt="Tris structure" /></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="NaDOC" />
             <div class="reagent-text">
-              <strong>NaDOC (Sodium Deoxycholate)</strong> <span class="opt-badge">optional</span>
-              <span class="cat-no mono">Invitrogen, cat. no. 89904 · Prepare 10% (w/v) stock, <span class="storage-tag">store at −20 °C</span></span>
+              <strong>NaDOC (Sodium Deoxycholate)<sub class="state">(s)</sub></strong> <span class="opt-badge">optional</span>
+              <span class="opt-badge warn">harmful · irritant</span>
+              <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Harmful / Irritant" title="GHS07: Harmful if swallowed (H302); skin/eye/respiratory irritation" /></span>
+              <span class="cat-no mono">(Invitrogen, 89904) · Prepare 10% (w/v) stock, <span class="storage-tag">store at −20 °C</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="BSA" />
             <div class="reagent-text">
-              <strong>BSA (Bovine Serum Albumin)</strong>
-              <span class="cat-no mono">MilliporeSigma, cat. no. 12659-100GM · <span class="storage-tag">Store at 4 °C (10% w/v stock at −20 °C)</span></span>
+              <strong>BSA (Bovine Serum Albumin)<sub class="state">(s)</sub></strong>
+              <span class="cat-no mono">(MilliporeSigma, 12659-100GM) · <span class="storage-tag">Store at 4 °C (10% w/v stock at −20 °C)</span></span>
             </div>
           </li>
           <li class="reagent-item has-alt">
@@ -139,14 +160,14 @@
             <div class="reagent-text">
               <div class="reagent-main">
                 <strong>Hoechst 33342 (Bisbenzimide)</strong>
-                <span class="cat-no mono">Invitrogen, cat. no. H3570</span>
+                <span class="cat-no mono">(Invitrogen, H3570)</span>
               </div>
               <div class="reagent-alt">
                 <span class="reagent-alt-tag">or</span>
                 <input class="proto-check" type="checkbox" aria-label="DAPI" />
                 <div class="reagent-alt-body">
                   <strong>DAPI</strong>
-                  <span class="cat-no mono">Invitrogen, cat. no. 62248</span>
+                  <span class="cat-no mono">(Invitrogen, 62248)</span>
                 </div>
               </div>
             </div>
@@ -154,8 +175,15 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Mounting medium" />
             <div class="reagent-text">
-              <strong>Antifade Mounting Medium</strong> &amp; <strong>Nail Polish</strong>
-              <span class="cat-no mono">Vector Laboratories, cat. no. H-1900 (<span class="storage-tag">Store at 4 °C</span>) · Clear nail polish (<span class="storage-tag">Store at RT</span>)</span>
+              <strong>Antifade Mounting Medium</strong>
+              <span class="cat-no mono">(Vector Laboratories, H-1900) · <span class="storage-tag">Store at 4 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Nail Polish" />
+            <div class="reagent-text">
+              <strong>Nail Polish (clear)</strong>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
         </ul>
@@ -303,7 +331,7 @@
           </li>
           <li>
             Spin down. Carefully remove <strong>500 µL</strong> fixative (leaving ~167 µL in the tube) and quench by
-            adding <strong>500 µL of 1 M Tris-HCl pH 7.9</strong> at <strong>RT for 5 min</strong>.
+            adding <strong>500 µL Tris-HCl (1 M, pH 7.9)</strong> at <strong>RT for 5 min</strong>.
             <p class="step-note">Let tissue sediment naturally before removing liquid (only spin very lightly if tissue sticks to the cap). Most antibodies tolerate skipping quenching, though quenching is recommended.</p>
           </li>
           <li>

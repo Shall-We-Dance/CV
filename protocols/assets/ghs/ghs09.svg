@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="GHS09 Environmental Hazard">
+  <title>GHS09 Environmental Hazard</title>
+  <polygon points="50,7 93,50 50,93 7,50" fill="#FFFFFF" stroke="#D91E18" stroke-width="7.5" stroke-linejoin="miter"/>
+  <polygon points="28,60 40,51 72,51 64,60" fill="#111111"/><path d="M43 58V40m0 4l-7-7m7 3l7-5m-7 10l-9-2m9 5l8-3" stroke="#111111" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M50 67c3.5-4.2 9.5-4.2 13 0-3.5 4.2-9.5 4.2-13 0z" fill="#111111"/><polygon points="62.5,67 68.5,63.5 68.5,70.5" fill="#111111"/><circle cx="54" cy="66.5" r="1.1" fill="#FFFFFF"/>
+</svg>

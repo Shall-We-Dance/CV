@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="GHS05 Corrosion">
+  <title>GHS05 Corrosion</title>
+  <polygon points="50,7 93,50 50,93 7,50" fill="#FFFFFF" stroke="#D91E18" stroke-width="7.5" stroke-linejoin="miter"/>
+  <rect x="28" y="61" width="19" height="5.5" rx="1" fill="#111111"/><path d="M54 66.5v-4.5c0-2 2-3.5 5-3.5h5c2.5 0 4.5-1.5 6-3l2.5 2.5c-1.5 2.5-3.5 4.5-6 5.5v3H54z" fill="#111111"/><path d="M31 35l14 6.5-2.2 4.6-14-6.5z" fill="#111111"/><path d="M69 35l-14 6.5 2.2 4.6 14-6.5z" fill="#111111"/><circle cx="42" cy="50" r="2.2" fill="#111111"/><circle cx="40.5" cy="56" r="1.9" fill="#111111"/><circle cx="58" cy="49.5" r="2.2" fill="#111111"/><circle cx="60" cy="55" r="1.9" fill="#111111"/>
+</svg>

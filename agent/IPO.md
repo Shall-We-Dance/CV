@@ -21,13 +21,17 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
    - Include `rev.X.Y`, `Updated MMM D, YYYY`, `OVERALL TIMING ...`, and `Reset checks` / `PDF` (`target="_blank" rel="noopener"`, document icon, no `Print` button) actions.
    - For multi-section protocols, place navigation links in a sticky left-side `ON THIS PAGE` sidebar (`.proto-layout` → `<aside class="proto-sidebar">` inside `.proto-container.has-sidebar`, **after** `<header class="proto-header">`).
    - Separate **Reagents & Buffers** and **Protocol** with `.proto-part-divider` (use `page-break-print` before `Protocol` on multi-page docs).
-   - List every reagent individually (never merge multiple reagents on one line). Use:
+   - List every reagent individually in a unified `<ul class="reagent-list">` (never a 3-column table; reserve `.proto-table` for stoichiometric recipes and oligo lists; never merge multiple reagents on one line). Use:
      - Interactive checkboxes (`.proto-check`)
-     - Subscript physical states (`<sub class="state">(s)</sub>`, `<sub class="state">(l)</sub>`, `<sub class="state">(aq)</sub>`)
-     - Alternative rows with `.has-alt`, `.reagent-main`, `.reagent-alt` (`or ☐` with independent checkbox)
-     - Standardized purple storage tags (`<span class="storage-tag">Store at RT / 4 °C / −20 °C / −80 °C</span>`; always `RT`, never `R.T.`)
+     - Canonical naming: `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`) — keep identical across all protocol pages; omit redundant stock conc. in recipe table component names when `Stock` / `Final Conc.` columns exist (`Tris-HCl (pH 8.0)(aq)`).
+     - Concise catalog format: `(Vendor, Catalog#)` (e.g., `(Invitrogen, 15568025)`, `(Sigma-Aldrich, C7631 / C8027)`), never `cat. no.`.
+     - Subscript physical states (`<sub class="state">(s)</sub>`, `<sub class="state">(l)</sub>`, `<sub class="state">(aq)</sub>`) placed **after** concentration/pH parentheticals.
+     - Alternative rows with `.has-alt`, `.reagent-main`, `.reagent-alt` (`or ☐` with independent checkbox).
+     - Per-reagent role, prep tip, or disposal notes directly underneath each reagent via `<p class="reagent-note">` rather than pooling them in `Notes`.
+     - SDS-verified safety tags (`.opt-badge.warn`) + concentration-aware GHS diamonds (`protocols/assets/ghs/ghs0*.svg`) + RDKit/PubChem-verified 2D structures (`protocols/assets/chem/*.svg`; see Workflow 7).
+     - Standardized purple storage tags (`<span class="storage-tag">Store at RT / 4 °C / −20 °C / −80 °C</span>`; always `RT`, never `R.T.`).
    - Put each buffer in its own standalone `<section class="recipe-card">` with optional `data-scale-group` / `data-rxn-group` live calculators.
-   - Format steps with crimson colon-terminated lead-ins (`.step-key`), purple `.pause-box`, teal `.qc-box`, crimson `.critical-box`, left-aligned compact inline mini buffer tables (`.inline-recipe-fit` / `.mini-table-wrap`), and left-aligned PCR tables (`.cycler-wrap`, `td[rowspan]` vertically centered).
+   - Format steps with crimson colon-terminated lead-ins (`.step-key`), callout boxes **without** colored left borders using CSS geometric `::before` markers (`.pause-box` purple square `■`, `.qc-box` green dot `●`, `.critical-box` red triangle `▲` — never duplicate manual symbols inside `<strong>`), left-aligned compact inline mini buffer tables (`.inline-recipe-fit` / `.mini-table-wrap`), and left-aligned PCR tables (`.cycler-wrap`, `td[rowspan]` vertically centered).
    - End with `References & Acknowledgment` and footer nav links.
 3. **Promote on homepage (`app.js`)**:
    - Move the protocol link into the matching category's `available` array (`{ label: '<Name> →', href: 'protocols/<slug>.html' }`) and update `upcoming` chips (`availCount` updates automatically).
@@ -105,3 +109,47 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 
 ### Output
 - Live site updated on `https://liuhj.org` with cache-busted assets.
+
+---
+
+## Workflow 6: Inline Vector SVG Protocol Schematics
+
+### Input
+- Key chemical reaction mechanism, physical separation step, or multi-stage wet-lab workflow to illustrate inside a protocol page (e.g., `nucleic-acid-decontaminant.html`, `phenol-chloroform.html`, `dna-fish.html`).
+
+### Process
+1. **Self-contained inline `<svg>`**: Place inside `<figure>` with an accessible `role="img"`, `<title>`, `<desc>`, and `<figcaption>` (`Figure N | ...`). Define scoped CSS custom properties inside the protocol page's `<style>` block (avoid editing shared `protocol.css` unless reused across many pages).
+2. **Theme & print parity**: Provide light-mode defaults, `html[data-theme="dark"]` overrides, and explicit `@media print` light-on-white resets (with `overflow: visible` and `min-width: 0`). Use `max-height` in `@media print` if needed so the figure preserves a clean target PDF page count without orphan trailing pages.
+3. **Drawing hygiene & scientific accuracy**:
+   - Use 3–4 clear horizontal stages with `mono-svg` headers and broken vertical dashed dividers (gapped cleanly around transition arrows and labels).
+   - Draw closed microcentrifuge tubes (no stray floating diagonal cap lines). Represent emulsions with evenly dispersed droplets (not wall-bouncing arcs), and place pellets/liquid layers strictly inside `<clipPath>` so nothing clips past the outer tube wall.
+   - Preserve exact chemical/biological conventions (e.g., real concentrations/pH, antiparallel `5′`/`3′` oligo orientation, hydrogen-bond pairing ticks, distinct fluorophore puncta colors).
+   - Include a standalone comparison table as its own `<section class="recipe-card" id="comparison">` (and TOC entry) when benchmarking against commercial reagents.
+4. **Visual QA & page-count parity**:
+   - Re-export the protocol PDF via headless Chrome and confirm the page count matches the target (tune `@media print` `max-height` / `#reagents` spacing if a figure or structure pushes an orphan trailing page).
+   - Inspect every diagram page at `high` resolution for zero text-line collisions, crisp clipping, and balanced page breaks. Check dark-mode contrast as well.
+
+### Output
+- Updated `protocols/<slug>.html` (with TOC link when standalone section) and regenerated `files/protocols/<Name>.pdf`.
+
+---
+
+## Workflow 7: SDS-Verified GHS Pictograms & RDKit 2D Chemical Structures
+
+### Input
+- Reagent checklist items across `protocols/*.html` that carry chemical hazards or benefit from a compact 2D skeletal structure.
+
+### Process
+1. **Verify GHS classifications per vendor SDS**:
+   - Check the exact catalog number and **concentration** (never put `GHS05` meant for neat/10% stocks onto dilute working solutions such as `0.2% Triton X-100`).
+   - Pair concise `.opt-badge.warn` text pills with matching reusable diamond icons under `protocols/assets/ghs/` (`ghs02.svg` Flame, `ghs03.svg` Oxidizer, `ghs05.svg` Corrosion, `ghs06.svg` Acute Toxicity, `ghs07.svg` Irritant/Harmful/Sensitizer, `ghs08.svg` Health Hazard, `ghs09.svg` Environmental Hazard) wrapped in `<span class="ghs-strip">` with descriptive `alt` and `title` tooltips listing key H-codes.
+2. **Generate verified 2D structure SVGs (PubChem + RDKit)**:
+   - Resolve exact CIDs and isomeric `SMILES` via the `pubchem-database` skill (`uv run scripts/pubchem_api.py`, respecting rate limits and PubChem citation guidelines). Never guess stereocenters or draw chiral sugars from memory.
+   - Render transparent vector SVGs via `rdkit-general` (`uv run scripts/draw_molecules.py --transparent --output protocols/assets/chem/<name>.svg`) and embed inside `<div class="reagent-row"><div class="reagent-info">…</div><div class="reagent-visuals"><span class="chem-struct [chem-struct-sm]">…</span></div></div>` (pairs use `.chem-struct-pair` + `.chem-struct-caption`).
+   - Keep `.reagent-row { align-items: flex-start; }` and `.reagent-visuals { align-self: center; }` so checkboxes stay flush with the bold reagent title, while `.chem-struct` uses a white rounded backing in dark mode and transparent backing in light/print mode.
+3. **Verify & ship**:
+   - Confirm zero missing `assets/` references, regenerate affected `files/protocols/*.pdf`, verify page counts stay balanced, and visually check checkbox alignment and SVG legibility at `medium`/`high` resolution.
+   - Clean up temporary PubChem/RDKit scratch folders and bump `protocol.css?v=YYYYMMDD-N` whenever shared CSS changes.
+
+### Output
+- `protocols/assets/ghs/*.svg`, `protocols/assets/chem/*.svg`, updated `protocols/*.html` & `files/protocols/*.pdf`, and PR commit.
