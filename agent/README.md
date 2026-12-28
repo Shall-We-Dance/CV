@@ -27,3 +27,6 @@ Internal maintenance documentation for AI agents working on this repository.
 5. **No private repo links**: Never link private repositories or internal local paths on public pages or in `/agent/`.
 6. **Personal name convention**: Show the Chinese name only in the hero intro line on `index.html`.
 7. **GA4 snippet**: Keep Google Analytics enabled in the production branch; local preview copies may comment it out.
+8. **Unified catalog & reagent naming**: Always write catalog numbers as `(Vendor, Catalog#)` (omit `cat. no.`). Format reagents consistently as `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` across every protocol (e.g., `Tris-HCl (1 M, pH 7.8)(aq)` — never mix `1 M Tris-HCl, pH 7.9` with `Tris-HCl, pH 7.8 (1 M)`).
+9. **No decorative colored left borders**: Never put colored `border-left` stripes on list items, cards, or callouts (`.reachout-card`, `.pause-box`, `.qc-box`, `.critical-box`). Signal callouts with pure CSS geometric `::before` markers matching the PDF standard: purple square (`■`) for Pause Point, green dot (`●`) for QC, and red triangle (`▲`) for Critical/Safety.
+10. **Inline SVG schematics**: Author mechanism/workflow figures as self-contained inline `<svg>` inside `<figure>` with scoped light/dark/`@media print` CSS variables (see `IPO.md` Workflow 6).

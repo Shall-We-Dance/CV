@@ -714,13 +714,20 @@ function setupControls() {
     .filter((item) => item.el);
 
   function pickCurrent(list) {
-    const marker = window.scrollY + 140;
+    // Use ~42% down the viewport (clamped 140–400 px) so shorter lower sections like
+    // #skills stay active over a meaningful scroll range before #links takes over at the bottom.
+    const anchor = Math.max(140, Math.min(400, Math.round(window.innerHeight * 0.42)));
+    const marker = window.scrollY + anchor;
     let current = list[0];
     for (const item of list) {
       if (item.el.offsetTop <= marker) current = item;
     }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      current = list[list.length - 1];
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) {
+      const last = list[list.length - 1];
+      if (last.el.offsetTop <= window.scrollY + window.innerHeight * 0.8) {
+        current = last;
+      }
     }
     return current;
   }

@@ -23,11 +23,13 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
    - Separate **Reagents & Buffers** and **Protocol** with `.proto-part-divider` (use `page-break-print` before `Protocol` on multi-page docs).
    - List every reagent individually (never merge multiple reagents on one line). Use:
      - Interactive checkboxes (`.proto-check`)
-     - Subscript physical states (`<sub class="state">(s)</sub>`, `<sub class="state">(l)</sub>`, `<sub class="state">(aq)</sub>`)
+     - Canonical naming: `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`) — keep identical across all protocol pages; omit redundant stock conc. in recipe table component names when `Stock` / `Final Conc.` columns exist (`Tris-HCl (pH 8.0)(aq)`).
+     - Concise catalog format: `(Vendor, Catalog#)` (e.g., `(Invitrogen, 15568025)`, `(Sigma-Aldrich, C7631 / C8027)`), never `cat. no.`.
+     - Subscript physical states (`<sub class="state">(s)</sub>`, `<sub class="state">(l)</sub>`, `<sub class="state">(aq)</sub>`) placed **after** concentration/pH parentheticals.
      - Alternative rows with `.has-alt`, `.reagent-main`, `.reagent-alt` (`or ☐` with independent checkbox)
      - Standardized purple storage tags (`<span class="storage-tag">Store at RT / 4 °C / −20 °C / −80 °C</span>`; always `RT`, never `R.T.`)
    - Put each buffer in its own standalone `<section class="recipe-card">` with optional `data-scale-group` / `data-rxn-group` live calculators.
-   - Format steps with crimson colon-terminated lead-ins (`.step-key`), purple `.pause-box`, teal `.qc-box`, crimson `.critical-box`, left-aligned compact inline mini buffer tables (`.inline-recipe-fit` / `.mini-table-wrap`), and left-aligned PCR tables (`.cycler-wrap`, `td[rowspan]` vertically centered).
+   - Format steps with crimson colon-terminated lead-ins (`.step-key`), callout boxes **without** colored left borders using CSS geometric `::before` markers (`.pause-box` purple square `■`, `.qc-box` green dot `●`, `.critical-box` red triangle `▲` — never duplicate manual symbols inside `<strong>`), left-aligned compact inline mini buffer tables (`.inline-recipe-fit` / `.mini-table-wrap`), and left-aligned PCR tables (`.cycler-wrap`, `td[rowspan]` vertically centered).
    - End with `References & Acknowledgment` and footer nav links.
 3. **Promote on homepage (`app.js`)**:
    - Move the protocol link into the matching category's `available` array (`{ label: '<Name> →', href: 'protocols/<slug>.html' }`) and update `upcoming` chips (`availCount` updates automatically).
@@ -105,3 +107,24 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 
 ### Output
 - Live site updated on `https://liuhj.org` with cache-busted assets.
+
+---
+
+## Workflow 6: Inline Vector SVG Protocol Schematics
+
+### Input
+- Key chemical reaction mechanism, physical separation step, or multi-stage wet-lab workflow to illustrate inside a protocol page (e.g., `nucleic-acid-decontaminant.html`, `phenol-chloroform.html`, `dna-fish.html`).
+
+### Process
+1. **Self-contained inline `<svg>`**: Place inside `<figure>` with an accessible `role="img"`, `<title>`, `<desc>`, and `<figcaption>` (`Figure N | ...`). Define scoped CSS custom properties inside the protocol page's `<style>` block (avoid editing shared `protocol.css` unless reused across many pages).
+2. **Theme & print parity**: Provide light-mode defaults, `html[data-theme="dark"]` overrides, and explicit `@media print` light-on-white resets (with `overflow: visible` and `min-width: 0`). Use `max-height` in `@media print` if needed so the figure preserves a clean target PDF page count without orphan trailing pages.
+3. **Drawing hygiene & scientific accuracy**:
+   - Use 3–4 clear horizontal stages with `mono-svg` headers and broken vertical dashed dividers (gapped cleanly around transition arrows and labels).
+   - Draw closed microcentrifuge tubes (no stray floating diagonal cap lines). Represent emulsions with evenly dispersed droplets (not wall-bouncing arcs), and place pellets/liquid layers strictly inside `<clipPath>` so nothing clips past the outer tube wall.
+   - Preserve exact chemical/biological conventions (e.g., real concentrations/pH, antiparallel `5′`/`3′` oligo orientation, hydrogen-bond pairing ticks, distinct fluorophore puncta colors).
+   - Include a standalone comparison table as its own `<section class="recipe-card" id="comparison">` (and TOC entry) when benchmarking against commercial reagents.
+4. **Visual QA**:
+   - Re-export the protocol PDF via headless Chrome and inspect the diagram page(s) at `high` resolution for zero text-line collisions, crisp clipping, and balanced page breaks. Check dark-mode contrast as well.
+
+### Output
+- Updated `protocols/<slug>.html` (with TOC link when standalone section) and regenerated `files/protocols/<Name>.pdf`.

@@ -16,13 +16,15 @@ Follow all repository protocol conventions strictly:
 4. Structure: Separate `Reagents & Buffers` and `Protocol` with `.proto-part-divider` (use `page-break-print` before `Protocol` on multi-page docs). Keep every buffer as its own standalone `<section class="recipe-card">` with interactive `data-scale-group` / `data-rxn-group` calculators where useful.
 5. Reagents:
    - List every reagent on its own row with an interactive `.proto-check` checkbox (never combine multiple reagents on one line).
-   - Format physical states as small subscripts: `<sub class="state">(s)</sub>`, `<sub class="state">(l)</sub>`, `<sub class="state">(aq)</sub>`.
+   - Format physical states as small subscripts: `<sub class="state">(s)</sub>`, `<sub class="state">(l)</sub>`, `<sub class="state">(aq)</sub>` placed AFTER concentration/pH parentheticals.
+   - Use canonical naming across all protocols: `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`).
    - Format substitutes with `.has-alt`, `.reagent-main`, and `.reagent-alt` (`or` + its own independent `.proto-check` checkbox + `.reagent-alt-body`).
    - Standardize all storage notes in purple using `<span class="storage-tag">Store at RT</span>` / `Store at 4 °C` / `Store at −20 °C` / `Store aliquots at −80 °C`. Always write `RT`, never `R.T.`.
-   - Include vendor/catalog numbers when given (or verify official catalog numbers if asked) and crimson hazard badges (`.opt-badge.warn`).
+   - Format vendor/catalog numbers concisely as `(Vendor, Catalog#)` — omit `cat. no.` — and mark hazards with crimson `.opt-badge.warn` pills.
 6. Procedure:
    - Use crimson `.step-key` pills ONLY on colon-terminated lead-in step labels (e.g., `Crosslinking:`, `Permeabilization:`).
-   - Use purple `.pause-box` for pause points / buffer storage, teal `.qc-box` for QC checkpoints, and crimson `.critical-box` / `.text-critical` for critical constraints.
+   - Use `.pause-box` (purple `■`), `.qc-box` (green `●`), and `.critical-box` (red `▲`) rendered via CSS `::before` with NO colored `border-left` stripes and no duplicate manual symbols inside `<strong>`.
+   - When adding a mechanism/workflow schematic, use self-contained inline `<svg>` with scoped light/dark/`@media print` CSS tokens, closed tube rims, `<clipPath>` containment, broken stage dividers around arrows/labels, and verified `high`-res PDF inspection (see `agent/IPO.md` Workflow 6).
    - Keep inline mini buffer recipes (`.inline-recipe-fit` / `.mini-table-wrap`) and thermal cycler tables (`.cycler-wrap`) compact and left-aligned, with merged `Cycles` cells vertically centered (`td[rowspan]`).
    - Do not add `corrected` or `adjusted` badges. Close with `References & Acknowledgment` and footer nav links.
 7. Homepage & Assets:
