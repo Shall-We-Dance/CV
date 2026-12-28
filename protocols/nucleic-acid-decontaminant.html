@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261227-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261227-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
   <style>
     .mech-fig {
       margin: 0;
@@ -216,7 +216,12 @@
             <input class="proto-check" type="checkbox" aria-label="Copper(II) sulfate anhydrous" />
             <div class="reagent-text">
               <div class="reagent-main">
-                <strong>Copper(II) Sulfate, anhydrous (CuSO₄)<sub class="state">(s)</sub></strong> <span class="opt-badge warn">irritant · aquatic hazard</span>
+                <strong>Copper(II) Sulfate, anhydrous (CuSO₄)<sub class="state">(s)</sub></strong>
+                <span class="opt-badge warn">irritant · aquatic hazard</span>
+                <span class="ghs-strip">
+                  <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant / Harmful" title="GHS07: Harmful if swallowed (H302); skin/eye irritation (H315, H319)" />
+                  <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Very toxic to aquatic life (H410)" />
+                </span>
                 <span class="cat-no mono">(Sigma-Aldrich, C1297) · MW 159.61 · <span class="storage-tag">Store at RT</span></span>
               </div>
               <div class="reagent-alt">
@@ -232,23 +237,42 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="L-Ascorbic acid" />
             <div class="reagent-text">
-              <strong>L-Ascorbic Acid (Vitamin C, C₆H₈O₆)<sub class="state">(s)</sub></strong>
-              <span class="cat-no mono">(Sigma-Aldrich, A92902 / A5960) · MW 176.12 · <span class="storage-tag">Store at RT</span> (dry, dark)</span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>L-Ascorbic Acid (Vitamin C, C₆H₈O₆)<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, A92902 / A5960) · MW 176.12 · <span class="storage-tag">Store at RT</span> (dry, dark)</span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ascorbic.svg" alt="L-Ascorbic acid chemical structure" /></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item has-alt">
             <input class="proto-check" type="checkbox" aria-label="Hydrogen peroxide 3%" />
             <div class="reagent-text">
-              <div class="reagent-main">
-                <strong>H₂O₂ (3% w/v, medical grade)<sub class="state">(aq)</sub></strong> <span class="opt-badge warn">oxidizer</span>
-                <span class="cat-no mono">OTC / medical grade · MW 34.01 · <span class="storage-tag">Store at RT</span> (dark bottle)</span>
-              </div>
-              <div class="reagent-alt">
-                <span class="reagent-alt-tag">or</span>
-                <input class="proto-check" type="checkbox" aria-label="Hydrogen peroxide 30%" />
-                <div class="reagent-alt-body">
-                  <strong>H₂O₂ (30% w/w)<sub class="state">(aq)</sub></strong> <span class="opt-badge warn">fume hood · corrosive · oxidizer</span>
-                  <span class="cat-no mono">(Fisher Chemical, H325-500 / H1009) · <span class="storage-tag">Store at 4 °C</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <div class="reagent-main">
+                    <strong>H₂O₂ (3% w/v, medical grade)<sub class="state">(aq)</sub></strong> <span class="opt-badge warn">oxidizer</span>
+                    <span class="cat-no mono">OTC / medical grade · MW 34.01 · <span class="storage-tag">Store at RT</span> (dark bottle)</span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Hydrogen peroxide 30%" />
+                    <div class="reagent-alt-body">
+                      <strong>H₂O₂ (30% w/w)<sub class="state">(aq)</sub></strong>
+                      <span class="opt-badge warn">fume hood · corrosive · oxidizer</span>
+                      <span class="ghs-strip">
+                        <img class="ghs-icon" src="assets/ghs/ghs03.svg" alt="GHS03 Oxidizer" title="GHS03: Oxidizer" />
+                        <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Causes serious eye damage (H318)" />
+                      </span>
+                      <span class="cat-no mono">(Fisher Chemical, H325-500 / H1009) · <span class="storage-tag">Store at 4 °C</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/h2o2.svg" alt="Hydrogen peroxide chemical structure" /></span>
                 </div>
               </div>
             </div>

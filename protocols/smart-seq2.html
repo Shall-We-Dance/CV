@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261227-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261227-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
   <script>
     (function () {
       try {
@@ -105,76 +105,138 @@
         <div class="recipe-head">
           <h2 class="recipe-title">Reagents &amp; Equipment</h2>
         </div>
-        <div class="table-wrap">
-          <table class="proto-table">
-            <thead>
-              <tr>
-                <th class="col-check"></th>
-                <th>Reagent / Item</th>
-                <th>Catalog Info &amp; Storage</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase Inhibitor" /></td>
-                <td><strong>RNase Inhibitor (40 U/µL)</strong></td>
-                <td class="mono" style="font-size:11.5px;">(Takara, 2313A) · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
-                <td><strong>Triton X-100 (0.2% v/v)</strong> · <strong>NF Water</strong></td>
-                <td class="mono" style="font-size:11.5px;">Nuclease-free</td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MgCl2" /></td>
-                <td><strong>MgCl₂ (1 M)<sub class="state">(aq)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">(Invitrogen, AM9530G)</td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Reverse Transcriptase" /></td>
-                <td><strong>SuperScript IV or II Reverse Transcriptase</strong></td>
-                <td class="mono" style="font-size:11.5px;">(Invitrogen, 18090200 [SSIV] / 18064014 [SSII]) · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="KAPA HiFi" /></td>
-                <td><strong>KAPA HiFi HotStart ReadyMix (2×)</strong></td>
-                <td class="mono" style="font-size:11.5px;">KAPA Biosystems KK2601 · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="dNTP" /></td>
-                <td><strong>dNTP Mix (100 mM or 10 mM)</strong></td>
-                <td class="mono" style="font-size:11.5px;">(NEB, N0446S) · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="DTT" /></td>
-                <td><strong>DTT (Dithiothreitol)</strong> <span class="opt-badge warn">fume hood</span></td>
-                <td class="mono" style="font-size:11.5px;">(Thermo Scientific, R0861) · <span class="storage-tag">Store at −20 °C</span> (1 M = 0.154 g/mL in NF water)</td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Betaine" /></td>
-                <td><strong>Betaine (5 M)</strong></td>
-                <td class="mono" style="font-size:11.5px;">(Sigma-Aldrich, 61962; BioUltra ≥99.0%) · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ethanol" /></td>
-                <td><strong>Ethanol (&gt;99.5% v/v)</strong></td>
-                <td class="mono" style="font-size:11.5px;">Prepare fresh 80% EtOH for bead washes</td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ERCC Spike-in" /></td>
-                <td><strong>ERCC Spike-in</strong> <span class="opt-badge">optional</span></td>
-                <td class="mono" style="font-size:11.5px;"><span class="storage-tag">Store aliquots at −80 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="AMPure XP Beads" /></td>
-                <td><strong>AMPure XP Beads</strong> &amp; <strong>Magnetic Stand</strong></td>
-                <td class="mono" style="font-size:11.5px;">Beckman Coulter A63881 · <span class="storage-tag">Store at 4 °C</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <ul class="proto-notes">
-          <li>A HotStart polymerase is required to minimize background amplification from single cells and is practical for automated liquid-handling platforms.</li>
+        <ul class="reagent-list">
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="RNase Inhibitor" />
+            <div class="reagent-text">
+              <strong>RNase Inhibitor (40 U/µL)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Takara, 2313A) · <span class="storage-tag">Store at −20 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Triton X-100" />
+            <div class="reagent-text">
+              <strong>Triton X-100 (0.2% v/v)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">Nuclease-free</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="NF Water" />
+            <div class="reagent-text">
+              <strong>NF Water (nuclease-free)<sub class="state">(l)</sub></strong>
+              <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="MgCl2" />
+            <div class="reagent-text">
+              <strong>MgCl₂ (1 M)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Invitrogen, AM9530G) · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="SuperScript IV Reverse Transcriptase" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>SuperScript IV Reverse Transcriptase<sub class="state">(aq)</sub></strong>
+                <span class="cat-no mono">(Invitrogen, 18090200) · <span class="storage-tag">Store at −20 °C</span></span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="SuperScript II Reverse Transcriptase" />
+                <div class="reagent-alt-body">
+                  <strong>SuperScript II Reverse Transcriptase<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Invitrogen, 18064014) · <span class="storage-tag">Store at −20 °C</span></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="KAPA HiFi" />
+            <div class="reagent-text">
+              <strong>HotStart DNA Polymerase (<em>KAPA HiFi HotStart ReadyMix, 2×</em>)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(KAPA Biosystems, KK2601) · <span class="storage-tag">Store at −20 °C</span></span>
+              <p class="reagent-note">A HotStart DNA polymerase minimizes background amplification when working with single cells and is more practical for automated liquid-handling platforms.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="dNTP" />
+            <div class="reagent-text">
+              <strong>dNTP Mix (100 mM or 10 mM)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(NEB, N0446S) · <span class="storage-tag">Store at −20 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="DTT" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>DTT (Dithiothreitol)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">fume hood · irritant</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Harmful if swallowed (H302); skin/eye/respiratory irritation (H315, H319, H335)" /></span>
+                  <span class="cat-no mono">(Thermo Scientific, R0861) · <span class="storage-tag">Store at −20 °C</span></span>
+                  <p class="reagent-note">Dissolve DTT powder in NF water <strong>in a fume hood</strong> to prepare a 1 M stock (1 M = 0.154 g/mL). Store aliquots at −20 °C.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/dtt.svg" alt="DTT chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Betaine" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Betaine (5 M)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, 61962; BioUltra ≥99.0%) · <span class="storage-tag">Store at −20 °C</span></span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/betaine.svg" alt="Betaine chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Ethanol" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Ethanol (&gt;99.5% v/v)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">flammable · irritant</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Highly flammable liquid and vapor (H225)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" />
+                  </span>
+                  <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Prepare fresh 80% (v/v) EtOH for bead washes.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ethanol.svg" alt="Ethanol chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="ERCC Spike-in" />
+            <div class="reagent-text">
+              <strong>ERCC Spike-in</strong> <span class="opt-badge">optional</span>
+              <span class="cat-no mono"><span class="storage-tag">Store aliquots at −80 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="AMPure XP Beads" />
+            <div class="reagent-text">
+              <strong>AMPure XP Beads<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Beckman Coulter, A63881) · <span class="storage-tag">Store at 4 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Magnetic Stand" />
+            <div class="reagent-text">
+              <strong>Magnetic Stand</strong> <span class="opt-badge">equipment</span>
+            </div>
+          </li>
         </ul>
       </section>
 

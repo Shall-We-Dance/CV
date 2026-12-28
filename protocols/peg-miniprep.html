@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261227-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261227-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
   <script>
     (function () {
       try {
@@ -98,76 +98,108 @@
         <div class="recipe-head">
           <h2 class="recipe-title">Reagents &amp; Stocks</h2>
         </div>
-        <div class="table-wrap">
-          <table class="proto-table">
-            <thead>
-              <tr>
-                <th class="col-check"></th>
-                <th>Reagent</th>
-                <th>Catalog Info &amp; Storage</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Lysozyme" /></td>
-                <td><strong>Lysozyme (50 mg/mL)<sub class="state">(aq)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">(Thermo Scientific, 90082; 0.5 mL, glycerol stock) · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="RNase A" /></td>
-                <td><strong>RNase A (10 mg/mL, DNase-free)<sub class="state">(aq)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">(Thermo Scientific, EN0531) · <span class="storage-tag">Store at −20 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Sucrose" /></td>
-                <td><strong>Sucrose (Molecular Biology Grade)<sub class="state">(s)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">(Thermo Scientific Chemicals, J65148.36; alt: Sigma-Aldrich, S0389) · <span class="storage-tag">Store at RT</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="PEG 8000" /></td>
-                <td><strong>PEG 8000<sub class="state">(s)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">(Thermo Scientific Chemicals, 043443.22) · <span class="storage-tag">Store at RT</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" /></td>
-                <td><strong>Tris-HCl (1 M, pH 8.0)<sub class="state">(aq)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">(Invitrogen, 15568025) · <span class="storage-tag">Store at RT</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA pH 8.0" /></td>
-                <td><strong>EDTA (0.5 M, pH 8.0)<sub class="state">(aq)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">(Invitrogen, 15575020) · <span class="storage-tag">Store at RT</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl 5M" /></td>
-                <td><strong>NaCl (5 M)</strong></td>
-                <td class="mono" style="font-size:11.5px;">(Invitrogen, AM9760G) · <span class="storage-tag">Store at RT</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100" /></td>
-                <td><strong>Triton X-100 (10% v/v)<sub class="state">(aq)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">(Thermo Fisher, 85111) · <span class="storage-tag">Store at RT</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x TE Buffer" /></td>
-                <td><strong>1× TE Buffer (pH 8.0)</strong></td>
-                <td class="mono" style="font-size:11.5px;">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · <span class="storage-tag">Store at RT</span> · <a href="buffers.html#te">see Buffers →</a></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NH4OAc 7.5M" /></td>
-                <td><strong>NH₄OAc (7.5 M)<sub class="state">(aq)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">(MilliporeSigma, A2706-100ML) · <span class="storage-tag">Store at 4 °C</span></td>
-              </tr>
-              <tr>
-                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ethanol" /></td>
-                <td><strong>Ethanol (100%)<sub class="state">(l)</sub></strong></td>
-                <td class="mono" style="font-size:11.5px;">(Thermo Fisher, T038181000) · <span class="storage-tag">Store at RT</span> · prepare fresh 70% (v/v) EtOH</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <ul class="proto-notes">
-          <li><strong>Lysozyme alternative:</strong> If reconstituting lyophilized powder (Thermo Scientific, 89833) to a <strong>10 mg/mL</strong> stock instead of using liquid <code>90082</code> (50 mg/mL), substitute <strong>50 µL of 10 mg/mL</strong> directly and omit the 40 µL ddH₂O in the Lysis Mix below.</li>
+        <ul class="reagent-list">
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Lysozyme" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>Lysozyme (50 mg/mL)<sub class="state">(aq)</sub></strong>
+                <span class="cat-no mono">(Thermo Scientific, 90082; 0.5 mL, glycerol stock) · <span class="storage-tag">Store at −20 °C</span></span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="Lysozyme powder" />
+                <div class="reagent-alt-body">
+                  <strong>Lysozyme (lyophilized powder)<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">(Thermo Scientific, 89833) · <span class="storage-tag">Store at −20 °C</span></span>
+                </div>
+              </div>
+              <p class="reagent-note">If reconstituting <code>89833</code> to a 10 mg/mL stock, substitute 50 µL of 10 mg/mL and omit the 40 µL ddH₂O in the Lysis Mix below.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="RNase A" />
+            <div class="reagent-text">
+              <strong>RNase A (10 mg/mL, DNase-free)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Thermo Scientific, EN0531) · <span class="storage-tag">Store at −20 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Sucrose" />
+            <div class="reagent-text">
+              <strong>Sucrose (Molecular Biology Grade)<sub class="state">(s)</sub></strong>
+              <span class="cat-no mono">(Thermo Scientific Chemicals, J65148.36; alt: Sigma-Aldrich, S0389) · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="PEG 8000" />
+            <div class="reagent-text">
+              <strong>PEG 8000<sub class="state">(s)</sub></strong>
+              <span class="cat-no mono">(Thermo Scientific Chemicals, 043443.22) · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 8.0" />
+            <div class="reagent-text">
+              <strong>Tris-HCl (1 M, pH 8.0)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Invitrogen, 15568025) · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="EDTA pH 8.0" />
+            <div class="reagent-text">
+              <strong>EDTA (0.5 M, pH 8.0)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Invitrogen, 15575020) · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="NaCl 5M" />
+            <div class="reagent-text">
+              <strong>NaCl (5 M)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Invitrogen, AM9760G) · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Triton X-100" />
+            <div class="reagent-text">
+              <strong>Triton X-100 (10% v/v)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Thermo Fisher, 85111) · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="1x TE Buffer" />
+            <div class="reagent-text">
+              <strong>1× TE Buffer (pH 8.0)</strong>
+              <span class="cat-no mono">Tris-HCl (10 mM, pH 8.0), EDTA (1 mM, pH 8.0) · <span class="storage-tag">Store at RT</span> · <a href="buffers.html#te">see Buffers →</a></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="NH4OAc 7.5M" />
+            <div class="reagent-text">
+              <strong>NH₄OAc (7.5 M)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(MilliporeSigma, A2706-100ML) · <span class="storage-tag">Store at 4 °C</span></span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Ethanol" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Ethanol (100%)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">flammable · irritant</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Highly flammable liquid and vapor (H225)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" />
+                  </span>
+                  <span class="cat-no mono">(Thermo Fisher, T038181000) · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Prepare fresh 70% (v/v) EtOH before washing.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ethanol.svg" alt="Ethanol chemical structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
         </ul>
       </section>
 

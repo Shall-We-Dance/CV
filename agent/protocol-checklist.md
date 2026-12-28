@@ -3,7 +3,8 @@
 - [ ] HTML tag balance verified (`div`, `aside`, `details`, `nav`, `section`, `main`).
 - [ ] Left TOC sidebar (`.proto-layout`) sits **inside** `.proto-container.has-sidebar`, **after** `<header class="proto-header">`.
 - [ ] Protocol header keeps `Hongjiang Liu` + `Protocols` subtitle + `← Home` + theme toggle on one row at `360px` and `1280px`.
-- [ ] Every reagent has its own row and checkbox; no merged reagent lines.
+- [ ] Standalone `Reagents` sections use `<ul class="reagent-list">` (not a 3-column table); every reagent has its own row and checkbox (no merged reagent lines), with per-reagent role/tips directly underneath (`<p class="reagent-note">`).
+- [ ] Hazardous reagents carry SDS-verified `.opt-badge.warn` text tags and matching GHS diamonds (`protocols/assets/ghs/ghs0*.svg`); small molecules include RDKit/PubChem-verified 2D structures (`protocols/assets/chem/*.svg`) inside `.chem-struct` (white background chip in dark mode, transparent in light/print).
 - [ ] Reagent names follow canonical order `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` across all protocols (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`).
 - [ ] Catalog numbers use concise `(Vendor, Catalog#)` format (zero `cat. no.` prefixes).
 - [ ] Physical states use `<sub class="state">(s)</sub>` / `(l)` / `(aq)`.

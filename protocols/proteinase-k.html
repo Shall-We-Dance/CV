@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261227-1" />
-  <link rel="stylesheet" href="protocol.css?v=20261227-1" />
+  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
   <script>
     (function () {
       try {
@@ -101,16 +101,24 @@
           <li class="reagent-item has-alt">
             <input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.8 1 M" />
             <div class="reagent-text">
-              <div class="reagent-main">
-                <strong>Tris-HCl (1 M, pH 7.8)<sub class="state">(aq)</sub></strong>
-                <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
-              </div>
-              <div class="reagent-alt">
-                <span class="reagent-alt-tag">or</span>
-                <input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.9" />
-                <div class="reagent-alt-body">
-                  <strong>Tris-HCl (1 M, pH 7.9)<sub class="state">(aq)</sub></strong>
-                  <span class="cat-no mono"><a href="buffers.html#tris-hcl">See recipe in Buffers →</a> · <span class="storage-tag">Store at RT</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <div class="reagent-main">
+                    <strong>Tris-HCl (1 M, pH 7.8)<sub class="state">(aq)</sub></strong>
+                    <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.9" />
+                    <div class="reagent-alt-body">
+                      <strong>Tris-HCl (1 M, pH 7.9)<sub class="state">(aq)</sub></strong>
+                      <span class="cat-no mono"><a href="buffers.html#tris-hcl">See recipe in Buffers →</a> · <span class="storage-tag">Store at RT</span></span>
+                    </div>
+                  </div>
+                  <p class="reagent-note">Buffers near the enzyme’s stability optimum (pH 7.8).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct"><img src="assets/chem/tris.svg" alt="Tris chemical structure" /></span>
                 </div>
               </div>
             </div>
@@ -120,31 +128,42 @@
             <div class="reagent-text">
               <div class="reagent-main">
                 <strong>CaCl₂ (1 M)<sub class="state">(aq)</sub></strong>
-                <span class="cat-no mono"><span class="storage-tag">Store at RT</span> · Essential cofactor stabilizing Proteinase K</span>
+                <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
               </div>
               <div class="reagent-alt">
                 <span class="reagent-alt-tag">or</span>
                 <input class="proto-check" type="checkbox" aria-label="CaCl2 dihydrate" />
                 <div class="reagent-alt-body">
                   <strong>CaCl₂·2H₂O<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">eye irritant</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" /></span>
                   <span class="cat-no mono">MW 147.01 · <span class="storage-tag">Store at RT</span> (dry)</span>
                 </div>
               </div>
+              <p class="reagent-note">Occupies structural Ca²⁺-binding sites (5 mM final) that suppress unfolding and autolysis.</p>
             </div>
           </li>
           <li class="reagent-item has-alt">
             <input class="proto-check" type="checkbox" aria-label="Trehalose dihydrate" />
             <div class="reagent-text">
-              <div class="reagent-main">
-                <strong>D-(+)-Trehalose Dihydrate (C₁₂H₂₂O₁₁·2H₂O)<sub class="state">(s)</sub></strong>
-                <span class="cat-no mono">(Sigma-Aldrich, T9531 / T0167) · MW 378.33 · <span class="storage-tag">Store at RT</span></span>
-              </div>
-              <div class="reagent-alt">
-                <span class="reagent-alt-tag">or</span>
-                <input class="proto-check" type="checkbox" aria-label="Trehalose anhydrous" />
-                <div class="reagent-alt-body">
-                  <strong>D-(+)-Trehalose, anhydrous<sub class="state">(s)</sub></strong>
-                  <span class="cat-no mono">MW 342.30 · <span class="storage-tag">Store at RT</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <div class="reagent-main">
+                    <strong>D-(+)-Trehalose Dihydrate (C₁₂H₂₂O₁₁·2H₂O)<sub class="state">(s)</sub></strong>
+                    <span class="cat-no mono">(Sigma-Aldrich, T9531 / T0167) · MW 378.33 · <span class="storage-tag">Store at RT</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Trehalose anhydrous" />
+                    <div class="reagent-alt-body">
+                      <strong>D-(+)-Trehalose, anhydrous<sub class="state">(s)</sub></strong>
+                      <span class="cat-no mono">MW 342.30 · <span class="storage-tag">Store at RT</span></span>
+                    </div>
+                  </div>
+                  <p class="reagent-note">Non-reducing osmolyte/stabilizer (0.2 M final) that protects against aggregation.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct"><img src="assets/chem/trehalose.svg" alt="D-(+)-Trehalose chemical structure" /></span>
                 </div>
               </div>
             </div>
@@ -152,22 +171,53 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Glycerol" />
             <div class="reagent-text">
-              <strong>Glycerol<sub class="state">(l)</sub></strong>
-              <span class="cat-no mono">(Invitrogen, 15514011) · <span class="storage-tag">Store at RT</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Glycerol<sub class="state">(l)</sub></strong>
+                  <span class="cat-no mono">(Invitrogen, 15514011) · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Lowers water activity and stabilizes folding (50% v/v final; stays liquid at −20 °C).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/glycerol.svg" alt="Glycerol chemical structure" /></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="ProClin 300" />
             <div class="reagent-text">
-              <strong>ProClin™ 300 (PC300)<sub class="state">(l)</sub></strong> <span class="opt-badge warn">sensitizer · toxic · aquatic hazard</span>
-              <span class="cat-no mono">(Supelco, 48912-U / 48914-U) · ~3% active CMIT/MIT · <span class="storage-tag">Store at 4 °C</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>ProClin™ 300 (PC300)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">corrosive · sensitizer · toxic · aquatic hazard</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant / Sensitizer" title="GHS07: Harmful if swallowed/inhaled (H302+H332), skin sensitizer (H317)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Very toxic to aquatic life (H410)" />
+                  </span>
+                  <span class="cat-no mono">(Supelco, 48912-U / 48914-U) · ~3% active CMIT/MIT · <span class="storage-tag">Store at 4 °C</span></span>
+                  <p class="reagent-note">At 0.05% v/v (~15 ppm total CMIT/MIT), inhibits bacterial and fungal growth at RT without inhibiting serine proteases such as Proteinase K.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct-pair">
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/cmit.svg" alt="CMIT chemical structure" /><span class="chem-struct-caption">CMIT</span></span>
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/mit.svg" alt="MIT chemical structure" /><span class="chem-struct-caption">MIT</span></span>
+                  </span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Proteinase K powder" />
             <div class="reagent-text">
               <strong>Proteinase K (lyophilized powder)<sub class="state">(s)</sub></strong>
+              <span class="opt-badge warn">respiratory sensitizer · irritant</span>
+              <span class="ghs-strip">
+                <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye irritation (H315, H319)" />
+                <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Respiratory sensitizer (H334)" />
+              </span>
               <span class="cat-no mono">(Thermo Fisher, 25530015; alt: Sigma-Aldrich, P2308 / P6556) · <span class="storage-tag">Store at −20 °C</span></span>
+              <p class="reagent-note">Avoid inhaling dry powder when weighing; dissolve gently to prevent foaming.</p>
             </div>
           </li>
           <li class="reagent-item">
@@ -329,7 +379,6 @@
           <h2 class="recipe-title">Notes</h2>
         </div>
         <ul class="proto-notes">
-          <li><strong>Role of each additive:</strong> <strong>Tris-HCl (pH 7.8)</strong> buffers near the stability optimum; <strong>Ca²⁺ (5 mM)</strong> occupies structural Ca²⁺-binding sites that suppress unfolding and autolysis; <strong>trehalose (0.2 M)</strong> acts as a non-reducing osmolyte/stabilizer against aggregation; <strong>50% glycerol</strong> lowers water activity and stabilizes folding; <strong>0.05% PC300</strong> (~15 ppm total CMIT/MIT) inhibits bacterial and fungal growth at RT without inhibiting serine proteases such as Proteinase K.</li>
           <li><strong>Filter choice:</strong> Use a <strong>PES</strong> membrane filter rather than nitrocellulose or nylon to minimize Proteinase K binding loss during filtration.</li>
           <li><strong>Downstream compatibility:</strong> At typical lysis concentrations (e.g., 100–200 µg/mL, a 1:200 to 1:100 dilution), carry-over of trehalose (1–2 mM), glycerol (0.25–0.5%), Ca²⁺ (25–50 µM), and PC300 (0.00025–0.0005%) is negligible for standard tissue/cell digestion and is removed by phenol-chloroform, column, or ethanol cleanup.</li>
           <li><strong>Validation note:</strong> Per the source author’s bench test, the solution remained active and free of microbial contamination for at least 18 months at RT. For critical applications using older lots, confirm digestion activity on a small control sample.</li>

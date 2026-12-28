@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="GHS06 Acute Toxicity">
+  <title>GHS06 Acute Toxicity</title>
+  <polygon points="50,6 94,50 50,94 6,50" fill="#FFFFFF" stroke="#D91E18" stroke-width="8" stroke-linejoin="miter"/>
+  <path d="M34 56l32 16M66 56L34 72" stroke="#111111" stroke-width="4.6" stroke-linecap="round"/><path d="M50 26c-9 0-16 7-16 16 0 6 3 11 7 13v6h18v-6c4-2 7-7 7-13 0-9-7-16-16-16z" fill="#111111"/><circle cx="44" cy="42" r="4" fill="#FFFFFF"/><circle cx="56" cy="42" r="4" fill="#FFFFFF"/><polygon points="50,46 47.2,52 52.8,52" fill="#FFFFFF"/><path d="M45 57v4M50 57v4M55 57v4" stroke="#FFFFFF" stroke-width="1.6"/>
+</svg>
