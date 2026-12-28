@@ -128,13 +128,32 @@
         min-width: 0;
         width: auto;
         max-width: 100%;
-        max-height: 175pt;
+        max-height: 136pt;
         margin: 0 auto;
       }
       .pc-caption {
-        margin-top: 4px;
-        font-size: 7.2pt;
-        line-height: 1.32;
+        margin-top: 3px;
+        font-size: 6.9pt;
+        line-height: 1.26;
+      }
+      #reagents .reagent-item {
+        padding: 1.8px 0;
+      }
+      #reagents .chem-struct-sm img {
+        height: 20pt;
+      }
+      #reagents .ghs-icon {
+        width: 11.5pt;
+        height: 11.5pt;
+      }
+      #reagents .reagent-note {
+        margin-top: 1px;
+        font-size: 6.8pt;
+        line-height: 1.2;
+      }
+      #reagents .opt-badge {
+        font-size: 6.5pt;
+        padding: 0 4px;
       }
     }
   </style>
@@ -228,8 +247,26 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Phenol:Chloroform:Isoamyl" />
             <div class="reagent-text">
-              <strong>Phenol:Chloroform:Isoamyl Alcohol (25:24:1, pH 7.8–8.2)<sub class="state">(l)</sub></strong>
-              <span class="cat-no mono">(Thermo Fisher, 15593031) · <span class="storage-tag">Store at 4 °C</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Phenol:Chloroform:Isoamyl Alcohol (25:24:1, pH 7.8–8.2)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">fume hood · toxic · corrosive</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Acute Toxicity" title="GHS06: Toxic if swallowed or inhaled (H301+H331)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Mutagen/carcinogen suspect; organ toxicity (H341, H351, H361d, H372)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Toxic to aquatic life" />
+                  </span>
+                  <span class="cat-no mono">(Thermo Fisher, 15593031) · <span class="storage-tag">Store at 4 °C</span></span>
+                  <p class="reagent-note">Wear nitrile/neoprene gloves in a fume hood; dispose in halogenated organic waste.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct-pair">
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/phenol.svg" alt="Phenol structure" /><span class="chem-struct-caption">Phenol</span></span>
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/chloroform.svg" alt="Chloroform structure" /><span class="chem-struct-caption">CHCl₃</span></span>
+                  </span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item has-alt">
@@ -269,22 +306,47 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Ethanol 100%" />
             <div class="reagent-text">
-              <strong>Ethanol (100%)<sub class="state">(l)</sub></strong>
-              <span class="cat-no mono">(Thermo Fisher, T038181000) · <span class="storage-tag">Store at RT</span> · Also prepare fresh 80% (v/v) EtOH with ddH₂O</span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Ethanol (100%)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">flammable · irritant</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Highly flammable liquid and vapor (H225)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" />
+                  </span>
+                  <span class="cat-no mono">(Thermo Fisher, T038181000) · <span class="storage-tag">Store at RT</span> · Also prepare fresh 80% (v/v) EtOH with ddH₂O</span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ethanol.svg" alt="Ethanol structure" /></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Chloroform:Isoamyl" />
             <div class="reagent-text">
-              <strong>Chloroform:Isoamyl Alcohol (24:1, v/v)<sub class="state">(l)</sub></strong> <span class="opt-badge">optional</span>
-              <span class="cat-no mono">(MilliporeSigma, C0549-1PT) · <span class="storage-tag">Store at 4 °C</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Chloroform:Isoamyl Alcohol (24:1, v/v)<sub class="state">(l)</sub></strong> <span class="opt-badge">optional</span>
+                  <span class="opt-badge warn">fume hood · toxic · corrosive</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Acute Toxicity" title="GHS06: Toxic if inhaled (H331)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Serious eye damage (H318)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Carcinogen/reproductive suspect; organ toxicity (H351, H361, H372)" />
+                  </span>
+                  <span class="cat-no mono">(MilliporeSigma, C0549-1PT) · <span class="storage-tag">Store at 4 °C</span></span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/isoamyl_alcohol.svg" alt="Isoamyl alcohol structure" /><span class="chem-struct-caption">Isoamyl OH</span></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="1x TE Buffer" />
             <div class="reagent-text">
               <strong>1× TE Buffer (Tris-EDTA)</strong> <span class="opt-badge">optional</span>
-              <span class="cat-no mono">10 mM Tris-HCl pH 8.0, 1 mM EDTA pH 8.0 · <span class="storage-tag">Store at RT</span> · <a href="buffers.html#te">See recipe in Buffers →</a></span>
+              <span class="cat-no mono">Tris-HCl (10 mM, pH 8.0), EDTA (1 mM, pH 8.0) · <span class="storage-tag">Store at RT</span> · <a href="buffers.html#te">See recipe in Buffers →</a></span>
             </div>
           </li>
         </ul>
