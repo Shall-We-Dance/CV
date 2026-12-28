@@ -15,12 +15,15 @@ Follow all repository protocol conventions strictly:
 3. Navigation: Place section links in a sticky left-side `ON THIS PAGE` sidebar (`.proto-layout` → `<aside class="proto-sidebar">` inside `.proto-container.has-sidebar`, placed AFTER `<header class="proto-header">`). It must collapse into a dropdown on `<=1024px` and hide in print.
 4. Structure: Separate `Reagents & Buffers` and `Protocol` with `.proto-part-divider` (use `page-break-print` before `Protocol` on multi-page docs). Keep every buffer as its own standalone `<section class="recipe-card">` with interactive `data-scale-group` / `data-rxn-group` calculators where useful.
 5. Reagents:
+   - Format every standalone `Reagents` section as `<ul class="reagent-list">` (never a 3-column table; keep `.proto-table` for stoichiometric recipes and oligo lists).
    - List every reagent on its own row with an interactive `.proto-check` checkbox (never combine multiple reagents on one line).
+   - Place per-reagent roles, prep tips, or disposal notes directly underneath each item using `<p class="reagent-note">` rather than dumping them into `Notes`.
    - Format physical states as small subscripts: `<sub class="state">(s)</sub>`, `<sub class="state">(l)</sub>`, `<sub class="state">(aq)</sub>` placed AFTER concentration/pH parentheticals.
    - Use canonical naming across all protocols: `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`).
    - Format substitutes with `.has-alt`, `.reagent-main`, and `.reagent-alt` (`or` + its own independent `.proto-check` checkbox + `.reagent-alt-body`).
    - Standardize all storage notes in purple using `<span class="storage-tag">Store at RT</span>` / `Store at 4 °C` / `Store at −20 °C` / `Store aliquots at −80 °C`. Always write `RT`, never `R.T.`.
-   - Format vendor/catalog numbers concisely as `(Vendor, Catalog#)` — omit `cat. no.` — and mark hazards with crimson `.opt-badge.warn` pills.
+   - Format vendor/catalog numbers concisely as `(Vendor, Catalog#)` — omit `cat. no.`.
+   - Mark hazards with concentration-aware, SDS-verified `.opt-badge.warn` pills and matching GHS diamonds (`protocols/assets/ghs/ghs0*.svg`), and embed RDKit/PubChem-verified 2D structures (`protocols/assets/chem/*.svg`) inside `.reagent-row` (`.reagent-info` + `.reagent-visuals`, `align-items: flex-start` so checkboxes stay flush with titles; see `agent/IPO.md` Workflow 7).
 6. Procedure:
    - Use crimson `.step-key` pills ONLY on colon-terminated lead-in step labels (e.g., `Crosslinking:`, `Permeabilization:`).
    - Use `.pause-box` (purple `■`), `.qc-box` (green `●`), and `.critical-box` (red `▲`) rendered via CSS `::before` with NO colored `border-left` stripes and no duplicate manual symbols inside `<strong>`.
@@ -60,9 +63,9 @@ Run visual QA on the local preview server before updating the PR:
    - Collapsed `ON THIS PAGE ▾` TOC dropdown on `<=1024px`.
    - `document.documentElement.scrollWidth <= window.innerWidth` on every tested page.
 3. Inspect every page of regenerated `files/protocols/*.pdf` files for:
-   - Clean US Letter pagination with no near-empty cover page (check `#reagents { break-inside: auto; }` if a long reagent list jumps to page 2).
+   - Clean US Letter pagination with no near-empty cover page or orphan trailing page (check `#reagents { break-inside: auto; }` and tune `@media print` SVG `max-height` / reagent padding if needed).
    - Pure light-mode colors regardless of stored dark-mode preference.
-   - Crisp subscripts, visible checkboxes, purple storage text, centered `Cycles` rowspan cells, and hidden sidebar.
+   - Crisp subscripts, visible checkboxes flush with bold reagent names, sharp GHS icons and 2D structures, purple storage text, centered `Cycles` rowspan cells, and hidden sidebar.
 4. Remove any temporary diagnostic HTML files before finishing.
 ```
 
