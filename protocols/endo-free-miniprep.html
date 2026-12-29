@@ -144,32 +144,32 @@
         min-width: 0;
         width: auto;
         max-width: 100%;
-        max-height: 102pt;
+        max-height: 88pt;
         margin: 0 auto;
       }
-      .ef-caption { margin-top: 2px; font-size: 6.3pt; line-height: 1.22; }
+      .ef-caption { margin-top: 2px; font-size: 6.1pt; line-height: 1.18; }
       #reagents .reagent-item { padding: 2.3px 0; }
       #reagents .chem-struct-sm img { height: 24pt; }
       .recipe-card { padding: 7px 11px; margin-bottom: 6px; }
       .proto-table td { padding: 3px 6px; }
       .proto-table th { padding: 3px 6px; }
-      #mechanism, #protocol, #notes, #references { padding: 5px 9px; margin-bottom: 4.5px; }
-      #mechanism .proto-section-heading, #protocol .proto-section-heading { margin-bottom: 2.5px; }
-      #mechanism .proto-section-heading h2, #protocol .proto-section-heading h2, #notes .recipe-title, #references .recipe-title { font-size: 9.8pt; }
-      #notes .recipe-head, #references .recipe-head { margin-bottom: 2px; padding-bottom: 0; }
-      #protocol .steps-list { margin: 2.5px 0 3.5px; }
-      #protocol .steps-list li { margin-bottom: 1.8px; line-height: 1.25; font-size: 7.0pt; }
-      .ef-opts { gap: 6px; margin: 3px 0 4px; break-inside: avoid; page-break-inside: avoid; }
-      .ef-opt { background: #FAF8F4 !important; border: 0.75pt solid #D9D4CB; padding: 4px 6.5px; border-radius: 5px; }
-      .ef-opt-title { font-size: 7.0pt; margin-bottom: 2px; color: #1F1D1A !important; }
-      .ef-opt-title span { font-size: 6.0pt; }
-      .ef-opt ol { padding-left: 11px; font-size: 6.25pt; line-height: 1.23; color: #333 !important; }
-      .ef-opt li { margin-bottom: 1.4px; }
-      #protocol .critical-box, #protocol .qc-box, #protocol .pause-box { padding: 3px 6.5px; margin: 3px 0; font-size: 6.6pt; line-height: 1.22; }
+      #mechanism, #protocol, #notes, #references { padding: 4px 8px; margin-bottom: 3px; }
+      #mechanism .proto-section-heading, #protocol .proto-section-heading { margin-bottom: 2px; }
+      #mechanism .proto-section-heading h2, #protocol .proto-section-heading h2, #notes .recipe-title, #references .recipe-title { font-size: 9.2pt; }
+      #notes .recipe-head, #references .recipe-head { margin-bottom: 1.5px; padding-bottom: 0; }
+      #protocol .steps-list { margin: 2px 0 2.5px; }
+      #protocol .steps-list li { margin-bottom: 1.3px; line-height: 1.19; font-size: 6.65pt; }
+      .ef-opts { gap: 5px; margin: 2.5px 0 3px; break-inside: avoid; page-break-inside: avoid; }
+      .ef-opt { background: #FAF8F4 !important; border: 0.75pt solid #D9D4CB; padding: 3.5px 6px; border-radius: 5px; }
+      .ef-opt-title { font-size: 6.8pt; margin-bottom: 1.5px; color: #1F1D1A !important; }
+      .ef-opt-title span { font-size: 5.8pt; }
+      .ef-opt ol { padding-left: 11px; font-size: 6.05pt; line-height: 1.19; color: #333 !important; }
+      .ef-opt li { margin-bottom: 1.0px; }
+      #protocol .critical-box, #protocol .qc-box, #protocol .pause-box { padding: 2.5px 6px; margin: 2.2px 0; font-size: 6.35pt; line-height: 1.18; }
       #notes .proto-notes { margin: 0; }
-      #notes .proto-notes li { margin-bottom: 1.4px; font-size: 6.5pt; line-height: 1.22; }
+      #notes .proto-notes li { margin-bottom: 1.0px; font-size: 6.15pt; line-height: 1.17; }
       #references .ref-list { margin: 0; }
-      #references .ref-list li { margin-bottom: 1.2px; font-size: 6.4pt; line-height: 1.21; }
+      #references .ref-list li { margin-bottom: 0.9px; font-size: 6.1pt; line-height: 1.17; }
     }
   </style>
   <script>
@@ -691,7 +691,7 @@
               <path d="M74,56 L126,56 L126,120 L105,168 Q100,175 95,168 L74,120 Z" fill="none" stroke="var(--e-tube)" stroke-width="1.8" />
               <rect x="70" y="50" width="60" height="6" rx="2" fill="var(--e-bg)" stroke="var(--e-tube)" stroke-width="1.8" />
               <text x="100" y="191" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--e-ink)">Clear blue 1-phase</text>
-              <text class="m" x="100" y="204" text-anchor="middle" font-size="8" fill="var(--e-sub)">on ice 10 min · miscible</text>
+              <text class="m" x="100" y="204" text-anchor="middle" font-size="8" fill="var(--e-sub)">on ice 5–10 min · clear</text>
 
               <!-- Arrow 1->2 -->
               <text class="m" x="190" y="102" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--e-sub)">&gt;25 °C</text>
@@ -722,9 +722,9 @@
               <text class="m" x="280" y="204" text-anchor="middle" font-size="8" fill="var(--e-sub)">above cloud point</text>
 
               <!-- Arrow 2->3 -->
-              <text class="m" x="370" y="102" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--e-sub)">13,000 × g</text>
+              <text class="m" x="370" y="102" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--e-sub)">12,000 rpm</text>
               <line x1="326" y1="112" x2="412" y2="112" stroke="var(--e-sub)" stroke-width="1.4" marker-end="url(#ef-arr)" />
-              <text class="m" x="370" y="125" text-anchor="middle" font-size="7.2" fill="var(--e-sub)">3–5 min, RT</text>
+              <text class="m" x="370" y="125" text-anchor="middle" font-size="7.2" fill="var(--e-sub)">2–5 min, 25 °C</text>
 
               <!-- Tube 3: Sharp 2-phase split -->
               <g clip-path="url(#clip-ef3)">
@@ -785,11 +785,11 @@
         </div>
 
         <ol class="steps-list">
-          <li><span class="step-key">Resuspend:</span> Pellet 5–15 mL overnight bacterial culture and resuspend completely in <strong>Solution P1</strong> (e.g., 250–500 µL; optionally supplemented with 10 mM EDTA and 100 µg/mL RNase A).</li>
-          <li><span class="step-key">Alkaline lysis:</span> Add an equal volume of <strong>Solution P2</strong>, invert gently 6–8 times until clear and viscous (≤5 min at RT). <em>Do not vortex</em> (avoids shearing genomic DNA).</li>
-          <li><span class="step-key">Neutralize:</span> Add 1.4× vol. (relative to P1) of <strong>Solution N3</strong>, invert gently until a crisp white flocculent precipitate forms, then centrifuge at <strong>13,000 × g, 10 min, RT</strong>. Transfer the cleared supernatant to a fresh tube.</li>
-          <li><span class="step-key">Add ETR cold:</span> Chill supernatant on ice, add <strong>0.1× vol. cold ETR (10% Triton X-114, blue)</strong> (1% v/v final detergent), and invert/mix gently until completely clear and homogeneous blue. Incubate <strong>on ice for 10 min</strong> (inverting once or twice).</li>
-          <li><span class="step-key">Cloud-point separation:</span> Warm the tube in a <strong>37–42 °C water bath for 5 min</strong> until visibly turbid. Centrifuge at <strong>13,000 × g, 3–5 min, RT (or 37 °C)</strong> to separate into an upper clear aqueous phase and a lower dark-blue Triton X-114 oil phase.</li>
+          <li><span class="step-key">Resuspend:</span> Pellet overnight bacterial culture (e.g., <strong>12,000 rpm, 30 s</strong> for a standard 1.5–5 mL spin) and resuspend completely in <strong>Solution P1</strong> (e.g., <strong>250 µL</strong>; optionally supplemented with 10 mM EDTA and 100 µg/mL RNase A).</li>
+          <li><span class="step-key">Alkaline lysis:</span> Add an equal volume of <strong>Solution P2</strong> (e.g., <strong>250 µL</strong>), invert gently 6–8 times until clear and viscous (≤5 min at RT). <em>Do not vortex</em> (avoids shearing genomic DNA).</li>
+          <li><span class="step-key">Neutralize:</span> Add <strong>1× vol.</strong> (e.g., <strong>250 µL</strong>, as in the source bench run) or 1.4× vol. of <strong>Solution N3</strong>, invert gently until a crisp flocculent precipitate forms, then centrifuge at <strong>12,000 rpm (≈13,000 × g), 5–10 min, RT</strong>. Transfer the cleared supernatant to a fresh tube.</li>
+          <li><span class="step-key">Add ETR cold:</span> Chill supernatant on ice, add <strong>0.1× vol. cold ETR (10% Triton X-114, blue)</strong> (1% v/v final detergent), and mix gently. Incubate <strong>on ice for 5–10 min</strong> until completely <strong>clear</strong> and homogeneous.</li>
+          <li><span class="step-key">Cloud-point separation:</span> Warm the tube in a <strong>42 °C water bath for 5 min</strong> (37–42 °C) until visibly <strong>turbid</strong>. Centrifuge at <strong>25 °C, 12,000 rpm (≈13,000 × g), 2–5 min</strong> to split into a clear upper aqueous phase and a compact dark-blue Triton X-114 oil droplet at the bottom tip.</li>
           <li><span class="step-key">Recover &amp; purify:</span> Carefully pipette the <strong>upper clear aqueous phase</strong> into a fresh tube — <em>avoid the blue lower layer</em>. (Optional: repeat Steps 4–5 once for stricter endotoxin depletion.) Then purify using <strong>Option A</strong> (spin column) or <strong>Option B</strong> (column-free precipitation) below:</li>
         </ol>
 
@@ -816,7 +816,7 @@
           </div>
         </div>
 
-        <div class="qc-box"><strong>QC Checkpoint</strong>Check yield/purity on NanoDrop (A<sub>260/280</sub> ≈ 1.8–1.9; A<sub>260/230</sub> ≥ 2.0) and verify absence of residual blue dye tint before sensitive mammalian cell transfection or viral packaging.</div>
+        <div class="qc-box"><strong>QC Checkpoint</strong>Track the cloud-point transition visually: <strong>clear</strong> after ice bath (5 min) → <strong>visibly turbid</strong> at 42 °C (5 min) → <strong>compact blue oil droplet</strong> at the tube tip after spinning at 25 °C. After purification, check yield/purity on NanoDrop (A<sub>260/280</sub> ≈ 1.8–1.9; A<sub>260/230</sub> ≥ 2.0) and verify absence of residual blue tint before transfection or viral packaging.</div>
         <div class="pause-box"><strong>Pause Point</strong>Purified endotoxin-free plasmid DNA can be stored at <strong>−20 °C</strong> long-term (or 4 °C short-term).</div>
       </section>
 
@@ -826,6 +826,7 @@
         </div>
         <ul class="proto-notes">
           <li><strong>Why Triton X-114 (and not X-100):</strong> Triton X-114 has a shorter polyoxyethylene chain (~7–8 EO units) giving a low cloud point (~22–25 °C in water; slightly shifted by salt). Triton X-100 clouds near ~65 °C, making bench-top phase separation impractical for DNA.</li>
+          <li><strong>Bench-run reference sequence &amp; color shifts:</strong> Source bench photos demonstrate <code>12,000 rpm, 30 s</code> pellet harvest → <code>+250 µL P1/RNase A</code> → <code>+250 µL P2</code> → <code>+250 µL N3</code> → <code>12,000 rpm, 5 min</code> → <code>+0.1× vol. ETR</code> → <code>ice 5 min (clear)</code> → <code>42 °C 5 min (turbid)</code> → <code>25 °C, 12,000 rpm, 2 min</code> (compact dark-blue oil droplet at bottom tip; aspirate clear upper phase). If using a pH-indicator P1/P2/N3 kit variant, expect <strong>pink (P1) → purple (P2) → pale yellow/cloudy (N3)</strong>; dye-free homemade P1/P2/N3 stays clear/cloudy white.</li>
           <li><strong>Source buffer notes (P1 &amp; N3):</strong> The source recipe keeps P1 minimal (<code>20 mM Tris-HCl, 50 mM glucose</code>) and N3 at <code>1 M GuHCl, 1 M KOAc</code>. If chromosomal DNA precipitation or silica binding efficiency drops, verify N3 pH (4.8–5.5 with glacial acetic acid) and consider adding standard <code>10 mM EDTA + 100 µg/mL RNase A</code> to P1.</li>
           <li><strong>Bromophenol blue tracking:</strong> Because the clear detergent layer is hard to distinguish from aqueous supernatant at small volumes, trace BPB strongly partitions into the Triton X-114 oil phase, turning it dark blue so you avoid carrying over endotoxin-rich oil.</li>
           <li><strong>Waste disposal:</strong> Triton X-114 is hazardous to aquatic life and GuHCl is incompatible with bleach — collect spent lower oil phases, N3, and HBC flow-through as hazardous chemical waste per institutional EHS guidelines.</li>
