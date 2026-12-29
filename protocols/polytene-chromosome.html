@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polytene Chromosome Squash — Hongjiang Liu</title>
+  <meta name="description" content="Drosophila salivary gland polytene chromosome squash protocol: Sigmacote coverslip treatment, 3rd instar wandering larva dissection, acetic acid/formaldehyde fixation, manual squashing, LN2 freeze-cracking, phase-contrast and immunofluorescence QC micrographs." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261229-7" />
+  <style>
+    /* Scoped palette for Polytene Chromosome Squash workflow SVG */
+    .pt-fig {
+      --p-bg: #FAF8F4;
+      --p-bd: #E5DFD5;
+      --p-ink: #1F1D1A;
+      --p-sub: #57534E;
+      --p-div: #CFC7BA;
+      --p-prep: #6D28D9;
+      --p-prep-soft: rgba(109, 40, 217, 0.11);
+      --p-dis: #0F766E;
+      --p-dis-soft: rgba(15, 118, 110, 0.13);
+      --p-fix: #B31B1B;
+      --p-fix-soft: rgba(179, 27, 27, 0.10);
+      --p-sq: #B45309;
+      --p-sq-soft: rgba(217, 119, 6, 0.13);
+      --p-ln2: #1D4ED8;
+      --p-ln2-soft: rgba(29, 78, 216, 0.10);
+      margin: 0;
+    }
+    html[data-theme="dark"] .pt-fig {
+      --p-bg: #1E1C19;
+      --p-bd: #3A3631;
+      --p-ink: #F2EFEA;
+      --p-sub: #B5AFA6;
+      --p-div: #4D473F;
+      --p-prep: #C4B5FD;
+      --p-prep-soft: rgba(167, 139, 250, 0.16);
+      --p-dis: #5EEAD4;
+      --p-dis-soft: rgba(45, 212, 191, 0.16);
+      --p-fix: #F87171;
+      --p-fix-soft: rgba(248, 113, 113, 0.14);
+      --p-sq: #FBBF24;
+      --p-sq-soft: rgba(251, 191, 36, 0.14);
+      --p-ln2: #93C5FD;
+      --p-ln2-soft: rgba(96, 165, 250, 0.15);
+    }
+    .pt-svg-wrap {
+      overflow-x: auto;
+      padding: 12px 10px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--p-bd);
+      background: var(--p-bg);
+    }
+    .pt-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 660px;
+      height: auto;
+      font-family: var(--font-sans);
+    }
+    .pt-svg-wrap svg text.m {
+      font-family: var(--font-mono);
+    }
+    .pt-photo-wrap {
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      padding: 8px;
+      overflow: hidden;
+    }
+    .pt-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .pt-caption {
+      margin: 7px 0 0;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+    }
+    .pt-caption strong {
+      color: var(--ink);
+    }
+    .pt-fig-gap {
+      margin-top: 14px;
+    }
+    .pt-substeps {
+      list-style-type: none;
+      margin: 6px 0 4px;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .pt-substeps li {
+      line-height: 1.5;
+    }
+    .pt-subnum {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .pt-step-notes {
+      margin: 5px 0 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+    }
+    .pt-step-notes li {
+      margin-bottom: 2px;
+    }
+    .pt-inline-recipe {
+      margin: 8px 0 6px;
+    }
+    .pt-inline-recipe .recipe-head {
+      margin-bottom: 4px;
+    }
+    @media print {
+      .pt-fig {
+        --p-bg: #FAF8F4 !important;
+        --p-bd: #D9D4CB !important;
+        --p-ink: #1F1D1A !important;
+        --p-sub: #57534E !important;
+        --p-div: #CFC7BA !important;
+        --p-prep: #5B21B6 !important;
+        --p-prep-soft: rgba(109, 40, 217, 0.11) !important;
+        --p-dis: #0F766E !important;
+        --p-dis-soft: rgba(15, 118, 110, 0.13) !important;
+        --p-fix: #B31B1B !important;
+        --p-fix-soft: rgba(179, 27, 27, 0.10) !important;
+        --p-sq: #B45309 !important;
+        --p-sq-soft: rgba(217, 119, 6, 0.13) !important;
+        --p-ln2: #1D4ED8 !important;
+        --p-ln2-soft: rgba(29, 78, 216, 0.10) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .proto-header { margin-bottom: 7px; padding-bottom: 5px; }
+      .proto-title { font-size: 17pt; }
+      .proto-part-divider { margin: 6px 0 5px; }
+      .recipe-card { padding: 6.5px 10px; margin-bottom: 6px; }
+      .recipe-head { margin-bottom: 3px; padding-bottom: 0; }
+      .recipe-title { font-size: 9.6pt; }
+      #reagents { padding: 5.5px 9px; margin-bottom: 5px; }
+      #reagents .reagent-item { padding: 2px 0; }
+      #reagents .reagent-text { font-size: 6.95pt; line-height: 1.24; }
+      #reagents .reagent-note { font-size: 6.15pt; line-height: 1.2; margin-top: 0.5px; }
+      #reagents .chem-struct-sm img { height: 18pt; }
+      #reagents .ghs-icon { width: 11pt; height: 11pt; }
+      #pbs .proto-table td, #pbs .proto-table th,
+      #pbstx .proto-table td, #pbstx .proto-table th,
+      #fixation .proto-table td, #fixation .proto-table th,
+      #acetic-45 .proto-table td, #acetic-45 .proto-table th {
+        padding: 2.2px 6.5px;
+        font-size: 7.0pt;
+        line-height: 1.22;
+      }
+      #pbs .proto-notes li, #pbstx .proto-notes li { font-size: 6.35pt; line-height: 1.22; }
+      .pt-svg-wrap { overflow: visible; padding: 6px 7px 5px; border: 0.75pt solid #D9D4CB; }
+      .pt-svg-wrap svg { min-width: 0; width: 100%; max-height: 118pt; margin: 0 auto; }
+      .pt-photo-wrap { border: 0.75pt solid #9E968B; border-radius: 4pt; padding: 5px; background: #FFFFFF !important; }
+      #pt-fig-phase img { max-height: 215pt; width: auto; max-width: 100%; margin: 0 auto; }
+      #pt-fig-if img { max-height: 270pt; width: auto; max-width: 100%; margin: 0 auto; }
+      .pt-caption { margin-top: 3px; font-size: 6.4pt; line-height: 1.24; }
+      .pt-fig-gap { margin-top: 9px; }
+      #coverslip-prep, #dissection, #squashing { padding: 5.5px 9px; margin-bottom: 5px; }
+      #coverslip-prep .proto-section-heading, #dissection .proto-section-heading, #squashing .proto-section-heading { margin-bottom: 2.5px; }
+      #coverslip-prep .proto-section-heading h2, #dissection .proto-section-heading h2, #squashing .proto-section-heading h2 { font-size: 9.2pt; }
+      #coverslip-prep .steps-list, #dissection .steps-list, #squashing .steps-list { gap: 3px; font-size: 7.0pt; line-height: 1.26; }
+      #coverslip-prep .steps-list li, #dissection .steps-list li, #squashing .steps-list li { line-height: 1.26; }
+      .pt-substeps { gap: 1.6px; margin: 2px 0 1px; font-size: 6.65pt; padding-left: 12px; }
+      .pt-substeps li { line-height: 1.22; }
+      .pt-subnum { font-size: 6.3pt; }
+      .pt-step-notes { font-size: 6.2pt; line-height: 1.21; margin: 1.5px 0 0; padding-left: 13px; }
+      .pt-step-notes li { margin-bottom: 1px; }
+      .pt-inline-recipe { margin: 3.5px 0 2px; padding: 4px 7px; }
+      .pause-box, .qc-box, .critical-box { padding: 2.5px 6.5px; margin: 3px 0; font-size: 6.4pt; line-height: 1.2; }
+      #qc-phase, #qc-if { padding: 6px 9px; margin-bottom: 6px; }
+      #references .ref-list li { font-size: 6.8pt; line-height: 1.3; margin-bottom: 2.5px; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Cell Culture &amp; Imaging</span>
+        <span>/</span>
+        <span>Polytene Chromosome Squash</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Cells &amp; Microscopy · Drosophila</p>
+            <h1 class="proto-title">Polytene Chromosome Squash</h1>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--ink-secondary);">Salivary gland dissection, formaldehyde/acetic acid fixation, manual squashing, LN₂ freeze-cracking, and QC imaging</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Apr 7, 2026</span>
+              <span class="proto-meta-pill storage">OVERALL TIMING 1 h + O/N + 1 h</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/Polytene_Chromosome_Squash.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#pbs">10× PBS</a>
+              <a href="#pbstx">1× PBSTx</a>
+              <a href="#workflow">Workflow Overview</a>
+              <a href="#coverslip-prep">I. Coverslip Prep</a>
+              <a href="#dissection">II. Dissection</a>
+              <a href="#squashing">III. Fix &amp; Squash</a>
+              <a href="#qc-phase">Phase-Contrast QC</a>
+              <a href="#qc-if">Post-IF QC</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+
+        <div class="proto-content">
+
+          <!-- Part 1: Reagents & Buffers -->
+          <div class="proto-part-divider">Reagents &amp; Buffers</div>
+
+          <section class="recipe-card" id="reagents">
+            <div class="recipe-head">
+              <h2 class="recipe-title">Reagents &amp; Consumables</h2>
+            </div>
+            <ul class="reagent-list">
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Formaldehyde 16%" />
+                <div class="reagent-text">
+                  <div class="reagent-row">
+                    <div class="reagent-info">
+                      <strong>Formaldehyde (FMA) (16%)<sub class="state">(aq)</sub></strong>
+                      <span class="opt-badge warn">fume hood · irritant · carcinogen</span>
+                      <span class="ghs-strip">
+                        <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye/respiratory irritation; skin sensitizer (H315, H317, H319, H335)" />
+                        <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Carcinogen (H350), suspected mutagen (H341)" />
+                      </span>
+                      <span class="cat-no mono"><span class="storage-tag">Store at 4 °C up to 6 mo after opening</span></span>
+                      <p class="reagent-note">Perform all operations in a fume hood. Stock concentration varies by supplier; formaldehyde polymerizes after opening, lowering the effective concentration over time.</p>
+                    </div>
+                    <div class="reagent-visuals">
+                      <span class="chem-struct chem-struct-sm"><img src="assets/chem/formaldehyde.svg" alt="Formaldehyde structure" /></span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Triton X-100" />
+                <div class="reagent-text">
+                  <strong>Triton X-100<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">eye damage · aquatic hazard</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Serious eye damage (H318)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Toxic to aquatic life" />
+                  </span>
+                  <span class="cat-no mono">(Thermo Fisher, 85111) · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Prepare <code>10% (v/v)</code> aqueous stock before making 1× PBSTx.</p>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Glacial Acetic Acid" />
+                <div class="reagent-text">
+                  <div class="reagent-row">
+                    <div class="reagent-info">
+                      <strong>Glacial Acetic Acid<sub class="state">(l)</sub></strong>
+                      <span class="opt-badge warn">fume hood · flammable · corrosive</span>
+                      <span class="ghs-strip">
+                        <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Flammable liquid and vapor (H226)" />
+                        <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns and eye damage (H314)" />
+                      </span>
+                      <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                      <p class="reagent-note">Disrupts nuclear membranes and promotes clean chromosome spreading during squashing.</p>
+                    </div>
+                    <div class="reagent-visuals">
+                      <span class="chem-struct chem-struct-sm"><img src="assets/chem/acetic_acid.svg" alt="Acetic acid structure" /></span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Ethanol" />
+                <div class="reagent-text">
+                  <div class="reagent-row">
+                    <div class="reagent-info">
+                      <strong>Ethanol (&gt;95% v/v)<sub class="state">(l)</sub></strong>
+                      <span class="opt-badge warn">flammable · irritant</span>
+                      <span class="ghs-strip">
+                        <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Highly flammable liquid and vapor (H225)" />
+                        <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" />
+                      </span>
+                      <span class="cat-no mono"><span class="storage-tag">Store at RT</span> (working Coplin jar: <span class="storage-tag">−20 °C</span>)</span>
+                      <p class="reagent-note">Pre-chill a glass Coplin jar of &gt;95% EtOH at −20 °C for post-LN₂ tissue dehydration.</p>
+                    </div>
+                    <div class="reagent-visuals">
+                      <span class="chem-struct chem-struct-sm"><img src="assets/chem/ethanol.svg" alt="Ethanol structure" /></span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Sigmacote" />
+                <div class="reagent-text">
+                  <strong>Sigmacote<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">fume hood · flammable · aspiration · aquatic</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Highly flammable liquid and vapor (H225)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye irritation, drowsiness/dizziness (H315, H319, H336)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: May be fatal if swallowed and enters airways (H304)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Very toxic to aquatic life with long lasting effects (H410)" />
+                  </span>
+                  <span class="cat-no mono">(Sigma-Aldrich, SL2-25ML) · <span class="storage-tag">Store at 4 °C</span></span>
+                  <p class="reagent-note">Chlorinated organopolysiloxane in <em>n</em>-heptane; siliconizes coverslips so squashed chromosomes adhere selectively to the slide.</p>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Liquid Nitrogen" />
+                <div class="reagent-text">
+                  <strong>Liquid Nitrogen (LN₂)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">cryogenic · asphyxiant</span>
+                  <span class="cat-no mono">~2 L fresh per session</span>
+                  <p class="reagent-note">Handle with insulated cryo gloves, eye/face protection, and large blunt forceps in a well-ventilated area.</p>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="ddH2O" />
+                <div class="reagent-text">
+                  <strong>ddH₂O<sub class="state">(l)</sub></strong>
+                  <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Superfrost Plus Slides" />
+                <div class="reagent-text">
+                  <strong>Superfrost Plus Slides</strong>
+                  <span class="cat-no mono">(Fisherbrand) · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Pretreated positively charged / poly-L-lysine-equivalent slides that retain chromosomes after coverslip removal.</p>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Dissection & Squash Consumables" />
+                <div class="reagent-text">
+                  <strong>Tools &amp; Consumables</strong>
+                  <p class="reagent-note">Glass coverslips, razor blade, paper towels, plastic wrap + 1.5 mL tube rack, glass Coplin staining jar, glass dissection well dish, two fine forceps, large blunt forceps, rubber hammer, phase-contrast microscope, and glass waste container.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 10x PBS -->
+          <section class="recipe-card" id="pbs" data-scale-group data-base-vol="1000">
+            <div class="recipe-head">
+              <div>
+                <h2 class="recipe-title">10× PBS <span class="recipe-sub">Phosphate-Buffered Saline</span></h2>
+                <div class="recipe-tags mono">
+                  <span>pH 7.4 (RT)</span>
+                  <span>·</span>
+                  <span><span class="storage-tag">Store at RT</span></span>
+                  <span>·</span>
+                  <span><a href="buffers.html#pbs">Buffers →</a></span>
+                </div>
+              </div>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+                <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+                <button type="button" class="scale-btn" data-target-vol="2000">2 L</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th class="col-check"></th>
+                    <th>Reagent</th>
+                    <th>Stock (10×)</th>
+                    <th>Working (1×)</th>
+                    <th>Source</th>
+                    <th class="col-num">for <span data-vol-label>1 L</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td><td>NaCl<sub class="state">(s)</sub></td><td class="mono">1.37 M</td><td class="mono">137 mM</td><td>Powder</td><td class="col-num" data-amt="80" data-unit="g">80 g</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="KCl" /></td><td>KCl<sub class="state">(s)</sub></td><td class="mono">27 mM</td><td class="mono">2.7 mM</td><td>Powder</td><td class="col-num" data-amt="2" data-unit="g">2 g</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Na2HPO4·2H2O" /></td><td>Na₂HPO₄·2H₂O<sub class="state">(s)</sub></td><td class="mono">100 mM</td><td class="mono">10 mM</td><td>Powder</td><td class="col-num" data-amt="17.8" data-unit="g">17.8 g</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="KH2PO4" /></td><td>KH₂PO₄<sub class="state">(s)</sub></td><td class="mono">18 mM</td><td class="mono">1.8 mM</td><td>Powder</td><td class="col-num" data-amt="2.4" data-unit="g">2.4 g</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O for 10x PBS" /></td><td>ddH₂O</td><td>—</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 L</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="proto-notes">
+              <li>Matches <a href="buffers.html#pbs">Buffers &amp; Stock Recipes</a>. If substituting anhydrous <code>Na₂HPO₄</code>, use <strong>14.4 g / L</strong> (for 100 mM 10× / 10 mM 1×). Dilute 1:10 in ddH₂O for dissection PBS.</li>
+            </ul>
+          </section>
+
+          <!-- 1x PBSTx -->
+          <section class="recipe-card" id="pbstx" data-scale-group data-base-vol="50">
+            <div class="recipe-head">
+              <div>
+                <h2 class="recipe-title">1× PBSTx <span class="recipe-sub">0.05% Triton X-100</span></h2>
+                <div class="recipe-tags mono">
+                  <span><span class="storage-tag">Store at RT</span></span>
+                  <span>·</span>
+                  <span><a href="buffers.html#pbstx">Buffers →</a></span>
+                </div>
+              </div>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+                <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+                <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th class="col-check"></th>
+                    <th>Reagent</th>
+                    <th>Final Conc.</th>
+                    <th>Stock</th>
+                    <th class="col-num">for <span data-vol-label>50 mL</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="1x PBS" /></td><td>1× PBS<sub class="state">(aq)</sub></td><td class="mono">1×</td><td class="mono">1×</td><td class="col-num" data-amt="50" data-unit="mL">50 mL</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Triton X-100 10%" /></td><td>Triton X-100<sub class="state">(aq)</sub></td><td class="mono">0.05% (v/v)</td><td class="mono">10% (v/v)</td><td class="col-num" data-amt="250" data-unit="µL">250 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Workflow Overview (Figure 1) -->
+          <section class="recipe-card page-break-print" id="workflow">
+            <div class="proto-section-heading">
+              <h2>Workflow Overview</h2>
+              <span class="timing-label">5 stages · 1 h + O/N + 1 h</span>
+            </div>
+            <figure class="pt-fig" id="pt-workflow-fig" aria-label="Five-stage Drosophila polytene chromosome squash workflow">
+              <div class="pt-svg-wrap">
+                <svg viewBox="0 0 780 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pt-wf-title pt-wf-desc">
+                  <title id="pt-wf-title">Polytene Chromosome Squash Workflow</title>
+                  <desc id="pt-wf-desc">Five sequential stages: Sigmacote coverslip treatment and overnight fume-hood drying; 3rd instar wandering salivary gland dissection in PBS within 5 minutes; 1 minute fixation in 2% formaldehyde and 45% acetic acid followed by transfer to 7 microliters of 45% acetic acid; clockwise circular swirling, hammer tapping, and firm thumb pressing to flatten chromosomes; and liquid nitrogen freeze-cracking, coverslip removal, and dehydration in pre-chilled ethanol at -20 °C.</desc>
+                  <defs>
+                    <marker id="pt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--p-sub)" />
+                    </marker>
+                  </defs>
+
+                  <!-- Stage 1: Coverslip -->
+                  <rect x="10" y="16" width="128" height="96" rx="8" fill="var(--p-prep-soft)" stroke="var(--p-prep)" stroke-width="1.2" />
+                  <text class="m" x="74" y="33" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="0.06em" fill="var(--p-prep)">1 · COVERSLIP</text>
+                  <rect x="52" y="44" width="44" height="32" rx="2" fill="var(--p-bg)" stroke="var(--p-prep)" stroke-width="1.3" />
+                  <line x1="58" y1="53" x2="90" y2="53" stroke="var(--p-prep)" stroke-width="0.9" opacity="0.55" />
+                  <line x1="58" y1="61" x2="90" y2="61" stroke="var(--p-prep)" stroke-width="0.9" opacity="0.4" />
+                  <text x="74" y="92" text-anchor="middle" font-size="8.0" font-weight="600" fill="var(--p-ink)">Sigmacote dip</text>
+                  <text class="m" x="74" y="104" text-anchor="middle" font-size="6.2" fill="var(--p-sub)">dry O/N · 4 °C (2 mo)</text>
+
+                  <line x1="142" y1="64" x2="164" y2="64" stroke="var(--p-sub)" stroke-width="1.3" marker-end="url(#pt-arr)" />
+
+                  <!-- Stage 2: Dissection -->
+                  <rect x="168" y="16" width="128" height="96" rx="8" fill="var(--p-dis-soft)" stroke="var(--p-dis)" stroke-width="1.2" />
+                  <text class="m" x="232" y="33" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="0.06em" fill="var(--p-dis)">2 · DISSECT</text>
+                  <!-- Paired salivary glands -->
+                  <path d="M217,47 C210,55 213,70 223,74 C228,69 229,57 224,49 Z" fill="var(--p-bg)" stroke="var(--p-dis)" stroke-width="1.3" />
+                  <path d="M247,47 C254,55 251,70 241,74 C236,69 235,57 240,49 Z" fill="var(--p-bg)" stroke="var(--p-dis)" stroke-width="1.3" />
+                  <path d="M224,49 L232,43 L240,49" fill="none" stroke="var(--p-dis)" stroke-width="1.1" />
+                  <text x="232" y="92" text-anchor="middle" font-size="8.0" font-weight="600" fill="var(--p-ink)">Salivary glands</text>
+                  <text class="m" x="232" y="104" text-anchor="middle" font-size="6.2" fill="var(--p-sub)">3rd instar · ≤5 min</text>
+
+                  <line x1="300" y1="64" x2="322" y2="64" stroke="var(--p-sub)" stroke-width="1.3" marker-end="url(#pt-arr)" />
+
+                  <!-- Stage 3: Fixation -->
+                  <rect x="326" y="16" width="128" height="96" rx="8" fill="var(--p-fix-soft)" stroke="var(--p-fix)" stroke-width="1.2" />
+                  <text class="m" x="390" y="33" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="0.06em" fill="var(--p-fix)">3 · FIX &amp; DROP</text>
+                  <path d="M390,42 C378,56 376,65 381,71 A11,11 0 0 0 399,71 C404,65 402,56 390,42 Z" fill="var(--p-bg)" stroke="var(--p-fix)" stroke-width="1.3" />
+                  <text class="m" x="390" y="66" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--p-fix)">1 min</text>
+                  <text x="390" y="92" text-anchor="middle" font-size="8.0" font-weight="600" fill="var(--p-ink)">2% FMA / 45% AcOH</text>
+                  <text class="m" x="390" y="104" text-anchor="middle" font-size="6.2" fill="var(--p-sub)">→ 7 µL 45% AcOH</text>
+
+                  <line x1="458" y1="64" x2="480" y2="64" stroke="var(--p-sub)" stroke-width="1.3" marker-end="url(#pt-arr)" />
+
+                  <!-- Stage 4: Squash -->
+                  <rect x="484" y="16" width="128" height="96" rx="8" fill="var(--p-sq-soft)" stroke="var(--p-sq)" stroke-width="1.2" />
+                  <text class="m" x="548" y="33" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="0.06em" fill="var(--p-sq)">4 · SQUASH</text>
+                  <!-- Slide + coverslip + clockwise arc with generous gap below label -->
+                  <path d="M539,49 A10,6.5 0 1 1 557,49" fill="none" stroke="var(--p-sq)" stroke-width="1.05" stroke-dasharray="2.2,1.4" />
+                  <polygon points="558.5,51.5 554.5,48.5 559,47.5" fill="var(--p-sq)" />
+                  <rect x="534" y="54" width="28" height="6" rx="1" fill="var(--p-sq-soft)" stroke="var(--p-sq)" stroke-width="1.1" />
+                  <rect x="518" y="60" width="60" height="9" rx="2" fill="var(--p-bg)" stroke="var(--p-sq)" stroke-width="1.2" />
+                  <path d="M548,71 L548,79 M544.5,76 L548,79.5 L551.5,76" fill="none" stroke="var(--p-sq)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="548" y="92" text-anchor="middle" font-size="8.0" font-weight="600" fill="var(--p-ink)">Swirl · Tap · Press</text>
+                  <text class="m" x="548" y="104" text-anchor="middle" font-size="6.2" fill="var(--p-sub)">CW ×3 · tap ×10 · QC</text>
+
+                  <line x1="616" y1="64" x2="638" y2="64" stroke="var(--p-sub)" stroke-width="1.3" marker-end="url(#pt-arr)" />
+
+                  <!-- Stage 5: LN2 & EtOH -->
+                  <rect x="642" y="16" width="128" height="96" rx="8" fill="var(--p-ln2-soft)" stroke="var(--p-ln2)" stroke-width="1.2" />
+                  <text class="m" x="706" y="33" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="0.06em" fill="var(--p-ln2)">5 · LN₂ &amp; EtOH</text>
+                  <rect x="688" y="44" width="36" height="32" rx="3" fill="var(--p-bg)" stroke="var(--p-ln2)" stroke-width="1.3" />
+                  <rect x="690" y="57" width="32" height="17" rx="1.5" fill="var(--p-ln2-soft)" />
+                  <rect x="701" y="49" width="10" height="22" rx="1" fill="var(--p-bg)" stroke="var(--p-ln2)" stroke-width="1.0" />
+                  <text x="706" y="92" text-anchor="middle" font-size="8.0" font-weight="600" fill="var(--p-ink)">Freeze-crack &amp; store</text>
+                  <text class="m" x="706" y="104" text-anchor="middle" font-size="6.2" fill="var(--p-sub)">−20 °C EtOH &gt;1 h → IF</text>
+                </svg>
+              </div>
+              <figcaption class="pt-caption"><strong>Figure 1 | Overview of the <em>Drosophila</em> polytene chromosome squash workflow.</strong> Siliconized coverslips prevent chromosomes from lifting during LN₂ freeze-cracking, while brief formaldehyde/acetic acid treatment preserves epitope accessibility and separates chromosome arms for high-resolution phase-contrast and immunofluorescence imaging.</figcaption>
+            </figure>
+          </section>
+
+          <!-- Part 2: Procedure -->
+          <div class="proto-part-divider">Procedure</div>
+
+          <section class="recipe-card" id="coverslip-prep">
+            <div class="proto-section-heading">
+              <h2>I. Coverslip &amp; Slide Preparation</h2>
+              <span class="timing-label">TIMING 1 h + O/N</span>
+            </div>
+            <ol class="steps-list">
+              <li><strong>Sigmacote-treated coverslips:</strong>
+                <ul class="pt-substeps">
+                  <li><span class="pt-subnum">1.1</span>Wrap a 1.5 mL tube rack (or similar support) in plastic wrap and set it on a larger rectangle of paper towel inside a chemical fume hood.</li>
+                  <li><span class="pt-subnum">1.2</span>Pour a small volume of <strong>Sigmacote</strong> into the Sigmacote bottle cap.</li>
+                  <li><span class="pt-subnum">1.3</span>Dip each coverslip individually into Sigmacote using forceps.</li>
+                  <li><span class="pt-subnum">1.4</span>Lean the coverslips against the plastic-covered rack on the paper towel to drain and dry. Return unused Sigmacote from the cap to the bottle (<span class="storage-tag">Store at 4 °C</span>) and dry coverslips <strong>O/N in the fume hood</strong>. Stacked storage in the original container is fine once fully dry.</li>
+                </ul>
+                <div class="pause-box"><strong>Pause Point</strong>Sigmacote-treated coverslips can be stored at <strong>4 °C</strong> for up to <strong>2 months</strong>.</div>
+              </li>
+              <li><strong>Poly-L-lysine-treated slides:</strong>
+                <ul class="pt-substeps">
+                  <li><span class="pt-subnum">2.1</span>Use pretreated positively charged slides from <strong>Fisherbrand (Superfrost Plus)</strong> directly out of the box.</li>
+                </ul>
+              </li>
+            </ol>
+          </section>
+
+          <section class="recipe-card" id="dissection">
+            <div class="proto-section-heading">
+              <h2>II. Solution Prep &amp; Gland Dissection</h2>
+              <span class="timing-label">TIMING ~1 h</span>
+            </div>
+            <ol class="steps-list" start="3">
+              <li>Prepare fresh <strong>Fixation Solution</strong>, <strong>45% Acetic Acid</strong>, and <strong>~2 L liquid nitrogen</strong>. Fill a glass Coplin staining jar with <strong>&gt;95% EtOH</strong> and pre-chill at <strong>−20 °C</strong>.
+
+                <div class="recipe-card pt-inline-recipe" id="fixation" data-scale-group data-base-vol="1">
+                  <div class="recipe-head">
+                    <div>
+                      <h3 class="recipe-title" style="font-size:13.5px;">Fixation Solution <span class="recipe-sub">2% FMA · 45% Acetic Acid</span></h3>
+                      <div class="recipe-tags mono"><span>Use within 30 min</span><span>·</span><span>Fume hood</span></div>
+                    </div>
+                    <div class="recipe-controls">
+                      <button type="button" class="scale-btn active" data-target-vol="1">1 mL</button>
+                      <button type="button" class="scale-btn" data-target-vol="5">5 mL</button>
+                      <button type="button" class="scale-btn" data-target-vol="10">10 mL</button>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="proto-table">
+                      <thead>
+                        <tr>
+                          <th class="col-check"></th>
+                          <th>Reagent</th>
+                          <th>Final Conc.</th>
+                          <th>Stock</th>
+                          <th class="col-num">for <span data-vol-label>1 mL</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="16% FMA" /></td><td>Formaldehyde (FMA)<sub class="state">(aq)</sub></td><td class="mono">2% (v/v)</td><td class="mono">16%</td><td class="col-num" data-amt="125" data-unit="µL">125 µL</td></tr>
+                        <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glacial Acetic Acid fix" /></td><td>Glacial Acetic Acid<sub class="state">(l)</sub></td><td class="mono">45% (v/v)</td><td class="mono">100%</td><td class="col-num" data-amt="450" data-unit="µL">450 µL</td></tr>
+                        <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O fix" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num" data-amt="425" data-unit="µL">425 µL</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="recipe-card pt-inline-recipe" id="acetic-45" data-scale-group data-base-vol="1">
+                  <div class="recipe-head">
+                    <div>
+                      <h3 class="recipe-title" style="font-size:13.5px;">45% Acetic Acid <span class="recipe-sub">Working squash drop</span></h3>
+                      <div class="recipe-tags mono"><span>Use within 30 min</span><span>·</span><span>Fume hood</span></div>
+                    </div>
+                    <div class="recipe-controls">
+                      <button type="button" class="scale-btn active" data-target-vol="1">1 mL</button>
+                      <button type="button" class="scale-btn" data-target-vol="5">5 mL</button>
+                      <button type="button" class="scale-btn" data-target-vol="10">10 mL</button>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="proto-table">
+                      <thead>
+                        <tr>
+                          <th class="col-check"></th>
+                          <th>Reagent</th>
+                          <th>Final Conc.</th>
+                          <th>Stock</th>
+                          <th class="col-num">for <span data-vol-label>1 mL</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glacial Acetic Acid 45" /></td><td>Glacial Acetic Acid<sub class="state">(l)</sub></td><td class="mono">45% (v/v)</td><td class="mono">100%</td><td class="col-num" data-amt="450" data-unit="µL">450 µL</td></tr>
+                        <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O 45" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num" data-amt="550" data-unit="µL">550 µL</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </li>
+
+              <li>Pick ideal <strong>3rd instar wandering larvae</strong> and place up to 4 in a glass dissection well dish containing <strong>1× PBS</strong>:
+                <ul class="pt-substeps">
+                  <li><span class="pt-subnum">4.1</span>Choose fat, healthy larvae from <strong>uncrowded vials or bottles</strong> with low nutrient competition.</li>
+                  <li><span class="pt-subnum">4.2</span>Select <strong>late wandering 3rd instar</strong> larvae (minimal movement, primarily mouthparts, not yet pre-pupae) for the largest chromosomes and cleanest spreads.</li>
+                  <li><span class="pt-subnum">4.3</span>Prefer the <strong>first wave of wandering larvae</strong> (~6–7 d after cross setup at RT), which generally yield the largest salivary glands.</li>
+                  <li><span class="pt-subnum">4.4</span>Choose <strong>females</strong> (unless comparing sexes) — female glands and polytene chromosomes are typically larger than males.</li>
+                  <li><span class="pt-subnum">4.5</span>Rearing at <strong>18 °C</strong> produces fatter chromosomes well suited for high-resolution band/interband visualization.</li>
+                  <li><span class="pt-subnum">4.6</span>Work quickly before larvae retreat into food; letting the vial sit undisturbed briefly brings larvae back onto the wall.</li>
+                </ul>
+              </li>
+
+              <li>Transfer <strong>one larva</strong> into a fresh well of <strong>1× PBS</strong> for dissection. Replace PBS every <strong>2–3 dissections</strong>.</li>
+            </ol>
+          </section>
+
+          <section class="recipe-card page-break-print" id="squashing">
+            <div class="proto-section-heading">
+              <h2>III. Fixation, Squashing &amp; Freeze-Cracking</h2>
+              <span class="timing-label">~10 min / slide + &gt;1 h EtOH</span>
+            </div>
+            <div class="critical-box">
+              <strong>Timing &amp; Cryo Safety</strong>
+              Keep dissection <strong>≤5 min</strong> before fixation and fix for <strong>precisely 1 min</strong>. Wear cryo gloves and eye protection when dipping slides in <strong>LN₂</strong>; use a fume hood for open formaldehyde and acetic acid drops.
+            </div>
+            <ol class="steps-list" start="6">
+              <li>Dissect out the paired <strong>salivary glands</strong>: grip the larval mouth hooks with one pair of fine forceps and gently pull from halfway down the body with a second pair.</li>
+              <li>Peel off the white <strong>fat bodies</strong> flanking the glands to reduce fluorescence background. Do not spend more than ~2 min cleaning persistent strips — <strong>dissection must finish within 5 min before fixation</strong>.
+                <ul class="pt-step-notes">
+                  <li>Acetic acid disrupts nuclear membranes and aids spreading; some antibodies may require optimizing fixation time or composition.</li>
+                </ul>
+              </li>
+              <li>Transfer the glands into a <strong>100–200 µL drop</strong> of freshly prepared <strong>Fixation Solution</strong> and incubate for <strong>precisely 1 min</strong>.</li>
+              <li>Place <strong>7 µL</strong> of freshly prepared <strong>45% Acetic Acid</strong> at the center of a Sigmacote-treated coverslip and gently transfer the fragile fixed glands into the drop.
+                <ul class="pt-step-notes">
+                  <li>Glands become extremely fragile after fixation — transfer slowly with minimal tension.</li>
+                </ul>
+              </li>
+              <li>Lower a <strong>Superfrost Plus slide</strong> gently onto the drop so the glands end up near the center of the slide.</li>
+              <li>Flip the slide over and, with a gloved index finger, press gently while moving the coverslip in a <strong>~1 cm clockwise circular motion, 3 times around</strong>, to dissociate the tissue and spread nuclei/chromosomes.
+                <ul class="pt-step-notes">
+                  <li>Always swirl in <strong>one direction</strong> to avoid tangling chromosomes; slight clouding indicates successful dissociation.</li>
+                </ul>
+              </li>
+              <li>Flip the slide so the <strong>coverslip faces down</strong> and slide it carefully into a folded paper towel. Anchor both sides of the coverslip with two fingers to prevent lateral slipping.</li>
+              <li>Tap the coverslip area with a <strong>rubber hammer at medium force 10 times</strong>.
+                <ul class="pt-step-notes">
+                  <li>Optimal tapping force varies by user and improves with practice.</li>
+                </ul>
+              </li>
+              <li>Press straight down firmly with both thumbs on either side of the coverslip — <strong>without lateral slippage</strong> — to flatten chromosomes and prevent 3D/out-of-focus regions during imaging.</li>
+              <li>Remove the slide from the paper towel and inspect spread quality under a <strong>phase-contrast microscope</strong> (see <a href="#pt-fig-phase">Figure 2</a>).</li>
+              <li>If the spread looks good, hold the slide with large blunt forceps and dip into <strong>liquid nitrogen</strong> until fizzling/boiling stops. Remove and carefully flip off the coverslip using a <strong>razor blade</strong> without sliding far into the chromosome zone (avoids scraping tissue off).</li>
+              <li>Immediately plunge the slide into the pre-chilled <strong>−20 °C &gt;95% EtOH</strong> Coplin jar. Discard used coverslips into glass waste.</li>
+              <li>Incubate at <strong>−20 °C for &gt;1 h</strong> to achieve complete tissue dehydration.
+                <div class="pause-box"><strong>Pause Point</strong>Slides remain stable in the <strong>−20 °C EtOH</strong> Coplin jar long-term.</div>
+              </li>
+              <li>Proceed directly to <a href="immunofluorescence.html"><strong>Immunofluorescence (IF) →</strong></a> (see <a href="#pt-fig-if">Figure 3</a> for expected post-IF quality).</li>
+            </ol>
+            <div class="qc-box"><strong>QC Benchmarks</strong>Use phase-contrast microscopy after Step 15 (<strong>Figure 2</strong>) to select flat, well-separated chromosome arms before committing slides to IF staining (<strong>Figure 3</strong>).</div>
+          </section>
+
+          <!-- Page 3 bottom: Phase-Contrast QC Micrographs -->
+          <section class="recipe-card" id="qc-phase">
+            <div class="proto-section-heading">
+              <h2>QC · Phase-Contrast Squashes</h2>
+              <span class="timing-label">Check after Step 15</span>
+            </div>
+            <figure class="pt-fig" id="pt-fig-phase" aria-label="Representative phase-contrast micrographs of polytene chromosome squashes">
+              <div class="pt-photo-wrap">
+                <img src="assets/polytene/fig1-phase-contrast.jpg" alt="Eight phase-contrast micrographs of Drosophila polytene chromosome squashes labeled if.HL060.2 to if.HL060.6 with 20 µm scale bars" />
+              </div>
+              <figcaption class="pt-caption"><strong>Figure 2 | Polytene chromosome squashes under phase-contrast microscopy (QC).</strong> Eight representative fields (<code>if.HL060.2</code>–<code>if.HL060.6</code>; scale bars, <code>20 µm</code>) illustrating flat, well-banded chromosome arms suitable for LN₂ freeze-cracking and downstream IF.</figcaption>
+            </figure>
+          </section>
+
+          <!-- Page 4: IF QC Micrographs + References -->
+          <section class="recipe-card page-break-print" id="qc-if">
+            <div class="proto-section-heading">
+              <h2>QC · Post-IF Micrographs</h2>
+              <span class="timing-label">Representative bench data</span>
+            </div>
+            <figure class="pt-fig" id="pt-fig-if" aria-label="Representative immunofluorescence micrographs of polytene chromosomes">
+              <div class="pt-photo-wrap">
+                <img src="assets/polytene/fig2-if-chromosomes.jpg" alt="Immunofluorescence micrographs of Drosophila polytene chromosomes showing DNA, Pol II Ser5P, HA-Kmg, and merged DNA/HA-Kmg channels with 10 µm and 5 µm scale bars" />
+              </div>
+              <figcaption class="pt-caption"><strong>Figure 3 | Polytene chromosome squashes after immunofluorescence (QC).</strong> Full spread (top; scale bars, <code>10 µm</code>) and zoomed band/interband region (bottom; scale bars, <code>5 µm</code>) stained for <strong>DNA</strong>, <strong>Pol II Ser5P</strong>, and <strong>HA-Kmg</strong> (merge: DNA cyan/green, HA-Kmg magenta). Arrows mark sharp co-localized bands/puffs.</figcaption>
+            </figure>
+          </section>
+
+          <section class="recipe-card ref-card" id="references">
+            <div class="recipe-head">
+              <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+            </div>
+            <ol class="ref-list">
+              <li>Kuhn, T. M., Little, S. C., &amp; Capelson, M. (2020). Preparation of <em>Drosophila</em> Polytene Chromosomes, Followed by Immunofluorescence Analysis of Chromatin Structure by Multi-fluorescence Correlations. <em>Bio-protocol</em>, <strong>10</strong>(13), e3673. <a href="https://doi.org/10.21769/BioProtoc.3673" target="_blank" rel="noopener">https://doi.org/10.21769/BioProtoc.3673</a></li>
+              <li>Cai, W., Jin, Y., Girton, J., Johansen, J., &amp; Johansen, K. M. (2010). Preparation of <em>Drosophila</em> polytene chromosome squashes for antibody labeling. <em>Journal of Visualized Experiments (JoVE)</em>, (36), 1748. <a href="https://doi.org/10.3791/1748" target="_blank" rel="noopener">https://doi.org/10.3791/1748</a></li>
+            </ol>
+          </section>
+
+          <nav class="proto-footer-nav" aria-label="Protocol navigation">
+            <a href="s2-cell-culture.html">← S2 Cell Culture</a>
+            <a href="../index.html#protocols">Back to Protocols →</a>
+          </nav>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261229-8"></script>
+  <script src="../section-nav.js?v=20261227-1"></script>
+</body>
+</html>

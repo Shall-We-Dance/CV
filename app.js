@@ -237,7 +237,8 @@ const PROTOCOLS = [
     available: [
       { label: 'Immunofluorescence →', href: 'protocols/immunofluorescence.html' },
       { label: 'DNA-FISH →', href: 'protocols/dna-fish.html' },
-      { label: 'S2 Cell Culture →', href: 'protocols/s2-cell-culture.html' }
+      { label: 'S2 Cell Culture →', href: 'protocols/s2-cell-culture.html' },
+      { label: 'Polytene Chromosome →', href: 'protocols/polytene-chromosome.html' }
     ],
     upcoming: ['Naïve mESC', 'Transfection', 'AAV production', 'HCR RNA-FISH', 'SABER-FISH', 'ATAC-see']
   }

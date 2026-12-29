@@ -46,12 +46,12 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   - `NodePeek`
 - Each card includes a concise description, 1–2 action chips, tag, and language indicator.
 
-### Wet Lab & Protocols (17 Interactive Protocols + 1 Writing Guide)
+### Wet Lab & Protocols (18 Interactive Protocols + 1 Writing Guide)
 - Homepage index organized into a **6-category 2×3 grid** ordered from general solutions to specialized assays:
   - Available protocols appear as crimson buttons **above** the dashed divider; local protocols not yet formatted appear **below**.
   - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Organize & Write Protocols`** (`protocols/guideline.html`).
   - Compact reach-out card with direct `mailto:` and one-click **`Copy email`**.
-- **18 standalone pages** under `protocols/`, sharing `protocol.css` and `protocol.js`:
+- **19 standalone pages** under `protocols/`, sharing `protocol.css` and `protocol.js`:
   | Page | Version | Highlights |
   | --- | --- | --- |
   | `protocols/buffers.html` | `rev.1.2` | 10× PBS, PBSTx, 10× TBST (standard & alt), 1 M Tris-HCl pH 7.9, 1× TE, 50× TAE; batch volume scalers & section anchors |
@@ -71,11 +71,12 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   | `protocols/immunofluorescence.html` | `rev.1.8` | Buffer P & 3% BSA Blocking Buffer scalers, step-by-step wholemount/cell fixation, staining, and mounting |
   | `protocols/dna-fish.html` | `rev.1.2` | IF-FISH workflow, In-tube / On-slide mode badges, mouse & *Drosophila* probe oligo table, scaled buffers (`mL` & `µL`) |
   | `protocols/s2-cell-culture.html` | `rev.1.0` | *Drosophila* S2 cell culture (DGRC-aligned): M3-BPYE & 10% DMSO freezing media scalers, FBS heat-inactivation & workflow SVGs, live hemocytometer/cryo calculator, culture volumes, media transition schedule, and troubleshooting guide |
+  | `protocols/polytene-chromosome.html` | `rev.1.0` | *Drosophila* salivary gland polytene chromosome squash: Sigmacote coverslips, 10× PBS / 1× PBSTx / Fixation / 45% AcOH scalers, 5-stage workflow SVG, LN₂ freeze-cracking, phase-contrast & IF QC micrographs |
   | `protocols/guideline.html` | `rev.1.0` | Authoring guide covering Nature Protocols–style layout, reagent checklists, physical-state subscripts, color callouts, inline mini buffer recipes, and thermal cycler tables |
 - **Shared interactive & print capabilities**:
   - Simplified `Hongjiang Liu Protocols` header (`← Home` + theme toggle) and sticky left-side **`ON THIS PAGE`** TOC sidebar (scroll-spy; collapsible dropdown at `≤ 1024 px`; hidden in print) on all 15 pages.
   - Separated **`Reagents`** and **`Protocol`** sections, compact `(s)/(l)/(aq)` state subscripts, independent `or ☐` substitute checkboxes, purple `Store at RT / 4 °C / −20 °C` badges, symbol-coded `Pause Point` (purple `■`), `QC` (green `●`), and `Critical` (red `▲`) callouts, and **`Reset checks`** on all 17 protocol pages.
-  - **`PDF`** pill opens the matching vector PDF in a new tab (18 PDFs under `files/protocols/`; Print button removed).
+  - **`PDF`** pill opens the matching vector PDF in a new tab (19 PDFs under `files/protocols/`; Print button removed).
   - `@media print` overrides `html[data-theme="dark"]` explicitly so exported PDFs always render crisp dark ink on white paper even from dark mode, with a bottom-left footer linking back to `https://liuhj.org` for the latest web version.
 
 ### Academic Background, Recognition, Skills & Links
@@ -124,6 +125,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │   ├── nucleic-acid-decontaminant.html
 │   ├── peg-miniprep.html
 │   ├── phenol-chloroform.html
+│   ├── polytene-chromosome.html
 │   ├── proteinase-k.html
 │   ├── rabbit-pab.html
 │   ├── s2-cell-culture.html
@@ -145,6 +147,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │       ├── Nucleic_Acid_Decontaminant.pdf
 │       ├── PEG_Precipitation_Miniprep.pdf
 │       ├── Phenol_Chloroform_DNA_Extraction.pdf
+│       ├── Polytene_Chromosome_Squash.pdf
 │       ├── Proteinase_K.pdf
 │       ├── Protocol_Writing_Guideline.pdf
 │       ├── Rabbit_Polyclonal_Antibody_Production.pdf
