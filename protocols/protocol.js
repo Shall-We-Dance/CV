@@ -1160,8 +1160,16 @@ ${bodyHtml}
     wrap.className = 'proto-export';
     wrap.setAttribute('data-export-wrap', '');
 
-    const onenoteIcon = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#7719AA"/><path d="M5 11.5V4.5h1.5l3 4.6V4.5H11v7H9.5l-3-4.6v4.6H5z" fill="#fff"/></svg>';
-    const notionIcon = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#FFFFFF" stroke="#1F1D1A" stroke-width="1.2"/><path d="M4.8 11.4V4.6h1.6l3.2 4.6V4.6h1.5v6.8H9.5L6.3 6.8v4.6H4.8z" fill="#1F1D1A"/></svg>';
+    const htmlIcon = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5.5 4.8 2.3 8 5.5 11.2"/><polyline points="10.5 4.8 13.7 8 10.5 11.2"/><line x1="8.9" y1="3.6" x2="7.1" y2="12.4"/></svg>';
+    const mdIcon = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><rect x="1.2" y="2.8" width="13.6" height="10.4" rx="2" stroke="currentColor" stroke-width="1.25"/><path d="M3.6 10.4V5.6h1.3l1.3 2.1 1.3-2.1h1.3v4.8H7.5V7.7l-1.3 2-1.3-2v2.7H3.6z" fill="currentColor"/><path d="M11.6 5.6v3.1h1.2l-1.8 1.9-1.8-1.9h1.2V5.6h1.2z" fill="currentColor"/></svg>';
+
+    const onenoteIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#7719AA"/><path d="M4.8 11.6V4.4h1.6l3.2 4.8V4.4H11.2v7.2H9.6L6.4 6.8v4.8H4.8z" fill="#fff"/></svg>';
+    const wordIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#185ABD"/><path d="M3.5 4.6h1.4l1.1 4.8 1.2-4.8h1.5l1.2 4.8 1.1-4.8h1.4l-1.7 6.8H9.2L8 6.9l-1.2 4.5H5.2L3.5 4.6z" fill="#fff"/></svg>';
+    const appleNotesIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#FFFFFF" stroke="#CFC7BA" stroke-width="0.9"/><path d="M1 3.8A2.8 2.8 0 0 1 3.8 1h8.4A2.8 2.8 0 0 1 15 3.8V5H1V3.8z" fill="#F5C518"/><line x1="3.4" y1="8.1" x2="12.6" y2="8.1" stroke="#CFC7BA" stroke-width="0.9"/><line x1="3.4" y1="10.6" x2="12.6" y2="10.6" stroke="#CFC7BA" stroke-width="0.9"/><line x1="3.4" y1="13" x2="9.4" y2="13" stroke="#CFC7BA" stroke-width="0.9"/></svg>';
+
+    const notionIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#FFFFFF" stroke="#1F1D1A" stroke-width="1.15"/><path d="M4.8 11.5V4.5h1.6l3.2 4.7V4.5H11.1v7H9.6L6.3 6.8v4.7H4.8z" fill="#1F1D1A"/></svg>';
+    const obsidianIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#6D28D9"/><path d="M8.8 3.2 5.4 6.2l-.7 3.9 2.6 2.8 3.5-1.4.6-4.1-2.6-4.2z" fill="#DDD6FE"/><path d="M8.8 3.2 7.3 12.9l3.5-1.4.6-4.1-2.6-4.2z" fill="#A78BFA"/><path d="M5.4 6.2l2.7 1.3-.8 5.4-2.6-2.8.7-3.9z" fill="#8B5CF6"/></svg>';
+    const feishuIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#EBF3FF"/><path d="M3.4 4.1c2.1.7 4.4 2.1 5.9 3.7L5.6 10.6C4.4 8.6 3.5 6.4 3.4 4.1z" fill="#00D6B9"/><path d="M12.6 5.2c-1.8.8-3.8 2.2-5.4 3.9L5.6 10.6l2.9 1.6c1.9-1.9 3.4-4.2 4.1-7z" fill="#3370FF"/></svg>';
 
     wrap.innerHTML = `
       <button type="button" class="btn-secondary proto-export-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="proto-export-menu">
@@ -1170,24 +1178,42 @@ ${bodyHtml}
         <svg class="proto-export-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div id="proto-export-menu" class="proto-export-menu" role="menu" hidden>
-        <div class="proto-export-group">OneNote</div>
-        <button type="button" class="proto-export-item" role="menuitem" data-export="onenote-copy">
-          <span class="proto-export-item-lead"><span class="proto-export-icon">${onenoteIcon}</span>Copy for OneNote</span>
-          <span class="proto-export-hint">Rich HTML</span>
+        <div class="proto-export-group">
+          <span>Rich HTML <span class="proto-export-ext">(.html)</span></span>
+          <span class="proto-export-apps">
+            <span class="proto-export-app">${onenoteIcon}OneNote</span>
+            <span class="proto-export-app-sep" aria-hidden="true">·</span>
+            <span class="proto-export-app">${wordIcon}Word</span>
+            <span class="proto-export-app-sep" aria-hidden="true">·</span>
+            <span class="proto-export-app">${appleNotesIcon}Apple Notes</span>
+          </span>
+        </div>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="html-copy">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${htmlIcon}</span>Copy Rich HTML</span>
+          <span class="proto-export-hint">Paste</span>
         </button>
-        <button type="button" class="proto-export-item" role="menuitem" data-export="onenote-html">
-          <span class="proto-export-item-lead"><span class="proto-export-icon">${onenoteIcon}</span>Download .html</span>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="html-download">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${htmlIcon}</span>Download .html</span>
           <span class="proto-export-hint">+ PNG figs</span>
         </button>
         <div class="proto-export-sep" role="separator"></div>
-        <div class="proto-export-group">Notion</div>
-        <button type="button" class="proto-export-item" role="menuitem" data-export="notion-copy">
-          <span class="proto-export-item-lead"><span class="proto-export-icon">${notionIcon}</span>Copy for Notion</span>
-          <span class="proto-export-hint">Markdown</span>
+        <div class="proto-export-group">
+          <span>Markdown <span class="proto-export-ext">(.md)</span></span>
+          <span class="proto-export-apps">
+            <span class="proto-export-app">${notionIcon}Notion</span>
+            <span class="proto-export-app-sep" aria-hidden="true">·</span>
+            <span class="proto-export-app">${obsidianIcon}Obsidian</span>
+            <span class="proto-export-app-sep" aria-hidden="true">·</span>
+            <span class="proto-export-app">${feishuIcon}Feishu</span>
+          </span>
+        </div>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="md-copy">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${mdIcon}</span>Copy Markdown</span>
+          <span class="proto-export-hint">Paste</span>
         </button>
-        <button type="button" class="proto-export-item" role="menuitem" data-export="notion-md">
-          <span class="proto-export-item-lead"><span class="proto-export-icon">${notionIcon}</span>Download .md</span>
-          <span class="proto-export-hint">Import file</span>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="md-download">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${mdIcon}</span>Download .md</span>
+          <span class="proto-export-hint">Import</span>
         </button>
       </div>
     `;
@@ -1231,26 +1257,448 @@ ${bodyHtml}
         const base = getBaseFilename();
         const meta = getHeaderMeta();
 
-        if (mode === 'notion-copy') {
+        if (mode === 'md-copy') {
           const md = buildMarkdown();
-          await copyMarkdown(md, 'Copied Markdown — paste into Notion (⌘V / Ctrl+V)');
-        } else if (mode === 'notion-md') {
+          await copyMarkdown(md, 'Copied Markdown — paste into Notion, Obsidian, or Feishu');
+        } else if (mode === 'md-download') {
           const md = buildMarkdown();
-          downloadFile(`${base}_Notion.md`, md, 'text/markdown;charset=utf-8');
-          showToast(`Downloaded ${base}_Notion.md`);
-        } else if (mode === 'onenote-copy') {
+          downloadFile(`${base}.md`, md, 'text/markdown;charset=utf-8');
+          showToast(`Downloaded ${base}.md`);
+        } else if (mode === 'html-copy') {
           const bodyHtml = buildBodyHtml(null);
           const md = buildMarkdown();
-          await copyRichHtml(bodyHtml, md, 'Copied rich HTML — paste into OneNote (⌘V / Ctrl+V)');
-        } else if (mode === 'onenote-html') {
+          await copyRichHtml(bodyHtml, md, 'Copied Rich HTML — paste into OneNote, Word, or Apple Notes');
+        } else if (mode === 'html-download') {
           showToast('Rendering diagrams…');
           const svgMap = await buildSvgImageMap();
           const bodyHtml = buildBodyHtml(svgMap);
           const fullHtml = wrapStandaloneHtml(meta.title, bodyHtml);
-          downloadFile(`${base}_OneNote.html`, fullHtml, 'text/html;charset=utf-8');
-          showToast(`Downloaded ${base}_OneNote.html`);
+          downloadFile(`${base}.html`, fullHtml, 'text/html;charset=utf-8');
+          showToast(`Downloaded ${base}.html`);
         }
       });
     });
+  })();
+
+  /* ========================================================================
+     Sidebar Bench Timer — injected beneath "On this page" on protocol pages
+     - Countdown & Stopwatch (count-up) modes
+     - Wall-clock drift-free timing; chime muted by default
+     - Live tab title ([MM:SS] / [+MM:SS]), localStorage persistence
+     ======================================================================== */
+  (function initSidebarTimer() {
+    const sidebar = document.querySelector('.proto-sidebar');
+    if (!sidebar || !document.querySelector('.proto-header-actions')) return;
+
+    const STORAGE_KEY = 'proto-timer-v2:' + window.location.pathname;
+    const BASE_TITLE = document.title;
+    const PRESETS = [
+      { label: '5m', sec: 5 * 60 },
+      { label: '15m', sec: 15 * 60 },
+      { label: '30m', sec: 30 * 60 },
+      { label: '1h', sec: 60 * 60 },
+    ];
+
+    const bellOnSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+    const bellOffSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+    const details = document.createElement('details');
+    details.className = 'proto-timer-details';
+    details.open = window.innerWidth > 1024;
+    details.innerHTML = `
+      <summary class="proto-timer-summary mono">
+        <span>Timer</span>
+        <span class="proto-timer-summary-live" data-timer-live></span>
+      </summary>
+      <div class="proto-timer-card" data-timer-card data-mode="countdown">
+        <div class="proto-timer-modes" role="tablist" aria-label="Timer mode">
+          <button type="button" class="proto-timer-mode active" role="tab" aria-selected="true" data-timer-mode="countdown">Countdown</button>
+          <button type="button" class="proto-timer-mode" role="tab" aria-selected="false" data-timer-mode="stopwatch">Stopwatch</button>
+        </div>
+        <div class="proto-timer-top">
+          <div class="proto-timer-display" data-timer-display aria-live="off">15:00</div>
+          <button type="button" class="proto-timer-mute" data-timer-mute aria-pressed="true" aria-label="Unmute timer chime" title="Chime off — click to enable">${bellOffSvg}</button>
+        </div>
+        <div class="proto-timer-bar" aria-hidden="true"><div class="proto-timer-bar-fill" data-timer-fill></div></div>
+        <div class="proto-timer-presets" role="group" aria-label="Quick timer presets">
+          ${PRESETS.map((p) => `<button type="button" class="proto-timer-chip" data-timer-preset="${p.sec}">${p.label}</button>`).join('')}
+        </div>
+        <div class="proto-timer-inputs">
+          <input type="number" min="0" max="999" value="15" inputmode="numeric" aria-label="Minutes" data-timer-min />
+          <span class="proto-timer-unit">m</span>
+          <input type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="Seconds" data-timer-sec />
+          <span class="proto-timer-unit">s</span>
+        </div>
+        <div class="proto-timer-actions">
+          <button type="button" class="proto-timer-start" data-timer-toggle>Start</button>
+          <button type="button" class="proto-timer-reset" data-timer-reset>Reset</button>
+        </div>
+        <div class="proto-timer-status" data-timer-status role="status" aria-live="polite"></div>
+      </div>
+    `;
+    sidebar.appendChild(details);
+
+    const card = details.querySelector('[data-timer-card]');
+    const display = details.querySelector('[data-timer-display]');
+    const liveSummary = details.querySelector('[data-timer-live]');
+    const fill = details.querySelector('[data-timer-fill]');
+    const muteBtn = details.querySelector('[data-timer-mute]');
+    const minInput = details.querySelector('[data-timer-min]');
+    const secInput = details.querySelector('[data-timer-sec]');
+    const toggleBtn = details.querySelector('[data-timer-toggle]');
+    const resetBtn = details.querySelector('[data-timer-reset]');
+    const statusEl = details.querySelector('[data-timer-status]');
+    const presetBtns = Array.from(details.querySelectorAll('[data-timer-preset]'));
+    const modeBtns = Array.from(details.querySelectorAll('[data-timer-mode]'));
+
+    let state = {
+      mode: 'countdown', // 'countdown' | 'stopwatch'
+      totalMs: 15 * 60 * 1000,
+      remainingMs: 15 * 60 * 1000,
+      endTime: null,
+      elapsedMs: 0,
+      startTime: null,
+      running: false,
+      done: false,
+      muted: true,
+    };
+    let tickId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved) return;
+        state.mode = saved.mode === 'stopwatch' ? 'stopwatch' : 'countdown';
+        state.muted = typeof saved.muted === 'boolean' ? saved.muted : true;
+        if (typeof saved.totalMs === 'number') state.totalMs = Math.max(0, saved.totalMs);
+
+        if (state.mode === 'stopwatch') {
+          state.elapsedMs = Math.max(0, saved.elapsedMs || 0);
+          if (saved.running && typeof saved.startTime === 'number') {
+            state.startTime = saved.startTime;
+            state.running = true;
+          } else {
+            state.startTime = null;
+            state.running = false;
+          }
+          state.done = false;
+          state.endTime = null;
+        } else {
+          state.startTime = null;
+          state.elapsedMs = Math.max(0, saved.elapsedMs || 0);
+          if (saved.running && typeof saved.endTime === 'number') {
+            const left = saved.endTime - Date.now();
+            if (left > 0) {
+              state.endTime = saved.endTime;
+              state.remainingMs = left;
+              state.running = true;
+              state.done = false;
+            } else {
+              state.remainingMs = 0;
+              state.endTime = null;
+              state.running = false;
+              state.done = true;
+            }
+          } else {
+            state.remainingMs = Math.max(0, saved.remainingMs ?? state.totalMs);
+            state.running = false;
+            state.endTime = null;
+            state.done = !!saved.done;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function formatTime(ms, roundUp) {
+      const totalSec = Math.max(0, roundUp ? Math.ceil(ms / 1000) : Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    }
+
+    function playChime() {
+      if (state.muted) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const notes = [587.33, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          const t0 = ctx.currentTime + idx * 0.16;
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.exponentialRampToValueAtTime(0.12, t0 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.45);
+        });
+        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1200);
+      } catch (e) {}
+    }
+
+    function syncInputsToTotal() {
+      const totalSec = Math.round(state.totalMs / 1000);
+      minInput.value = String(Math.floor(totalSec / 60));
+      secInput.value = String(totalSec % 60);
+    }
+
+    function getCurrentElapsed() {
+      if (state.mode === 'stopwatch' && state.running && state.startTime !== null) {
+        return Math.max(0, state.elapsedMs + (Date.now() - state.startTime));
+      }
+      return Math.max(0, state.elapsedMs);
+    }
+
+    function render() {
+      const isSw = state.mode === 'stopwatch';
+      card.setAttribute('data-mode', state.mode);
+      modeBtns.forEach((b) => {
+        const active = b.dataset.timerMode === state.mode;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+
+      if (isSw) {
+        const elapsed = getCurrentElapsed();
+        const text = formatTime(elapsed, false);
+        display.textContent = text;
+        fill.style.width = '0%';
+        card.classList.toggle('is-running', state.running);
+        card.classList.remove('is-done');
+        toggleBtn.textContent = state.running ? 'Pause' : (elapsed > 0 ? 'Resume' : 'Start');
+        statusEl.textContent = '';
+        if (state.running) {
+          liveSummary.textContent = `+${text}`;
+          document.title = `[+${text}] ${BASE_TITLE}`;
+        } else {
+          liveSummary.textContent = elapsed > 0 ? `+${text}` : '';
+          document.title = BASE_TITLE;
+        }
+      } else {
+        const text = formatTime(state.remainingMs, true);
+        display.textContent = text;
+        const pct = state.totalMs > 0 ? Math.max(0, Math.min(100, (state.remainingMs / state.totalMs) * 100)) : 0;
+        fill.style.width = (state.running || state.remainingMs < state.totalMs ? pct : 0) + '%';
+
+        card.classList.toggle('is-running', state.running);
+        card.classList.toggle('is-done', state.done);
+        toggleBtn.textContent = state.running ? 'Pause' : (state.done ? 'Restart' : (state.remainingMs < state.totalMs && state.remainingMs > 0 ? 'Resume' : 'Start'));
+        minInput.disabled = state.running;
+        secInput.disabled = state.running;
+        statusEl.textContent = state.done ? 'Time is up!' : '';
+
+        const totalSec = Math.round(state.totalMs / 1000);
+        presetBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.timerPreset) === totalSec));
+
+        if (state.running) {
+          liveSummary.textContent = text;
+          document.title = `[${text}] ${BASE_TITLE}`;
+        } else if (state.done) {
+          liveSummary.textContent = 'Done';
+          document.title = `[Done] ${BASE_TITLE}`;
+        } else {
+          liveSummary.textContent = state.remainingMs < state.totalMs && state.remainingMs > 0 ? text : '';
+          document.title = BASE_TITLE;
+        }
+      }
+
+      muteBtn.setAttribute('aria-pressed', String(state.muted));
+      muteBtn.setAttribute('aria-label', state.muted ? 'Unmute timer chime' : 'Mute timer chime');
+      muteBtn.setAttribute('title', state.muted ? 'Chime off — click to enable' : 'Chime on — click to mute');
+      muteBtn.innerHTML = state.muted ? bellOffSvg : bellOnSvg;
+    }
+
+    function stopInterval() {
+      if (tickId) {
+        clearInterval(tickId);
+        tickId = null;
+      }
+    }
+
+    function tick() {
+      if (!state.running) return;
+      if (state.mode === 'stopwatch') {
+        render();
+        return;
+      }
+      if (state.endTime === null) return;
+      const left = state.endTime - Date.now();
+      if (left <= 0) {
+        state.remainingMs = 0;
+        state.endTime = null;
+        state.running = false;
+        state.done = true;
+        stopInterval();
+        saveState();
+        render();
+        playChime();
+        showToast('Timer finished!');
+      } else {
+        state.remainingMs = left;
+        render();
+      }
+    }
+
+    function startTicking() {
+      stopInterval();
+      tickId = setInterval(tick, 250);
+    }
+
+    function readInputsMs() {
+      const m = Math.max(0, Math.min(999, parseInt(minInput.value || '0', 10) || 0));
+      const s = Math.max(0, Math.min(59, parseInt(secInput.value || '0', 10) || 0));
+      return (m * 60 + s) * 1000;
+    }
+
+    function setDuration(ms) {
+      stopInterval();
+      state.totalMs = ms;
+      state.remainingMs = ms;
+      state.endTime = null;
+      state.running = false;
+      state.done = false;
+      syncInputsToTotal();
+      saveState();
+      render();
+    }
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.timerMode;
+        if (nextMode === state.mode) return;
+        // Pause active timer when switching modes cleanly
+        if (state.running) {
+          if (state.mode === 'stopwatch' && state.startTime !== null) {
+            state.elapsedMs = Math.max(0, state.elapsedMs + (Date.now() - state.startTime));
+            state.startTime = null;
+          } else if (state.mode === 'countdown' && state.endTime !== null) {
+            state.remainingMs = Math.max(0, state.endTime - Date.now());
+            state.endTime = null;
+          }
+          state.running = false;
+          stopInterval();
+        }
+        state.mode = nextMode;
+        saveState();
+        render();
+      });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setDuration(Number(btn.dataset.timerPreset) * 1000);
+      });
+    });
+
+    [minInput, secInput].forEach((inp) => {
+      inp.addEventListener('change', () => {
+        if (state.running || state.mode === 'stopwatch') return;
+        setDuration(readInputsMs());
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !state.running && state.mode === 'countdown') {
+          const ms = readInputsMs();
+          if (ms > 0) {
+            setDuration(ms);
+            toggleBtn.click();
+          }
+        }
+      });
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      if (state.mode === 'stopwatch') {
+        if (state.running) {
+          state.elapsedMs = getCurrentElapsed();
+          state.startTime = null;
+          state.running = false;
+          stopInterval();
+        } else {
+          state.startTime = Date.now();
+          state.running = true;
+          startTicking();
+        }
+        saveState();
+        render();
+        return;
+      }
+
+      if (state.running) {
+        state.remainingMs = Math.max(0, state.endTime - Date.now());
+        state.endTime = null;
+        state.running = false;
+        stopInterval();
+        saveState();
+        render();
+        return;
+      }
+      if (state.done || state.remainingMs <= 0) {
+        const ms = readInputsMs() || state.totalMs;
+        if (ms <= 0) return;
+        state.totalMs = ms;
+        state.remainingMs = ms;
+        state.done = false;
+      } else if (state.remainingMs === state.totalMs) {
+        const ms = readInputsMs();
+        if (ms <= 0) return;
+        state.totalMs = ms;
+        state.remainingMs = ms;
+      }
+      state.running = true;
+      state.endTime = Date.now() + state.remainingMs;
+      saveState();
+      render();
+      startTicking();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if (state.mode === 'stopwatch') {
+        stopInterval();
+        state.elapsedMs = 0;
+        state.startTime = null;
+        state.running = false;
+        saveState();
+        render();
+        return;
+      }
+      const ms = readInputsMs() || state.totalMs || 15 * 60 * 1000;
+      setDuration(ms);
+    });
+
+    muteBtn.addEventListener('click', () => {
+      state.muted = !state.muted;
+      saveState();
+      render();
+      showToast(state.muted ? 'Timer chime muted' : 'Timer chime enabled');
+    });
+
+    let wasDesktop = window.innerWidth > 1024;
+    window.addEventListener('resize', () => {
+      const isDesktop = window.innerWidth > 1024;
+      if (isDesktop !== wasDesktop) {
+        details.open = isDesktop;
+        wasDesktop = isDesktop;
+      }
+    });
+
+    loadState();
+    syncInputsToTotal();
+    render();
+    if (state.running) startTicking();
   })();
 })();
