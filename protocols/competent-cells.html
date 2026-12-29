@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Competent E. coli (Inoue Method) — Hongjiang Liu</title>
+  <meta name="description" content="High-efficiency chemically competent E. coli (DH5α) preparation via the Inoue SEM method: 0.5 M PIPES (pH 6.7), Inoue TB buffer, SOB/SOC media, Day 1–4 prep workflow, snap-freezing, heat-shock transformation, live CFU/µg calculator, and method comparison." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261229-1" />
+  <style>
+    /* Scoped palette for Inoue competent cell workflow SVG */
+    .cc-fig {
+      --c-bg: #FAF8F4;
+      --c-bd: #E5DFD5;
+      --c-ink: #1F1D1A;
+      --c-sub: #57534E;
+      --c-div: #CFC7BA;
+      --c-cell: #0F766E;
+      --c-cell-soft: rgba(15, 118, 110, 0.14);
+      --c-ice: #2563EB;
+      --c-ice-soft: rgba(37, 99, 235, 0.12);
+      --c-dmso: #6D28D9;
+      --c-dmso-soft: rgba(109, 40, 217, 0.11);
+      --c-heat: #B31B1B;
+      --c-heat-soft: rgba(179, 27, 27, 0.10);
+      --c-amb: #B45309;
+      --c-amb-soft: rgba(217, 119, 6, 0.14);
+      margin: 0;
+    }
+    html[data-theme="dark"] .cc-fig {
+      --c-bg: #1B1917;
+      --c-bd: #332F2B;
+      --c-ink: #F5F2EC;
+      --c-sub: #B8B0A4;
+      --c-div: #443E38;
+      --c-cell: #2DD4BF;
+      --c-cell-soft: rgba(45, 212, 191, 0.16);
+      --c-ice: #60A5FA;
+      --c-ice-soft: rgba(96, 165, 250, 0.16);
+      --c-dmso: #C4B5FD;
+      --c-dmso-soft: rgba(167, 139, 250, 0.15);
+      --c-heat: #F87171;
+      --c-heat-soft: rgba(248, 113, 113, 0.14);
+      --c-amb: #FBBF24;
+      --c-amb-soft: rgba(251, 191, 36, 0.15);
+    }
+    .cc-svg-wrap {
+      background: var(--c-bg);
+      border: 1px solid var(--c-bd);
+      border-radius: 10px;
+      padding: 12px 10px 8px;
+      overflow-x: auto;
+    }
+    .cc-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+    .cc-mini-wrap {
+      background: var(--c-bg);
+      border: 1px solid var(--c-bd);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 6px 0 8px;
+      overflow-x: auto;
+    }
+    .cc-mini-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+    }
+    .cc-fig svg text { font-family: 'Inter', -apple-system, sans-serif; }
+    .cc-fig svg .m { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .cc-caption {
+      margin: 8px 0 0;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .cc-caption strong { color: var(--ink); }
+    .cc-fig-gap { margin-top: 14px; }
+    .cc-day {
+      margin: 12px 0 5px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cc-day:first-of-type { margin-top: 6px; }
+    .cc-day-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .cc-day-time { font-size: 11.5px; color: var(--accent); font-family: var(--font-mono); }
+
+    /* Redesigned CFU/ug Efficiency Calculator */
+    .cc-calc {
+      margin: 12px 0 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .cc-calc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .cc-calc-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .cc-calc-reset {
+      padding: 2px 8px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cc-calc-reset:hover {
+      border-color: var(--border);
+      background: var(--bg-subtle);
+      color: var(--accent);
+    }
+    .cc-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+    }
+    .cc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .cc-field label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cc-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg);
+      padding: 0 9px;
+      height: 34px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cc-input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .cc-input-wrap input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 0;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .cc-input-wrap input::-webkit-outer-spin-button,
+    .cc-input-wrap input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .cc-unit {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-left: 5px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .cc-calc-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .cc-calc-math {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .cc-calc-math strong {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+    .cc-calc-result-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cc-calc-out {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+    .cc-tier {
+      display: inline-flex;
+      align-items: center;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .cc-tier.ultra {
+      color: #0F766E;
+      background: rgba(15, 118, 110, 0.10);
+      border-color: rgba(15, 118, 110, 0.28);
+    }
+    .cc-tier.good {
+      color: #1D4ED8;
+      background: rgba(29, 78, 216, 0.08);
+      border-color: rgba(29, 78, 216, 0.25);
+    }
+    .cc-tier.low {
+      color: #B45309;
+      background: rgba(217, 119, 6, 0.12);
+      border-color: rgba(217, 119, 6, 0.30);
+    }
+    .cc-tier.bad {
+      color: #B31B1B;
+      background: rgba(179, 27, 27, 0.09);
+      border-color: rgba(179, 27, 27, 0.28);
+    }
+    html[data-theme="dark"] .cc-tier.ultra { color: #2DD4BF; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); }
+    html[data-theme="dark"] .cc-tier.good { color: #60A5FA; background: rgba(96, 165, 250, 0.14); border-color: rgba(96, 165, 250, 0.32); }
+    html[data-theme="dark"] .cc-tier.low { color: #FBBF24; background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.32); }
+    html[data-theme="dark"] .cc-tier.bad { color: #F87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.32); }
+    @media (max-width: 600px) {
+      .cc-calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media print {
+      .cc-fig {
+        --c-bg: #FAF8F4 !important;
+        --c-bd: #D9D4CB !important;
+        --c-ink: #1F1D1A !important;
+        --c-sub: #57534E !important;
+        --c-div: #CFC7BA !important;
+        --c-cell: #0F766E !important;
+        --c-cell-soft: rgba(15, 118, 110, 0.14) !important;
+        --c-ice: #1D4ED8 !important;
+        --c-ice-soft: rgba(37, 99, 235, 0.12) !important;
+        --c-dmso: #5B21B6 !important;
+        --c-dmso-soft: rgba(109, 40, 217, 0.11) !important;
+        --c-heat: #B31B1B !important;
+        --c-heat-soft: rgba(179, 27, 27, 0.10) !important;
+        --c-amb: #B45309 !important;
+        --c-amb-soft: rgba(217, 119, 6, 0.14) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .proto-header { margin-bottom: 8px; padding-bottom: 6px; }
+      .proto-title { font-size: 17.5pt; }
+      .proto-part-divider { margin: 7px 0 6px; }
+      #reagents { padding: 8px 11px; margin-bottom: 8px; }
+      #reagents .recipe-head { margin-bottom: 4px; padding-bottom: 0; }
+      #reagents .reagent-item { padding: 3.2px 0; }
+      #reagents .reagent-text { font-size: 7.4pt; line-height: 1.28; }
+      #reagents .reagent-note { font-size: 6.55pt; line-height: 1.24; margin-top: 1px; }
+      #reagents .chem-struct-sm img { height: 22pt; }
+      #reagents .ghs-icon { width: 12pt; height: 12pt; }
+      .recipe-card { padding: 8px 11px; margin-bottom: 8px; }
+      .recipe-head { margin-bottom: 4px; padding-bottom: 0; }
+      .recipe-title { font-size: 9.8pt; }
+      .proto-table td, .proto-table th { padding: 3.2px 7px; font-size: 7.3pt; }
+      #tb-buffer .proto-notes li, #sob-soc .proto-notes li { font-size: 6.75pt; line-height: 1.28; margin-top: 2px; }
+      .cc-svg-wrap { overflow: visible; padding: 6px 8px 5px; border: 0.75pt solid #D9D4CB; }
+      .cc-svg-wrap svg { min-width: 0; width: 100%; max-height: 146pt; margin: 0 auto; }
+      .cc-mini-wrap { overflow: visible; padding: 3px 5px; margin: 2.5px 0 3px; border: 0.75pt solid #D9D4CB; }
+      .cc-mini-wrap svg { min-width: 0; width: 100%; }
+      #cc-day4-fig svg { max-height: 44pt; }
+      #cc-qc-fig svg { max-height: 60pt; }
+      #cc-sens-fig svg { max-height: 138pt; }
+      .cc-fig-gap { margin-top: 8px; }
+      .cc-caption { margin-top: 3.5px; font-size: 6.55pt; line-height: 1.25; }
+      .cc-day { margin: 3.5px 0 1.5px; padding-bottom: 1px; }
+      .cc-day-title { font-size: 7.9pt; }
+      .cc-day-time { font-size: 6.5pt; }
+      #prep, #qc { padding: 5px 9px; margin-bottom: 4.5px; }
+      #prep .proto-section-heading, #qc .proto-section-heading { margin-bottom: 2px; }
+      #prep .proto-section-heading h2, #qc .proto-section-heading h2 { font-size: 9.4pt; }
+      #prep .steps-list, #qc .steps-list { margin: 2px 0; }
+      #prep .steps-list li, #qc .steps-list li { margin-bottom: 1.4px; line-height: 1.19; font-size: 6.5pt; }
+      #prep .critical-box, #prep .pause-box, #qc .qc-box { padding: 2.2px 6px; margin: 2.2px 0; font-size: 6.15pt; line-height: 1.18; }
+      #cc-calc { display: none !important; }
+      #comparison .proto-table td, #comparison .proto-table th { padding: 3px 6.5px; font-size: 7.1pt; }
+      #notes .proto-notes li { margin-bottom: 3px; font-size: 7.05pt; line-height: 1.3; }
+      #references .ref-list li { margin-bottom: 2.5px; font-size: 6.95pt; line-height: 1.28; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Core Benchwork</span>
+        <span>/</span>
+        <span>Competent E. coli (Inoue)</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Core Benchwork · Molecular Cloning</p>
+            <h1 class="proto-title">Competent <em>E. coli</em> (Inoue Method)</h1>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--ink-secondary);">Ultra-competent DH5α preparation by low-temperature SOB growth, PIPES / Mn²⁺ Transformation Buffer (TB), and 7% DMSO</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.1</span>
+              <span class="proto-meta-pill">Updated Dec 28, 2026</span>
+              <span class="proto-meta-pill storage">OVERALL TIMING 2–4 d</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/Competent_E_coli_Inoue.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#pipes">0.5 M PIPES</a>
+              <a href="#tb-buffer">Inoue TB</a>
+              <a href="#sob-soc">SOB &amp; SOC</a>
+              <a href="#schematic">Overview</a>
+              <a href="#prep">I. Prep (Day 1–4)</a>
+              <a href="#qc">II. Transform &amp; QC</a>
+              <a href="#comparison">Comparison</a>
+              <a href="#notes">Notes</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+      <!-- Part 1: Reagents & Buffers -->
+      <div class="proto-part-divider">Reagents &amp; Buffers</div>
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Materials</h2>
+        </div>
+        <ul class="reagent-list">
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="DH5alpha glycerol stock" />
+            <div class="reagent-text">
+              <strong><em>E. coli</em> DH5α Glycerol Stock<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono"><span class="storage-tag">Store at −80 °C</span></span>
+              <p class="reagent-note">Compatible with <code>DH5</code>, <code>DH5α</code>, <code>JM109</code>, and <code>HB101</code> (Inoue 1990). Never thaw the stock when streaking.</p>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="PIPES" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <div class="reagent-main">
+                    <strong>PIPES (Piperazine-N,N′-bis(2-ethanesulfonic acid))<sub class="state">(s)</sub></strong>
+                    <span class="cat-no mono">MW 302.40 · <span class="storage-tag">Store at RT</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="HEPES" />
+                    <div class="reagent-alt-body">
+                      <strong>HEPES<sub class="state">(s)</sub></strong>
+                      <span class="cat-no mono">MW 238.31 · <span class="storage-tag">Store at RT</span></span>
+                    </div>
+                  </div>
+                  <p class="reagent-note">Zwitterionic buffer (pK<sub>a</sub> 6.76) yielding highest competence in Inoue TB. Adjust to <strong>pH 6.7 with KOH</strong> (never above pH 7.0, or Mn²⁺ precipitates).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/pipes.svg" alt="PIPES structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="KOH" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>KOH (Potassium Hydroxide pellets)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">corrosive · harmful</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Harmful" title="GHS07: Harmful if swallowed (H302)" />
+                  </span>
+                  <span class="cat-no mono">MW 56.11 · <span class="storage-tag">Store at RT</span> · Prepare 5 M stock</span>
+                  <p class="reagent-note">Used specifically to adjust PIPES / TB to pH 6.7 (introduces K⁺ instead of excess Na⁺).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/koh.svg" alt="KOH structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="MnCl2 tetrahydrate" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>MnCl₂·4H₂O (Manganese(II) Chloride Tetrahydrate)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">toxic · eye damage · organ hazard · aquatic</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Serious eye damage (H318)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Acute Toxicity" title="GHS06: Toxic if swallowed (H301)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Specific target organ toxicity on repeated exposure (H373)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Toxic to aquatic life with long-lasting effects (H411)" />
+                  </span>
+                  <span class="cat-no mono">MW 197.90 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Essential divalent cation for Inoue competence; add <strong>last, as solid</strong> after pH 6.7 adjustment. Dispose of Mn²⁺ waste per EHS SOP.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/mncl2.svg" alt="MnCl2 structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="CaCl2 dihydrate" />
+            <div class="reagent-text">
+              <strong>CaCl₂·2H₂O (Calcium Chloride Dihydrate)<sub class="state">(s)</sub></strong>
+              <span class="opt-badge warn">irritant</span>
+              <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" /></span>
+              <span class="cat-no mono">MW 147.01 · <span class="storage-tag">Store at RT</span> (dry)</span>
+              <p class="reagent-note">Shields negative charges on plasmid DNA phosphate backbone and LPS during ice adsorption.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="KCl" />
+            <div class="reagent-text">
+              <strong>KCl (Potassium Chloride)<sub class="state">(s)</sub></strong>
+              <span class="cat-no mono">MW 74.55 · <span class="storage-tag">Store at RT</span></span>
+              <p class="reagent-note">Maintains high ionic strength (250 mM) and osmotic balance in Inoue TB and 2.5 mM in SOB/SOC.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="MgCl2 and MgSO4" />
+            <div class="reagent-text">
+              <strong>MgCl₂<sub class="state">(s)</sub></strong> &amp; <strong>MgSO₄·7H₂O<sub class="state">(s)</sub></strong>
+              <span class="opt-badge warn">irritant</span>
+              <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Mild eye/skin irritation" /></span>
+              <span class="cat-no mono">MgCl₂ anh. 95.21 (·6H₂O 203.30) · MgSO₄·7H₂O 246.48 · <span class="storage-tag">Store at RT</span></span>
+              <p class="reagent-note">Divalent Mg²⁺ supplements for SOB/SOC (10 mM each); autoclave separately and add after cooling.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="DMSO" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>DMSO (Dimethyl Sulfoxide, HPLC grade+)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">irritant · skin permeation</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye/respiratory irritation (H315, H319, H335); combustible liquid (H227)" /></span>
+                  <span class="cat-no mono">MW 78.14 · <span class="storage-tag">Store 1 mL aliquots at −20 °C</span></span>
+                  <p class="reagent-note">Cryoprotectant &amp; membrane permeabilizer (7% v/v final). <strong>Do not substitute glycerol</strong> — Inoue (1990) showed glycerol strongly inhibits DH5 competence.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/dmso.svg" alt="DMSO structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="D-Glucose" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>D-(+)-Glucose<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">MW 180.16 · <span class="storage-tag">Store 1 M filter-sterilized stock at 4 °C / −20 °C</span></span>
+                  <p class="reagent-note">Added to SOB (20 mM final) to make <strong>SOC</strong> recovery medium (filter-sterilize via 0.22 µm; never autoclave with media).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/glucose.svg" alt="D-Glucose structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Media, pUC19, Ampicillin, LN2" />
+            <div class="reagent-text">
+              <strong>Tryptone · Yeast Extract · NaCl · LB Agar · pUC19 DNA · Ampicillin · Liquid N₂</strong>
+              <span class="cat-no mono">pUC19 QC stock: 10 pg/µL (<span class="storage-tag">−20 °C</span>) · Ampicillin plates: 50–100 µg/mL (<span class="storage-tag">4 °C</span>)</span>
+              <p class="reagent-note">Use sterile <strong>polypropylene</strong> tubes for transformation (glass reduces competence ~10×). Use prerinsed <code>0.45 µm</code> filter units for PIPES and Inoue TB.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 0.5 M PIPES -->
+      <section class="recipe-card" id="pipes" data-scale-group data-base-vol="100">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">0.5 M PIPES Stock <span class="recipe-sub">or 0.5 M HEPES</span></h2>
+            <div class="recipe-tags mono"><span>pH 6.7 (w/ 5 M KOH)</span><span>·</span><span>0.45 µm prerinsed filter</span><span>·</span><span><span class="storage-tag">Store aliquots at −20 °C</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>100 mL</span></th></tr>
+            </thead>
+            <tbody>
+              <tr class="has-alt">
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="PIPES solid" /></td>
+                <td>
+                  <span class="reagent-main">PIPES<sub class="state">(s)</sub></span>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="HEPES solid" />
+                    <span class="reagent-alt-body">HEPES<sub class="state">(s)</sub> · <span data-amt="11.92" data-unit="g">11.92 g</span></span>
+                  </div>
+                </td>
+                <td class="mono">0.5 M</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="15.12" data-unit="g">15.12 g</td>
+              </tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="KOH pH 6.7" /></td><td>KOH (5 M)<sub class="state">(aq)</sub> <span class="opt-badge warn">for pH</span></td><td class="mono">to pH 6.7</td><td class="mono">5 M</td><td class="col-num">as needed</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="PIPES H2O" /></td><td>Milli-Q H₂O</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 100 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Inoue Transformation Buffer -->
+      <section class="recipe-card" id="tb-buffer" data-scale-group data-base-vol="1000">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Inoue Transformation Buffer (TB)</h2>
+            <div class="recipe-tags mono"><span>pH 6.7 (adjust BEFORE MnCl₂)</span><span>·</span><span>0.45 µm filter (do NOT autoclave)</span><span>·</span><span><span class="storage-tag">Store at 4 °C / −20 °C</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent <span class="cat-no mono" style="display:inline;margin-left:4px;">(add all salts as solids)</span></th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>1 L</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="TB PIPES" /></td><td>PIPES (0.5 M, pH 6.7)<sub class="state">(aq)</sub> <span class="cat-no mono">(or HEPES)</span></td><td class="mono">10 mM</td><td class="mono">0.5 M</td><td class="col-num" data-amt="20" data-unit="mL">20 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="TB CaCl2" /></td><td>CaCl₂·2H₂O<sub class="state">(s)</sub></td><td class="mono">15 mM</td><td>Powder</td><td class="col-num" data-amt="2.21" data-unit="g">2.21 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="TB KCl" /></td><td>KCl<sub class="state">(s)</sub></td><td class="mono">250 mM</td><td>Powder</td><td class="col-num" data-amt="18.64" data-unit="g">18.64 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="TB MnCl2" /></td><td>MnCl₂·4H₂O<sub class="state">(s)</sub> <span class="opt-badge warn">add last, after pH 6.7</span></td><td class="mono">55 mM</td><td>Powder</td><td class="col-num" data-amt="10.88" data-unit="g">10.88 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="TB H2O" /></td><td>Milli-Q H₂O</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 L</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li>Dissolve PIPES, CaCl₂·2H₂O, and KCl in ~80% vol. pure H₂O; confirm/adjust <strong>pH to 6.7 with 5 M KOH</strong>; <strong>then</strong> dissolve MnCl₂·4H₂O, bring to volume, and sterile-filter through a prerinsed <code>0.45 µm</code> filter. Chill to <code>0 °C</code> before use.</li>
+        </ul>
+      </section>
+
+      <!-- SOB & SOC -->
+      <section class="recipe-card" id="sob-soc" data-scale-group data-base-vol="1000">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">SOB &amp; SOC Media</h2>
+            <div class="recipe-tags mono"><span>pH 7.0 (w/ 5 M NaOH)</span><span>·</span><span>Autoclave base, add Mg²⁺/Glc after cooling ≤60 °C</span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>1 L</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SOB Tryptone" /></td><td>Tryptone<sub class="state">(s)</sub></td><td class="mono">2% (w/v)</td><td>Powder</td><td class="col-num" data-amt="20" data-unit="g">20 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SOB Yeast Extract" /></td><td>Yeast Extract<sub class="state">(s)</sub></td><td class="mono">0.5% (w/v)</td><td>Powder</td><td class="col-num" data-amt="5" data-unit="g">5 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SOB NaCl" /></td><td>NaCl<sub class="state">(s)</sub></td><td class="mono">10 mM</td><td>Powder</td><td class="col-num" data-amt="0.58" data-unit="g">0.58 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SOB KCl" /></td><td>KCl (250 mM)<sub class="state">(aq)</sub> <span class="cat-no mono">(1.86 g / 100 mL)</span></td><td class="mono">2.5 mM</td><td class="mono">250 mM</td><td class="col-num" data-amt="10" data-unit="mL">10 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SOB MgCl2" /></td><td>MgCl₂ (2 M, sterile)<sub class="state">(aq)</sub> <span class="opt-badge">add post-autoclave</span></td><td class="mono">10 mM</td><td class="mono">2 M</td><td class="col-num" data-amt="5" data-unit="mL">5 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SOB MgSO4" /></td><td>MgSO₄ (1 M, sterile)<sub class="state">(aq)</sub> <span class="opt-badge">optional · add post-autoclave</span></td><td class="mono">10 mM</td><td class="mono">1 M</td><td class="col-num" data-amt="10" data-unit="mL">10 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SOC Glucose" /></td><td>Glucose (1 M, 0.22 µm)<sub class="state">(aq)</sub> <span class="opt-badge">for SOC only</span></td><td class="mono">20 mM</td><td class="mono">1 M</td><td class="col-num" data-amt="20" data-unit="mL">20 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SOB H2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 L</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Quick stocks:</strong> <code>2 M MgCl₂</code> = 19.04 g anhydrous MgCl₂ (or 40.66 g MgCl₂·6H₂O) to 100 mL, autoclave. <code>1 M MgSO₄</code> = 24.65 g MgSO₄·7H₂O to 100 mL, autoclave. <code>1 M Glucose</code> = 18.02 g to 100 mL, 0.22 µm filter-sterilize. <strong>SOC</strong> = SOB + 20 mM sterile glucose (e.g., 10 mL SOB + 200 µL 1 M glucose for QC).</li>
+        </ul>
+      </section>
+
+      <!-- Overview Schematic (Figure 1) -->
+      <section class="recipe-card" id="schematic">
+        <div class="proto-section-heading">
+          <h2>Workflow Overview</h2>
+          <span class="timing-label">Low-temp growth → LN₂ freeze → QC</span>
+        </div>
+        <figure class="cc-fig" aria-label="Four-stage Inoue competent E. coli preparation and QC transformation workflow">
+          <div class="cc-svg-wrap">
+            <svg viewBox="0 0 780 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cc-svg-title cc-svg-desc">
+              <title id="cc-svg-title">Inoue Method Competent E. coli Preparation and Transformation QC</title>
+              <desc id="cc-svg-desc">Four-stage schematic: 18 degrees Celsius growth of DH5alpha in SOB to OD600 0.5 to 0.6, ice-chilling and washing in PIPES/MnCl2/CaCl2/KCl Transformation Buffer at 2500 x g, gentle resuspension with 7% DMSO and snap-freezing in liquid nitrogen, and heat-shock QC transformation at 42 degrees Celsius with SOC recovery and CFU per microgram plating.</desc>
+              <defs>
+                <marker id="cc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--c-sub)" />
+                </marker>
+                <clipPath id="cc-clip-t1"><path d="M266.5,67 L318.5,67 L318.5,112 L297.5,142 Q292.5,147 287.5,142 L266.5,112 Z" /></clipPath>
+              </defs>
+              <!-- Symmetrical 4-column headers (195 px each: 97.5, 292.5, 487.5, 682.5) -->
+              <text class="m" x="97.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">1 · 18 °C GROWTH</text>
+              <text class="m" x="292.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">2 · TB WASH (0 °C)</text>
+              <text class="m" x="487.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">3 · FREEZE IN LN₂</text>
+              <text class="m" x="682.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">4 · HEAT SHOCK &amp; QC</text>
+              <!-- Broken vertical dividers -->
+              <line x1="195" y1="28" x2="195" y2="70" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="195" y1="130" x2="195" y2="188" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="390" y1="28" x2="390" y2="70" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="390" y1="130" x2="390" y2="188" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="585" y1="28" x2="585" y2="70" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="585" y1="130" x2="585" y2="188" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Stage 1: Erlenmeyer flask at 18 C -->
+              <rect x="37.5" y="30" width="120" height="18" rx="9" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="0.9" />
+              <text class="m" x="97.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--c-cell)">250 mL SOB · 250 rpm</text>
+              <!-- Flask body & clipped liquid -->
+              <path d="M87,66 L108,66 L108,85 L130,136 Q132,143 125,143 L70,143 Q63,143 65,136 L87,85 Z" fill="var(--c-bg)" stroke="var(--c-cell)" stroke-width="1.6" />
+              <path d="M77.5,112 L117.5,112 L127.5,136 Q129,141 123,141 L72,141 Q66,141 67.5,136 Z" fill="var(--c-cell-soft)" />
+              <text class="m" x="97.5" y="124.5" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--c-sub)">OD₆₀₀</text>
+              <text class="m" x="97.5" y="135.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="var(--c-cell)">0.5–0.6</text>
+              <text x="97.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--c-ink)">Grow at 18 °C</text>
+              <text class="m" x="97.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">broad OD · 40–44 h</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="146" y1="100" x2="244" y2="100" stroke="var(--c-sub)" stroke-width="1.4" marker-end="url(#cc-arr)" />
+              <text class="m" x="195" y="90" text-anchor="middle" font-size="7" font-weight="700" fill="var(--c-ice)">ice 10 min</text>
+              <text class="m" x="195" y="114" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">2,500 × g</text>
+
+              <!-- Stage 2: Conical tube on ice + TB (no clipping text) -->
+              <rect x="226.5" y="30" width="132" height="18" rx="9" fill="var(--c-ice-soft)" stroke="var(--c-ice)" stroke-width="0.9" />
+              <text class="m" x="292.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--c-ice)">Inoue TB · pH 6.7</text>
+              <g clip-path="url(#cc-clip-t1)">
+                <rect x="264" y="84" width="57" height="64" fill="var(--c-ice-soft)" />
+                <ellipse cx="292.5" cy="140.5" rx="9" ry="4.5" fill="var(--c-amb)" opacity="0.78" />
+              </g>
+              <path d="M266.5,67 L318.5,67 L318.5,112 L297.5,142 Q292.5,147 287.5,142 L266.5,112 Z" fill="none" stroke="var(--c-ice)" stroke-width="1.6" />
+              <rect x="262.5" y="61" width="60" height="6" rx="2" fill="var(--c-bg)" stroke="var(--c-ice)" stroke-width="1.5" />
+              <!-- Text sits entirely inside wide 52px cylindrical barrel (y=84..112) -->
+              <text class="m" x="292.5" y="102" text-anchor="middle" font-size="7.3" font-weight="700" fill="var(--c-ice)">TB wash</text>
+              <text x="292.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--c-ink)">Keep at 0 °C</text>
+              <text class="m" x="292.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">40→10 mL · drain dry</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="338" y1="100" x2="434" y2="100" stroke="var(--c-sub)" stroke-width="1.4" marker-end="url(#cc-arr)" />
+              <text class="m" x="390" y="90" text-anchor="middle" font-size="7" font-weight="700" fill="var(--c-dmso)">7% DMSO</text>
+              <text class="m" x="390" y="114" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">10 min ice</text>
+
+              <!-- Stage 3: Aliquots + LN2 -->
+              <rect x="427.5" y="30" width="120" height="18" rx="9" fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="0.9" />
+              <text class="m" x="487.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--c-dmso)">no glycerol · LN₂</text>
+              <!-- 96-well mini plate -->
+              <rect x="444" y="77" width="48" height="38" rx="4" fill="var(--c-bg)" stroke="var(--c-dmso)" stroke-width="1.5" />
+              <g fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="0.85">
+                <circle cx="453" cy="86.5" r="2.8" /><circle cx="463" cy="86.5" r="2.8" /><circle cx="473" cy="86.5" r="2.8" /><circle cx="483" cy="86.5" r="2.8" />
+                <circle cx="453" cy="96" r="2.8" /><circle cx="463" cy="96" r="2.8" /><circle cx="473" cy="96" r="2.8" /><circle cx="483" cy="96" r="2.8" />
+                <circle cx="453" cy="105.5" r="2.8" /><circle cx="463" cy="105.5" r="2.8" /><circle cx="473" cy="105.5" r="2.8" /><circle cx="483" cy="105.5" r="2.8" />
+              </g>
+              <text class="m" x="468" y="135" text-anchor="middle" font-size="6.4" fill="var(--c-sub)">20 µL/well</text>
+              <!-- Microtube -->
+              <path d="M506,77 L532,77 L532,102 L522,118 Q519,121 516,118 L506,102 Z" fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="1.5" />
+              <rect x="503" y="72" width="32" height="5" rx="1.5" fill="var(--c-bg)" stroke="var(--c-dmso)" stroke-width="1.4" />
+              <text class="m" x="519" y="135" text-anchor="middle" font-size="6.4" fill="var(--c-sub)">200/300 µL</text>
+              <text x="487.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--c-ink)">Snap-freeze in LN₂</text>
+              <text class="m" x="487.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">store at −80 °C</text>
+
+              <!-- Arrow 3->4 -->
+              <line x1="544" y1="100" x2="628" y2="100" stroke="var(--c-sub)" stroke-width="1.4" marker-end="url(#cc-arr)" />
+              <text class="m" x="585" y="90" text-anchor="middle" font-size="7" font-weight="700" fill="var(--c-heat)">42 °C</text>
+              <text class="m" x="585" y="114" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">45 s</text>
+
+              <!-- Stage 4: Agar plate QC -->
+              <rect x="622.5" y="30" width="120" height="18" rx="9" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="0.9" />
+              <text class="m" x="682.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--c-heat)">50 pg pUC19 · SOC</text>
+              <circle cx="682.5" cy="100" r="34" fill="var(--c-amb-soft)" stroke="var(--c-amb)" stroke-width="1.6" />
+              <circle cx="682.5" cy="100" r="29" fill="var(--c-bg)" stroke="var(--c-amb)" stroke-width="0.8" opacity="0.55" />
+              <g fill="var(--c-cell)">
+                <circle cx="670" cy="88" r="2.5" /><circle cx="690" cy="84" r="2.2" /><circle cx="699" cy="98" r="2.6" />
+                <circle cx="680" cy="100" r="2.4" /><circle cx="666" cy="107" r="2.3" /><circle cx="692" cy="113" r="2.5" />
+                <circle cx="678" cy="118" r="2.1" />
+              </g>
+              <text x="682.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--c-ink)">QC: CFU / µg DNA</text>
+              <text class="m" x="682.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">target &gt;10⁷ (up to 10⁹)</text>
+            </svg>
+          </div>
+          <figcaption class="cc-caption"><strong>Figure 1 | Inoue method competent <em>E. coli</em> preparation and QC workflow.</strong> Growing DH5α at 18 °C produces high competence across a broad OD₆₀₀ window (0.4–0.9; optimal ~0.55–0.75). Cells are kept at 0 °C throughout washing with PIPES-buffered MnCl₂/CaCl₂/KCl Transformation Buffer (pH 6.7), treated with 7% DMSO (no glycerol), snap-frozen in liquid N₂, and QC-tested with 50 pg supercoiled pUC19 DNA. Adapted from Inoue et al. (1990) and Sambrook &amp; Russell (2001).</figcaption>
+        </figure>
+      </section>
+
+      <!-- Part 2: Procedure -->
+      <div class="proto-part-divider page-break-print">Procedure</div>
+
+      <section class="recipe-card" id="prep">
+        <div class="proto-section-heading">
+          <h2>I. Competent Cell Preparation</h2>
+          <span class="timing-label">Day 1–4 · DH5α</span>
+        </div>
+
+        <div class="critical-box">
+          <strong>Safety &amp; Temperature Control</strong>
+          Keep cells at <strong>0 °C (on ice)</strong> throughout Day 4 — competence drops rapidly above 0 °C. Handle <strong>liquid N₂</strong> with cryo gloves and eye/face protection in a ventilated space (cap tubes tightly to prevent liquid ingress / popping). Collect <strong>MnCl₂</strong> TB washes as hazardous chemical waste per EHS SOP.
+        </div>
+
+        <div class="cc-day"><span class="cc-day-title">Day 1 · Streak Plate</span><span class="cc-day-time">TIMING ~10 min + O/N</span></div>
+        <ol class="steps-list">
+          <li>Scrape the surface of a frozen <strong>(−80 °C) DH5α glycerol stock</strong> with a sterile pipette tip (<em>do not let the stock thaw</em>) and streak gently onto an <strong>LB agar plate</strong>. Incubate upside-down at <strong>37 °C O/N (16–20 h)</strong>.</li>
+        </ol>
+
+        <div class="cc-day"><span class="cc-day-title">Day 2 · Starter &amp; 18 °C Main Culture</span><span class="cc-day-time">TIMING ~7 h + 40–44 h</span></div>
+        <ol class="steps-list" start="2">
+          <li>Pick a single large colony (2–3 mm; drop the tip in) into <strong>25 mL LB</strong> (or SOB) in a 250 mL flask. Incubate at <strong>37 °C for 6–8 h at 200–250 rpm</strong> (save ~1 mL blank media).</li>
+          <li>Prepare <strong><a href="#sob-soc">SOB medium</a></strong> (with 10 mM MgCl₂; optionally +10 mM MgSO₄) and aliquot <strong>250 mL into a 1–2 L baffled/Erlenmeyer flask</strong> (2 L gives better aeration). Save blank SOB for OD₆₀₀.</li>
+          <li>Measure starter OD₆₀₀ and inoculate the 250 mL SOB to <strong>OD₆₀₀ = 0.018</strong>. <em>Sambrook parallel tip:</em> to hit OD₆₀₀ reliably overnight, inoculate three 250 mL flasks with <strong>10, 4, and 2 mL</strong> starter culture at ~6 pm and harvest the first to reach target OD.</li>
+          <li>Incubate at <strong>18 °C, 250 rpm for 40–44 h</strong> (from OD₀ = 0.018; or ~O/N from larger starters) until <strong>OD₆₀₀ = 0.5–0.6</strong>. <em>(Starting at OD₆₀₀ = 0.015 needs ~48 h.)</em></li>
+        </ol>
+
+        <div class="cc-day"><span class="cc-day-title">Day 3 · Prepare Inoue TB</span><span class="cc-day-time">TIMING ~30 min</span></div>
+        <ol class="steps-list" start="6">
+          <li>Prepare <strong>250 mL <a href="#tb-buffer">Inoue Transformation Buffer (TB)</a></strong>, sterile-filter (<code>0.45 µm</code> prerinsed), store unused aliquots at <strong>−20 °C</strong>, and chill <strong>250 mL TB at 4 °C O/N</strong> (0 °C before harvest).</li>
+        </ol>
+
+        <div class="cc-day"><span class="cc-day-title">Day 4 · Harvest, TB Wash, DMSO &amp; Snap-Freeze</span><span class="cc-day-time">TIMING ~1.5–2 h</span></div>
+        <figure class="cc-fig" id="cc-day4-fig" aria-label="Day 4 volume cascade from 250 mL SOB culture to frozen aliquots">
+          <div class="cc-mini-wrap">
+            <svg viewBox="0 0 740 72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Day 4 volume guide">
+              <defs>
+                <marker id="cc-marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--c-sub)" />
+                </marker>
+              </defs>
+              <!-- Box 1: 250 mL -->
+              <rect x="6" y="10" width="114" height="50" rx="7" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="1.2" />
+              <text class="m" x="63" y="29" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--c-cell)">250 mL SOB</text>
+              <text class="m" x="63" y="43" text-anchor="middle" font-size="7.4" fill="var(--c-ink)">OD₆₀₀ 0.55–0.6</text>
+              <text class="m" x="63" y="54" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">ice-water 10 min</text>
+
+              <line x1="124" y1="35" x2="146" y2="35" stroke="var(--c-sub)" stroke-width="1.3" marker-end="url(#cc-marr)" />
+
+              <!-- Box 2: 5 x 50 mL -->
+              <rect x="150" y="10" width="122" height="50" rx="7" fill="var(--c-ice-soft)" stroke="var(--c-ice)" stroke-width="1.2" />
+              <text class="m" x="211" y="29" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--c-ice)">5 × 50 mL</text>
+              <text class="m" x="211" y="43" text-anchor="middle" font-size="7.4" fill="var(--c-ink)">2,500 × g · 10 min</text>
+              <text class="m" x="211" y="54" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">4 °C · drain 1–2 min</text>
+
+              <line x1="276" y1="35" x2="298" y2="35" stroke="var(--c-sub)" stroke-width="1.3" marker-end="url(#cc-marr)" />
+
+              <!-- Box 3: 40 mL TB -->
+              <rect x="302" y="10" width="124" height="50" rx="7" fill="var(--c-ice-soft)" stroke="var(--c-ice)" stroke-width="1.2" />
+              <text class="m" x="364" y="29" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--c-ice)">40 mL TB/tube</text>
+              <text class="m" x="364" y="43" text-anchor="middle" font-size="7.4" fill="var(--c-ink)">10 min ice · spin</text>
+              <text class="m" x="364" y="54" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">total 200 mL · drain</text>
+
+              <line x1="430" y1="35" x2="452" y2="35" stroke="var(--c-sub)" stroke-width="1.3" marker-end="url(#cc-marr)" />
+
+              <!-- Box 4: 10 mL TB + DMSO -->
+              <rect x="456" y="10" width="132" height="50" rx="7" fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="1.2" />
+              <text class="m" x="522" y="29" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--c-dmso)">10 mL TB/tube</text>
+              <text class="m" x="522" y="43" text-anchor="middle" font-size="7.4" fill="var(--c-ink)">+ 750 µL DMSO (7%)</text>
+              <text class="m" x="522" y="54" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">pool · 10 min ice</text>
+
+              <line x1="592" y1="35" x2="614" y2="35" stroke="var(--c-sub)" stroke-width="1.3" marker-end="url(#cc-marr)" />
+
+              <!-- Box 5: Aliquots + LN2 -->
+              <rect x="618" y="10" width="116" height="50" rx="7" fill="var(--c-amb-soft)" stroke="var(--c-amb)" stroke-width="1.2" />
+              <text class="m" x="676" y="29" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--c-amb)">LN₂ → −80 °C</text>
+              <text class="m" x="676" y="43" text-anchor="middle" font-size="7.2" fill="var(--c-ink)">20 · 200 · 300 µL</text>
+              <text class="m" x="676" y="54" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">96-well · QC · stock</text>
+            </svg>
+          </div>
+        </figure>
+        <ol class="steps-list" start="7">
+          <li>Monitor OD₆₀₀ in the morning. When approaching <strong>0.55–0.6</strong>, immediately place the flask and <strong>five empty 50 mL Falcon tubes</strong> (or one chilled 500 mL centrifuge bottle) in an <strong>ice-water bath for 10 min</strong>. Pre-chill centrifuge to <strong>4 °C</strong>.</li>
+          <li>Swirl the flask and aliquot <strong>50 mL culture per tube</strong> (keeping everything on ice). Centrifuge at <strong>2,500 × g, 10 min, 4 °C</strong> <em>(≈3,300 rpm benchtop; ~3,000 rpm J-6B; 3,900 rpm Sorvall GSA)</em>. Decant supernatant and invert tubes on paper towels for <strong>1–2 min</strong> to drain completely.</li>
+          <li>Immediately return tubes to ice and gently resuspend pellets in <strong>40 mL ice-cold TB per 50 mL tube</strong> (80 mL total if using a single bottle; use the briefest gentle vortex/swirl needed). Incubate <strong>10 min on ice</strong>, then spin again at <strong>2,500 × g, 10 min, 4 °C</strong> and drain thoroughly.</li>
+          <li>Return tubes to ice and gently resuspend each pellet in <strong>10 mL ice-cold TB per tube</strong> (20 mL total). Add <strong>7% (v/v) DMSO</strong> (<strong>750 µL per 10 mL tube</strong>, or 1.5 mL per 20 mL total) and swirl gently to mix.</li>
+          <li>Pool cell suspensions into a chilled sterile reservoir (optional for multichannel), cover, and incubate <strong>10 min on ice</strong>. Meanwhile chill ~25 sterile <strong>96-well plates</strong> and Eppendorf/cryo tubes on ice.</li>
+          <li>Working quickly, aliquot <strong>20 µL/well</strong> into chilled 96-well plates (seal tightly with aluminum foil), <strong>200 µL × 2 Eppendorf tubes</strong> for QC, and <strong>300 µL</strong> (or 0.5 mL) per tube for extras. Tightly cap all tubes and <strong>snap-freeze immediately in liquid N₂</strong>. Transfer straight to <strong>−80 °C</strong>.</li>
+        </ol>
+
+        <div class="pause-box"><strong>Pause Point</strong>Sealed competent cells are stable at <strong>−80 °C</strong> (or in LN₂) for months — Inoue et al. (1990) confirmed zero loss after ≥40 d in LN₂. Keep frozen until use; avoid repeated freeze–thaw cycles.</div>
+      </section>
+
+      <!-- II. Transformation & QC -->
+      <section class="recipe-card" id="qc">
+        <div class="proto-section-heading">
+          <h2>II. Transformation &amp; QC Assay</h2>
+          <span class="timing-label">TIMING ~2 h + O/N</span>
+        </div>
+
+        <ol class="steps-list">
+          <li>Preheat water bath to <strong>42 °C</strong>, warm rotary shaker to <strong>37 °C</strong>, and prepare <strong>10 mL <a href="#sob-soc">SOC medium</a></strong>. Thaw one <strong>200 µL QC tube</strong> of competent cells on ice (~10 min) alongside a fresh aliquot of <strong>pUC19 DNA (10 pg/µL)</strong>.</li>
+          <li>Split cells into two chilled sterile <strong>polypropylene</strong> tubes (<strong>100 µL each</strong>): label <strong>‘+’</strong> (add <strong>50 pg / 5 µL pUC19 DNA</strong>) and <strong>‘−’</strong> (add no DNA, negative control). Swirl gently and incubate <strong>on ice for 30 min</strong>.</li>
+          <li>Heat-shock without agitation in the <strong>42 °C water bath for 45 s</strong> <em>(Inoue 1990: 30 s; Sambrook: 90 s)</em>. Immediately return tubes to <strong>ice for 2 min</strong>.</li>
+          <li>Add <strong>900 µL SOC medium</strong> to each tube (total recovery volume = <strong>1,000 µL</strong>), invert gently, and shake at <strong>37 °C, 200 rpm for 1 h</strong>. Pre-warm three <strong>LB + 100 µg/mL Ampicillin</strong> plates at 37 °C.</li>
+          <li>Gently remix cells. Spot and spread <strong>50 µL</strong> of <strong>‘+’</strong> onto an LB + Amp plate (spread a second duplicate <strong>‘+’</strong> plate to guard against uneven spreading) and <strong>50 µL</strong> of <strong>‘−’</strong> onto the third plate. Invert and incubate at <strong>37 °C for 16–18 h</strong>.</li>
+          <li>Count colonies on the <strong>‘+’</strong> plate (ignore unusually tiny satellite colonies) and confirm <strong>0 colonies</strong> on the <strong>‘−’</strong> plate. For the default setup (50 pg DNA, 1,000 µL recovery, 50 µL plated → 2.5 pg plated): <strong>Efficiency (CFU/µg) = Colonies × 400,000</strong>.</li>
+        </ol>
+
+        <figure class="cc-fig" id="cc-qc-fig" aria-label="Transformation QC setup comparing positive pUC19 control and negative no-DNA control">
+          <div class="cc-mini-wrap">
+            <svg viewBox="0 0 740 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Positive and negative transformation QC plating scheme">
+              <defs>
+                <marker id="cc-qarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--c-sub)" />
+                </marker>
+              </defs>
+              <!-- Source tube -->
+              <rect x="6" y="25" width="90" height="54" rx="7" fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="1.2" />
+              <text class="m" x="51" y="46" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--c-dmso)">200 µL QC</text>
+              <text class="m" x="51" y="59" text-anchor="middle" font-size="7" fill="var(--c-sub)">thaw on ice</text>
+              <text class="m" x="51" y="70" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">split 2 × 100</text>
+              <!-- Fork lines -->
+              <path d="M96,43 L114,43 L114,27 L128,27" fill="none" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+              <path d="M96,61 L114,61 L114,77 L128,77" fill="none" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+
+              <!-- Positive lane -->
+              <rect x="132" y="10" width="128" height="34" rx="6" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="1.1" />
+              <text class="m" x="196" y="24.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--c-cell)">‘+’  100 µL + 50 pg</text>
+              <text class="m" x="196" y="36.5" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">pUC19 (5 µL) · 30 min ice</text>
+
+              <line x1="262" y1="27" x2="280" y2="27" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+
+              <!-- Negative lane -->
+              <rect x="132" y="60" width="128" height="34" rx="6" fill="var(--c-bg)" stroke="var(--c-div)" stroke-width="1.1" />
+              <text class="m" x="196" y="74.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--c-sub)">‘−’  100 µL, no DNA</text>
+              <text class="m" x="196" y="86.5" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">neg. control · 30 min ice</text>
+
+              <line x1="262" y1="77" x2="280" y2="77" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+
+              <!-- Shared heat shock & recovery box -->
+              <rect x="284" y="10" width="118" height="84" rx="7" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="1.1" />
+              <text class="m" x="343" y="30" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--c-heat)">42 °C · 45 s</text>
+              <text class="m" x="343" y="44" text-anchor="middle" font-size="7.1" fill="var(--c-ink)">2 min on ice</text>
+              <line x1="300" y1="53" x2="386" y2="53" stroke="var(--c-div)" stroke-width="0.9" stroke-dasharray="2 2" />
+              <text class="m" x="343" y="68" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--c-ink)">+ 900 µL SOC</text>
+              <text class="m" x="343" y="81" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">1 mL · 37 °C · 1 h</text>
+
+              <line x1="404" y1="27" x2="430" y2="27" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+              <line x1="404" y1="77" x2="430" y2="77" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+              <text class="m" x="417" y="19" text-anchor="middle" font-size="6.2" fill="var(--c-sub)">50 µL</text>
+              <text class="m" x="417" y="69" text-anchor="middle" font-size="6.2" fill="var(--c-sub)">50 µL</text>
+
+              <!-- Plates -->
+              <circle cx="456" cy="27" r="19" fill="var(--c-amb-soft)" stroke="var(--c-amb)" stroke-width="1.3" />
+              <circle cx="456" cy="27" r="15.5" fill="var(--c-bg)" stroke="var(--c-amb)" stroke-width="0.6" opacity="0.6" />
+              <g fill="var(--c-cell)">
+                <circle cx="449" cy="21" r="1.8" /><circle cx="461" cy="19" r="1.6" /><circle cx="465" cy="30" r="1.8" />
+                <circle cx="455" cy="27" r="1.7" /><circle cx="447" cy="33" r="1.6" /><circle cx="459" cy="36" r="1.6" />
+              </g>
+              <text class="m" x="484" y="24" text-anchor="start" font-size="7.4" font-weight="700" fill="var(--c-cell)">LB+Amp (×2)</text>
+              <text class="m" x="484" y="36" text-anchor="start" font-size="6.7" fill="var(--c-sub)">count colonies</text>
+
+              <circle cx="456" cy="77" r="19" fill="var(--c-bg)" stroke="var(--c-div)" stroke-width="1.3" />
+              <text class="m" x="456" y="80" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--c-sub)">0</text>
+              <text class="m" x="484" y="74" text-anchor="start" font-size="7.4" font-weight="700" fill="var(--c-sub)">LB+Amp (‘−’)</text>
+              <text class="m" x="484" y="86" text-anchor="start" font-size="6.7" fill="var(--c-sub)">must be clean</text>
+
+              <!-- Formula callout -->
+              <rect x="572" y="16" width="160" height="72" rx="7" fill="var(--c-bg)" stroke="var(--c-bd)" stroke-width="1.2" />
+              <text class="m" x="652" y="33" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">DEFAULT MATH</text>
+              <text class="m" x="652" y="48" text-anchor="middle" font-size="7.2" fill="var(--c-ink)">50 pg × 50 / 1,000</text>
+              <text class="m" x="652" y="61" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--c-ice)">= 2.5 pg plated</text>
+              <text class="m" x="652" y="77" text-anchor="middle" font-size="8.1" font-weight="700" fill="var(--c-cell)">CFU/µg = N × 400,000</text>
+            </svg>
+          </div>
+        </figure>
+
+        <div class="cc-calc" id="cc-calc" aria-label="Transformation efficiency calculator">
+          <div class="cc-calc-head">
+            <span class="cc-calc-eyebrow">Efficiency Calculator</span>
+            <button type="button" class="cc-calc-reset" id="cc-reset">Reset defaults</button>
+          </div>
+          <div class="cc-calc-grid">
+            <div class="cc-field">
+              <label for="cc-col">Colonies (N)</label>
+              <div class="cc-input-wrap">
+                <input id="cc-col" type="number" min="0" step="1" value="500" inputmode="numeric" />
+                <span class="cc-unit">cfu</span>
+              </div>
+            </div>
+            <div class="cc-field">
+              <label for="cc-dna">pUC19 DNA</label>
+              <div class="cc-input-wrap">
+                <input id="cc-dna" type="number" min="0.1" step="1" value="50" inputmode="decimal" />
+                <span class="cc-unit">pg</span>
+              </div>
+            </div>
+            <div class="cc-field">
+              <label for="cc-tot">Total recovery</label>
+              <div class="cc-input-wrap">
+                <input id="cc-tot" type="number" min="1" step="50" value="1000" inputmode="numeric" />
+                <span class="cc-unit">µL</span>
+              </div>
+            </div>
+            <div class="cc-field">
+              <label for="cc-plt">Volume plated</label>
+              <div class="cc-input-wrap">
+                <input id="cc-plt" type="number" min="1" step="5" value="50" inputmode="numeric" />
+                <span class="cc-unit">µL</span>
+              </div>
+            </div>
+          </div>
+          <div class="cc-calc-foot">
+            <div class="cc-calc-math" id="cc-math">DNA plated: <strong>2.50 pg</strong> · Factor: <strong>× 400,000</strong></div>
+            <div class="cc-calc-result-group">
+              <span class="cc-calc-out" id="cc-out">2.0 × 10⁸ CFU/µg</span>
+              <span class="cc-tier ultra" id="cc-tier">Ultra-competent</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="qc-box"><strong>QC Checkpoint</strong>Target transformation efficiency should exceed <strong>1 × 10⁷ CFU/µg pUC19 DNA</strong> (typically <strong>10⁸–10⁹ CFU/µg</strong> for well-prepared DH5α). Negative control (<strong>‘−’</strong>) must yield 0 colonies.</div>
+      </section>
+
+      <!-- Comparison Table -->
+      <section class="recipe-card page-break-print" id="comparison">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Method Comparison <span class="recipe-sub">Key parameters across references</span></h2>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th>Parameter</th><th>Inoue et al. (1990)</th><th>Sambrook &amp; Russell (2001)</th><th>This Protocol (DH5α)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Growth temp &amp; OD₆₀₀</strong></td><td class="mono">18 °C · OD 0.6 (opt 0.75)</td><td class="mono">18–22 °C · OD 0.55 (3 flasks)</td><td class="mono">18 °C · OD 0.5–0.6</td></tr>
+              <tr><td><strong>TB buffer (pH 6.7)</strong></td><td>10 mM PIPES/HEPES, 55 mM MnCl₂, 15 mM CaCl₂, 250 mM KCl</td><td>Same (PIPES, pH 6.7 w/ KOH)</td><td>Same (PIPES/HEPES, pH 6.7)</td></tr>
+              <tr><td><strong>Culture / wash vol.</strong></td><td class="mono">250 mL → 80 → 20 mL TB</td><td class="mono">250 mL → 80 → 20 mL TB</td><td class="mono">5×50 mL → 40 → 10 mL/tube</td></tr>
+              <tr><td><strong>DMSO final %</strong></td><td class="mono">7% (1.5 mL / 20 mL)</td><td class="mono">7% (1.5 mL / 20 mL)</td><td class="mono">7% (750 µL / 10 mL tube)</td></tr>
+              <tr><td><strong>Heat shock (42 °C)</strong></td><td class="mono">30 s · 0.8 mL SOC (1 h)</td><td class="mono">90 s · 0.8 mL SOC (45 min)</td><td class="mono">45 s · 0.9 mL SOC (1 h)</td></tr>
+              <tr><td><strong>Reported efficiency</strong></td><td class="mono">1–3 × 10⁹ CFU/µg (pBR322)</td><td class="mono">1–3 × 10⁸ CFU/µg</td><td class="mono">&gt;10⁷–10⁹ CFU/µg (pUC19)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="cc-fig cc-fig-gap" id="cc-sens-fig" aria-label="Key parameter sensitivity summary from Inoue et al. 1990">
+          <div class="cc-svg-wrap">
+            <svg viewBox="0 0 780 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cc-f2-title cc-f2-desc">
+              <title id="cc-f2-title">Key Parameter Sensitivity for the Inoue Method</title>
+              <desc id="cc-f2-desc">Three-panel visual summary: Panel A schematically contrasts the broad 18 degrees Celsius competence window (OD600 0.4 to 0.9, peak ~0.75) against the narrow 37 degrees Celsius peak (~0.45); Panel B shows relative efficiency by plasmid size from Inoue 1990 (4.4 to 7.3 kb at 100%, 10.3 kb at ~46%, 17.6 kb at ~15%); Panel C highlights critical do's and don'ts (pH 6.7 vs >7.0, 7% DMSO vs glycerol, polypropylene vs glass).</desc>
+              <!-- Vertical dividers -->
+              <line x1="274" y1="12" x2="274" y2="146" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="514" y1="12" x2="514" y2="146" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Panel A: 18 C vs 37 C OD600 window (schematic) -->
+              <text class="m" x="18" y="20" font-size="8.2" font-weight="700" letter-spacing="0.04em" fill="var(--c-ink)">A · GROWTH TEMP &amp; OD₆₀₀</text>
+              <text class="m" x="260" y="20" text-anchor="end" font-size="6.4" fill="var(--c-sub)">schematic</text>
+              <!-- Plot box -->
+              <rect x="44" y="34" width="212" height="84" fill="var(--c-bg)" stroke="var(--c-div)" stroke-width="0.8" />
+              <!-- Target OD 0.5-0.6 shaded band -->
+              <rect x="123" y="34" width="27" height="84" fill="var(--c-cell-soft)" opacity="0.65" />
+              <!-- 18 C broad plateau curve -->
+              <path d="M52,110 C68,94 82,56 105,49 C128,43 162,41 190,42 C215,43 230,62 248,98" fill="none" stroke="var(--c-cell)" stroke-width="2.1" stroke-linecap="round" />
+              <!-- 37 C sharp narrow peak -->
+              <path d="M52,112 C75,111 90,104 102,70 C108,52 114,52 120,70 C130,101 146,111 195,113 L248,113" fill="none" stroke="var(--c-heat)" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" />
+              <!-- Peak markers -->
+              <circle cx="190" cy="42" r="2.6" fill="var(--c-cell)" />
+              <circle cx="111" cy="57" r="2.4" fill="var(--c-heat)" />
+              <!-- Labels inside plot cleanly separated -->
+              <text class="m" x="190" y="57" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--c-cell)">18 °C</text>
+              <text class="m" x="190" y="66" text-anchor="middle" font-size="5.9" fill="var(--c-sub)">0.4–0.9</text>
+              <text class="m" x="80" y="92" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--c-heat)">37 °C</text>
+              <!-- Axis labels -->
+              <text class="m" x="44" y="131" text-anchor="middle" font-size="6.5" fill="var(--c-sub)">0.2</text>
+              <text class="m" x="97" y="131" text-anchor="middle" font-size="6.5" fill="var(--c-sub)">0.4</text>
+              <text class="m" x="150" y="131" text-anchor="middle" font-size="6.5" fill="var(--c-sub)">0.6</text>
+              <text class="m" x="203" y="131" text-anchor="middle" font-size="6.5" fill="var(--c-sub)">0.8</text>
+              <text class="m" x="256" y="131" text-anchor="middle" font-size="6.5" fill="var(--c-sub)">1.0</text>
+              <text class="m" x="150" y="144" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">OD₆₀₀ at harvest (shade: 0.5–0.6)</text>
+              <text class="m" x="26" y="76" text-anchor="middle" font-size="6.5" fill="var(--c-sub)" transform="rotate(-90 26 76)">Competence</text>
+
+              <!-- Panel B: Plasmid size effect (Inoue 1990) -->
+              <text class="m" x="292" y="20" font-size="8.2" font-weight="700" letter-spacing="0.04em" fill="var(--c-ink)">B · PLASMID SIZE</text>
+              <text class="m" x="498" y="20" text-anchor="end" font-size="6.4" fill="var(--c-sub)">Inoue 1990</text>
+              <!-- Row 1: 4.4-7.3 kb -->
+              <text class="m" x="292" y="54" font-size="7.3" font-weight="600" fill="var(--c-ink)">4.4–7.3 kb</text>
+              <rect x="358" y="42" width="106" height="17" rx="4" fill="var(--c-cell)" opacity="0.85" />
+              <text class="m" x="470" y="53.5" font-size="7.3" font-weight="700" fill="var(--c-cell)">100%</text>
+              <!-- Row 2: 10.3 kb -->
+              <text class="m" x="292" y="85" font-size="7.3" font-weight="600" fill="var(--c-ink)">10.3 kb</text>
+              <rect x="358" y="73" width="106" height="17" rx="4" fill="var(--c-div)" opacity="0.32" />
+              <rect x="358" y="73" width="49" height="17" rx="4" fill="var(--c-ice)" opacity="0.82" />
+              <text class="m" x="470" y="84.5" font-size="7.3" font-weight="700" fill="var(--c-ice)">~46%</text>
+              <!-- Row 3: 17.6 kb -->
+              <text class="m" x="292" y="116" font-size="7.3" font-weight="600" fill="var(--c-ink)">17.6 kb</text>
+              <rect x="358" y="104" width="106" height="17" rx="4" fill="var(--c-div)" opacity="0.32" />
+              <rect x="358" y="104" width="16" height="17" rx="4" fill="var(--c-amb)" opacity="0.85" />
+              <text class="m" x="470" y="115.5" font-size="7.3" font-weight="700" fill="var(--c-amb)">~15%</text>
+              <text class="m" x="394" y="143" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">relative CFU/µg vs. 4.4–7.3 kb</text>
+
+              <!-- Panel C: Critical Do's & Don'ts -->
+              <text class="m" x="530" y="20" font-size="8.2" font-weight="700" letter-spacing="0.04em" fill="var(--c-ink)">C · DO &amp; AVOID</text>
+              <!-- Row 1: pH -->
+              <rect x="530" y="34" width="108" height="28" rx="6" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="0.9" />
+              <text class="m" x="584" y="46.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-cell)">✓ pH 6.7</text>
+              <text class="m" x="584" y="56.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">w/ KOH pre-Mn²⁺</text>
+              <rect x="646" y="34" width="118" height="28" rx="6" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="0.9" />
+              <text class="m" x="705" y="46.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-heat)">✗ pH &gt;7.0</text>
+              <text class="m" x="705" y="56.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">Mn²⁺ precipitates</text>
+              <!-- Row 2: Cryo -->
+              <rect x="530" y="72" width="108" height="28" rx="6" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="0.9" />
+              <text class="m" x="584" y="84.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-cell)">✓ 7% DMSO</text>
+              <text class="m" x="584" y="94.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">cryo + uptake</text>
+              <rect x="646" y="72" width="118" height="28" rx="6" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="0.9" />
+              <text class="m" x="705" y="84.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-heat)">✗ Glycerol</text>
+              <text class="m" x="705" y="94.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">inhibits DH5</text>
+              <!-- Row 3: Tube -->
+              <rect x="530" y="110" width="108" height="28" rx="6" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="0.9" />
+              <text class="m" x="584" y="122.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-cell)">✓ Polypropylene</text>
+              <text class="m" x="584" y="132.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">0.45 µm TB filter</text>
+              <rect x="646" y="110" width="118" height="28" rx="6" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="0.9" />
+              <text class="m" x="705" y="122.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-heat)">✗ Glass tubes</text>
+              <text class="m" x="705" y="132.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">~10× lower CFU</text>
+            </svg>
+          </div>
+          <figcaption class="cc-caption"><strong>Figure 2 | Key factors governing Inoue transformation efficiency.</strong> (A) Growing at 18 °C avoids the sharp OD₆₀₀ bottleneck seen at 37 °C (schematic). (B) Relative efficiency across plasmid sizes reported in Inoue et al. (1990). (C) Three common bench errors that sharply drop yield: pH &gt;7.0 or autoclaving TB, substituting glycerol for DMSO, or using glass tubes during transformation.</figcaption>
+        </figure>
+      </section>
+
+      <section class="recipe-card" id="notes">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Notes</h2>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Why 18 °C growth matters:</strong> Unlike 37 °C (sharp competence peak at OD₆₀₀ ≈ 0.45), 18 °C yields uniformly high competence across a wide density window (OD₆₀₀ 0.4–0.9; peak 0.75). Room temperature (~25 °C) works with slightly lower efficiency; &lt;15 °C grows too slowly.</li>
+          <li><strong>Why pH 6.7 &amp; prerinsed 0.45 µm filter:</strong> Transformation efficiency is flat across pH 5.6–7.0, but manganese salts precipitate above pH 7.0 or upon autoclaving. Always adjust pH to 6.7 with KOH <em>before</em> dissolving MnCl₂, then filter through a prerinsed <code>0.45 µm</code> unit.</li>
+          <li><strong>No glycerol &amp; no glass tubes:</strong> Inoue et al. (1990) showed glycerol in transformation buffer severely reduces DH5 competence (Fig. 1a) — use <strong>7% DMSO</strong> instead (even opened, aged bottles perform well). Perform transformations in <strong>polypropylene</strong> tubes, as glass cuts efficiency ~10×.</li>
+          <li><strong>Plasmid size &amp; salt tolerance:</strong> Efficiency is flat from 4.4–7.3 kb (~46% at 10.3 kb; ~15% at 17.6 kb). Unlike electroporation, Inoue chemically competent cells tolerate typical ligation/Gibson reaction salts cleanly without prior desalting.</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Inoue, H., Nojima, H. &amp; Okayama, H. High efficiency transformation of <em>Escherichia coli</em> with plasmids. <em>Gene</em> <strong>96</strong>, 23–28 (1990).</li>
+          <li>Sambrook, J. &amp; Russell, D. W. <em>Molecular Cloning: A Laboratory Manual</em>, 3rd ed. (Cold Spring Harbor Laboratory Press, 2001) — “The Inoue Method for Preparation and Transformation of Competent <em>E. coli</em>: ‘Ultra-Competent’ Cells”.</li>
+          <li>Lab draft &amp; handout consolidated: <em>Competent DH5α</em> (rev.1.0, Jan 17, 2025) and Inoue bench protocol (rev. Feb 2006).</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="ni-ida-resin.html">← Homemade Ni-IDA Resin</a>
+        <a href="gibson-assembly.html">Enhanced Gibson Assembly →</a>
+      </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.1</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261227-1"></script>
+  <script src="../section-nav.js?v=20261227-1"></script>
+  <script>
+    (function () {
+      var col = document.getElementById('cc-col');
+      var dna = document.getElementById('cc-dna');
+      var tot = document.getElementById('cc-tot');
+      var plt = document.getElementById('cc-plt');
+      var out = document.getElementById('cc-out');
+      var math = document.getElementById('cc-math');
+      var tier = document.getElementById('cc-tier');
+      var reset = document.getElementById('cc-reset');
+      if (!col || !out) return;
+      function fmtSci(val) {
+        var exp = Math.floor(Math.log10(val));
+        var mant = (val / Math.pow(10, exp)).toFixed(1);
+        if (mant === '10.0') { mant = '1.0'; exp += 1; }
+        var sup = String(exp).replace(/\d/g, function (ch) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[ch]; }).replace('-', '⁻');
+        return mant + ' × 10' + sup + ' CFU/µg';
+      }
+      function update() {
+        var c = Math.max(0, Number(col.value) || 0);
+        var dPg = Number(dna.value) || 0;
+        var t = Number(tot.value) || 0;
+        var p = Number(plt.value) || 0;
+        if (dPg <= 0 || t <= 0 || p <= 0) {
+          out.textContent = '—';
+          if (math) math.textContent = 'Enter positive DNA and volume values';
+          if (tier) { tier.className = 'cc-tier bad'; tier.textContent = 'Check input'; }
+          return;
+        }
+        var dnaPlated = dPg * (p / t);
+        var factor = Math.round(1e6 / dnaPlated);
+        if (math) {
+          math.innerHTML = 'DNA plated: <strong>' + (dnaPlated >= 1 ? dnaPlated.toFixed(2) : dnaPlated.toExponential(1)) + ' pg</strong> · Factor: <strong>× ' + factor.toLocaleString('en-US') + '</strong>';
+        }
+        var eff = c * (t / p) / (dPg / 1e6);
+        if (eff === 0) {
+          out.textContent = '0 CFU/µg';
+          if (tier) { tier.className = 'cc-tier bad'; tier.textContent = 'No colonies'; }
+          return;
+        }
+        out.textContent = fmtSci(eff);
+        if (tier) {
+          if (eff >= 1e8) { tier.className = 'cc-tier ultra'; tier.textContent = 'Ultra-competent'; }
+          else if (eff >= 1e7) { tier.className = 'cc-tier good'; tier.textContent = 'Good (≥10⁷)'; }
+          else { tier.className = 'cc-tier low'; tier.textContent = 'Below target'; }
+        }
+      }
+      [col, dna, tot, plt].forEach(function (el) { el.addEventListener('input', update); });
+      if (reset) {
+        reset.addEventListener('click', function () {
+          col.value = '500';
+          dna.value = '50';
+          tot.value = '1000';
+          plt.value = '50';
+          update();
+        });
+      }
+      update();
+    })();
+  </script>
+</body>
+</html>

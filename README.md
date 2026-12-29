@@ -65,6 +65,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   | `protocols/western-blot.html` | `rev.1.10` | Individual reagent rows, standalone cards for each lysis/WB buffer + comparison matrix, interactive SDS-PAGE % gel calculator, wet & semi-dry transfer sandwich diagrams, validated antibodies, separate cards for sections I–IX |
   | `protocols/rabbit-pab.html` | `rev.1.0` | Rabbit polyclonal antibody production: recombinant antigen prep, 6:4:10 Freund's CFA/IFA W/O emulsion scaler, CNBr-Sepharose 4B & pre-activated resin coupling, affinity purification, workflow SVG |
   | `protocols/ni-ida-resin.html` | `rev.1.0` | Homemade Ni-IDA affinity resin (CL-4B/CL-6B/4FF/6FF): inline scaled activation/coupling/NiSO₄ tables & mini SVGs, overview Figure 1, downstream His-tag gravity-column purification (native/denaturing buffers, SDS-PAGE QC, chemical compatibility), Ni-IDA vs. Ni-NTA table |
+  | `protocols/competent-cells.html` | `rev.1.1` | Inoue SEM ultra-competent *E. coli* (DH5α): 0.5 M PIPES/HEPES, Inoue TB, SOB/SOC scalers, Day 1–4 prep, LN₂ snap-freeze, 4-stage workflow SVG, QC heat-shock + live CFU/µg calculator, method comparison |
   | `protocols/gibson-assembly.html` | `rev.1.5` | 5× IRM & 2× Gibson Mix (w/ ET SSB) scalers, live vector/insert reaction calculator |
   | `protocols/smart-seq2.html` | `rev.2.9` | Bulk Cell Lysis & 5× SSII Buffer scalers, `1 / 4 / 8 / 12 rxns` master-mix scalers for Pre-mix 1–3, SuperScript IV & II RT options, Vazyme TTE & NEB E3340 library prep sections |
   | `protocols/immunofluorescence.html` | `rev.1.8` | Buffer P & 3% BSA Blocking Buffer scalers, step-by-step wholemount/cell fixation, staining, and mounting |
@@ -111,6 +112,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │   ├── protocol.css         # Shared protocol page & @media print styles
 │   ├── protocol.js          # Checklists, batch/rxn scalers, live bench calculators
 │   ├── buffers.html
+│   ├── competent-cells.html
 │   ├── dna-fish.html
 │   ├── dna-loading-buffer.html
 │   ├── endo-free-miniprep.html
