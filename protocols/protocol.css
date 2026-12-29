@@ -990,10 +990,10 @@ html[data-theme="dark"] {
 
 .cycler-table th:last-child,
 .cycler-table td:last-child {
-  text-align: right;
+  text-align: left;
   color: var(--cycler-purpose, #2f6da8);
   font-weight: 500;
-  padding-left: 16px;
+  padding-left: 14px;
   padding-right: 4px;
   border: none;
   white-space: nowrap;
