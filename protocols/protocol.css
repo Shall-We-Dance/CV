@@ -2719,3 +2719,300 @@ html[data-theme="dark"] .proto-export-menu {
     left: 0;
   }
 }
+
+/* ==========================================================================
+   Sidebar Bench Timer — injected beneath ON THIS PAGE by protocol.js
+   ========================================================================== */
+.proto-timer-details {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.proto-timer-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.proto-timer-summary::-webkit-details-marker {
+  display: none;
+}
+
+.proto-timer-summary-live {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.proto-timer-card {
+  padding: 11px 11px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proto-timer-card.is-done {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.proto-timer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.proto-timer-display {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.proto-timer-card.is-running .proto-timer-display {
+  color: var(--accent);
+}
+
+.proto-timer-card.is-done .proto-timer-display {
+  color: var(--accent);
+  animation: proto-timer-pulse 1s ease-in-out infinite;
+}
+
+@keyframes proto-timer-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.proto-timer-mute {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.proto-timer-mute:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.proto-timer-mute[aria-pressed="true"] {
+  opacity: 0.55;
+}
+
+.proto-timer-bar {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.proto-timer-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s linear;
+}
+
+.proto-timer-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.proto-timer-chip {
+  padding: 4px 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+}
+
+.proto-timer-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.proto-timer-chip.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.proto-timer-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.proto-timer-inputs input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 5px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.proto-timer-inputs input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.proto-timer-inputs input:disabled {
+  opacity: 0.6;
+}
+
+.proto-timer-unit {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.proto-timer-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.proto-timer-start {
+  flex: 1;
+  padding: 5.5px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.proto-timer-start:hover {
+  opacity: 0.9;
+}
+
+.proto-timer-card.is-running .proto-timer-start {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.proto-timer-reset {
+  padding: 5.5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.proto-timer-reset:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.proto-timer-status {
+  min-height: 0;
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  color: var(--accent);
+  text-align: center;
+}
+
+.proto-timer-status:empty {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .proto-timer-details {
+    margin-top: 10px;
+    padding-top: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .proto-timer-summary {
+    pointer-events: auto;
+    cursor: pointer;
+    padding: 10px 14px;
+    margin: 0;
+  }
+
+  .proto-timer-summary::after {
+    content: "▾";
+    font-size: 11px;
+    color: var(--ink-muted);
+    transition: transform 0.15s ease;
+    margin-left: auto;
+  }
+
+  .proto-timer-details[open] .proto-timer-summary::after {
+    transform: rotate(180deg);
+  }
+
+  .proto-timer-summary-live:not(:empty) {
+    display: inline;
+    margin-left: 8px;
+  }
+
+  .proto-timer-card {
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+  }
+}
+
+@media print {
+  .proto-timer-details {
+    display: none !important;
+  }
+}

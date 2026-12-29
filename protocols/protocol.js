@@ -1279,4 +1279,313 @@ ${bodyHtml}
       });
     });
   })();
+
+  /* ========================================================================
+     Sidebar Bench Timer — injected beneath "On this page" on protocol pages
+     - Wall-clock drift-free countdown (endTime = Date.now() + remainingMs)
+     - Presets (5m / 15m / 30m / 1h), custom min/sec, Start/Pause, Reset
+     - Web Audio chime (with mute toggle), live tab title, localStorage save
+     ======================================================================== */
+  (function initSidebarTimer() {
+    const sidebar = document.querySelector('.proto-sidebar');
+    if (!sidebar || !document.querySelector('.proto-header-actions')) return;
+
+    const STORAGE_KEY = 'proto-timer:' + window.location.pathname;
+    const BASE_TITLE = document.title;
+    const PRESETS = [
+      { label: '5m', sec: 5 * 60 },
+      { label: '15m', sec: 15 * 60 },
+      { label: '30m', sec: 30 * 60 },
+      { label: '1h', sec: 60 * 60 },
+    ];
+
+    const bellOnSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+    const bellOffSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+    const details = document.createElement('details');
+    details.className = 'proto-timer-details';
+    details.open = window.innerWidth > 1024;
+    details.innerHTML = `
+      <summary class="proto-timer-summary mono">
+        <span>Timer</span>
+        <span class="proto-timer-summary-live" data-timer-live></span>
+      </summary>
+      <div class="proto-timer-card" data-timer-card>
+        <div class="proto-timer-top">
+          <div class="proto-timer-display" data-timer-display aria-live="off">15:00</div>
+          <button type="button" class="proto-timer-mute" data-timer-mute aria-pressed="false" aria-label="Mute timer chime" title="Mute / unmute chime">${bellOnSvg}</button>
+        </div>
+        <div class="proto-timer-bar" aria-hidden="true"><div class="proto-timer-bar-fill" data-timer-fill></div></div>
+        <div class="proto-timer-presets" role="group" aria-label="Quick timer presets">
+          ${PRESETS.map((p) => `<button type="button" class="proto-timer-chip" data-timer-preset="${p.sec}">${p.label}</button>`).join('')}
+        </div>
+        <div class="proto-timer-inputs">
+          <input type="number" min="0" max="999" value="15" inputmode="numeric" aria-label="Minutes" data-timer-min />
+          <span class="proto-timer-unit">m</span>
+          <input type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="Seconds" data-timer-sec />
+          <span class="proto-timer-unit">s</span>
+        </div>
+        <div class="proto-timer-actions">
+          <button type="button" class="proto-timer-start" data-timer-toggle>Start</button>
+          <button type="button" class="proto-timer-reset" data-timer-reset>Reset</button>
+        </div>
+        <div class="proto-timer-status" data-timer-status role="status" aria-live="polite"></div>
+      </div>
+    `;
+    sidebar.appendChild(details);
+
+    const card = details.querySelector('[data-timer-card]');
+    const display = details.querySelector('[data-timer-display]');
+    const liveSummary = details.querySelector('[data-timer-live]');
+    const fill = details.querySelector('[data-timer-fill]');
+    const muteBtn = details.querySelector('[data-timer-mute]');
+    const minInput = details.querySelector('[data-timer-min]');
+    const secInput = details.querySelector('[data-timer-sec]');
+    const toggleBtn = details.querySelector('[data-timer-toggle]');
+    const resetBtn = details.querySelector('[data-timer-reset]');
+    const statusEl = details.querySelector('[data-timer-status]');
+    const presetBtns = Array.from(details.querySelectorAll('[data-timer-preset]'));
+
+    let state = {
+      totalMs: 15 * 60 * 1000,
+      remainingMs: 15 * 60 * 1000,
+      endTime: null,
+      running: false,
+      done: false,
+      muted: false,
+    };
+    let tickId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || typeof saved.totalMs !== 'number') return;
+        state.totalMs = Math.max(0, saved.totalMs);
+        state.muted = !!saved.muted;
+        if (saved.running && typeof saved.endTime === 'number') {
+          const left = saved.endTime - Date.now();
+          if (left > 0) {
+            state.endTime = saved.endTime;
+            state.remainingMs = left;
+            state.running = true;
+            state.done = false;
+          } else {
+            state.remainingMs = 0;
+            state.endTime = null;
+            state.running = false;
+            state.done = true;
+          }
+        } else {
+          state.remainingMs = Math.max(0, saved.remainingMs || state.totalMs);
+          state.running = false;
+          state.endTime = null;
+          state.done = !!saved.done;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function formatTime(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    }
+
+    function playChime() {
+      if (state.muted) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const notes = [587.33, 783.99, 1046.5]; // D5 -> G5 -> C6 gentle chime
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          const t0 = ctx.currentTime + idx * 0.16;
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.exponentialRampToValueAtTime(0.12, t0 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.45);
+        });
+        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1200);
+      } catch (e) {}
+    }
+
+    function syncInputsToTotal() {
+      const totalSec = Math.round(state.totalMs / 1000);
+      minInput.value = String(Math.floor(totalSec / 60));
+      secInput.value = String(totalSec % 60);
+    }
+
+    function render() {
+      const text = formatTime(state.remainingMs);
+      display.textContent = text;
+      const pct = state.totalMs > 0 ? Math.max(0, Math.min(100, (state.remainingMs / state.totalMs) * 100)) : 0;
+      fill.style.width = (state.running || state.remainingMs < state.totalMs ? pct : 0) + '%';
+
+      card.classList.toggle('is-running', state.running);
+      card.classList.toggle('is-done', state.done);
+      toggleBtn.textContent = state.running ? 'Pause' : (state.done ? 'Restart' : (state.remainingMs < state.totalMs && state.remainingMs > 0 ? 'Resume' : 'Start'));
+      minInput.disabled = state.running;
+      secInput.disabled = state.running;
+      muteBtn.setAttribute('aria-pressed', String(state.muted));
+      muteBtn.innerHTML = state.muted ? bellOffSvg : bellOnSvg;
+      statusEl.textContent = state.done ? 'Time is up!' : '';
+
+      const totalSec = Math.round(state.totalMs / 1000);
+      presetBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.timerPreset) === totalSec));
+
+      if (state.running) {
+        liveSummary.textContent = text;
+        document.title = `[${text}] ${BASE_TITLE}`;
+      } else if (state.done) {
+        liveSummary.textContent = 'Done';
+        document.title = `[Done] ${BASE_TITLE}`;
+      } else {
+        liveSummary.textContent = state.remainingMs < state.totalMs && state.remainingMs > 0 ? text : '';
+        document.title = BASE_TITLE;
+      }
+    }
+
+    function stopInterval() {
+      if (tickId) {
+        clearInterval(tickId);
+        tickId = null;
+      }
+    }
+
+    function tick() {
+      if (!state.running || state.endTime === null) return;
+      const left = state.endTime - Date.now();
+      if (left <= 0) {
+        state.remainingMs = 0;
+        state.endTime = null;
+        state.running = false;
+        state.done = true;
+        stopInterval();
+        saveState();
+        render();
+        playChime();
+        showToast('Timer finished!');
+      } else {
+        state.remainingMs = left;
+        render();
+      }
+    }
+
+    function startTicking() {
+      stopInterval();
+      tickId = setInterval(tick, 250);
+    }
+
+    function readInputsMs() {
+      const m = Math.max(0, Math.min(999, parseInt(minInput.value || '0', 10) || 0));
+      const s = Math.max(0, Math.min(59, parseInt(secInput.value || '0', 10) || 0));
+      return (m * 60 + s) * 1000;
+    }
+
+    function setDuration(ms) {
+      stopInterval();
+      state.totalMs = ms;
+      state.remainingMs = ms;
+      state.endTime = null;
+      state.running = false;
+      state.done = false;
+      syncInputsToTotal();
+      saveState();
+      render();
+    }
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setDuration(Number(btn.dataset.timerPreset) * 1000);
+      });
+    });
+
+    [minInput, secInput].forEach((inp) => {
+      inp.addEventListener('change', () => {
+        if (state.running) return;
+        const ms = readInputsMs();
+        setDuration(ms);
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !state.running) {
+          const ms = readInputsMs();
+          if (ms > 0) {
+            setDuration(ms);
+            toggleBtn.click();
+          }
+        }
+      });
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      if (state.running) {
+        state.remainingMs = Math.max(0, state.endTime - Date.now());
+        state.endTime = null;
+        state.running = false;
+        stopInterval();
+        saveState();
+        render();
+        return;
+      }
+      if (state.done || state.remainingMs <= 0) {
+        const ms = readInputsMs() || state.totalMs;
+        if (ms <= 0) return;
+        state.totalMs = ms;
+        state.remainingMs = ms;
+        state.done = false;
+      } else if (state.remainingMs === state.totalMs) {
+        const ms = readInputsMs();
+        if (ms <= 0) return;
+        state.totalMs = ms;
+        state.remainingMs = ms;
+      }
+      state.running = true;
+      state.endTime = Date.now() + state.remainingMs;
+      saveState();
+      render();
+      startTicking();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      const ms = readInputsMs() || state.totalMs || 15 * 60 * 1000;
+      setDuration(ms);
+    });
+
+    muteBtn.addEventListener('click', () => {
+      state.muted = !state.muted;
+      saveState();
+      render();
+    });
+
+    let wasDesktop = window.innerWidth > 1024;
+    window.addEventListener('resize', () => {
+      const isDesktop = window.innerWidth > 1024;
+      if (isDesktop !== wasDesktop) {
+        details.open = isDesktop;
+        wasDesktop = isDesktop;
+      }
+    });
+
+    loadState();
+    syncInputsToTotal();
+    render();
+    if (state.running) startTicking();
+  })();
 })();
