@@ -199,7 +199,8 @@ const PROTOCOLS = [
       { label: 'PEG Miniprep →', href: 'protocols/peg-miniprep.html' },
       { label: 'Endo-Free Miniprep →', href: 'protocols/endo-free-miniprep.html' },
       { label: 'Western Blot →', href: 'protocols/western-blot.html' },
-      { label: 'Rabbit pAb Production →', href: 'protocols/rabbit-pab.html' }
+      { label: 'Rabbit pAb Production →', href: 'protocols/rabbit-pab.html' },
+      { label: 'Homemade Ni-IDA Resin →', href: 'protocols/ni-ida-resin.html' }
     ],
     upcoming: ['Flow Cytometry', 'Competent Cell Prep']
   },
