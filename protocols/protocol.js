@@ -1282,15 +1282,15 @@ ${bodyHtml}
 
   /* ========================================================================
      Sidebar Bench Timer — injected beneath "On this page" on protocol pages
-     - Wall-clock drift-free countdown (endTime = Date.now() + remainingMs)
-     - Presets (5m / 15m / 30m / 1h), custom min/sec, Start/Pause, Reset
-     - Web Audio chime (with mute toggle), live tab title, localStorage save
+     - Countdown & Stopwatch (count-up) modes
+     - Wall-clock drift-free timing; chime muted by default
+     - Live tab title ([MM:SS] / [+MM:SS]), localStorage persistence
      ======================================================================== */
   (function initSidebarTimer() {
     const sidebar = document.querySelector('.proto-sidebar');
     if (!sidebar || !document.querySelector('.proto-header-actions')) return;
 
-    const STORAGE_KEY = 'proto-timer:' + window.location.pathname;
+    const STORAGE_KEY = 'proto-timer-v2:' + window.location.pathname;
     const BASE_TITLE = document.title;
     const PRESETS = [
       { label: '5m', sec: 5 * 60 },
@@ -1310,10 +1310,14 @@ ${bodyHtml}
         <span>Timer</span>
         <span class="proto-timer-summary-live" data-timer-live></span>
       </summary>
-      <div class="proto-timer-card" data-timer-card>
+      <div class="proto-timer-card" data-timer-card data-mode="countdown">
+        <div class="proto-timer-modes" role="tablist" aria-label="Timer mode">
+          <button type="button" class="proto-timer-mode active" role="tab" aria-selected="true" data-timer-mode="countdown">Countdown</button>
+          <button type="button" class="proto-timer-mode" role="tab" aria-selected="false" data-timer-mode="stopwatch">Stopwatch</button>
+        </div>
         <div class="proto-timer-top">
           <div class="proto-timer-display" data-timer-display aria-live="off">15:00</div>
-          <button type="button" class="proto-timer-mute" data-timer-mute aria-pressed="false" aria-label="Mute timer chime" title="Mute / unmute chime">${bellOnSvg}</button>
+          <button type="button" class="proto-timer-mute" data-timer-mute aria-pressed="true" aria-label="Unmute timer chime" title="Chime off — click to enable">${bellOffSvg}</button>
         </div>
         <div class="proto-timer-bar" aria-hidden="true"><div class="proto-timer-bar-fill" data-timer-fill></div></div>
         <div class="proto-timer-presets" role="group" aria-label="Quick timer presets">
@@ -1345,14 +1349,18 @@ ${bodyHtml}
     const resetBtn = details.querySelector('[data-timer-reset]');
     const statusEl = details.querySelector('[data-timer-status]');
     const presetBtns = Array.from(details.querySelectorAll('[data-timer-preset]'));
+    const modeBtns = Array.from(details.querySelectorAll('[data-timer-mode]'));
 
     let state = {
+      mode: 'countdown', // 'countdown' | 'stopwatch'
       totalMs: 15 * 60 * 1000,
       remainingMs: 15 * 60 * 1000,
       endTime: null,
+      elapsedMs: 0,
+      startTime: null,
       running: false,
       done: false,
-      muted: false,
+      muted: true,
     };
     let tickId = null;
 
@@ -1361,27 +1369,44 @@ ${bodyHtml}
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const saved = JSON.parse(raw);
-        if (!saved || typeof saved.totalMs !== 'number') return;
-        state.totalMs = Math.max(0, saved.totalMs);
-        state.muted = !!saved.muted;
-        if (saved.running && typeof saved.endTime === 'number') {
-          const left = saved.endTime - Date.now();
-          if (left > 0) {
-            state.endTime = saved.endTime;
-            state.remainingMs = left;
+        if (!saved) return;
+        state.mode = saved.mode === 'stopwatch' ? 'stopwatch' : 'countdown';
+        state.muted = typeof saved.muted === 'boolean' ? saved.muted : true;
+        if (typeof saved.totalMs === 'number') state.totalMs = Math.max(0, saved.totalMs);
+
+        if (state.mode === 'stopwatch') {
+          state.elapsedMs = Math.max(0, saved.elapsedMs || 0);
+          if (saved.running && typeof saved.startTime === 'number') {
+            state.startTime = saved.startTime;
             state.running = true;
-            state.done = false;
           } else {
-            state.remainingMs = 0;
-            state.endTime = null;
+            state.startTime = null;
             state.running = false;
-            state.done = true;
           }
-        } else {
-          state.remainingMs = Math.max(0, saved.remainingMs || state.totalMs);
-          state.running = false;
+          state.done = false;
           state.endTime = null;
-          state.done = !!saved.done;
+        } else {
+          state.startTime = null;
+          state.elapsedMs = Math.max(0, saved.elapsedMs || 0);
+          if (saved.running && typeof saved.endTime === 'number') {
+            const left = saved.endTime - Date.now();
+            if (left > 0) {
+              state.endTime = saved.endTime;
+              state.remainingMs = left;
+              state.running = true;
+              state.done = false;
+            } else {
+              state.remainingMs = 0;
+              state.endTime = null;
+              state.running = false;
+              state.done = true;
+            }
+          } else {
+            state.remainingMs = Math.max(0, saved.remainingMs ?? state.totalMs);
+            state.running = false;
+            state.endTime = null;
+            state.done = !!saved.done;
+          }
         }
       } catch (e) {}
     }
@@ -1392,8 +1417,8 @@ ${bodyHtml}
       } catch (e) {}
     }
 
-    function formatTime(ms) {
-      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    function formatTime(ms, roundUp) {
+      const totalSec = Math.max(0, roundUp ? Math.ceil(ms / 1000) : Math.floor(ms / 1000));
       const h = Math.floor(totalSec / 3600);
       const m = Math.floor((totalSec % 3600) / 60);
       const s = totalSec % 60;
@@ -1407,7 +1432,7 @@ ${bodyHtml}
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         const ctx = new Ctx();
-        const notes = [587.33, 783.99, 1046.5]; // D5 -> G5 -> C6 gentle chime
+        const notes = [587.33, 783.99, 1046.5];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -1432,34 +1457,70 @@ ${bodyHtml}
       secInput.value = String(totalSec % 60);
     }
 
-    function render() {
-      const text = formatTime(state.remainingMs);
-      display.textContent = text;
-      const pct = state.totalMs > 0 ? Math.max(0, Math.min(100, (state.remainingMs / state.totalMs) * 100)) : 0;
-      fill.style.width = (state.running || state.remainingMs < state.totalMs ? pct : 0) + '%';
-
-      card.classList.toggle('is-running', state.running);
-      card.classList.toggle('is-done', state.done);
-      toggleBtn.textContent = state.running ? 'Pause' : (state.done ? 'Restart' : (state.remainingMs < state.totalMs && state.remainingMs > 0 ? 'Resume' : 'Start'));
-      minInput.disabled = state.running;
-      secInput.disabled = state.running;
-      muteBtn.setAttribute('aria-pressed', String(state.muted));
-      muteBtn.innerHTML = state.muted ? bellOffSvg : bellOnSvg;
-      statusEl.textContent = state.done ? 'Time is up!' : '';
-
-      const totalSec = Math.round(state.totalMs / 1000);
-      presetBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.timerPreset) === totalSec));
-
-      if (state.running) {
-        liveSummary.textContent = text;
-        document.title = `[${text}] ${BASE_TITLE}`;
-      } else if (state.done) {
-        liveSummary.textContent = 'Done';
-        document.title = `[Done] ${BASE_TITLE}`;
-      } else {
-        liveSummary.textContent = state.remainingMs < state.totalMs && state.remainingMs > 0 ? text : '';
-        document.title = BASE_TITLE;
+    function getCurrentElapsed() {
+      if (state.mode === 'stopwatch' && state.running && state.startTime !== null) {
+        return Math.max(0, state.elapsedMs + (Date.now() - state.startTime));
       }
+      return Math.max(0, state.elapsedMs);
+    }
+
+    function render() {
+      const isSw = state.mode === 'stopwatch';
+      card.setAttribute('data-mode', state.mode);
+      modeBtns.forEach((b) => {
+        const active = b.dataset.timerMode === state.mode;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+
+      if (isSw) {
+        const elapsed = getCurrentElapsed();
+        const text = formatTime(elapsed, false);
+        display.textContent = text;
+        fill.style.width = '0%';
+        card.classList.toggle('is-running', state.running);
+        card.classList.remove('is-done');
+        toggleBtn.textContent = state.running ? 'Pause' : (elapsed > 0 ? 'Resume' : 'Start');
+        statusEl.textContent = '';
+        if (state.running) {
+          liveSummary.textContent = `+${text}`;
+          document.title = `[+${text}] ${BASE_TITLE}`;
+        } else {
+          liveSummary.textContent = elapsed > 0 ? `+${text}` : '';
+          document.title = BASE_TITLE;
+        }
+      } else {
+        const text = formatTime(state.remainingMs, true);
+        display.textContent = text;
+        const pct = state.totalMs > 0 ? Math.max(0, Math.min(100, (state.remainingMs / state.totalMs) * 100)) : 0;
+        fill.style.width = (state.running || state.remainingMs < state.totalMs ? pct : 0) + '%';
+
+        card.classList.toggle('is-running', state.running);
+        card.classList.toggle('is-done', state.done);
+        toggleBtn.textContent = state.running ? 'Pause' : (state.done ? 'Restart' : (state.remainingMs < state.totalMs && state.remainingMs > 0 ? 'Resume' : 'Start'));
+        minInput.disabled = state.running;
+        secInput.disabled = state.running;
+        statusEl.textContent = state.done ? 'Time is up!' : '';
+
+        const totalSec = Math.round(state.totalMs / 1000);
+        presetBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.timerPreset) === totalSec));
+
+        if (state.running) {
+          liveSummary.textContent = text;
+          document.title = `[${text}] ${BASE_TITLE}`;
+        } else if (state.done) {
+          liveSummary.textContent = 'Done';
+          document.title = `[Done] ${BASE_TITLE}`;
+        } else {
+          liveSummary.textContent = state.remainingMs < state.totalMs && state.remainingMs > 0 ? text : '';
+          document.title = BASE_TITLE;
+        }
+      }
+
+      muteBtn.setAttribute('aria-pressed', String(state.muted));
+      muteBtn.setAttribute('aria-label', state.muted ? 'Unmute timer chime' : 'Mute timer chime');
+      muteBtn.setAttribute('title', state.muted ? 'Chime off — click to enable' : 'Chime on — click to mute');
+      muteBtn.innerHTML = state.muted ? bellOffSvg : bellOnSvg;
     }
 
     function stopInterval() {
@@ -1470,7 +1531,12 @@ ${bodyHtml}
     }
 
     function tick() {
-      if (!state.running || state.endTime === null) return;
+      if (!state.running) return;
+      if (state.mode === 'stopwatch') {
+        render();
+        return;
+      }
+      if (state.endTime === null) return;
       const left = state.endTime - Date.now();
       if (left <= 0) {
         state.remainingMs = 0;
@@ -1511,6 +1577,28 @@ ${bodyHtml}
       render();
     }
 
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.timerMode;
+        if (nextMode === state.mode) return;
+        // Pause active timer when switching modes cleanly
+        if (state.running) {
+          if (state.mode === 'stopwatch' && state.startTime !== null) {
+            state.elapsedMs = Math.max(0, state.elapsedMs + (Date.now() - state.startTime));
+            state.startTime = null;
+          } else if (state.mode === 'countdown' && state.endTime !== null) {
+            state.remainingMs = Math.max(0, state.endTime - Date.now());
+            state.endTime = null;
+          }
+          state.running = false;
+          stopInterval();
+        }
+        state.mode = nextMode;
+        saveState();
+        render();
+      });
+    });
+
     presetBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         setDuration(Number(btn.dataset.timerPreset) * 1000);
@@ -1519,12 +1607,11 @@ ${bodyHtml}
 
     [minInput, secInput].forEach((inp) => {
       inp.addEventListener('change', () => {
-        if (state.running) return;
-        const ms = readInputsMs();
-        setDuration(ms);
+        if (state.running || state.mode === 'stopwatch') return;
+        setDuration(readInputsMs());
       });
       inp.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !state.running) {
+        if (e.key === 'Enter' && !state.running && state.mode === 'countdown') {
           const ms = readInputsMs();
           if (ms > 0) {
             setDuration(ms);
@@ -1535,6 +1622,22 @@ ${bodyHtml}
     });
 
     toggleBtn.addEventListener('click', () => {
+      if (state.mode === 'stopwatch') {
+        if (state.running) {
+          state.elapsedMs = getCurrentElapsed();
+          state.startTime = null;
+          state.running = false;
+          stopInterval();
+        } else {
+          state.startTime = Date.now();
+          state.running = true;
+          startTicking();
+        }
+        saveState();
+        render();
+        return;
+      }
+
       if (state.running) {
         state.remainingMs = Math.max(0, state.endTime - Date.now());
         state.endTime = null;
@@ -1564,6 +1667,15 @@ ${bodyHtml}
     });
 
     resetBtn.addEventListener('click', () => {
+      if (state.mode === 'stopwatch') {
+        stopInterval();
+        state.elapsedMs = 0;
+        state.startTime = null;
+        state.running = false;
+        saveState();
+        render();
+        return;
+      }
       const ms = readInputsMs() || state.totalMs || 15 * 60 * 1000;
       setDuration(ms);
     });
@@ -1572,6 +1684,7 @@ ${bodyHtml}
       state.muted = !state.muted;
       saveState();
       render();
+      showToast(state.muted ? 'Timer chime muted' : 'Timer chime enabled');
     });
 
     let wasDesktop = window.innerWidth > 1024;

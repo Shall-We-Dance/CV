@@ -2769,6 +2769,52 @@ html[data-theme="dark"] .proto-export-menu {
   gap: 8px;
 }
 
+.proto-timer-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.proto-timer-mode {
+  padding: 3px 2px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.proto-timer-mode:hover {
+  color: var(--ink);
+}
+
+.proto-timer-mode.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.proto-timer-card[data-mode="stopwatch"] .proto-timer-bar,
+.proto-timer-card[data-mode="stopwatch"] .proto-timer-presets,
+.proto-timer-card[data-mode="stopwatch"] .proto-timer-inputs,
+.proto-timer-card[data-mode="stopwatch"] .proto-timer-mute {
+  display: none;
+}
+
+.proto-timer-card[data-mode="stopwatch"] .proto-timer-display {
+  margin: 2px 0;
+}
+
 .proto-timer-card.is-done {
   border-color: var(--accent);
   background: var(--accent-soft);
