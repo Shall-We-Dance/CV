@@ -171,9 +171,9 @@
       #schematic .proto-section-heading h2 { font-size: 9pt; }
       .recipe-card { padding: 6px 10px; margin-bottom: 5px; }
       .proto-table td, .proto-table th { padding: 2.3px 6px; font-size: 7.0pt; }
-      .ni-svg-wrap { overflow: visible; padding: 4px 6px 3px; border: 0.75pt solid #D9D4CB; }
-      .ni-svg-wrap svg { min-width: 0; width: 100%; max-height: 118pt; margin: 0 auto; }
-      .ni-caption { margin-top: 2.5px; font-size: 6.2pt; line-height: 1.22; }
+      .ni-svg-wrap { overflow: visible; padding: 5px 8px 4px; border: 0.75pt solid #D9D4CB; }
+      .ni-svg-wrap svg { min-width: 0; width: 100%; max-height: 235pt; margin: 0 auto; }
+      .ni-caption { margin-top: 3px; font-size: 6.35pt; line-height: 1.24; }
       .ni-inline-head { margin-top: 3px; margin-bottom: 2px; }
       .ni-inline-label { font-size: 6.4pt; }
       .ni-inline-row { flex-wrap: nowrap; gap: 8px; margin-top: 3px; break-inside: avoid; page-break-inside: avoid; }
@@ -183,7 +183,7 @@
       .ni-inline-row .table-wrap .proto-table th:last-child,
       .ni-inline-row .table-wrap .proto-table td:last-child { padding-right: 7px; }
       .ni-mini-wrap { padding: 4px 6px; margin: 3px 0 0; border: 0.75pt solid #D9D4CB; overflow: visible; }
-      .ni-mini-wrap svg { max-width: 155pt; }
+      .ni-mini-wrap svg { max-width: 165pt; }
       .ni-sub-head { margin: 5px 0 2px; font-size: 7.6pt; }
       #purification > p { font-size: 6.9pt !important; line-height: 1.25 !important; margin: 0 0 4px !important; }
       #purification .proto-table td, #purification .proto-table th { padding: 2.2px 6px; font-size: 6.9pt; line-height: 1.24; }
@@ -602,117 +602,233 @@
           <h2>Synthesis &amp; His-Tag Capture Overview</h2>
           <span class="timing-label">3-step synthesis → capture</span>
         </div>
-        <figure class="ni-fig" aria-label="Four-stage Ni-IDA agarose resin synthesis and 6xHis protein binding schematic">
+        <figure class="ni-fig" aria-label="Four-step balanced chemical reaction equations for Ni-IDA agarose synthesis and 6xHis protein capture">
           <div class="ni-svg-wrap">
-            <svg viewBox="0 0 780 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ni-svg-title ni-svg-desc">
-              <title id="ni-svg-title">Homemade Ni-IDA Resin Synthesis and His-Tag Capture</title>
-              <desc id="ni-svg-desc">Four-stage schematic: epichlorohydrin activation of cross-linked agarose CL-4B in DMSO and NaOH, covalent coupling of tridentate iminodiacetic acid in 2 M Na2CO3 with NaBH4, Ni2+ charging in 100 mM NiSO4 forming pale turquoise-blue Ni-IDA resin with three open coordination sites, and storage in 1x PBS / 20% ethanol or capture of 6xHis-tagged recombinant protein.</desc>
+            <svg viewBox="0 0 780 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ni-svg-title ni-svg-desc">
+              <title id="ni-svg-title">Homemade Ni-IDA Resin Synthesis Chemical Equations and His-Tag Capture</title>
+              <desc id="ni-svg-desc">Four stacked chemical reaction equations: (1) Agarose-OH plus epichlorohydrin (ECH) and NaOH in DMSO yields epoxy-activated agarose plus NaCl and H2O; (2) Epoxy-activated agarose plus iminodiacetic acid (IDA) in 2 M Na2CO3 with NaBH4 opens the epoxide ring to yield Agarose-O-CH2-CH(OH)-CH2-N(CH2COO-)2; (3) Tridentate IDA-agarose plus Ni2+ (from 100 mM NiSO4) coordinates Ni2+ via 1 N and 2 O donors with 3 open H2O sites; (4) Reversible 6xHis protein binding and elution with 300 mM imidazole.</desc>
               <defs>
                 <marker id="ni-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                   <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--n-sub)" />
                 </marker>
+                <marker id="ni-arr-l" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M9,1.5 L1.5,5 L9,8.5 z" fill="var(--n-sub)" />
+                </marker>
               </defs>
-              <!-- Stage Headers -->
-              <text class="m" x="92" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-sub)">1 · EPOXY ACTIVATION</text>
-              <text class="m" x="291" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-sub)">2 · IDA COUPLING</text>
-              <text class="m" x="492" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-sub)">3 · Ni²⁺ CHARGING</text>
-              <text class="m" x="689" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-sub)">4 · STORE &amp; CAPTURE</text>
-              <!-- Broken vertical dividers -->
-              <line x1="189" y1="30" x2="189" y2="74" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="189" y1="130" x2="189" y2="188" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="392" y1="30" x2="392" y2="74" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="392" y1="130" x2="392" y2="188" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="592" y1="30" x2="592" y2="74" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="592" y1="130" x2="592" y2="188" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <!-- Stage 1 -->
-              <rect x="30" y="34" width="124" height="17" rx="8.5" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="0.9" />
-              <text class="m" x="92" y="45.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--n-ech)">ECH · NaOH · DMSO</text>
-              <circle cx="54" cy="100" r="24" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.5" />
-              <text class="m" x="54" y="98" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ink)">CL-4B</text>
-              <text class="m" x="54" y="108" text-anchor="middle" font-size="6.1" fill="var(--n-sub)">bead</text>
-              <line x1="78" y1="100" x2="96" y2="100" stroke="var(--n-bead)" stroke-width="1.6" />
-              <text class="m" x="104" y="103" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ink)">O</text>
-              <line x1="112" y1="100" x2="128" y2="100" stroke="var(--n-ech)" stroke-width="1.6" />
-              <polygon points="128,100 144,88 144,112" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="1.5" stroke-linejoin="round" />
-              <circle cx="144" cy="100" r="5" fill="var(--n-bg)" />
-              <text class="m" x="144" y="103" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--n-ech)">O</text>
-              <text class="m" x="128" y="128" text-anchor="middle" font-size="6.8" fill="var(--n-ech)">epoxide ring</text>
-              <text x="92" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--n-ink)">Epoxy-activated bead</text>
-              <text class="m" x="92" y="179" text-anchor="middle" font-size="7.2" fill="var(--n-sub)">water wash &amp; drain</text>
-              <!-- Arrow 1->2 -->
-              <line x1="162" y1="100" x2="207" y2="100" stroke="var(--n-sub)" stroke-width="1.4" marker-end="url(#ni-arr)" />
-              <text class="m" x="189" y="90" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--n-ech)">2 h</text>
-              <text class="m" x="189" y="114" text-anchor="middle" font-size="6.8" fill="var(--n-sub)">RT</text>
-              <!-- Stage 2 -->
-              <rect x="225" y="34" width="132" height="17" rx="8.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="0.9" />
-              <text class="m" x="291" y="45.5" text-anchor="middle" font-size="6.9" font-weight="600" fill="var(--n-ida)">2 M Na₂CO₃ · NaBH₄</text>
-              <circle cx="242" cy="100" r="24" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.5" />
-              <text class="m" x="242" y="98" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ink)">CL-4B</text>
-              <text class="m" x="242" y="108" text-anchor="middle" font-size="6.1" fill="var(--n-sub)">bead</text>
-              <path d="M 266,100 L 298,100" stroke="var(--n-bead)" stroke-width="1.6" />
-              <text class="m" x="282" y="94" text-anchor="middle" font-size="6.2" fill="var(--n-sub)">OH</text>
-              <circle cx="308" cy="100" r="8.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.4" />
-              <text class="m" x="308" y="103" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ida)">N</text>
-              <line x1="314" y1="94" x2="334" y2="79" stroke="var(--n-ida)" stroke-width="1.5" />
-              <line x1="314" y1="106" x2="334" y2="121" stroke="var(--n-ida)" stroke-width="1.5" />
-              <rect x="333" y="69" width="32" height="16" rx="4" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
-              <text class="m" x="349" y="80" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--n-ida)">COO⁻</text>
-              <rect x="333" y="115" width="32" height="16" rx="4" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
-              <text class="m" x="349" y="126" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--n-ida)">COO⁻</text>
-              <text x="291" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--n-ink)">IDA-agarose chelator</text>
-              <text class="m" x="291" y="179" text-anchor="middle" font-size="7.2" fill="var(--n-sub)">tridentate (1 N, 2 O)</text>
-              <!-- Arrow 2->3 -->
-              <line x1="372" y1="100" x2="412" y2="100" stroke="var(--n-sub)" stroke-width="1.4" marker-end="url(#ni-arr)" />
-              <text class="m" x="392" y="90" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--n-ida)">16 h</text>
-              <text class="m" x="392" y="114" text-anchor="middle" font-size="6.8" fill="var(--n-sub)">RT</text>
-              <!-- Stage 3 -->
-              <rect x="434" y="34" width="116" height="17" rx="8.5" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="0.9" />
-              <text class="m" x="492" y="45.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--n-ni)">100 mM NiSO₄</text>
-              <circle cx="442" cy="100" r="24" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.6" />
-              <text class="m" x="442" y="98" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
-              <text class="m" x="442" y="108" text-anchor="middle" font-size="6" fill="var(--n-ink)">bead</text>
-              <line x1="466" y1="100" x2="486" y2="100" stroke="var(--n-bead)" stroke-width="1.6" />
-              <circle cx="494" cy="100" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.3" />
-              <text class="m" x="494" y="103" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ida)">N</text>
-              <circle cx="513" cy="79" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
-              <text class="m" x="513" y="82" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ida)">O⁻</text>
-              <circle cx="513" cy="121" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
-              <text class="m" x="513" y="124" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ida)">O⁻</text>
-              <line x1="502" y1="100" x2="528" y2="100" stroke="var(--n-ni)" stroke-width="1.3" stroke-dasharray="2.5 2" />
-              <line x1="519" y1="84" x2="532" y2="93" stroke="var(--n-ni)" stroke-width="1.3" stroke-dasharray="2.5 2" />
-              <line x1="519" y1="116" x2="532" y2="107" stroke="var(--n-ni)" stroke-width="1.3" stroke-dasharray="2.5 2" />
-              <circle cx="540" cy="100" r="12" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.7" />
-              <text class="m" x="540" y="103" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
-              <text x="492" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--n-ink)">Pale blue Ni-IDA resin</text>
-              <text class="m" x="492" y="179" text-anchor="middle" font-size="7.2" fill="var(--n-sub)">3 donor bonds · 3 open</text>
-              <!-- Arrow 3->4 -->
-              <line x1="564" y1="100" x2="609" y2="100" stroke="var(--n-sub)" stroke-width="1.4" marker-end="url(#ni-arr)" />
-              <text class="m" x="592" y="90" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--n-ni)">1 h</text>
-              <text class="m" x="592" y="114" text-anchor="middle" font-size="6.8" fill="var(--n-sub)">RT</text>
-              <!-- Stage 4 -->
-              <rect x="626" y="34" width="126" height="17" rx="8.5" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="0.9" />
-              <text class="m" x="689" y="45.5" text-anchor="middle" font-size="6.9" font-weight="600" fill="var(--n-ink)">1× PBS · 20% EtOH</text>
-              <circle cx="638" cy="100" r="22" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.6" />
-              <text class="m" x="638" y="98" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
-              <text class="m" x="638" y="107" text-anchor="middle" font-size="5.8" fill="var(--n-ink)">4 °C</text>
-              <line x1="660" y1="100" x2="671" y2="100" stroke="var(--n-ni)" stroke-width="1.5" />
-              <circle cx="683" cy="100" r="11.5" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.7" />
-              <text class="m" x="683" y="103" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
-              <line x1="692" y1="93" x2="707" y2="85" stroke="var(--n-his)" stroke-width="1.3" stroke-dasharray="2.5 2" />
-              <line x1="692" y1="107" x2="707" y2="115" stroke="var(--n-his)" stroke-width="1.3" stroke-dasharray="2.5 2" />
-              <rect x="706" y="74" width="26" height="16" rx="4" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
-              <text class="m" x="719" y="85" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-his)">His</text>
-              <rect x="706" y="110" width="26" height="16" rx="4" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
-              <text class="m" x="719" y="121" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-his)">His</text>
-              <path d="M 732,82 Q 740,91 740,100 Q 740,109 732,118" fill="none" stroke="var(--n-his)" stroke-width="1.5" />
-              <rect x="740" y="83" width="28" height="34" rx="8" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.4" />
-              <text class="m" x="754" y="98" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--n-his)">His-</text>
-              <text class="m" x="754" y="107" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--n-his)">POI</text>
-              <text x="689" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--n-ink)">Store 4 °C · His-tag pull</text>
-              <text class="m" x="689" y="179" text-anchor="middle" font-size="7.2" fill="var(--n-sub)">elute w/ imidazole</text>
+
+              <!-- ================= ROW 1: EPOXY ACTIVATION ================= -->
+              <rect x="8" y="8" width="764" height="68" rx="8" fill="none" stroke="var(--n-bd)" stroke-width="0.9" />
+              <rect x="18" y="16" width="118" height="17" rx="8.5" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="0.9" />
+              <text class="m" x="77" y="27.5" text-anchor="middle" font-size="6.9" font-weight="700" letter-spacing="0.04em" fill="var(--n-ech)">1 · EPOXY ACTIVATION</text>
+              <text class="m" x="18" y="64" font-size="6.2" fill="var(--n-sub)">Williamson grafting</text>
+
+              <!-- Agarose-OH -->
+              <circle cx="174" cy="44" r="18" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
+              <text class="m" x="174" y="42.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-ink)">CL-4B</text>
+              <text class="m" x="174" y="51" text-anchor="middle" font-size="5.6" fill="var(--n-sub)">bead</text>
+              <line x1="192" y1="44" x2="208" y2="44" stroke="var(--n-bead)" stroke-width="1.5" />
+              <text class="m" x="219" y="47" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--n-ink)">OH</text>
+
+              <!-- + -->
+              <text class="m" x="247" y="47.5" text-anchor="middle" font-size="11" font-weight="600" fill="var(--n-sub)">+</text>
+
+              <!-- Epichlorohydrin: Cl-CH2-CH(O)CH2 (skeletal, O at TOP apex) -->
+              <text class="m" x="271" y="52.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--n-ech)">Cl</text>
+              <polyline points="280,49.5 294,41 308,49.5" fill="none" stroke="var(--n-ech)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+              <!-- Epoxide triangle base (308,49.5)-(330,49.5), top apex (319,30.5) -->
+              <polygon points="308,49.5 330,49.5 319,30.5" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="1.4" stroke-linejoin="round" />
+              <circle cx="319" cy="30.5" r="5.8" fill="var(--n-bg)" />
+              <text class="m" x="319" y="33.5" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ech)">O</text>
+              <text class="m" x="303" y="64" text-anchor="middle" font-size="6.4" font-weight="600" fill="var(--n-ech)">ECH (epoxide)</text>
+
+              <!-- Reaction arrow 1 -->
+              <line x1="350" y1="44" x2="462" y2="44" stroke="var(--n-sub)" stroke-width="1.4" marker-end="url(#ni-arr)" />
+              <text class="m" x="406" y="35" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--n-ech)">NaOH · DMSO</text>
+              <text class="m" x="406" y="57" text-anchor="middle" font-size="6.6" fill="var(--n-sub)">2 h · RT (fume hood)</text>
+
+              <!-- Product 1: Agarose-O-CH2-CH(O)CH2 + NaCl + H2O -->
+              <circle cx="496" cy="44" r="18" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
+              <text class="m" x="496" y="42.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-ink)">CL-4B</text>
+              <text class="m" x="496" y="51" text-anchor="middle" font-size="5.6" fill="var(--n-sub)">bead</text>
+              <line x1="514" y1="44" x2="528" y2="44" stroke="var(--n-bead)" stroke-width="1.5" />
+              <text class="m" x="537" y="47" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--n-ink)">O</text>
+              <polyline points="545,45.5 559,51.5 574,43 588,50.5" fill="none" stroke="var(--n-ech)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+              <!-- Epoxide ring cleanly spaced right of zigzag -->
+              <polygon points="588,50.5 610,50.5 599,31.5" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="1.4" stroke-linejoin="round" />
+              <circle cx="599" cy="31.5" r="5.8" fill="var(--n-bg)" />
+              <text class="m" x="599" y="34.5" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ech)">O</text>
+              <text class="m" x="580" y="64" text-anchor="middle" font-size="6.2" fill="var(--n-sub)">epoxy-activated agarose</text>
+              <!-- Byproducts -->
+              <text class="m" x="634" y="47" text-anchor="middle" font-size="10" fill="var(--n-sub)">+</text>
+              <text class="m" x="688" y="47" text-anchor="middle" font-size="7.8" font-weight="500" fill="var(--n-sub)">NaCl + H₂O</text>
+
+              <!-- ================= ROW 2: IDA COUPLING ================= -->
+              <rect x="8" y="85" width="764" height="72" rx="8" fill="none" stroke="var(--n-bd)" stroke-width="0.9" />
+              <rect x="18" y="93" width="118" height="17" rx="8.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="0.9" />
+              <text class="m" x="77" y="104.5" text-anchor="middle" font-size="6.9" font-weight="700" letter-spacing="0.04em" fill="var(--n-ida)">2 · IDA COUPLING</text>
+              <text class="m" x="18" y="143" font-size="6.2" fill="var(--n-sub)">epoxide ring-opening</text>
+
+              <!-- Epoxy-agarose reactant -->
+              <circle cx="174" cy="122" r="18" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
+              <text class="m" x="174" y="120.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-ink)">CL-4B</text>
+              <text class="m" x="174" y="129" text-anchor="middle" font-size="5.6" fill="var(--n-sub)">bead</text>
+              <line x1="192" y1="122" x2="205" y2="122" stroke="var(--n-bead)" stroke-width="1.5" />
+              <text class="m" x="213" y="125" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--n-ink)">O</text>
+              <polyline points="220,124 233,129 246,121" fill="none" stroke="var(--n-ech)" stroke-width="1.5" stroke-linejoin="round" />
+              <polygon points="246,121 268,121 257,103" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="1.4" stroke-linejoin="round" />
+              <circle cx="257" cy="103" r="5.5" fill="var(--n-bg)" />
+              <text class="m" x="257" y="106" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--n-ech)">O</text>
+
+              <!-- + -->
+              <text class="m" x="285" y="125" text-anchor="middle" font-size="11" font-weight="600" fill="var(--n-sub)">+</text>
+
+              <!-- Free IDA: HN(CH2COO-)2 -->
+              <text class="m" x="307" y="125" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--n-ida)">HN</text>
+              <line x1="319" y1="118" x2="334" y2="108" stroke="var(--n-ida)" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="319" y1="127" x2="334" y2="137" stroke="var(--n-ida)" stroke-width="1.5" stroke-linecap="round" />
+              <text class="m" x="360" y="109" text-anchor="middle" font-size="7.3" font-weight="600" fill="var(--n-ida)">CH₂COO⁻</text>
+              <text class="m" x="360" y="142" text-anchor="middle" font-size="7.3" font-weight="600" fill="var(--n-ida)">CH₂COO⁻</text>
+              <text class="m" x="336" y="152" text-anchor="middle" font-size="6.1" fill="var(--n-sub)">IDA (pH ~11.5)</text>
+
+              <!-- Reaction arrow 2 -->
+              <line x1="398" y1="122" x2="508" y2="122" stroke="var(--n-sub)" stroke-width="1.4" marker-end="url(#ni-arr)" />
+              <text class="m" x="453" y="113" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--n-ida)">2 M Na₂CO₃ · NaBH₄</text>
+              <text class="m" x="453" y="135" text-anchor="middle" font-size="6.6" fill="var(--n-sub)">16 h · RT (vented)</text>
+
+              <!-- Product 2: CL-4B - O - CH2 - CH(OH) - CH2 - N(CH2COO-)2 -->
+              <circle cx="536" cy="122" r="18" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
+              <text class="m" x="536" y="120.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-ink)">CL-4B</text>
+              <text class="m" x="536" y="129" text-anchor="middle" font-size="5.6" fill="var(--n-sub)">bead</text>
+              <line x1="554" y1="122" x2="565" y2="122" stroke="var(--n-bead)" stroke-width="1.5" />
+              <text class="m" x="572" y="125" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--n-ink)">O</text>
+              <!-- Zigzag tether: O -> C(down) -> CH(up) -> C(down) -> N -->
+              <polyline points="579,124 592,130 607,121 622,130 638,122" fill="none" stroke="var(--n-bead)" stroke-width="1.5" stroke-linejoin="round" />
+              <!-- OH bond cleanly vertical ABOVE CH vertex (607,121) -->
+              <line x1="607" y1="121" x2="607" y2="108" stroke="var(--n-bead)" stroke-width="1.4" />
+              <text class="m" x="607" y="102.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ink)">OH</text>
+              <!-- N atom -->
+              <circle cx="647" cy="122" r="8.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.4" />
+              <text class="m" x="647" y="125" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ida)">N</text>
+              <!-- Two carboxylate arms -->
+              <line x1="654" y1="116.5" x2="672" y2="106" stroke="var(--n-ida)" stroke-width="1.5" />
+              <line x1="654" y1="127.5" x2="672" y2="138" stroke="var(--n-ida)" stroke-width="1.5" />
+              <rect x="673" y="96" width="52" height="17" rx="4" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
+              <text class="m" x="699" y="107.2" text-anchor="middle" font-size="6.9" font-weight="600" fill="var(--n-ida)">CH₂COO⁻</text>
+              <rect x="673" y="131" width="52" height="17" rx="4" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
+              <text class="m" x="699" y="142.2" text-anchor="middle" font-size="6.9" font-weight="600" fill="var(--n-ida)">CH₂COO⁻</text>
+              <text class="m" x="598" y="150.5" text-anchor="middle" font-size="6.1" fill="var(--n-sub)">IDA-agarose (1 N + 2 O)</text>
+
+              <!-- ================= ROW 3: Ni2+ CHARGING ================= -->
+              <rect x="8" y="166" width="764" height="68" rx="8" fill="none" stroke="var(--n-bd)" stroke-width="0.9" />
+              <rect x="18" y="174" width="118" height="17" rx="8.5" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="0.9" />
+              <text class="m" x="77" y="185.5" text-anchor="middle" font-size="6.9" font-weight="700" letter-spacing="0.04em" fill="var(--n-ni)">3 · Ni²⁺ CHARGING</text>
+              <text class="m" x="18" y="223" font-size="6.2" fill="var(--n-sub)">tridentate chelation</text>
+
+              <!-- Reactant: IDA-agarose shorthand -->
+              <circle cx="174" cy="201" r="18" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
+              <text class="m" x="174" y="199.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--n-ink)">IDA-</text>
+              <text class="m" x="174" y="208" text-anchor="middle" font-size="5.8" fill="var(--n-sub)">agarose</text>
+              <line x1="192" y1="201" x2="210" y2="201" stroke="var(--n-bead)" stroke-width="1.5" />
+              <circle cx="218" cy="201" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.3" />
+              <text class="m" x="218" y="204" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ida)">N</text>
+              <line x1="224" y1="196" x2="236" y2="186" stroke="var(--n-ida)" stroke-width="1.3" />
+              <line x1="224" y1="206" x2="236" y2="216" stroke="var(--n-ida)" stroke-width="1.3" />
+              <circle cx="243" cy="182" r="7" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.1" />
+              <text class="m" x="243" y="185" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-ida)">O⁻</text>
+              <circle cx="243" cy="220" r="7" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.1" />
+              <text class="m" x="243" y="223" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-ida)">O⁻</text>
+
+              <!-- + Ni2+ -->
+              <text class="m" x="275" y="204.5" text-anchor="middle" font-size="11" font-weight="600" fill="var(--n-sub)">+</text>
+              <circle cx="312" cy="201" r="13.5" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.6" />
+              <text class="m" x="312" y="204" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
+              <text class="m" x="348" y="203.5" text-anchor="middle" font-size="6.8" fill="var(--n-sub)">(SO₄²⁻)</text>
+
+              <!-- Arrow 3 -->
+              <line x1="382" y1="201" x2="492" y2="201" stroke="var(--n-sub)" stroke-width="1.4" marker-end="url(#ni-arr)" />
+              <text class="m" x="437" y="192" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--n-ni)">100 mM NiSO₄</text>
+              <text class="m" x="437" y="214" text-anchor="middle" font-size="6.6" fill="var(--n-sub)">1 h · RT (pale blue)</text>
+
+              <!-- Product 3: Octahedral Ni-IDA·(H2O)3 with zero overlaps -->
+              <circle cx="536" cy="201" r="18" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.5" />
+              <text class="m" x="536" y="199.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
+              <text class="m" x="536" y="208" text-anchor="middle" font-size="5.6" fill="var(--n-ink)">bead</text>
+              <line x1="554" y1="201" x2="570" y2="201" stroke="var(--n-bead)" stroke-width="1.5" />
+              <!-- Donor atoms N, O-, O- -->
+              <circle cx="578" cy="201" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.3" />
+              <text class="m" x="578" y="204" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ida)">N</text>
+              <circle cx="600" cy="182" r="7.2" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
+              <text class="m" x="600" y="185" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-ida)">O⁻</text>
+              <circle cx="600" cy="220" r="7.2" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
+              <text class="m" x="600" y="223" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-ida)">O⁻</text>
+              <!-- Coordination dashed lines stop cleanly at circle boundaries -->
+              <line x1="586" y1="201" x2="626" y2="201" stroke="var(--n-ni)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <line x1="607" y1="186" x2="628" y2="195" stroke="var(--n-ni)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <line x1="607" y1="216" x2="628" y2="207" stroke="var(--n-ni)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <!-- Central Ni2+ -->
+              <circle cx="640" cy="201" r="12.5" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.7" />
+              <text class="m" x="640" y="204" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
+              <!-- 3 open H2O sites to the right -->
+              <line x1="653" y1="201" x2="679" y2="201" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+              <line x1="651" y1="194" x2="676" y2="184" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+              <line x1="651" y1="208" x2="676" y2="218" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+              <text class="m" x="692" y="185" text-anchor="middle" font-size="7" fill="var(--n-sub)">H₂O</text>
+              <text class="m" x="694" y="203.5" text-anchor="middle" font-size="7" fill="var(--n-sub)">H₂O</text>
+              <text class="m" x="692" y="222" text-anchor="middle" font-size="7" fill="var(--n-sub)">H₂O</text>
+              <text class="m" x="739" y="198" text-anchor="middle" font-size="6.2" font-weight="600" fill="var(--n-ni)">3 open</text>
+              <text class="m" x="739" y="208" text-anchor="middle" font-size="6.2" fill="var(--n-sub)">sites</text>
+
+              <!-- ================= ROW 4: 6xHis CAPTURE & ELUTION ================= -->
+              <rect x="8" y="243" width="764" height="66" rx="8" fill="none" stroke="var(--n-bd)" stroke-width="0.9" />
+              <rect x="18" y="251" width="118" height="17" rx="8.5" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="0.9" />
+              <text class="m" x="77" y="262.5" text-anchor="middle" font-size="6.9" font-weight="700" letter-spacing="0.04em" fill="var(--n-his)">4 · CAPTURE &amp; ELUTE</text>
+              <text class="m" x="18" y="297" font-size="6.2" fill="var(--n-sub)">store 1× PBS, 20% EtOH</text>
+
+              <!-- Left: Ni-IDA-(H2O)3 + His-POI -->
+              <circle cx="174" cy="276" r="17" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.5" />
+              <text class="m" x="174" y="274.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
+              <text class="m" x="174" y="283" text-anchor="middle" font-size="5.5" fill="var(--n-ink)">4 °C</text>
+              <line x1="191" y1="276" x2="207" y2="276" stroke="var(--n-ni)" stroke-width="1.5" />
+              <circle cx="218.5" cy="276" r="11" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.6" />
+              <text class="m" x="218.5" y="279" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
+              <text class="m" x="249" y="278.5" text-anchor="middle" font-size="6.8" fill="var(--n-sub)">(H₂O)₃</text>
+
+              <!-- + His-POI -->
+              <text class="m" x="282" y="279" text-anchor="middle" font-size="11" font-weight="600" fill="var(--n-sub)">+</text>
+              <rect x="299" y="258" width="54" height="36" rx="8" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.4" />
+              <text class="m" x="326" y="274" text-anchor="middle" font-size="7.3" font-weight="700" fill="var(--n-his)">6×His</text>
+              <text class="m" x="326" y="285" text-anchor="middle" font-size="6.6" fill="var(--n-ink)">POI</text>
+
+              <!-- Equilibrium double arrows (Bind / Elute) -->
+              <line x1="372" y1="271" x2="486" y2="271" stroke="var(--n-sub)" stroke-width="1.3" marker-end="url(#ni-arr)" />
+              <line x1="486" y1="281" x2="372" y2="281" stroke="var(--n-sub)" stroke-width="1.3" marker-end="url(#ni-arr)" />
+              <text class="m" x="429" y="263" text-anchor="middle" font-size="6.7" font-weight="700" fill="var(--n-his)">bind (pH 8.0 · 10–20 mM Imid.)</text>
+              <text class="m" x="429" y="294.5" text-anchor="middle" font-size="6.6" fill="var(--n-sub)">elute: + 300 mM imidazole</text>
+
+              <!-- Bound complex: generous gap between bead, Ni2+, His pills, and POI -->
+              <circle cx="524" cy="276" r="17" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.5" />
+              <text class="m" x="524" y="274.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
+              <text class="m" x="524" y="283" text-anchor="middle" font-size="5.5" fill="var(--n-ink)">bead</text>
+              <line x1="541" y1="276" x2="556" y2="276" stroke="var(--n-ni)" stroke-width="1.5" />
+              <circle cx="567.5" cy="276" r="11" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.6" />
+              <text class="m" x="567.5" y="279" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
+              <!-- Coordination lines stop strictly at outer edges -->
+              <line x1="578" y1="270" x2="603" y2="262" stroke="var(--n-his)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <line x1="578" y1="282" x2="603" y2="290" stroke="var(--n-his)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <rect x="605" y="252" width="28" height="16" rx="4" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
+              <text class="m" x="619" y="262.8" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-his)">His</text>
+              <rect x="605" y="284" width="28" height="16" rx="4" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
+              <text class="m" x="619" y="294.8" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-his)">His</text>
+              <!-- Clean curved linker from right edges of His pills to left edge of POI -->
+              <path d="M 633,260 C 643,260 643,270 649,270" fill="none" stroke="var(--n-his)" stroke-width="1.3" />
+              <path d="M 633,292 C 643,292 643,282 649,282" fill="none" stroke="var(--n-his)" stroke-width="1.3" />
+              <rect x="649" y="258" width="44" height="36" rx="8" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.4" />
+              <text class="m" x="671" y="274" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-his)">His-</text>
+              <text class="m" x="671" y="284.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-his)">POI</text>
+              <text class="m" x="734" y="279" text-anchor="middle" font-size="7.1" fill="var(--n-sub)">+ n H₂O</text>
             </svg>
           </div>
-          <figcaption class="ni-caption"><strong>Figure 1 | Three-step synthesis of homemade Ni-IDA agarose resin and 6×His protein capture.</strong> Epichlorohydrin (ECH) grafts reactive epoxides onto agarose CL-4B hydroxyls under alkaline DMSO conditions. Iminodiacetic acid (IDA) opens the epoxide ring at pH ~11.5 (with NaBH₄ preventing oxidation) to yield a tridentate chelator (1 N + 2 O donors). Charging with 100 mM NiSO₄ turns the beads pale turquoise-blue and leaves three open coordination sites on octahedral Ni²⁺ for capturing imidazole rings of 6×His-tagged proteins. Structures verified via PubChem (CIDs 679, 7835, 8897, 10340, 4311764, 14798, 24586) and rendered with RDKit.</figcaption>
+          <figcaption class="ni-caption"><strong>Figure 1 | Balanced reaction scheme for homemade Ni-IDA agarose synthesis and reversible 6×His capture.</strong> (1) Epichlorohydrin (ECH) grafts reactive epoxide groups onto agarose CL-4B hydroxyls under alkaline DMSO conditions (eliminating NaCl and H₂O). (2) Iminodiacetic acid (IDA) opens the terminal epoxide carbon at pH ~11.5 (with NaBH₄ preventing oxidative yellowing) to form a covalent tridentate chelator (1 N + 2 COO⁻). (3) Charging with 100 mM NiSO₄ coordinates Ni²⁺, leaving three open H₂O sites on pale turquoise-blue beads. (4) Imidazole side chains of 6×His-tagged proteins reversibly displace H₂O and are eluted by competing 300 mM imidazole. Structures verified via PubChem (CIDs 679, 7835, 8897, 10340, 4311764, 14798, 24586) and rendered with RDKit.</figcaption>
         </figure>
       </section>
 
@@ -758,18 +874,19 @@
                 </table>
               </div>
               <div class="ni-fig ni-mini-wrap">
-                <svg viewBox="0 0 156 82" width="156" height="82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 1: Epoxy activation of agarose CL-4B">
-                  <text class="m" x="78" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-ech)">1 · EPOXY ACTIVATION</text>
-                  <circle cx="38" cy="46" r="20" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
-                  <text class="m" x="38" y="45" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-ink)">CL-4B</text>
-                  <text class="m" x="38" y="53" text-anchor="middle" font-size="5.6" fill="var(--n-sub)">–OH</text>
-                  <line x1="58" y1="46" x2="76" y2="46" stroke="var(--n-bead)" stroke-width="1.5" />
-                  <text class="m" x="83" y="48.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ink)">O</text>
-                  <line x1="90" y1="46" x2="106" y2="46" stroke="var(--n-ech)" stroke-width="1.5" />
-                  <polygon points="106,46 122,35 122,57" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="1.4" stroke-linejoin="round" />
-                  <circle cx="122" cy="46" r="4.5" fill="var(--n-bg)" />
-                  <text class="m" x="122" y="48.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-ech)">O</text>
-                  <text class="m" x="78" y="76" text-anchor="middle" font-size="6.4" fill="var(--n-sub)">ECH · NaOH · DMSO (2 h RT)</text>
+                <svg viewBox="0 0 182 86" width="182" height="86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 1: Epoxy activation skeletal equation">
+                  <text class="m" x="91" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-ech)">1 · EPOXY ACTIVATION</text>
+                  <circle cx="32" cy="46" r="18" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
+                  <text class="m" x="32" y="44.5" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--n-ink)">CL-4B</text>
+                  <text class="m" x="32" y="52.5" text-anchor="middle" font-size="5.4" fill="var(--n-sub)">–OH</text>
+                  <line x1="50" y1="46" x2="64" y2="46" stroke="var(--n-bead)" stroke-width="1.5" />
+                  <text class="m" x="72" y="48.8" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ink)">O</text>
+                  <polyline points="80,47.5 93,53 107,45 120,52" fill="none" stroke="var(--n-ech)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+                  <polygon points="120,52 142,52 131,34" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="1.4" stroke-linejoin="round" />
+                  <circle cx="131" cy="34" r="5.2" fill="var(--n-bg)" />
+                  <text class="m" x="131" y="36.8" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ech)">O</text>
+                  <text class="m" x="161" y="51" text-anchor="middle" font-size="6.2" fill="var(--n-sub)">+ NaCl</text>
+                  <text class="m" x="91" y="76" text-anchor="middle" font-size="6.2" fill="var(--n-sub)">+ ECH · NaOH · DMSO (2 h RT)</text>
                 </svg>
               </div>
             </div>
@@ -803,21 +920,24 @@
                 </table>
               </div>
               <div class="ni-fig ni-mini-wrap">
-                <svg viewBox="0 0 156 82" width="156" height="82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 2: IDA coupling to activated agarose">
-                  <text class="m" x="78" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-ida)">2 · IDA COUPLING</text>
-                  <circle cx="32" cy="44" r="19" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
-                  <text class="m" x="32" y="46.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--n-ink)">CL-4B</text>
-                  <line x1="51" y1="44" x2="77" y2="44" stroke="var(--n-bead)" stroke-width="1.5" />
-                  <text class="m" x="64" y="39" text-anchor="middle" font-size="5.6" fill="var(--n-sub)">OH</text>
-                  <circle cx="86" cy="44" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.3" />
-                  <text class="m" x="86" y="46.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ida)">N</text>
-                  <line x1="92" y1="39" x2="108" y2="27" stroke="var(--n-ida)" stroke-width="1.4" />
-                  <line x1="92" y1="49" x2="108" y2="61" stroke="var(--n-ida)" stroke-width="1.4" />
-                  <rect x="108" y="19" width="30" height="14" rx="3.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
-                  <text class="m" x="123" y="28.5" text-anchor="middle" font-size="6.2" font-weight="600" fill="var(--n-ida)">COO⁻</text>
-                  <rect x="108" y="54" width="30" height="14" rx="3.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
-                  <text class="m" x="123" y="63.5" text-anchor="middle" font-size="6.2" font-weight="600" fill="var(--n-ida)">COO⁻</text>
-                  <text class="m" x="78" y="76" text-anchor="middle" font-size="6.4" fill="var(--n-sub)">2 M Na₂CO₃ · NaBH₄ (16 h)</text>
+                <svg viewBox="0 0 182 86" width="182" height="86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 2: IDA coupling skeletal structure">
+                  <text class="m" x="91" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-ida)">2 · IDA COUPLING</text>
+                  <circle cx="26" cy="46" r="16" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
+                  <text class="m" x="26" y="48.5" text-anchor="middle" font-size="5.9" font-weight="700" fill="var(--n-ink)">CL-4B</text>
+                  <line x1="42" y1="46" x2="52" y2="46" stroke="var(--n-bead)" stroke-width="1.4" />
+                  <text class="m" x="59" y="48.8" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ink)">O</text>
+                  <polyline points="65,47.5 76,53 89,45 101,53 114,46" fill="none" stroke="var(--n-bead)" stroke-width="1.4" stroke-linejoin="round" />
+                  <line x1="89" y1="45" x2="89" y2="33" stroke="var(--n-bead)" stroke-width="1.3" />
+                  <text class="m" x="89" y="28.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-ink)">OH</text>
+                  <circle cx="122" cy="46" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.3" />
+                  <text class="m" x="122" y="48.8" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ida)">N</text>
+                  <line x1="128" y1="40.5" x2="141" y2="30" stroke="var(--n-ida)" stroke-width="1.3" />
+                  <line x1="128" y1="51.5" x2="141" y2="62" stroke="var(--n-ida)" stroke-width="1.3" />
+                  <rect x="142" y="21" width="32" height="15" rx="3.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
+                  <text class="m" x="158" y="31" text-anchor="middle" font-size="6.2" font-weight="600" fill="var(--n-ida)">COO⁻</text>
+                  <rect x="142" y="54" width="32" height="15" rx="3.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
+                  <text class="m" x="158" y="64" text-anchor="middle" font-size="6.2" font-weight="600" fill="var(--n-ida)">COO⁻</text>
+                  <text class="m" x="91" y="79" text-anchor="middle" font-size="6.2" fill="var(--n-sub)">2 M Na₂CO₃ · NaBH₄ (16 h)</text>
                 </svg>
               </div>
             </div>
@@ -860,24 +980,30 @@
                 </table>
               </div>
               <div class="ni-fig ni-mini-wrap">
-                <svg viewBox="0 0 156 82" width="156" height="82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 3: Ni2+ charging on IDA-agarose">
-                  <text class="m" x="78" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-ni)">3 · Ni²⁺ CHARGING</text>
-                  <circle cx="32" cy="44" r="19" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.5" />
-                  <text class="m" x="32" y="43" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
-                  <text class="m" x="32" y="51" text-anchor="middle" font-size="5.4" fill="var(--n-ink)">bead</text>
-                  <line x1="51" y1="44" x2="68" y2="44" stroke="var(--n-bead)" stroke-width="1.4" />
-                  <circle cx="75" cy="44" r="6.8" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
-                  <text class="m" x="75" y="46.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-ida)">N</text>
-                  <circle cx="92" cy="26" r="6.8" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
-                  <text class="m" x="92" y="28.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--n-ida)">O⁻</text>
-                  <circle cx="92" cy="61" r="6.8" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
-                  <text class="m" x="92" y="63.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--n-ida)">O⁻</text>
-                  <line x1="82" y1="44" x2="108" y2="44" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
-                  <line x1="97" y1="31" x2="111" y2="38" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
-                  <line x1="97" y1="57" x2="111" y2="50" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
-                  <circle cx="119" cy="44" r="11" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.6" />
-                  <text class="m" x="119" y="46.8" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
-                  <text class="m" x="78" y="76" text-anchor="middle" font-size="6.4" fill="var(--n-sub)">100 mM NiSO₄ (1 h RT)</text>
+                <svg viewBox="0 0 182 86" width="182" height="86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 3: Ni2+ charging octahedral complex">
+                  <text class="m" x="91" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-ni)">3 · Ni²⁺ CHARGING</text>
+                  <circle cx="28" cy="45" r="16.5" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.5" />
+                  <text class="m" x="28" y="43.8" text-anchor="middle" font-size="6" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
+                  <text class="m" x="28" y="51.2" text-anchor="middle" font-size="5.2" fill="var(--n-ink)">bead</text>
+                  <line x1="44.5" y1="45" x2="60" y2="45" stroke="var(--n-bead)" stroke-width="1.4" />
+                  <circle cx="67" cy="45" r="6.8" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
+                  <text class="m" x="67" y="47.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-ida)">N</text>
+                  <circle cx="86" cy="27" r="6.8" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
+                  <text class="m" x="86" y="29.5" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--n-ida)">O⁻</text>
+                  <circle cx="86" cy="63" r="6.8" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
+                  <text class="m" x="86" y="65.5" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--n-ida)">O⁻</text>
+                  <line x1="74" y1="45" x2="109" y2="45" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <line x1="92" y1="31" x2="111" y2="39" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <line x1="92" y1="59" x2="111" y2="51" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <circle cx="121" cy="45" r="11" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.6" />
+                  <text class="m" x="121" y="47.8" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
+                  <line x1="132" y1="45" x2="152" y2="45" stroke="var(--n-ni)" stroke-width="1.1" stroke-dasharray="2.5 2" />
+                  <line x1="130" y1="38" x2="149" y2="29" stroke="var(--n-ni)" stroke-width="1.1" stroke-dasharray="2.5 2" />
+                  <line x1="130" y1="52" x2="149" y2="61" stroke="var(--n-ni)" stroke-width="1.1" stroke-dasharray="2.5 2" />
+                  <text class="m" x="163" y="30" text-anchor="middle" font-size="6" fill="var(--n-sub)">H₂O</text>
+                  <text class="m" x="165" y="47.2" text-anchor="middle" font-size="6" fill="var(--n-sub)">H₂O</text>
+                  <text class="m" x="163" y="64" text-anchor="middle" font-size="6" fill="var(--n-sub)">H₂O</text>
+                  <text class="m" x="91" y="79" text-anchor="middle" font-size="6.2" fill="var(--n-sub)">100 mM NiSO₄ (1 h RT)</text>
                 </svg>
               </div>
             </div>
@@ -902,24 +1028,25 @@
           <li><span class="step-key">Bind sample:</span> Load clarified lysate with a <strong>≥2 min residence time</strong>; collect <strong>flow-through (FT)</strong> and optionally re-apply to boost capture. <em>Batch option:</em> rotate lysate + resin at <strong>4 °C for 2–4 h</strong> (or <strong>37 °C for 30 min–2 h</strong>), then drain and save FT.
             <div style="margin-top:6px;">
               <div class="ni-fig ni-mini-wrap">
-                <svg viewBox="0 0 156 82" width="156" height="82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 4: His-tagged protein binding to Ni-IDA bead">
-                  <text class="m" x="78" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-his)">4 · 6×His CAPTURE</text>
-                  <circle cx="28" cy="44" r="17" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.5" />
-                  <text class="m" x="28" y="46.5" text-anchor="middle" font-size="6.1" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
-                  <line x1="45" y1="44" x2="56" y2="44" stroke="var(--n-ni)" stroke-width="1.4" />
-                  <circle cx="66" cy="44" r="10" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.5" />
-                  <text class="m" x="66" y="46.8" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
-                  <line x1="74" y1="38" x2="88" y2="31" stroke="var(--n-his)" stroke-width="1.2" stroke-dasharray="2.5 2" />
-                  <line x1="74" y1="50" x2="88" y2="57" stroke="var(--n-his)" stroke-width="1.2" stroke-dasharray="2.5 2" />
-                  <rect x="87" y="21" width="24" height="14" rx="3.5" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
-                  <text class="m" x="99" y="30.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--n-his)">His</text>
-                  <rect x="87" y="53" width="24" height="14" rx="3.5" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
-                  <text class="m" x="99" y="62.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--n-his)">His</text>
-                  <path d="M 111,28 Q 118,36 118,44 Q 118,52 111,60" fill="none" stroke="var(--n-his)" stroke-width="1.4" />
-                  <rect x="118" y="29" width="27" height="30" rx="7" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.3" />
-                  <text class="m" x="131.5" y="42.5" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--n-his)">His-</text>
-                  <text class="m" x="131.5" y="50.5" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--n-his)">POI</text>
-                  <text class="m" x="78" y="76" text-anchor="middle" font-size="6.4" fill="var(--n-sub)">bind → wash → 300 mM Imid.</text>
+                <svg viewBox="0 0 182 86" width="182" height="86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 4: Reversible 6xHis protein binding to Ni-IDA bead">
+                  <text class="m" x="91" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-his)">4 · 6×His CAPTURE</text>
+                  <circle cx="27" cy="45" r="17" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.5" />
+                  <text class="m" x="27" y="47.5" text-anchor="middle" font-size="6.1" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
+                  <line x1="44" y1="45" x2="58" y2="45" stroke="var(--n-ni)" stroke-width="1.4" />
+                  <circle cx="69" cy="45" r="10.5" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.5" />
+                  <text class="m" x="69" y="47.8" text-anchor="middle" font-size="7" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
+                  <line x1="79" y1="39.5" x2="98" y2="30" stroke="var(--n-his)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <line x1="79" y1="50.5" x2="98" y2="60" stroke="var(--n-his)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <rect x="99" y="21" width="26" height="15" rx="3.5" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
+                  <text class="m" x="112" y="31" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--n-his)">His</text>
+                  <rect x="99" y="54" width="26" height="15" rx="3.5" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
+                  <text class="m" x="112" y="64" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--n-his)">His</text>
+                  <path d="M 125,28.5 C 134,28.5 134,39 140,39" fill="none" stroke="var(--n-his)" stroke-width="1.3" />
+                  <path d="M 125,61.5 C 134,61.5 134,51 140,51" fill="none" stroke="var(--n-his)" stroke-width="1.3" />
+                  <rect x="140" y="29" width="33" height="32" rx="7" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.3" />
+                  <text class="m" x="156.5" y="43.5" text-anchor="middle" font-size="6.1" font-weight="700" fill="var(--n-his)">His-</text>
+                  <text class="m" x="156.5" y="51.5" text-anchor="middle" font-size="6.1" font-weight="700" fill="var(--n-his)">POI</text>
+                  <text class="m" x="91" y="79" text-anchor="middle" font-size="6.2" fill="var(--n-sub)">⇄ 300 mM imidazole to elute</text>
                 </svg>
               </div>
             </div>
