@@ -70,7 +70,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   | `protocols/smart-seq2.html` | `rev.2.9` | Bulk Cell Lysis & 5× SSII Buffer scalers, `1 / 4 / 8 / 12 rxns` master-mix scalers for Pre-mix 1–3, SuperScript IV & II RT options, Vazyme TTE & NEB E3340 library prep sections |
   | `protocols/immunofluorescence.html` | `rev.1.8` | Buffer P & 3% BSA Blocking Buffer scalers, step-by-step wholemount/cell fixation, staining, and mounting |
   | `protocols/dna-fish.html` | `rev.1.2` | IF-FISH workflow, In-tube / On-slide mode badges, mouse & *Drosophila* probe oligo table, scaled buffers (`mL` & `µL`) |
-  | `protocols/s2-cell-culture.html` | `rev.1.0` | *Drosophila* S2 cell culture: M3-BPYE & 10% DMSO freezing media scalers, FBS heat-inactivation & workflow SVGs, live hemocytometer/cryo calculator, empirical passage & assay log (`CUT&RUN` / `Micro-C`) |
+  | `protocols/s2-cell-culture.html` | `rev.1.0` | *Drosophila* S2 cell culture (DGRC-aligned): M3-BPYE & 10% DMSO freezing media scalers, FBS heat-inactivation & workflow SVGs, live hemocytometer/cryo calculator, culture volumes, media transition schedule, and troubleshooting guide |
   | `protocols/guideline.html` | `rev.1.0` | Authoring guide covering Nature Protocols–style layout, reagent checklists, physical-state subscripts, color callouts, inline mini buffer recipes, and thermal cycler tables |
 - **Shared interactive & print capabilities**:
   - Simplified `Hongjiang Liu Protocols` header (`← Home` + theme toggle) and sticky left-side **`ON THIS PAGE`** TOC sidebar (scroll-spy; collapsible dropdown at `≤ 1024 px`; hidden in print) on all 15 pages.

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Drosophila S2 Cell Culture — Hongjiang Liu</title>
-  <meta name="description" content="Drosophila S2 cell culture protocol: M3-BPYE and SDM complete media preparation (heat-inactivated FBS, 0.22 µm filtration), thawing from liquid N2, 25 °C maintenance without CO2, cell counting calculator, cryopreservation, and empirical passage benchmarks for CUT&RUN and Micro-C." />
+  <meta name="description" content="Drosophila S2 cell culture protocol based on DGRC guidelines: M3-BPYE and SDM media preparation (heat-inactivated FBS, 0.22 µm filtration), thawing, 25 °C CO2-free maintenance, culture volumes, media transition, counting calculator, cryopreservation, and troubleshooting." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -244,6 +244,40 @@
       white-space: nowrap;
     }
     html[data-theme="dark"] .s2-tier { color: #2DD4BF; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); }
+    .s2-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .s2-two-col .table-wrap {
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--bg);
+      padding: 0;
+      overflow-x: auto;
+    }
+    .s2-two-col .table-wrap .proto-table th:first-child,
+    .s2-two-col .table-wrap .proto-table td:first-child { padding-left: 10px; }
+    .s2-two-col .table-wrap .proto-table th:last-child,
+    .s2-two-col .table-wrap .proto-table td:last-child { padding-right: 10px; }
+    .s2-two-col .table-wrap .proto-table th { border-top: none; }
+    .s2-two-col .table-wrap .proto-table tbody tr:last-child td { border-bottom: none; }
+    .s2-mini-head {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .s2-mini-note {
+      margin: 6px 0 0;
+      font-size: 11.2px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+    @media (max-width: 640px) {
+      .s2-two-col { grid-template-columns: 1fr; }
+    }
     @media (max-width: 600px) {
       .s2-calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -287,7 +321,7 @@
       .s2-mini-wrap { overflow: visible; padding: 3.5px 5px; margin: 3px 0 4px; border: 0.75pt solid #D9D4CB; }
       .s2-mini-wrap svg { min-width: 0; width: 100%; }
       #s2-fbs-fig svg { max-height: 44pt; }
-      #s2-rec-fig svg { max-height: 112pt; }
+      #s2-rec-fig svg { max-height: 92pt; }
       .s2-caption { margin-top: 3px; font-size: 6.45pt; line-height: 1.24; }
       .s2-sub-head { margin: 5px 0 2px; padding-bottom: 1.2px; }
       .s2-sub-title { font-size: 8.3pt; }
@@ -296,9 +330,13 @@
       #procedure .steps-list li { margin-bottom: 1.7px; line-height: 1.21; font-size: 6.75pt; }
       #procedure .critical-box, #procedure .pause-box, #procedure .qc-box { padding: 2.6px 6.5px; margin: 2.6px 0; font-size: 6.35pt; line-height: 1.2; }
       #s2-calc { display: none !important; }
-      #benchmarks .proto-table td, #benchmarks .proto-table th { padding: 2.6px 6px; font-size: 6.95pt; line-height: 1.24; }
-      #notes .proto-notes li { margin-bottom: 2.6px; font-size: 6.85pt; line-height: 1.28; }
-      #references .ref-list li { margin-bottom: 2.2px; font-size: 6.8pt; line-height: 1.26; }
+      #reference-tables .proto-table td, #reference-tables .proto-table th { padding: 2.4px 6px; font-size: 6.85pt; line-height: 1.22; }
+      .s2-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+      .s2-two-col .table-wrap { border: 0.75pt solid #9e968b; border-radius: 4.5pt; background: #faf8f4 !important; overflow: hidden; }
+      #reference-tables .s2-mini-head { font-size: 8pt; margin: 4px 0 2.5px; }
+      #reference-tables .s2-mini-note { font-size: 6.2pt; line-height: 1.24; margin-top: 3px; }
+      #notes .proto-notes li { margin-bottom: 2.3px; font-size: 6.7pt; line-height: 1.25; }
+      #references .ref-list li { margin-bottom: 1.9px; font-size: 6.65pt; line-height: 1.24; }
     }
   </style>
   <script>
@@ -376,7 +414,7 @@
               <a href="#freeze-media">Freezing Media</a>
               <a href="#schematic">Overview</a>
               <a href="#procedure">I–IV. Procedure</a>
-              <a href="#benchmarks">Bench Log</a>
+              <a href="#reference-tables">Volumes &amp; Adaptation</a>
               <a href="#notes">Notes</a>
               <a href="#references">References</a>
             </nav>
@@ -395,7 +433,7 @@
             <input class="proto-check" type="checkbox" aria-label="S2 cells frozen stock" />
             <div class="reagent-text">
               <strong><em>Drosophila melanogaster</em> S2 Cells<sub class="state">(aq)</sub></strong>
-              <span class="cat-no mono">(Lis Lab stock) · <span class="storage-tag">Store in LN₂</span></span>
+              <span class="cat-no mono"><span class="storage-tag">Store in LN₂</span></span>
               <p class="reagent-note">Semi-adherent embryonic cell line maintained at <strong>25 °C in room air (no CO₂ incubator)</strong>. Healthy cells detach easily by gentle pipetting without trypsin.</p>
             </div>
           </li>
@@ -436,7 +474,7 @@
             <input class="proto-check" type="checkbox" aria-label="Yeast Extract" />
             <div class="reagent-text">
               <strong>Yeast Extract<sub class="state">(s)</sub></strong>
-              <span class="cat-no mono">(Gibco) · <span class="storage-tag">Store at RT</span></span>
+              <span class="cat-no mono">(Sigma-Aldrich, Y1000) · <span class="storage-tag">Store at RT</span></span>
               <p class="reagent-note">BPYE nutrient supplement (0.1% w/v final) added after pH 6.6 adjustment of M3 + KHCO₃.</p>
             </div>
           </li>
@@ -444,7 +482,7 @@
             <input class="proto-check" type="checkbox" aria-label="Bacto Peptone" />
             <div class="reagent-text">
               <strong>Bacto Peptone<sub class="state">(s)</sub></strong>
-              <span class="cat-no mono">(Gibco) · <span class="storage-tag">Store at RT</span></span>
+              <span class="cat-no mono">(Difco, 211677) · <span class="storage-tag">Store at RT</span></span>
               <p class="reagent-note">BPYE protein-hydrolysate supplement (0.25% w/v final) supporting rapid S2 growth in suspension/loose monolayers.</p>
             </div>
           </li>
@@ -460,8 +498,8 @@
             <input class="proto-check" type="checkbox" aria-label="Heat-inactivated FBS" />
             <div class="reagent-text">
               <strong>FBS (Fetal Bovine Serum, Heat-Inactivated)<sub class="state">(aq)</sub></strong>
-              <span class="cat-no mono"><span class="storage-tag">Store aliquots at −80 °C</span></span>
-              <p class="reagent-note">Thaw at 4 °C O/N → equilibrate at RT ~1 h → heat-inactivate at <strong>56 °C for 1 h</strong> (metal/water bath) → cool to RT before adding to medium.</p>
+              <span class="cat-no mono"><span class="storage-tag">Store at −20 °C / −80 °C</span> (HI: 4 °C)</span>
+              <p class="reagent-note">DGRC recommends high-grade HyClone serum (some lines grow poorly in alternate lots). Thaw at 4 °C O/N → RT ~1 h → heat-inactivate <strong>56 °C for 30–60 min</strong> → cool to RT before adding.</p>
             </div>
           </li>
           <li class="reagent-item">
@@ -570,6 +608,9 @@
             </tbody>
           </table>
         </div>
+        <ul class="proto-notes">
+          <li><strong>Cryopreservation serum option:</strong> DGRC recommends up to <strong>20% FBS</strong> (+ <code>10% DMSO</code>) in freezing medium for sensitive <em>Drosophila</em> lines (<code>4–20 × 10⁶ cells/vial</code>).</li>
+        </ul>
       </section>
 
       <!-- Workflow Overview (Figure 1) -->
@@ -802,25 +843,62 @@
         <div class="pause-box"><strong>Pause Point</strong>S2 stocks banked at <strong>5 × 10⁶ cells/vial</strong> in 10% DMSO remain viable in <strong>LN₂</strong> long-term (confirmed robust recovery upon P2 thaw test).</div>
       </section>
 
-      <!-- Empirical Bench Log & Recovery Schematic (Page 4) -->
-      <section class="recipe-card page-break-print" id="benchmarks">
-        <div class="recipe-head">
-          <h2 class="recipe-title">Bench Expansion &amp; Assay Log <span class="recipe-sub">Empirical S2 scaling benchmarks</span></h2>
+      <!-- Culture Volumes, Media Transition, Troubleshooting & Recovery Schematic (Page 4) -->
+      <section class="recipe-card page-break-print" id="reference-tables">
+        <div class="proto-section-heading">
+          <h2>Culture Reference &amp; Troubleshooting</h2>
+          <span class="timing-label">DGRC guidelines</span>
         </div>
+
+        <div class="s2-two-col">
+          <div>
+            <p class="s2-mini-head">Recommended Culture Volumes</p>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Culture Vessel</th><th class="col-num">Volume</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>6-well plate</td><td class="col-num">2 mL/well</td></tr>
+                  <tr><td>35 mm plate</td><td class="col-num">1 mL</td></tr>
+                  <tr><td>60 mm plate</td><td class="col-num">4 mL</td></tr>
+                  <tr><td>100 mm plate</td><td class="col-num">10 mL</td></tr>
+                  <tr><td>T25 flask (25 cm²)</td><td class="col-num">5 mL</td></tr>
+                  <tr><td>T75 flask (75 cm²)</td><td class="col-num">15 mL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <p class="s2-mini-head">Media Transition (M3 → New Medium)</p>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Passage</th><th class="col-num">M3-Based</th><th class="col-num">New (e.g. SDM)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono"><strong>P1</strong></td><td class="col-num">75%</td><td class="col-num">25%</td></tr>
+                  <tr><td class="mono"><strong>P2</strong></td><td class="col-num">50%</td><td class="col-num">50%</td></tr>
+                  <tr><td class="mono"><strong>P3</strong></td><td class="col-num">25%</td><td class="col-num">75%</td></tr>
+                  <tr><td class="mono"><strong>P4</strong></td><td class="col-num">0%</td><td class="col-num">100%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="s2-mini-note">Start in mid-log phase; seed slightly denser to offset adaptation loss and monitor morphology.</p>
+          </div>
+        </div>
+
+        <p class="s2-mini-head">Troubleshooting Quick Guide</p>
         <div class="table-wrap">
           <table class="proto-table">
             <thead>
-              <tr><th>Batch / Passage</th><th>Vessel &amp; Action</th><th>Count / Yield</th><th>Downstream / Notes</th></tr>
+              <tr><th>Issue</th><th>Possible Cause</th><th>Recommended Action</th></tr>
             </thead>
             <tbody>
-              <tr><td class="mono"><strong>P1 · Day 0</strong> (9/19)</td><td>Thaw 1 vial → <strong>1× T25</strong></td><td>—</td><td>M3-BPYE; debris normal at t = 0–1 h</td></tr>
-              <tr><td class="mono"><strong>P2 · Day 3</strong> (9/22)</td><td>Split all → <strong>10× T75</strong></td><td>—</td><td>Rapid expansion batch for banking</td></tr>
-              <tr><td class="mono"><strong>P3 · Day 6</strong> (9/25)</td><td>Count &amp; bank P2 stock</td><td class="mono">235 M total</td><td>Froze <strong>40 vials × 5 M</strong>; kept 3× T75</td></tr>
-              <tr><td class="mono"><strong>P4 · Day 10</strong> (9/29)</td><td>Harvest 1× T75; split 3 mL</td><td class="mono">22 M / T75</td><td><strong>4× CUT&amp;RUN</strong>; seeded 2× T75 (~3 M ea)</td></tr>
-              <tr><td class="mono"><strong>P5 · Day 14</strong> (10/3)</td><td>Harvest + passage 3 M</td><td class="mono">15 M collected</td><td><strong>Micro-C</strong>; seeded 2× T75</td></tr>
-              <tr><td class="mono"><strong>LN₂ QC</strong> (10/03–07/25)</td><td>Test-thaw 1× P2 vial → T25</td><td>Dense by Day 4</td><td>Confirmed LN₂ bank viability ✓</td></tr>
-              <tr><td class="mono"><strong>SDM Bank</strong> (10/29/25)</td><td>Harvest 2× T75 → 1 mL PBS count</td><td class="mono">28 M total</td><td>1:100 count = <code>28</code> → <strong>5× 1 mL</strong> (10% DMSO)</td></tr>
-              <tr><td class="mono"><strong>P2 Thaw</strong> (04/20–26/26)</td><td>1× T25 → 3× T75 (Day 3)</td><td class="mono">15 M (Day 6)</td><td><strong>Micro-C</strong> input harvested at Day 6</td></tr>
+              <tr><td><strong>Cells not attaching</strong></td><td>Insufficient settling time</td><td>Allow more time (30–60 min+) or replate to a smaller vessel</td></tr>
+              <tr><td><strong>High cell death</strong></td><td>Held too long at −80 °C / dry ice</td><td>Thaw cryopreserved ampoules promptly upon receipt</td></tr>
+              <tr><td><strong>Debris in culture</strong></td><td>Normal freeze-thaw / shipping stress</td><td><strong>Do not discard</strong> — allow recovery or move to a smaller vessel</td></tr>
+              <tr><td><strong>Slow growth</strong></td><td>Over-dilution or poor adaptation</td><td>Increase seeding density or shift down to a smaller vessel</td></tr>
             </tbody>
           </table>
         </div>
@@ -829,7 +907,7 @@
           <div class="s2-svg-wrap">
             <svg viewBox="0 0 780 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="s2-f2-title s2-f2-desc">
               <title id="s2-f2-title">Typical Post-Thaw S2 Recovery Under Inverted Microscope</title>
-              <desc id="s2-f2-desc">Schematic microscope field progression for a thawed P2 S2 cryovial in a T25 flask at 25 °C: Day 0 sparse cells with minor debris, Day 2 active proliferation with intermediate density, and Day 4 dense confluent lawn of bright round cells ready to split to T75 flasks.</desc>
+              <desc id="s2-f2-desc">Schematic microscope field progression for a thawed S2 cryovial in a T25 flask at 25 °C: Day 0 sparse cells with minor debris, Day 2 active proliferation with intermediate density, and Day 4 dense confluent lawn of bright round cells ready to split to T75 flasks.</desc>
               <defs>
                 <marker id="s2-rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                   <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--s-sub)" />
@@ -844,7 +922,7 @@
               <g fill="var(--s-sub)" opacity="0.5">
                 <circle cx="109" cy="68" r="1.1" /><circle cx="135" cy="36" r="1.0" /><circle cx="151" cy="59" r="1.2" />
               </g>
-              <text class="m" x="130" y="112" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--s-ink)">Day 0 (10/03)</text>
+              <text class="m" x="130" y="112" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--s-ink)">Day 0</text>
               <text class="m" x="130" y="123" text-anchor="middle" font-size="6.4" fill="var(--s-sub)">sparse · minor debris</text>
 
               <line x1="184" y1="56" x2="328" y2="56" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#s2-rarr)" />
@@ -859,7 +937,7 @@
                 <circle cx="391" cy="68" r="2.0" /><circle cx="406" cy="73" r="2.1" /><circle cx="383" cy="80" r="1.9" />
                 <circle cx="364" cy="68" r="1.8" /><circle cx="405" cy="35" r="1.9" />
               </g>
-              <text class="m" x="390" y="112" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--s-ink)">Day 2 (10/05)</text>
+              <text class="m" x="390" y="112" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--s-ink)">Day 2</text>
               <text class="m" x="390" y="123" text-anchor="middle" font-size="6.4" fill="var(--s-sub)">dividing · bright round</text>
 
               <line x1="444" y1="56" x2="588" y2="56" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#s2-rarr)" />
@@ -874,11 +952,11 @@
                 <circle cx="627" cy="72" r="2.1" /><circle cx="640" cy="71" r="2.2" /><circle cx="653" cy="69" r="2.0" /><circle cx="666" cy="72" r="2.1" /><circle cx="676" cy="70" r="1.9" />
                 <circle cx="637" cy="83" r="2.0" /><circle cx="650" cy="84" r="2.2" /><circle cx="663" cy="81" r="2.0" />
               </g>
-              <text class="m" x="650" y="112" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--s-ink)">Day 4 (10/07)</text>
+              <text class="m" x="650" y="112" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--s-ink)">Day 4</text>
               <text class="m" x="650" y="123" text-anchor="middle" font-size="6.4" fill="var(--s-cell)">dense lawn · ready to split</text>
             </svg>
           </div>
-          <figcaption class="s2-caption"><strong>Figure 2 | Post-thaw S2 recovery benchmark (schematic).</strong> Conceptual density progression observed during the P2 freeze-thaw validation run (10/03–10/07/25): sparse single cells with mild debris on Day 0 expand into a dense lawn of uniform, bright, round cells by Day 4 in a T25 flask at 25 °C.</figcaption>
+          <figcaption class="s2-caption"><strong>Figure 2 | Post-thaw S2 recovery benchmark (schematic).</strong> Typical density progression in a T25 flask at 25 °C: sparse single cells with mild debris on Day 0 expand into a dense lawn of uniform, bright, round cells by Day 4.</figcaption>
         </figure>
       </section>
 
@@ -900,10 +978,10 @@
           <h2 class="recipe-title">References &amp; Acknowledgment</h2>
         </div>
         <ol class="ref-list">
-          <li>S2 cell stock &amp; baseline handling notes from the <strong>Lis Lab</strong> (Cornell University).</li>
+          <li>Cherbas, L. <em>Protocol: Tissue Culture Medium (M3+BPYE)</em>. <strong>Drosophila Genomics Resource Center (DGRC)</strong>, Indiana University (Oct 21, 2008).</li>
+          <li>Luhur, A. <em>Standard Operating Procedure (SOP) for Handling Drosophila Cells</em>. <strong>Drosophila Genomics Resource Center (DGRC)</strong>, Indiana University (Feb 17, 2025) — <a href="https://dgrc.bio.indiana.edu" target="_blank" rel="noopener">dgrc.bio.indiana.edu</a>.</li>
           <li>Shields, G. &amp; Sang, J. H. Improved medium for culture of <em>Drosophila</em> embryonic cells. <em>Dros. Inf. Serv.</em> <strong>52</strong>, 161 (1977) — Sigma-Aldrich <code>S8398</code>.</li>
           <li>Schneider, I. Cell lines derived from late embryonic stages of <em>Drosophila melanogaster</em>. <em>J. Embryol. Exp. Morphol.</em> <strong>27</strong>, 353–365 (1972).</li>
-          <li>Consolidated from personal S2 culture bench logs (Sep 2023, Sep–Oct 2025, Apr 2026).</li>
         </ol>
       </section>
 
