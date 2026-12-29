@@ -11,6 +11,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261227-2" />
   <link rel="stylesheet" href="protocol.css?v=20261227-2" />
+  <style>
+    /* Scoped continuous solid grid preview for Section 6 PCR table (keeps card background) */
+    #cycler .cycler-wrap {
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: transparent;
+    }
+    #cycler .cycler-table {
+      border-collapse: collapse;
+      background: transparent;
+    }
+    #cycler .cycler-table th,
+    #cycler .cycler-table td {
+      border: 1px solid var(--border);
+      background: transparent;
+    }
+    #cycler .cycler-table th {
+      border-top: none;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    #cycler .cycler-table tr th:first-child,
+    #cycler .cycler-table tr td:first-child { border-left: none; }
+    #cycler .cycler-table tr th:last-child,
+    #cycler .cycler-table tr td:last-child { border-right: none; }
+    #cycler .cycler-table tbody tr:last-child td { border-bottom: none; }
+    @media print {
+      #cycler .cycler-wrap {
+        border: 0.75pt solid #B8B0A4;
+        border-radius: 4pt;
+      }
+      #cycler .cycler-table th,
+      #cycler .cycler-table td {
+        border: 0.6pt solid #D9D4CB;
+      }
+      #cycler .cycler-table th {
+        border-top: none;
+        border-bottom: 1pt solid #B8B0A4;
+      }
+      #cycler .cycler-table tr th:first-child,
+      #cycler .cycler-table tr td:first-child { border-left: none; }
+      #cycler .cycler-table tr th:last-child,
+      #cycler .cycler-table tr td:last-child { border-right: none; }
+      #cycler .cycler-table tbody tr:last-child td { border-bottom: none; }
+    }
+  </style>
   <script>
     (function () {
       try {
@@ -247,22 +293,20 @@
         <p style="margin:0 0 10px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
           Every PCR or thermal incubation step uses a four-column table (<strong>Temp · Time · Cycles · Purpose</strong>) with shared cycles merged cleanly across rows. Below is a direct example from <a href="smart-seq2.html#preamp">Smart-seq2 · III. PCR Preamplification →</a> (<code>TIMING ~3 h</code>):
         </p>
-        <div class="inline-recipe inline-recipe-fit">
-          <div class="table-wrap cycler-wrap" style="margin-top:0;">
-            <table class="proto-table cycler-table">
-              <thead>
-                <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
-              </thead>
-              <tbody>
-                <tr><td class="mono">98 °C</td><td class="mono">3 min</td><td class="mono">1</td><td>Hot start, denature cDNA</td></tr>
-                <tr><td class="mono">98 °C</td><td class="mono">20 s</td><td class="mono" rowspan="3">17</td><td>Denature</td></tr>
-                <tr><td class="mono">67 °C</td><td class="mono">15 s</td><td>Anneal</td></tr>
-                <tr><td class="mono">72 °C</td><td class="mono">6 min</td><td>Extend</td></tr>
-                <tr><td class="mono">72 °C</td><td class="mono">5 min</td><td class="mono">1</td><td>Final extension</td></tr>
-                <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="table-wrap cycler-wrap">
+          <table class="proto-table cycler-table">
+            <thead>
+              <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">98 °C</td><td class="mono">3 min</td><td class="mono">1</td><td>Hot start, denature cDNA</td></tr>
+              <tr><td class="mono">98 °C</td><td class="mono">20 s</td><td class="mono" rowspan="3">17</td><td>Denature</td></tr>
+              <tr><td class="mono">67 °C</td><td class="mono">15 s</td><td>Anneal</td></tr>
+              <tr><td class="mono">72 °C</td><td class="mono">6 min</td><td>Extend</td></tr>
+              <tr><td class="mono">72 °C</td><td class="mono">5 min</td><td class="mono">1</td><td>Final extension</td></tr>
+              <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
