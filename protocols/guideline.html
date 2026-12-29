@@ -107,10 +107,9 @@
       <section class="recipe-card" id="header-meta">
         <div class="proto-section-heading">
           <h2>1. Header &amp; Metadata</h2>
-          <span class="timing-label">Every document</span>
         </div>
         <p style="margin:0 0 10px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
-          Every protocol follows a consistent <em>Nature Protocols</em>–inspired header so anyone picking up a printed copy knows immediately which version they are holding and how long the workflow takes:
+          Every protocol follows an overall <em>Nature Protocols</em>–inspired structure and visual style—from the header and metadata through reagents, modular timing, color-coded callouts, and references—so anyone picking up a printed copy knows immediately which version they are holding and how the workflow fits together:
         </p>
         <ul class="proto-notes" style="margin:0;">
           <li><strong>Author &amp; version:</strong> <code>by Hongjiang Liu</code>, semantic revision tag (<code>rev.1.0</code>), and last updated date (<code>Dec 26, 2026</code>).</li>
@@ -122,7 +121,6 @@
       <section class="recipe-card" id="reagents">
         <div class="proto-section-heading">
           <h2>2. Reagents First (Checklists, Catalogs &amp; Substitutes)</h2>
-          <span class="timing-label">Before starting</span>
         </div>
         <p style="margin:0 0 12px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
           Reagents always appear <strong>before</strong> the procedure in a single unified checklist (<code>.reagent-list</code>) with interactive checkboxes (<code>☐</code>) so inventory checks, notes, GHS pictograms, and 2D chemical structures sit cleanly together. Catalog info uses concise <code>(Vendor, Catalog#)</code>, <span class="storage-tag">storage condition</span> (purple, or <em>prepare fresh</em>), subscript states (<sub class="state">(s)</sub>, <sub class="state">(l)</sub>, <sub class="state">(aq)</sub>), and independent <strong><em>or</em> ☐</strong> substitutes:
@@ -177,7 +175,6 @@
       <section class="recipe-card" id="modules">
         <div class="proto-section-heading">
           <h2>3. Modular Sections, Timing &amp; Lead-In Labels</h2>
-          <span class="timing-label">Goal-oriented</span>
         </div>
         <ol class="steps-list">
           <li><strong>Reagents separate from Protocol:</strong> Every protocol splits cleanly into two labeled parts—<strong>Reagents &amp; Buffers</strong> first, followed by a distinct <strong>Protocol</strong> divider (starting on a new page when printed)—for easy lookup and referencing at the bench.</li>
@@ -198,7 +195,6 @@
       <section class="recipe-card" id="callouts">
         <div class="proto-section-heading">
           <h2>4. Color-Coded Callouts &amp; Warnings</h2>
-          <span class="timing-label">Three distinct signals</span>
         </div>
         <p style="margin:0 0 6px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
           Each marker and accent color carries a single meaning—purple square (Pause Point), green dot (QC), and red triangle (Critical)—so your eye separates safe stopping points, checkpoints, and critical constraints immediately, both on screen and on paper:
@@ -224,14 +220,12 @@
       <section class="recipe-card" id="inline-buffers">
         <div class="proto-section-heading">
           <h2>5. Inline Mini Buffer Recipes</h2>
-          <span class="timing-label">No flipping back</span>
         </div>
         <p style="margin:0 0 8px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
           Full buffer recipes always live in the Reagents / Buffers section (or linked directly to <a href="buffers.html">Buffers &amp; Stock Recipes →</a>). For freshly mixed working buffers, I also drop in a <strong>compact mini table</strong> right at the step where it is used so you do not have to flip back and forth while pipetting:
         </p>
         <div class="inline-recipe inline-recipe-fit">
-          <div class="inline-recipe-title">Example</div>
-          <div class="table-wrap mini-table-wrap">
+          <div class="table-wrap mini-table-wrap" style="margin-top:0;">
             <table class="proto-table">
               <thead>
                 <tr><th class="col-check"></th><th>Blocking Buffer</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 200 µL</th></tr>
@@ -249,25 +243,26 @@
       <section class="recipe-card" id="cycler">
         <div class="proto-section-heading">
           <h2>6. Thermal Cycler &amp; Incubation Conditions</h2>
-          <span class="timing-label">Example · Smart-seq2 III</span>
         </div>
         <p style="margin:0 0 10px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
-          Every PCR or thermal incubation step uses a four-column table (<strong>Temp · Time · Cycles · Purpose</strong>) with shared cycles merged cleanly across rows. Below is a direct example from <a href="smart-seq2.html#preamp">Smart-seq2 · III. PCR Preamplification →</a> (<code>TIMING ~2 h</code>):
+          Every PCR or thermal incubation step uses a four-column table (<strong>Temp · Time · Cycles · Purpose</strong>) with shared cycles merged cleanly across rows. Below is a direct example from <a href="smart-seq2.html#preamp">Smart-seq2 · III. PCR Preamplification →</a> (<code>TIMING ~3 h</code>):
         </p>
-        <div class="table-wrap cycler-wrap">
-          <table class="proto-table cycler-table">
-            <thead>
-              <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
-            </thead>
-            <tbody>
-              <tr><td class="mono">98 °C</td><td class="mono">3 min</td><td class="mono">1</td><td>Hot start, denature cDNA</td></tr>
-              <tr><td class="mono">98 °C</td><td class="mono">20 s</td><td class="mono" rowspan="3">17</td><td>Denature</td></tr>
-              <tr><td class="mono">67 °C</td><td class="mono">15 s</td><td>Anneal</td></tr>
-              <tr><td class="mono">72 °C</td><td class="mono">6 min</td><td>Extend</td></tr>
-              <tr><td class="mono">72 °C</td><td class="mono">5 min</td><td class="mono">1</td><td>Final extension</td></tr>
-              <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
-            </tbody>
-          </table>
+        <div class="inline-recipe inline-recipe-fit">
+          <div class="table-wrap cycler-wrap" style="margin-top:0;">
+            <table class="proto-table cycler-table">
+              <thead>
+                <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">98 °C</td><td class="mono">3 min</td><td class="mono">1</td><td>Hot start, denature cDNA</td></tr>
+                <tr><td class="mono">98 °C</td><td class="mono">20 s</td><td class="mono" rowspan="3">17</td><td>Denature</td></tr>
+                <tr><td class="mono">67 °C</td><td class="mono">15 s</td><td>Anneal</td></tr>
+                <tr><td class="mono">72 °C</td><td class="mono">6 min</td><td>Extend</td></tr>
+                <tr><td class="mono">72 °C</td><td class="mono">5 min</td><td class="mono">1</td><td>Final extension</td></tr>
+                <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
