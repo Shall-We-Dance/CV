@@ -268,4 +268,989 @@
     gelVolBtns.forEach((b) => b.addEventListener('click', () => { gelVol = Number(b.dataset.gelVol); updateGel(); }));
     updateGel();
   }
+
+  /* ========================================================================
+     Export to OneNote (Rich HTML / .html) & Notion (Markdown / .md)
+     - Works across all standalone protocol pages with live scaled values
+     - Resolves relative links against public https://liuhj.org URLs
+     - Rasterizes inline SVG diagrams to 2× PNGs for standalone OneNote .html
+     ======================================================================== */
+  (function initProtocolExport() {
+    const actionsEl = document.querySelector('.proto-header-actions');
+    const contentEl = document.querySelector('.proto-content');
+    if (!actionsEl || !contentEl) return;
+
+    const SKIP_INLINE_SEL = 'svg, button, input, select, textarea, .reagent-visuals, .chem-struct, .ghs-strip, .copy-anchor, .calc-bar, .s2-calc, .cc-calc, .recipe-controls';
+    const SKIP_BLOCK_SEL = '.calc-bar, .s2-calc, .cc-calc, .recipe-controls, .proto-footer-nav, .proto-toc, .copy-anchor';
+
+    function getPublicPageUrl() {
+      const host = window.location.hostname;
+      if ((window.location.protocol === 'https:' || window.location.protocol === 'http:') && host && host !== '127.0.0.1' && host !== 'localhost') {
+        return window.location.origin + window.location.pathname;
+      }
+      return 'https://liuhj.org' + window.location.pathname;
+    }
+
+    function resolveUrl(href) {
+      if (!href) return '';
+      if (/^(mailto:|tel:|data:|javascript:)/i.test(href)) return href;
+      if (href.startsWith('#')) return getPublicPageUrl() + href;
+      try {
+        return new URL(href, getPublicPageUrl()).href;
+      } catch (e) {
+        return href;
+      }
+    }
+
+    function getBaseFilename() {
+      const pdfLink = actionsEl.querySelector('a[href$=".pdf"]');
+      if (pdfLink) {
+        const raw = (pdfLink.getAttribute('href') || '').split('/').pop().replace(/\.pdf$/i, '');
+        if (raw) return raw;
+      }
+      const title = (document.querySelector('.proto-title')?.textContent || document.title || 'Protocol').trim();
+      return title.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'Protocol';
+    }
+
+    function cleanText(str) {
+      return (str || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escMdTable(str) {
+      return String(str || '').replace(/\|/g, '\\|').replace(/\r?\n+/g, ' ').trim();
+    }
+
+    function copyFallbackText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyFallbackHtml(html, plain) {
+      const onCopy = (e) => {
+        e.clipboardData.setData('text/html', html);
+        e.clipboardData.setData('text/plain', plain);
+        e.preventDefault();
+      };
+      document.addEventListener('copy', onCopy);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.removeEventListener('copy', onCopy);
+      return ok;
+    }
+
+    async function copyMarkdown(md, okMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(md);
+          showToast(okMsg);
+          return;
+        }
+      } catch (e) {}
+      showToast(copyFallbackText(md) ? okMsg : 'Copy failed — try Download .md');
+    }
+
+    async function copyRichHtml(html, plain, okMsg) {
+      try {
+        if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+          const item = new ClipboardItem({
+            'text/html': new Blob([html], { type: 'text/html' }),
+            'text/plain': new Blob([plain], { type: 'text/plain' }),
+          });
+          await navigator.clipboard.write([item]);
+          showToast(okMsg);
+          return;
+        }
+      } catch (e) {}
+      showToast(copyFallbackHtml(html, plain) ? okMsg : 'Copy failed — try Download .html');
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function getHeaderMeta() {
+      const titleEl = document.querySelector('.proto-title');
+      const title = cleanText(titleEl ? titleEl.textContent : document.title);
+      const eyebrow = cleanText(document.querySelector('.proto-eyebrow')?.textContent || '');
+      let subtitle = '';
+      if (titleEl) {
+        let sib = titleEl.nextElementSibling;
+        while (sib) {
+          if (sib.tagName === 'P' && !sib.classList.contains('proto-eyebrow')) {
+            subtitle = cleanText(sib.textContent);
+            break;
+          }
+          sib = sib.nextElementSibling;
+        }
+      }
+      const pills = Array.from(document.querySelectorAll('.proto-meta .proto-meta-pill'))
+        .filter((el) => !el.classList.contains('pdf-pill'))
+        .map((el) => cleanText(el.textContent))
+        .filter(Boolean);
+      return { title, eyebrow, subtitle, pills, url: getPublicPageUrl() };
+    }
+
+    /* ----- Light-mode SVG rasterizer (2× PNG data URL for OneNote .html) ----- */
+    function getPrintVarOverrides() {
+      const map = new Map();
+      try {
+        Array.from(document.styleSheets).forEach((sheet) => {
+          let rules;
+          try { rules = sheet.cssRules; } catch (e) { return; }
+          if (!rules) return;
+          Array.from(rules).forEach((rule) => {
+            if (rule.type !== CSSRule.MEDIA_RULE) return;
+            if (!/\bprint\b/i.test(rule.conditionText || rule.media?.mediaText || '')) return;
+            Array.from(rule.cssRules || []).forEach((inner) => {
+              if (inner.type !== CSSRule.STYLE_RULE || !inner.style) return;
+              const vars = {};
+              for (let i = 0; i < inner.style.length; i++) {
+                const prop = inner.style[i];
+                if (prop.startsWith('--')) vars[prop] = inner.style.getPropertyValue(prop).trim();
+              }
+              if (Object.keys(vars).length) map.set(inner.selectorText, vars);
+            });
+          });
+        });
+      } catch (e) {}
+      return map;
+    }
+
+    function applyLightVarsToClone(origSvg, cloneSvg) {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const printVars = isDark ? getPrintVarOverrides() : null;
+      const fig = origSvg.closest('figure, .ss2-mini-wrap, .ni-mini-wrap') || origSvg.parentElement;
+      const collected = {};
+      if (printVars && fig) {
+        printVars.forEach((vars, sel) => {
+          try {
+            if (fig.matches(sel) || origSvg.matches(sel) || (fig.closest && fig.closest(sel))) {
+              Object.assign(collected, vars);
+            }
+          } catch (e) {}
+        });
+      }
+      // Inject standard CSS font & light palette tokens on root clone SVG
+      const stylePairs = Object.entries(collected).map(([k, v]) => `${k}:${v}`).join(';');
+      if (stylePairs) cloneSvg.setAttribute('style', (cloneSvg.getAttribute('style') ? cloneSvg.getAttribute('style') + ';' : '') + stylePairs);
+
+      // Copy resolved presentation styles from live DOM (or light-mapped vars when dark)
+      const STYLE_PROPS = [
+        'fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin',
+        'opacity', 'fill-opacity', 'stroke-opacity', 'font-family', 'font-size', 'font-weight',
+        'letter-spacing', 'text-anchor', 'dominant-baseline'
+      ];
+      function resolveVarColor(val) {
+        if (!val || !isDark) return val;
+        // Replace var(--x) using collected print palette when in dark mode
+        return val.replace(/var\(\s*(--[\w-]+)(?:\s*,\s*([^)]+))?\)/g, (_, name, fb) => {
+          if (collected[name]) return collected[name];
+          return fb ? fb.trim() : '';
+        });
+      }
+      const origNodes = [origSvg, ...origSvg.querySelectorAll('*')];
+      const cloneNodes = [cloneSvg, ...cloneSvg.querySelectorAll('*')];
+      for (let i = 0; i < origNodes.length && i < cloneNodes.length; i++) {
+        const o = origNodes[i];
+        const c = cloneNodes[i];
+        const cs = window.getComputedStyle(o);
+        if (o.tagName.toLowerCase() === 'text' || o.tagName.toLowerCase() === 'tspan') {
+          if (o.classList.contains('m')) {
+            c.setAttribute('font-family', 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace');
+          } else {
+            c.setAttribute('font-family', 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif');
+          }
+        }
+        // Preserve explicit var(...) attributes mapped to light print palette in dark mode
+        if (isDark) {
+          ['fill', 'stroke'].forEach((attr) => {
+            const raw = o.getAttribute(attr);
+            if (raw && raw.includes('var(')) {
+              const mapped = resolveVarColor(raw);
+              if (mapped) c.setAttribute(attr, mapped);
+            }
+          });
+        }
+        STYLE_PROPS.forEach((p) => {
+          if ((p === 'fill' || p === 'stroke') && isDark) {
+            const raw = o.getAttribute(p);
+            if (raw && raw.includes('var(')) return;
+          }
+          if (p === 'font-family' && (o.tagName.toLowerCase() === 'text' || o.tagName.toLowerCase() === 'tspan')) return;
+          const v = cs.getPropertyValue(p);
+          if (!v || v === 'none' && (p === 'stroke-dasharray')) return;
+          if (p === 'opacity' && v === '1') return;
+          if (p === 'fill-opacity' && v === '1') return;
+          if (p === 'stroke-opacity' && v === '1') return;
+          if (p === 'letter-spacing' && (v === 'normal' || v === '0px')) return;
+          if ((p === 'fill' || p === 'stroke') && o.getAttribute(p) === 'none') { c.setAttribute(p, 'none'); return; }
+          if (p === 'fill' || p === 'stroke') {
+            if (isDark && o.tagName.toLowerCase() === 'text' && v === 'rgb(229, 231, 235)') return;
+            c.style[p] = v;
+          } else if (p === 'font-size' || p === 'font-weight' || p === 'letter-spacing' || p === 'stroke-width' || p === 'stroke-dasharray' || p === 'stroke-linecap' || p === 'stroke-linejoin' || p === 'opacity' || p === 'fill-opacity' || p === 'stroke-opacity' || p === 'text-anchor') {
+            c.setAttribute(p, v);
+          }
+        });
+      }
+      // Clean class-based mono fallback inside SVG when embedded standalone
+      cloneSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    }
+
+    function svgToPngDataUrl(svgEl) {
+      return new Promise((resolve) => {
+        try {
+          const vb = svgEl.viewBox && svgEl.viewBox.baseVal;
+          let w = (vb && vb.width) ? vb.width : (svgEl.getBoundingClientRect().width || 720);
+          let h = (vb && vb.height) ? vb.height : (svgEl.getBoundingClientRect().height || 160);
+          if (w <= 0 || h <= 0) { resolve(null); return; }
+          const clone = svgEl.cloneNode(true);
+          applyLightVarsToClone(svgEl, clone);
+          // Add white/warm card background matching print wrap
+          clone.setAttribute('width', String(Math.round(w)));
+          clone.setAttribute('height', String(Math.round(h)));
+          const xml = new XMLSerializer().serializeToString(clone);
+          const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const scale = Math.min(2, 1600 / w);
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(w * scale));
+              canvas.height = Math.max(1, Math.round(h * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FAF8F4';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              const dataUrl = canvas.toDataURL('image/png');
+              URL.revokeObjectURL(url);
+              resolve({ dataUrl, width: Math.round(w), height: Math.round(h) });
+            } catch (err) {
+              URL.revokeObjectURL(url);
+              resolve(null);
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            resolve(null);
+          };
+          img.src = url;
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function buildSvgImageMap() {
+      const map = new Map();
+      const svgs = Array.from(contentEl.querySelectorAll('svg')).filter((s) => !s.closest('.reagent-visuals, .chem-struct, .ghs-strip, .copy-anchor, .proto-footer-nav'));
+      await Promise.all(svgs.map(async (svg) => {
+        const res = await svgToPngDataUrl(svg);
+        if (res) map.set(svg, res);
+      }));
+      return map;
+    }
+
+    /* ----- Inline serializers ----- */
+    function inlineToMd(node) {
+      if (node.nodeType === Node.TEXT_NODE) return node.nodeValue.replace(/\s+/g, ' ');
+      if (node.nodeType !== Node.ELEMENT_NODE) return '';
+      if (node.matches && node.matches(SKIP_INLINE_SEL)) return '';
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'br') return ' ';
+      if (tag === 'div' && (node.classList.contains('ss2-mini-wrap') || node.classList.contains('ni-mini-wrap'))) return '';
+      let inner = Array.from(node.childNodes).map(inlineToMd).join('');
+      if (tag === 'div' || tag === 'p') return inner.trim() ? ` ${inner.trim()} ` : '';
+      if (tag === 'strong' || tag === 'b') {
+        const t = inner.trim();
+        return t ? `**${t}**` : '';
+      }
+      if (tag === 'em' || tag === 'i') {
+        const t = inner.trim();
+        return t ? `*${t}*` : '';
+      }
+      if (tag === 'code') {
+        const t = cleanText(inner);
+        return t ? `\`${t}\`` : '';
+      }
+      if (tag === 'a') {
+        const href = resolveUrl(node.getAttribute('href') || '');
+        const t = inner.trim() || href;
+        return href ? `[${t}](${href})` : t;
+      }
+      if (tag === 'span' && node.classList.contains('opt-badge')) {
+        const t = cleanText(inner);
+        return t ? ` \`[${t}]\`` : '';
+      }
+      if (tag === 'span' && node.classList.contains('step-key')) {
+        const t = inner.trim();
+        return t ? `**${t}**` : '';
+      }
+      if (tag === 'span' && node.classList.contains('recipe-sub')) {
+        const t = cleanText(inner);
+        return t ? ` (${t})` : '';
+      }
+      if (tag === 'span' && node.classList.contains('oligo-sub')) {
+        const t = cleanText(inner);
+        return t ? ` (${t})` : '';
+      }
+      if (tag === 'span' && (node.classList.contains('oligo-note') || node.classList.contains('oligo-name') || node.classList.contains('seq-mono'))) {
+        return inner.trim() ? ` ${inner.trim()} ` : '';
+      }
+      if (tag === 'span' && node.classList.contains('storage-tag')) {
+        const t = cleanText(inner);
+        return t ? ` \`${t}\`` : '';
+      }
+      return inner;
+    }
+
+    function inlineToHtml(node) {
+      if (node.nodeType === Node.TEXT_NODE) return escHtml(node.nodeValue.replace(/\s+/g, ' '));
+      if (node.nodeType !== Node.ELEMENT_NODE) return '';
+      if (node.matches && node.matches(SKIP_INLINE_SEL)) return '';
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'br') return '<br/>';
+      if (tag === 'div' && (node.classList.contains('ss2-mini-wrap') || node.classList.contains('ni-mini-wrap'))) return '';
+      const inner = Array.from(node.childNodes).map(inlineToHtml).join('');
+      if (tag === 'div' || tag === 'p') return inner.trim() ? ` ${inner.trim()} ` : '';
+      if (tag === 'strong' || tag === 'b') return inner.trim() ? `<strong>${inner}</strong>` : '';
+      if (tag === 'em' || tag === 'i') return inner.trim() ? `<em>${inner}</em>` : '';
+      if (tag === 'code') {
+        const t = inner.trim();
+        return t ? `<code style="font-family:Consolas,Menlo,monospace;font-size:0.9em;background:#F2EFE9;padding:1px 4px;border-radius:3px;">${t}</code>` : '';
+      }
+      if (tag === 'sub') {
+        return `<sub style="font-size:0.75em;color:#57534E;">${inner}</sub>`;
+      }
+      if (tag === 'sup') return `<sup style="font-size:0.75em;">${inner}</sup>`;
+      if (tag === 'a') {
+        const href = resolveUrl(node.getAttribute('href') || '');
+        return href ? `<a href="${escHtml(href)}" style="color:#1D4ED8;text-decoration:underline;">${inner || escHtml(href)}</a>` : inner;
+      }
+      if (tag === 'span') {
+        if (node.classList.contains('storage-tag')) {
+          return `<span style="color:#5B3A9E;font-weight:600;">${inner}</span>`;
+        }
+        if (node.classList.contains('step-key')) {
+          return `<strong style="color:#B31B1B;background:#FDF2F2;padding:1px 4px;border-radius:3px;">${inner}</strong>`;
+        }
+        if (node.classList.contains('opt-badge')) {
+          const isWarn = node.classList.contains('warn');
+          return ` <span style="font-family:Consolas,Menlo,monospace;font-size:0.78em;padding:1px 5px;border-radius:3px;border:1px solid ${isWarn ? '#E5A6A6' : '#C8C1B6'};color:${isWarn ? '#B31B1B' : '#57534E'};background:${isWarn ? '#FDF2F2' : '#FAF8F4'};">${inner.trim()}</span>`;
+        }
+        if (node.classList.contains('cat-no')) {
+          return ` <span style="font-family:Consolas,Menlo,monospace;font-size:0.86em;color:#57534E;">${inner.trim()}</span>`;
+        }
+        if (node.classList.contains('recipe-sub') || node.classList.contains('oligo-sub')) {
+          return ` <span style="font-weight:400;color:#57534E;font-size:0.88em;">(${inner.trim()})</span>`;
+        }
+        if (node.classList.contains('oligo-note')) {
+          return `<div style="margin-top:2px;font-size:0.88em;color:#57534E;">${inner.trim()}</div>`;
+        }
+        if (node.classList.contains('seq-mono')) {
+          return `<div style="font-family:Consolas,Menlo,monospace;font-size:0.9em;color:#1F1D1A;">${inner.trim()}</div>`;
+        }
+      }
+      return inner;
+    }
+
+    function normalizeInlineMd(str) {
+      return (str || '').replace(/[ \t]+/g, ' ').replace(/ \./g, '.').replace(/ ,/g, ',').trim();
+    }
+
+    /* ----- Table serializers ----- */
+    function tableToMd(table) {
+      const rows = Array.from(table.querySelectorAll('tr'));
+      if (!rows.length) return '';
+      const hasCheckCol = !!table.querySelector('th.col-check, td.col-check');
+      const grid = [];
+      const activeSpans = []; // activeSpans[col] = { rem, text }
+      let maxCols = 0;
+
+      rows.forEach((tr) => {
+        const isGroup = tr.classList.contains('premix-group');
+        const cells = Array.from(tr.children).filter((c) => c.tagName === 'TH' || c.tagName === 'TD');
+        let checkedPrefix = '';
+        const out = [];
+        let col = 0;
+
+        function flushActive() {
+          while (activeSpans[col] && activeSpans[col].rem > 0) {
+            out.push(activeSpans[col].text);
+            activeSpans[col].rem -= 1;
+            if (activeSpans[col].rem <= 0) activeSpans[col] = null;
+            col += 1;
+          }
+        }
+
+        cells.forEach((cell, idx) => {
+          if (hasCheckCol && idx === 0 && cell.classList.contains('col-check')) {
+            const cb = cell.querySelector('input[type="checkbox"]');
+            if (cb) checkedPrefix = cb.checked ? '☑ ' : '☐ ';
+            return;
+          }
+          flushActive();
+          let txt = escMdTable(normalizeInlineMd(inlineToMd(cell)));
+          if (checkedPrefix && out.length === 0) {
+            txt = checkedPrefix + txt;
+            checkedPrefix = '';
+          }
+          if (isGroup && txt) txt = `**${txt.replace(/^\*\*|\*\*$/g, '')}**`;
+          const cspan = Math.max(1, parseInt(cell.getAttribute('colspan') || '1', 10));
+          const rspan = Math.max(1, parseInt(cell.getAttribute('rowspan') || '1', 10));
+          for (let k = 0; k < cspan; k++) {
+            const val = k === 0 ? txt : '';
+            out.push(val);
+            if (rspan > 1) activeSpans[col] = { rem: rspan - 1, text: val };
+            col += 1;
+          }
+        });
+        flushActive();
+        if (out.length) {
+          maxCols = Math.max(maxCols, out.length);
+          grid.push({ out, isHeader: tr.parentElement && tr.parentElement.tagName === 'THEAD' });
+        }
+      });
+
+      if (!grid.length || !maxCols) return '';
+      grid.forEach((r) => { while (r.out.length < maxCols) r.out.push(''); });
+      const lines = [];
+      lines.push('| ' + grid[0].out.join(' | ') + ' |');
+      lines.push('| ' + grid[0].out.map(() => '---').join(' | ') + ' |');
+      for (let i = 1; i < grid.length; i++) {
+        lines.push('| ' + grid[i].out.join(' | ') + ' |');
+      }
+      return lines.join('\n');
+    }
+
+    function tableToHtml(table) {
+      const hasCheckCol = !!table.querySelector('th.col-check, td.col-check');
+      const rows = Array.from(table.querySelectorAll('tr'));
+      if (!rows.length) return '';
+      const out = ['<table style="width:100%;border-collapse:collapse;margin:8px 0 10px;border:1px solid #9E968B;font-size:13px;">'];
+      const theadRows = Array.from(table.querySelectorAll('thead tr'));
+      const tbodyRows = Array.from(table.querySelectorAll('tbody tr'));
+      const renderRow = (tr, isHead) => {
+        const isGroup = tr.classList.contains('premix-group');
+        const cells = Array.from(tr.children).filter((c) => c.tagName === 'TH' || c.tagName === 'TD');
+        let checkedPrefix = '';
+        let rowHtml = '<tr>';
+        cells.forEach((cell, idx) => {
+          if (hasCheckCol && idx === 0 && cell.classList.contains('col-check')) {
+            const cb = cell.querySelector('input[type="checkbox"]');
+            if (cb) checkedPrefix = cb.checked ? '☑ ' : '☐ ';
+            return;
+          }
+          const tag = isHead ? 'th' : 'td';
+          let colspan = Math.max(1, parseInt(cell.getAttribute('colspan') || '1', 10));
+          if (hasCheckCol && colspan > 1 && idx === 0) colspan -= 1;
+          const rowspan = Math.max(1, parseInt(cell.getAttribute('rowspan') || '1', 10));
+          const align = cell.classList.contains('col-num') ? 'right' : 'left';
+          const bg = isGroup ? '#E7EFF7' : isHead ? '#F2EFE9' : '#FFFFFF';
+          const color = isGroup ? '#255A8C' : '#1F1D1A';
+          const fw = (isHead || isGroup) ? '600' : '400';
+          const ff = cell.classList.contains('mono') || cell.classList.contains('col-num')
+            ? 'font-family:Consolas,Menlo,monospace;'
+            : '';
+          let inner = inlineToHtml(cell).trim();
+          if (checkedPrefix && (idx === 1 || (!cell.classList.contains('col-check') && idx === 0))) {
+            inner = checkedPrefix + inner;
+            checkedPrefix = '';
+          }
+          const attrs = [
+            colspan > 1 ? `colspan="${colspan}"` : '',
+            rowspan > 1 ? `rowspan="${rowspan}"` : '',
+            `style="border:1px solid #C8C1B6;padding:5px 8px;text-align:${align};vertical-align:top;background:${bg};color:${color};font-weight:${fw};${ff}"`
+          ].filter(Boolean).join(' ');
+          rowHtml += `<${tag} ${attrs}>${inner}</${tag}>`;
+        });
+        return rowHtml + '</tr>';
+      };
+      if (theadRows.length) out.push('<thead>' + theadRows.map((r) => renderRow(r, true)).join('') + '</thead>');
+      if (tbodyRows.length) out.push('<tbody>' + tbodyRows.map((r) => renderRow(r, false)).join('') + '</tbody>');
+      if (!theadRows.length && !tbodyRows.length) out.push('<tbody>' + rows.map((r, i) => renderRow(r, i === 0)).join('') + '</tbody>');
+      out.push('</table>');
+      return out.join('');
+    }
+
+    /* ----- Callout styles ----- */
+    function getCalloutMeta(el) {
+      if (el.classList.contains('critical-box')) return { symbol: '▲', color: '#B31B1B', bg: '#FDF2F2', bd: '#E5B4B4' };
+      if (el.classList.contains('qc-box')) return { symbol: '●', color: '#0F766E', bg: '#F0FAF8', bd: '#9FD4CC' };
+      return { symbol: '■', color: '#5B3A9E', bg: '#F6F3FC', bd: '#C9B9EA' };
+    }
+
+    /* ----- Block serializers ----- */
+    function reagentListToMd(ul) {
+      const lines = [];
+      Array.from(ul.children).forEach((li) => {
+        if (li.tagName !== 'LI') return;
+        const cb = li.querySelector('input[type="checkbox"]');
+        const mark = cb && cb.checked ? '[x]' : '[ ]';
+        const main = li.querySelector('.reagent-main') || li.querySelector('.reagent-info') || li.querySelector('.reagent-text');
+        const mainTxt = main
+          ? Array.from(main.childNodes)
+              .filter((n) => !(n.nodeType === 1 && (n.classList.contains('reagent-note') || n.classList.contains('reagent-alt'))))
+              .map(inlineToMd).join('')
+          : inlineToMd(li);
+        lines.push(`- ${mark} ${normalizeInlineMd(mainTxt)}`);
+        const alt = li.querySelector('.reagent-alt');
+        if (alt) {
+          const altCb = alt.querySelector('input[type="checkbox"]');
+          const altMark = altCb && altCb.checked ? '[x]' : '[ ]';
+          const altBody = alt.querySelector('.reagent-alt-body');
+          if (altBody) lines.push(`  - *or* ${altMark} ${normalizeInlineMd(inlineToMd(altBody))}`);
+        }
+        const note = li.querySelector('.reagent-note');
+        if (note) lines.push(`  - ${normalizeInlineMd(inlineToMd(note))}`);
+      });
+      return lines.join('\n');
+    }
+
+    function reagentListToHtml(ul) {
+      const items = Array.from(ul.children).filter((li) => li.tagName === 'LI').map((li) => {
+        const cb = li.querySelector('input[type="checkbox"]');
+        const mark = cb && cb.checked ? '☑ ' : '☐ ';
+        const main = li.querySelector('.reagent-main') || li.querySelector('.reagent-info') || li.querySelector('.reagent-text');
+        const mainHtml = main
+          ? Array.from(main.childNodes)
+              .filter((n) => !(n.nodeType === 1 && (n.classList.contains('reagent-note') || n.classList.contains('reagent-alt'))))
+              .map(inlineToHtml).join('').trim()
+          : inlineToHtml(li).trim();
+        let html = `<li style="margin:0 0 6px;line-height:1.45;">${mark}${mainHtml}`;
+        const alt = li.querySelector('.reagent-alt');
+        if (alt) {
+          const altCb = alt.querySelector('input[type="checkbox"]');
+          const altMark = altCb && altCb.checked ? '☑ ' : '☐ ';
+          const altBody = alt.querySelector('.reagent-alt-body');
+          if (altBody) {
+            html += `<div style="margin:2px 0 0 18px;font-size:0.95em;"><em>or</em> ${altMark}${inlineToHtml(altBody).trim()}</div>`;
+          }
+        }
+        const note = li.querySelector('.reagent-note');
+        if (note) {
+          html += `<div style="margin:2px 0 0 18px;font-size:0.88em;color:#57534E;">${inlineToHtml(note).trim()}</div>`;
+        }
+        return html + '</li>';
+      });
+      return `<ul style="list-style:none;padding-left:4px;margin:6px 0 10px;">${items.join('')}</ul>`;
+    }
+
+    function figureToMd(fig) {
+      const cap = fig.querySelector('figcaption');
+      const capTxt = cap ? normalizeInlineMd(inlineToMd(cap)) : 'Schematic diagram';
+      const anchorId = fig.id || fig.closest('section[id]')?.id || '';
+      const anchor = anchorId ? resolveUrl('#' + anchorId) : getPublicPageUrl();
+      return `> ${capTxt}\n> [View diagram online](${anchor})`;
+    }
+
+    function figureToHtml(fig, svgMap) {
+      const svg = fig.querySelector('svg');
+      const cap = fig.querySelector('figcaption');
+      const anchorId = fig.id || fig.closest('section[id]')?.id || '';
+      const anchor = anchorId ? resolveUrl('#' + anchorId) : getPublicPageUrl();
+      const capHtml = cap ? `<p style="margin:4px 0 0;font-size:12px;color:#57534E;line-height:1.4;">${inlineToHtml(cap).trim()}</p>` : '';
+      const imgInfo = svg && svgMap ? svgMap.get(svg) : null;
+      if (imgInfo) {
+        const alt = cleanText(svg.getAttribute('aria-label') || svg.querySelector('title')?.textContent || 'Protocol diagram');
+        return `<div style="margin:8px 0 10px;padding:8px;border:1px solid #D9D4CB;background:#FAF8F4;"><img src="${imgInfo.dataUrl}" alt="${escHtml(alt)}" style="max-width:100%;height:auto;display:block;margin:0 auto;"/>${capHtml}</div>`;
+      }
+      return `<p style="margin:6px 0;font-size:12.5px;color:#57534E;background:#FAF8F4;border:1px solid #D9D4CB;padding:6px 10px;">${cap ? inlineToHtml(cap).trim() + ' — ' : ''}<a href="${escHtml(anchor)}" style="color:#1D4ED8;text-decoration:underline;">View diagram online</a></p>`;
+    }
+
+    function isNestedLiBlock(node) {
+      if (!node || node.nodeType !== Node.ELEMENT_NODE) return false;
+      const tag = node.tagName;
+      if (tag === 'TABLE' || tag === 'FIGURE' || tag === 'UL' || tag === 'OL') return true;
+      if (tag === 'P' && node.classList.contains('step-note')) return true;
+      if (tag === 'DIV' && (
+        node.classList.contains('table-wrap') ||
+        node.classList.contains('premix-wrap') ||
+        node.classList.contains('cycler-wrap') ||
+        node.classList.contains('mini-table-wrap') ||
+        node.classList.contains('critical-box') ||
+        node.classList.contains('qc-box') ||
+        node.classList.contains('pause-box') ||
+        node.classList.contains('sub-mode-block') ||
+        node.classList.contains('ss2-mini-wrap') ||
+        node.classList.contains('ni-mini-wrap') ||
+        node.classList.contains('s2-two-col') ||
+        node.classList.contains('two-col-mini')
+      )) return true;
+      return false;
+    }
+
+    function listItemPartsToMd(li) {
+      const inlineNodes = [];
+      const blockNodes = [];
+      Array.from(li.childNodes).forEach((n) => {
+        if (isNestedLiBlock(n)) blockNodes.push(n);
+        else inlineNodes.push(n);
+      });
+      const lead = normalizeInlineMd(inlineNodes.map(inlineToMd).join(''));
+      const extras = blockNodes.map((b) => {
+        if (b.tagName === 'P') return `*${normalizeInlineMd(inlineToMd(b))}*`;
+        return nodeToMd(b);
+      }).filter(Boolean);
+      return { lead, extras };
+    }
+
+    function listItemPartsToHtml(li, svgMap) {
+      const inlineNodes = [];
+      const blockNodes = [];
+      Array.from(li.childNodes).forEach((n) => {
+        if (isNestedLiBlock(n)) blockNodes.push(n);
+        else inlineNodes.push(n);
+      });
+      const lead = inlineNodes.map(inlineToHtml).join('').trim();
+      const extras = blockNodes.map((b) => nodeToHtml(b, svgMap)).filter(Boolean).join('');
+      return { lead, extras };
+    }
+
+    function nodeToMd(el) {
+      if (!el || el.nodeType !== Node.ELEMENT_NODE) return '';
+      if (el.matches(SKIP_BLOCK_SEL)) return '';
+      if (el.classList.contains('proto-part-divider')) return `\n---\n\n## ${cleanText(el.textContent)}\n`;
+      if (el.tagName === 'SECTION') return sectionToMd(el);
+      if (el.classList.contains('proto-section-heading')) return '';
+      if (el.classList.contains('s2-two-col') || el.classList.contains('two-col-mini')) {
+        return Array.from(el.children).map(nodeToMd).filter(Boolean).join('\n\n');
+      }
+      if (el.tagName === 'DIV' && el.classList.contains('table-wrap')) {
+        const t = el.querySelector('table');
+        return t ? tableToMd(t) : '';
+      }
+      if (el.tagName === 'TABLE') return tableToMd(el);
+      if (el.tagName === 'FIGURE') return figureToMd(el);
+      if (el.classList.contains('critical-box') || el.classList.contains('qc-box') || el.classList.contains('pause-box')) {
+        const m = getCalloutMeta(el);
+        const titleEl = el.querySelector(':scope > strong');
+        const label = titleEl ? cleanText(titleEl.textContent) : '';
+        const body = Array.from(el.childNodes).filter((n) => n !== titleEl).map(inlineToMd).join('');
+        return `> **${m.symbol} ${label}** ${normalizeInlineMd(body)}`.trim();
+      }
+      if (el.tagName === 'UL' && el.classList.contains('reagent-list')) return reagentListToMd(el);
+      if (el.tagName === 'UL') {
+        const out = [];
+        Array.from(el.children).filter((li) => li.tagName === 'LI').forEach((li) => {
+          const { lead, extras } = listItemPartsToMd(li);
+          if (lead) out.push(`- ${lead}`);
+          extras.forEach((ex) => out.push('\n' + ex + '\n'));
+        });
+        return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      }
+      if (el.tagName === 'OL') {
+        const isAlpha = el.classList.contains('s2-substeps');
+        const start = parseInt(el.getAttribute('start') || '1', 10);
+        const chunks = [];
+        Array.from(el.children).filter((li) => li.tagName === 'LI').forEach((li, i) => {
+          const { lead, extras } = listItemPartsToMd(li);
+          const prefix = isAlpha ? `- **${String.fromCharCode(97 + i)}.**` : `${start + i}.`;
+          if (extras.length) {
+            chunks.push(`${prefix} ${lead}\n\n${extras.join('\n\n')}`);
+          } else {
+            chunks.push(`${prefix} ${lead}`);
+          }
+        });
+        return chunks.join('\n\n');
+      }
+      if (el.classList.contains('s2-opt-label') || el.classList.contains('s2-mini-head')) {
+        return `#### ${normalizeInlineMd(inlineToMd(el))}`;
+      }
+      if (el.tagName === 'P') {
+        const t = normalizeInlineMd(inlineToMd(el));
+        return t || '';
+      }
+      if (el.tagName === 'DIV') {
+        if (el.classList.contains('ss2-mini-wrap') || el.classList.contains('ni-mini-wrap')) return '';
+        return Array.from(el.children).map(nodeToMd).filter(Boolean).join('\n\n');
+      }
+      return '';
+    }
+
+    function sectionToMd(sec) {
+      const blocks = [];
+      const h = sec.querySelector(':scope > .recipe-head .recipe-title, :scope > .proto-section-heading h2');
+      const timing = sec.querySelector(':scope > .proto-section-heading .timing-label');
+      if (h) {
+        const title = normalizeInlineMd(inlineToMd(h));
+        const tTxt = timing ? ` *(${cleanText(timing.textContent)})*` : '';
+        blocks.push(`### ${title}${tTxt}`);
+      }
+      const tags = sec.querySelector(':scope > .recipe-head .recipe-tags');
+      if (tags) {
+        const tagSpans = Array.from(tags.children).map((s) => cleanText(s.textContent)).filter(Boolean);
+        const tTxt = tagSpans.length ? tagSpans.join(' ') : cleanText(tags.textContent);
+        if (tTxt) blocks.push(`*${tTxt}*`);
+      }
+      Array.from(sec.children).forEach((child) => {
+        if (child.classList.contains('recipe-head') || child.classList.contains('proto-section-heading')) return;
+        const b = nodeToMd(child);
+        if (b) blocks.push(b);
+      });
+      return blocks.join('\n\n');
+    }
+
+    function nodeToHtml(el, svgMap) {
+      if (!el || el.nodeType !== Node.ELEMENT_NODE) return '';
+      if (el.matches(SKIP_BLOCK_SEL)) return '';
+      if (el.classList.contains('proto-part-divider')) {
+        return `<h2 style="margin:20px 0 8px;padding-bottom:4px;border-bottom:1.5px solid #B31B1B;color:#B31B1B;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;">${escHtml(cleanText(el.textContent))}</h2>`;
+      }
+      if (el.tagName === 'SECTION') return sectionToHtml(el, svgMap);
+      if (el.classList.contains('proto-section-heading')) return '';
+      if (el.classList.contains('s2-two-col') || el.classList.contains('two-col-mini')) {
+        return Array.from(el.children).map((c) => nodeToHtml(c, svgMap)).join('');
+      }
+      if (el.tagName === 'DIV' && el.classList.contains('table-wrap')) {
+        const t = el.querySelector('table');
+        return t ? tableToHtml(t) : '';
+      }
+      if (el.tagName === 'TABLE') return tableToHtml(el);
+      if (el.tagName === 'FIGURE') return figureToHtml(el, svgMap);
+      if (el.classList.contains('critical-box') || el.classList.contains('qc-box') || el.classList.contains('pause-box')) {
+        const m = getCalloutMeta(el);
+        const titleEl = el.querySelector(':scope > strong');
+        const label = titleEl ? cleanText(titleEl.textContent) : '';
+        const body = Array.from(el.childNodes).filter((n) => n !== titleEl).map(inlineToHtml).join('').trim();
+        return `<table style="width:100%;border-collapse:collapse;margin:8px 0;border:1px solid ${m.bd};"><tr><td style="padding:7px 11px;background:${m.bg};color:#1F1D1A;font-size:13px;line-height:1.45;"><strong style="color:${m.color};">${m.symbol} ${escHtml(label)}</strong> ${body}</td></tr></table>`;
+      }
+      if (el.tagName === 'UL' && el.classList.contains('reagent-list')) return reagentListToHtml(el);
+      if (el.tagName === 'UL') {
+        const items = Array.from(el.children).filter((li) => li.tagName === 'LI').map((li) => {
+          const { lead, extras } = listItemPartsToHtml(li, svgMap);
+          return `<li style="margin:0 0 4px;line-height:1.48;">${lead}${extras}</li>`;
+        }).join('');
+        return `<ul style="margin:6px 0 8px;padding-left:20px;font-size:13.5px;">${items}</ul>`;
+      }
+      if (el.tagName === 'OL') {
+        const isAlpha = el.classList.contains('s2-substeps');
+        const start = el.getAttribute('start');
+        const attrs = [isAlpha ? 'type="a"' : '', start ? `start="${escHtml(start)}"` : ''].filter(Boolean).join(' ');
+        const items = Array.from(el.children).filter((li) => li.tagName === 'LI').map((li) => {
+          const { lead, extras } = listItemPartsToHtml(li, svgMap);
+          return `<li style="margin:0 0 7px;line-height:1.5;">${lead}${extras}</li>`;
+        }).join('');
+        return `<ol ${attrs} style="margin:6px 0 10px;padding-left:22px;font-size:13.5px;">${items}</ol>`;
+      }
+      if (el.classList.contains('s2-opt-label') || el.classList.contains('s2-mini-head')) {
+        return `<h4 style="margin:11px 0 4px;font-size:13.5px;font-weight:700;color:#1F1D1A;">${inlineToHtml(el).trim()}</h4>`;
+      }
+      if (el.tagName === 'P') {
+        const h = inlineToHtml(el).trim();
+        return h ? `<p style="margin:5px 0 8px;font-size:13.5px;line-height:1.5;color:#2E2A26;">${h}</p>` : '';
+      }
+      if (el.tagName === 'DIV') {
+        if (el.classList.contains('ss2-mini-wrap') || el.classList.contains('ni-mini-wrap')) {
+          const svg = el.querySelector('svg');
+          if (svg && svgMap && svgMap.get(svg)) {
+            const info = svgMap.get(svg);
+            return `<div style="margin:6px 0;padding:6px;border:1px solid #D9D4CB;background:#FAF8F4;"><img src="${info.dataUrl}" alt="Diagram" style="max-width:100%;height:auto;display:block;"/></div>`;
+          }
+          return '';
+        }
+        return Array.from(el.children).map((c) => nodeToHtml(c, svgMap)).join('');
+      }
+      return '';
+    }
+
+    function sectionToHtml(sec, svgMap) {
+      const parts = [];
+      const h = sec.querySelector(':scope > .recipe-head .recipe-title, :scope > .proto-section-heading h2');
+      const timing = sec.querySelector(':scope > .proto-section-heading .timing-label');
+      if (h) {
+        const tHtml = timing ? ` <span style="font-family:Consolas,Menlo,monospace;font-size:11.5px;font-weight:400;color:#B31B1B;">${escHtml(cleanText(timing.textContent))}</span>` : '';
+        parts.push(`<h3 style="margin:16px 0 4px;padding-bottom:3px;border-bottom:1px solid #D9D4CB;font-size:15.5px;color:#1F1D1A;">${inlineToHtml(h).trim()}${tHtml}</h3>`);
+      }
+      const tags = sec.querySelector(':scope > .recipe-head .recipe-tags');
+      if (tags) {
+        const tagHtml = Array.from(tags.children).map((s) => inlineToHtml(s).trim()).filter(Boolean).join(' ');
+        parts.push(`<p style="margin:2px 0 6px;font-family:Consolas,Menlo,monospace;font-size:11.5px;color:#57534E;">${tagHtml || inlineToHtml(tags).trim()}</p>`);
+      }
+      Array.from(sec.children).forEach((child) => {
+        if (child.classList.contains('recipe-head') || child.classList.contains('proto-section-heading')) return;
+        const b = nodeToHtml(child, svgMap);
+        if (b) parts.push(b);
+      });
+      return parts.join('\n');
+    }
+
+    function buildMarkdown() {
+      const meta = getHeaderMeta();
+      const out = [`# ${meta.title}`];
+      if (meta.eyebrow) out.push(`*${meta.eyebrow}*`);
+      if (meta.subtitle) out.push(meta.subtitle);
+      if (meta.pills.length) out.push(meta.pills.map((p) => `\`${p}\``).join(' · '));
+      out.push(`> Source: [${meta.url}](${meta.url})`);
+      Array.from(contentEl.children).forEach((child) => {
+        const md = nodeToMd(child);
+        if (md) out.push(md);
+      });
+      return out.join('\n\n') + '\n';
+    }
+
+    function buildBodyHtml(svgMap) {
+      const meta = getHeaderMeta();
+      const out = [
+        '<div style="font-family:Inter,-apple-system,BlinkMacSystemFont,\'Segoe UI\',Arial,sans-serif;color:#1F1D1A;background:#FFFFFF;max-width:860px;line-height:1.5;">',
+      ];
+      if (meta.eyebrow) {
+        out.push(`<p style="margin:0 0 2px;font-family:Consolas,Menlo,monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#B31B1B;">${escHtml(meta.eyebrow)}</p>`);
+      }
+      out.push(`<h1 style="margin:0 0 6px;font-size:24px;color:#1F1D1A;">${escHtml(meta.title)}</h1>`);
+      if (meta.subtitle) out.push(`<p style="margin:0 0 6px;font-size:14px;color:#57534E;">${escHtml(meta.subtitle)}</p>`);
+      if (meta.pills.length) {
+        out.push(`<p style="margin:0 0 8px;font-family:Consolas,Menlo,monospace;font-size:11.5px;color:#57534E;">${meta.pills.map((p) => escHtml(p)).join(' · ')}</p>`);
+      }
+      out.push(`<p style="margin:0 0 14px;font-size:12px;color:#57534E;">Source: <a href="${escHtml(meta.url)}" style="color:#1D4ED8;text-decoration:underline;">${escHtml(meta.url)}</a></p>`);
+      Array.from(contentEl.children).forEach((child) => {
+        const h = nodeToHtml(child, svgMap);
+        if (h) out.push(h);
+      });
+      out.push(`<hr style="border:none;border-top:1px solid #D9D4CB;margin:20px 0 8px;"/><p style="font-size:11.5px;color:#57534E;">Exported from <a href="${escHtml(meta.url)}" style="color:#1D4ED8;">${escHtml(meta.url)}</a></p>`);
+      out.push('</div>');
+      return out.join('\n');
+    }
+
+    function wrapStandaloneHtml(title, bodyHtml) {
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escHtml(title)} — OneNote Export</title>
+  <style>
+    body { margin: 24px auto; padding: 0 20px; max-width: 900px; background: #FFFFFF; color: #1F1D1A; }
+    @media print { body { margin: 0; max-width: none; } }
+  </style>
+</head>
+<body>
+${bodyHtml}
+</body>
+</html>
+`;
+    }
+
+    /* ----- Inject Export Dropdown into .proto-header-actions ----- */
+    const wrap = document.createElement('div');
+    wrap.className = 'proto-export';
+    wrap.setAttribute('data-export-wrap', '');
+
+    const onenoteIcon = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#7719AA"/><path d="M5 11.5V4.5h1.5l3 4.6V4.5H11v7H9.5l-3-4.6v4.6H5z" fill="#fff"/></svg>';
+    const notionIcon = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#FFFFFF" stroke="#1F1D1A" stroke-width="1.2"/><path d="M4.8 11.4V4.6h1.6l3.2 4.6V4.6h1.5v6.8H9.5L6.3 6.8v4.6H4.8z" fill="#1F1D1A"/></svg>';
+
+    wrap.innerHTML = `
+      <button type="button" class="btn-secondary proto-export-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="proto-export-menu">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export</span>
+        <svg class="proto-export-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div id="proto-export-menu" class="proto-export-menu" role="menu" hidden>
+        <div class="proto-export-group">OneNote</div>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="onenote-copy">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${onenoteIcon}</span>Copy for OneNote</span>
+          <span class="proto-export-hint">Rich HTML</span>
+        </button>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="onenote-html">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${onenoteIcon}</span>Download .html</span>
+          <span class="proto-export-hint">+ PNG figs</span>
+        </button>
+        <div class="proto-export-sep" role="separator"></div>
+        <div class="proto-export-group">Notion</div>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="notion-copy">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${notionIcon}</span>Copy for Notion</span>
+          <span class="proto-export-hint">Markdown</span>
+        </button>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="notion-md">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${notionIcon}</span>Download .md</span>
+          <span class="proto-export-hint">Import file</span>
+        </button>
+      </div>
+    `;
+
+    const pdfBtn = actionsEl.querySelector('.btn-primary');
+    if (pdfBtn) {
+      actionsEl.insertBefore(wrap, pdfBtn);
+    } else {
+      actionsEl.appendChild(wrap);
+    }
+
+    const toggle = wrap.querySelector('.proto-export-btn');
+    const menu = wrap.querySelector('.proto-export-menu');
+
+    function closeMenu(focusToggle) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (focusToggle) toggle.focus();
+    }
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      toggle.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) closeMenu(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) closeMenu(true);
+    });
+
+    menu.querySelectorAll('[data-export]').forEach((item) => {
+      item.addEventListener('click', async () => {
+        const mode = item.dataset.export;
+        closeMenu(false);
+        const base = getBaseFilename();
+        const meta = getHeaderMeta();
+
+        if (mode === 'notion-copy') {
+          const md = buildMarkdown();
+          await copyMarkdown(md, 'Copied Markdown — paste into Notion (⌘V / Ctrl+V)');
+        } else if (mode === 'notion-md') {
+          const md = buildMarkdown();
+          downloadFile(`${base}_Notion.md`, md, 'text/markdown;charset=utf-8');
+          showToast(`Downloaded ${base}_Notion.md`);
+        } else if (mode === 'onenote-copy') {
+          const bodyHtml = buildBodyHtml(null);
+          const md = buildMarkdown();
+          await copyRichHtml(bodyHtml, md, 'Copied rich HTML — paste into OneNote (⌘V / Ctrl+V)');
+        } else if (mode === 'onenote-html') {
+          showToast('Rendering diagrams…');
+          const svgMap = await buildSvgImageMap();
+          const bodyHtml = buildBodyHtml(svgMap);
+          const fullHtml = wrapStandaloneHtml(meta.title, bodyHtml);
+          downloadFile(`${base}_OneNote.html`, fullHtml, 'text/html;charset=utf-8');
+          showToast(`Downloaded ${base}_OneNote.html`);
+        }
+      });
+    });
+  })();
 })();
