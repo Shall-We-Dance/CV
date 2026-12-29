@@ -685,6 +685,9 @@
                 <marker id="s2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                   <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--s-sub)" />
                 </marker>
+                <clipPath id="s2-flask-clip">
+                  <path d="M244,101 Q244,96 249,96 L283,96 L296,87 L303,97 L292,106 L296,120 Q297,126 291,126 L249,126 Q244,126 244,121 Z" />
+                </clipPath>
               </defs>
               <!-- Symmetrical 4-column headers (195 px each: 97.5, 292.5, 487.5, 682.5) -->
               <text class="m" x="97.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">1 · THAW &amp; RECOVER</text>
@@ -715,25 +718,40 @@
               <text class="m" x="195" y="90" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--s-cell)">seed</text>
               <text class="m" x="195" y="114" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">fresh medium</text>
 
-              <!-- Stage 2: T-flask at 25 C -->
+              <!-- Stage 2: Canted-neck T-flask + culture dish at 25 C -->
               <rect x="225.5" y="30" width="134" height="18" rx="9" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="0.9" />
               <text class="m" x="292.5" y="42" text-anchor="middle" font-size="6.9" font-weight="600" fill="var(--s-cell)">M3-BPYE or SDM + FBS</text>
-              <!-- Clean horizontal T-flask -->
-              <rect x="252" y="84" width="66" height="44" rx="6" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.6" />
-              <rect x="318" y="95" width="14" height="22" rx="2" fill="var(--s-bg)" stroke="var(--s-cell)" stroke-width="1.5" />
-              <rect x="331" y="97" width="5" height="18" rx="1.5" fill="var(--s-cell)" opacity="0.7" />
-              <!-- Semi-adherent round S2 cells -->
-              <g fill="var(--s-cell)">
-                <circle cx="264" cy="118" r="2.7" /><circle cx="275" cy="119" r="2.4" /><circle cx="286" cy="116" r="2.8" />
-                <circle cx="297" cy="118" r="2.5" /><circle cx="307" cy="115" r="2.3" /><circle cx="270" cy="107" r="2.2" />
-                <circle cx="292" cy="105" r="2.4" /><circle cx="305" cy="102" r="2.0" />
+              <text class="m" x="292.5" y="68" text-anchor="middle" font-size="6.7" font-weight="600" fill="var(--s-cell)">T-flask / plate</text>
+              <!-- Canted-neck T-flask (side profile w/ liquid & settled S2 cells) -->
+              <path d="M244,101 Q244,96 249,96 L283,96 L296,87 L303,97 L292,106 L296,120 Q297,126 291,126 L249,126 Q244,126 244,121 Z" fill="var(--s-bg)" />
+              <g clip-path="url(#s2-flask-clip)">
+                <rect x="242" y="109" width="58" height="20" fill="var(--s-cell-soft)" />
+                <line x1="242" y1="109" x2="300" y2="109" stroke="var(--s-cell)" stroke-width="0.8" opacity="0.55" />
+                <g fill="var(--s-cell)">
+                  <circle cx="252" cy="122.2" r="2.0" /><circle cx="260" cy="122.6" r="1.8" /><circle cx="268" cy="122.1" r="2.1" />
+                  <circle cx="277" cy="122.5" r="1.9" /><circle cx="285" cy="122.1" r="2.0" /><circle cx="264" cy="116.2" r="1.6" opacity="0.8" />
+                  <circle cx="279" cy="115.6" r="1.5" opacity="0.75" />
+                </g>
               </g>
-              <text class="m" x="285" y="75" text-anchor="middle" font-size="6.7" font-weight="600" fill="var(--s-cell)">T-flask / plate</text>
+              <path d="M244,101 Q244,96 249,96 L283,96 L296,87 L303,97 L292,106 L296,120 Q297,126 291,126 L249,126 Q244,126 244,121 Z" fill="none" stroke="var(--s-cell)" stroke-width="1.5" stroke-linejoin="round" />
+              <!-- Ribbed screw cap on canted neck -->
+              <g transform="translate(301,91) rotate(-35)">
+                <rect x="-1" y="-7.5" width="7.5" height="15" rx="1.8" fill="var(--s-cell)" opacity="0.88" />
+                <line x1="1.6" y1="-5.5" x2="1.6" y2="5.5" stroke="var(--s-bg)" stroke-width="0.8" opacity="0.65" />
+                <line x1="4.0" y1="-5.5" x2="4.0" y2="5.5" stroke="var(--s-bg)" stroke-width="0.8" opacity="0.65" />
+              </g>
+              <!-- Mini tilted culture plate / dish -->
+              <path d="M312,115 L312,122 A15.5,4.8 0 0 0 343,122 L343,115 Z" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.3" stroke-linejoin="round" />
+              <ellipse cx="327.5" cy="115" rx="15.5" ry="4.8" fill="var(--s-bg)" stroke="var(--s-cell)" stroke-width="1.3" />
+              <ellipse cx="327.5" cy="115.6" rx="12.5" ry="3.2" fill="var(--s-cell-soft)" opacity="0.7" />
+              <g fill="var(--s-cell)">
+                <circle cx="321" cy="116" r="1.2" /><circle cx="327" cy="116.8" r="1.3" /><circle cx="333.5" cy="115.7" r="1.1" />
+              </g>
               <text x="292.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--s-ink)">Incubate in air</text>
               <text class="m" x="292.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--s-sub)">25 °C · semi-adherent</text>
 
               <!-- Arrow 2->3 -->
-              <line x1="346" y1="100" x2="440" y2="100" stroke="var(--s-sub)" stroke-width="1.4" marker-end="url(#s2-arr)" />
+              <line x1="351" y1="100" x2="440" y2="100" stroke="var(--s-sub)" stroke-width="1.4" marker-end="url(#s2-arr)" />
               <text class="m" x="390" y="90" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--s-cnt)">gentle pipette</text>
               <text class="m" x="390" y="114" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">no trypsin</text>
 
