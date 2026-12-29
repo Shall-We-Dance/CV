@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drosophila S2 Cell Culture — Hongjiang Liu</title>
+  <meta name="description" content="Drosophila S2 cell culture protocol based on DGRC guidelines: M3-BPYE and SDM media preparation (heat-inactivated FBS, 0.22 µm filtration), thawing, 25 °C CO2-free maintenance, culture volumes, media transition, counting calculator, cryopreservation, and troubleshooting." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261229-2" />
+  <style>
+    /* Scoped palette for Drosophila S2 cell culture SVGs */
+    .s2-fig {
+      --s-bg: #FAF8F4;
+      --s-bd: #E5DFD5;
+      --s-ink: #1F1D1A;
+      --s-sub: #57534E;
+      --s-div: #CFC7BA;
+      --s-med: #B45309;
+      --s-med-soft: rgba(217, 119, 6, 0.13);
+      --s-cell: #0F766E;
+      --s-cell-soft: rgba(15, 118, 110, 0.14);
+      --s-cnt: #1D4ED8;
+      --s-cnt-soft: rgba(29, 78, 216, 0.10);
+      --s-cryo: #6D28D9;
+      --s-cryo-soft: rgba(109, 40, 217, 0.11);
+      --s-heat: #B31B1B;
+      --s-heat-soft: rgba(179, 27, 27, 0.10);
+      margin: 0;
+    }
+    html[data-theme="dark"] .s2-fig {
+      --s-bg: #1B1917;
+      --s-bd: #332F2B;
+      --s-ink: #F5F2EC;
+      --s-sub: #B8B0A4;
+      --s-div: #443E38;
+      --s-med: #FBBF24;
+      --s-med-soft: rgba(251, 191, 36, 0.15);
+      --s-cell: #2DD4BF;
+      --s-cell-soft: rgba(45, 212, 191, 0.16);
+      --s-cnt: #60A5FA;
+      --s-cnt-soft: rgba(96, 165, 250, 0.16);
+      --s-cryo: #C4B5FD;
+      --s-cryo-soft: rgba(167, 139, 250, 0.15);
+      --s-heat: #F87171;
+      --s-heat-soft: rgba(248, 113, 113, 0.14);
+    }
+    .s2-svg-wrap {
+      background: var(--s-bg);
+      border: 1px solid var(--s-bd);
+      border-radius: 10px;
+      padding: 12px 10px 8px;
+      overflow-x: auto;
+    }
+    .s2-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+    .s2-mini-wrap {
+      background: var(--s-bg);
+      border: 1px solid var(--s-bd);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin: 6px 0 8px;
+      overflow-x: auto;
+    }
+    .s2-mini-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 600px;
+      height: auto;
+    }
+    .s2-fig svg text { font-family: 'Inter', -apple-system, sans-serif; }
+    .s2-fig svg .m { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .s2-caption {
+      margin: 8px 0 0;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .s2-caption strong { color: var(--ink); }
+    .s2-fig-gap { margin-top: 12px; }
+    .s2-sub-head {
+      margin: 13px 0 5px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .s2-sub-head:first-of-type { margin-top: 5px; }
+    .s2-sub-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .s2-sub-time { font-size: 11.5px; color: var(--accent); font-family: var(--font-mono); }
+
+    /* Balanced 2-row Hemocytometer & Cryo Calculator (hidden in print) */
+    .s2-calc {
+      margin: 12px 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .s2-calc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .s2-calc-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .s2-calc-reset {
+      padding: 2px 8px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .s2-calc-reset:hover {
+      border-color: var(--border);
+      background: var(--bg-subtle);
+      color: var(--accent);
+    }
+    .s2-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+    }
+    .s2-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .s2-field label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .s2-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg);
+      padding: 0 9px;
+      height: 34px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .s2-input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .s2-input-wrap input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 0;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .s2-input-wrap input::-webkit-outer-spin-button,
+    .s2-input-wrap input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .s2-unit {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-left: 5px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .s2-calc-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .s2-calc-math {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .s2-calc-math strong { color: var(--ink-secondary); font-weight: 600; }
+    .s2-calc-result-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .s2-calc-out {
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .s2-tier {
+      display: inline-flex;
+      align-items: center;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #0F766E;
+      background: rgba(15, 118, 110, 0.10);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] .s2-tier { color: #2DD4BF; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); }
+    .s2-intro-text {
+      margin: 0 0 10px;
+      font-size: 13.2px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .s2-opt-label {
+      margin: 9px 0 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .s2-substeps {
+      list-style-type: lower-alpha;
+    }
+    .s2-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .s2-two-col .table-wrap {
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--bg);
+      padding: 0;
+      overflow-x: auto;
+    }
+    .s2-two-col .table-wrap .proto-table th:first-child,
+    .s2-two-col .table-wrap .proto-table td:first-child { padding-left: 10px; }
+    .s2-two-col .table-wrap .proto-table th:last-child,
+    .s2-two-col .table-wrap .proto-table td:last-child { padding-right: 10px; }
+    .s2-two-col .table-wrap .proto-table th { border-top: none; }
+    .s2-two-col .table-wrap .proto-table tbody tr:last-child td { border-bottom: none; }
+    .s2-mini-head {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .s2-mini-note {
+      margin: 6px 0 0;
+      font-size: 11.2px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+    @media (max-width: 640px) {
+      .s2-two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .s2-calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media print {
+      .s2-fig {
+        --s-bg: #FAF8F4 !important;
+        --s-bd: #D9D4CB !important;
+        --s-ink: #1F1D1A !important;
+        --s-sub: #57534E !important;
+        --s-div: #CFC7BA !important;
+        --s-med: #B45309 !important;
+        --s-med-soft: rgba(217, 119, 6, 0.14) !important;
+        --s-cell: #0F766E !important;
+        --s-cell-soft: rgba(15, 118, 110, 0.14) !important;
+        --s-cnt: #1D4ED8 !important;
+        --s-cnt-soft: rgba(29, 78, 216, 0.10) !important;
+        --s-cryo: #5B21B6 !important;
+        --s-cryo-soft: rgba(109, 40, 217, 0.11) !important;
+        --s-heat: #B31B1B !important;
+        --s-heat-soft: rgba(179, 27, 27, 0.10) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .proto-header { margin-bottom: 7px; padding-bottom: 5px; }
+      .proto-title { font-size: 17pt; }
+      .proto-part-divider { margin: 6px 0 5px; }
+      #reagents { padding: 5.5px 9px; margin-bottom: 4px; }
+      #reagents .recipe-head { margin-bottom: 2px; padding-bottom: 0; }
+      #reagents .reagent-item { padding: 1.7px 0; }
+      #reagents .reagent-text { font-size: 6.9pt; line-height: 1.22; }
+      #reagents .reagent-note { font-size: 6.15pt; line-height: 1.19; margin-top: 0.5px; }
+      #reagents .chem-struct-sm img { height: 18pt; }
+      #reagents .ghs-icon { width: 11pt; height: 11pt; }
+      .recipe-card { padding: 7px 10px; margin-bottom: 6.5px; }
+      .recipe-head { margin-bottom: 3.5px; padding-bottom: 0; }
+      .recipe-title { font-size: 9.6pt; }
+      .proto-table td, .proto-table th { padding: 2.8px 6.5px; font-size: 7.15pt; }
+      #m3-bpye .proto-notes li, #freeze-media .proto-notes li { font-size: 6.6pt; line-height: 1.26; }
+      .s2-svg-wrap { overflow: visible; padding: 6px 8px 5px; border: 0.75pt solid #D9D4CB; }
+      .s2-svg-wrap svg { min-width: 0; width: 100%; max-height: 148pt; margin: 0 auto; }
+      .s2-mini-wrap { overflow: visible; padding: 3.5px 5px; margin: 3px 0 4px; border: 0.75pt solid #D9D4CB; }
+      .s2-mini-wrap svg { min-width: 0; width: 100%; }
+      #s2-fbs-fig svg { max-height: 36pt; }
+      #s2-origin-fig svg { max-height: 68pt; }
+      #s2-rec-fig svg { max-height: 88pt; }
+      #about-s2 { padding: 5.5px 9px; margin-bottom: 5px; }
+      #about-s2 p.s2-intro-text { font-size: 6.95pt; line-height: 1.28; margin: 0 0 3.5px; }
+      #m3-bpye, #sdm-media, #freeze-media { padding: 4.5px 9px; margin-bottom: 4px; }
+      #m3-bpye .recipe-head, #sdm-media .recipe-head, #freeze-media .recipe-head { margin-bottom: 2px; }
+      #m3-bpye .recipe-title, #sdm-media .recipe-title, #freeze-media .recipe-title { font-size: 9.0pt; }
+      #m3-bpye .proto-table td, #m3-bpye .proto-table th,
+      #sdm-media .proto-table td, #sdm-media .proto-table th,
+      #freeze-media .proto-table td, #freeze-media .proto-table th { padding: 1.8px 6px; font-size: 6.65pt; line-height: 1.2; }
+      #m3-bpye .proto-notes li, #sdm-media .proto-notes li, #freeze-media .proto-notes li { font-size: 6.1pt; line-height: 1.19; }
+      #schematic { padding: 5px 8px; margin-bottom: 0; }
+      #schematic .proto-section-heading { margin-bottom: 2px; }
+      #schematic .proto-section-heading h2 { font-size: 9.0pt; }
+      #schematic .s2-svg-wrap { padding: 4px 6px 3px; }
+      #schematic .s2-svg-wrap svg { max-height: 112pt; }
+      .s2-caption { margin-top: 2.5px; font-size: 6.15pt; line-height: 1.2; }
+      #media-prep .s2-opt-label { font-size: 7.0pt; font-weight: 700; margin: 3.5px 0 1.5px; color: #1F1D1A; }
+      #media-prep, #thawing, #passaging, #cryopreservation { padding: 4.8px 9px; margin-bottom: 4px; }
+      #media-prep .proto-section-heading, #thawing .proto-section-heading, #passaging .proto-section-heading, #cryopreservation .proto-section-heading { margin-bottom: 2px; }
+      #media-prep .proto-section-heading h2, #thawing .proto-section-heading h2, #passaging .proto-section-heading h2, #cryopreservation .proto-section-heading h2 { font-size: 8.8pt; }
+      #media-prep .steps-list, #thawing .steps-list, #passaging .steps-list, #cryopreservation .steps-list { margin: 1.5px 0; }
+      #media-prep .steps-list li, #thawing .steps-list li, #passaging .steps-list li, #cryopreservation .steps-list li { margin-bottom: 1.25px; line-height: 1.17; font-size: 6.35pt; }
+      #media-prep .critical-box, #cryopreservation .pause-box, #cryopreservation .qc-box { padding: 2px 5.5px; margin: 2px 0; font-size: 6.0pt; line-height: 1.16; }
+      #s2-calc { display: none !important; }
+      #sdm-media .proto-notes li { font-size: 6.5pt; line-height: 1.23; }
+      #reference-tables .proto-table td, #reference-tables .proto-table th { padding: 2.4px 6px; font-size: 6.85pt; line-height: 1.22; }
+      .s2-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+      .s2-two-col .table-wrap { border: 0.75pt solid #9e968b; border-radius: 4.5pt; background: #faf8f4 !important; overflow: hidden; }
+      #reference-tables .s2-mini-head { font-size: 8pt; margin: 4px 0 2.5px; }
+      #reference-tables .s2-mini-note { font-size: 6.2pt; line-height: 1.24; margin-top: 3px; }
+      #notes .proto-notes li { margin-bottom: 2.3px; font-size: 6.7pt; line-height: 1.25; }
+      #references .ref-list li { margin-bottom: 1.9px; font-size: 6.65pt; line-height: 1.24; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Cell Culture &amp; Imaging</span>
+        <span>/</span>
+        <span>S2 Cell Culture</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Cells &amp; Microscopy · Drosophila</p>
+            <h1 class="proto-title"><em>Drosophila</em> S2 Cell Culture</h1>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--ink-secondary);">M3-BPYE &amp; SDM media preparation, thawing from liquid N₂, 25 °C CO₂-free maintenance, counting, and cryopreservation</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Dec 29, 2026</span>
+              <span class="proto-meta-pill storage">OVERALL TIMING 3–4 d recovery</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/Drosophila_S2_Cell_Culture.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#about-s2">About S2 Cells</a>
+              <a href="#reagents">Reagents</a>
+              <a href="#m3-bpye">M3-BPYE Media</a>
+              <a href="#sdm-media">SDM Media</a>
+              <a href="#freeze-media">Freezing Media</a>
+              <a href="#schematic">Overview</a>
+              <a href="#media-prep">I. Media Prep</a>
+              <a href="#thawing">II. Thawing</a>
+              <a href="#passaging">III. Passaging &amp; Counting</a>
+              <a href="#cryopreservation">IV. Cryopreservation</a>
+              <a href="#reference-tables">Volumes &amp; Adaptation</a>
+              <a href="#notes">Notes</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+      <!-- Background: What are S2 cells & Origin (Figure 1) -->
+      <section class="recipe-card" id="about-s2">
+        <div class="recipe-head">
+          <h2 class="recipe-title">About S2 Cells <span class="recipe-sub">Origin &amp; key biology</span></h2>
+        </div>
+        <p class="s2-intro-text"><strong>Schneider 2 (S2)</strong> is a continuous <em>Drosophila melanogaster</em> cell line established in <strong>1972</strong> by Dr. Imogene Schneider from dissociated <strong>20–24 h late-stage embryos</strong> (shortly before hatching). S2 cells display a round, <strong>macrophage-like (hemocyte-like)</strong> phenotype with semi-adherent growth at ambient temperature and no CO₂ requirement. Originally predominantly diploid (mostly female XX), many modern isolates (e.g., <code>S2-DGRC</code>, <code>S2-DRSC</code>) have drifted to predominantly <strong>tetraploid-like</strong> karyotypes; they are widely used for RNAi screens, innate immunity, chromatin biology, and protein expression.</p>
+        <figure class="s2-fig" id="s2-origin-fig" aria-label="Origin and key characteristics of Drosophila S2 cells">
+          <div class="s2-svg-wrap" style="padding:9px 10px 7px;">
+            <svg viewBox="0 0 780 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="s2-orig-title s2-orig-desc">
+              <title id="s2-orig-title">Origin of Drosophila Schneider 2 (S2) Cells</title>
+              <desc id="s2-orig-desc">Schematic showing Drosophila melanogaster late embryo at 20 to 24 hours after egg laying with dorsal appendages, dissociated by Imogene Schneider in 1972 into primary culture yielding S1, S2, and S3 lines, maturing into continuous round macrophage-like semi-adherent S2 cells characterized by 22 to 25 °C CO2-free growth, ~18 to 24 h doubling, and commonly tetraploid-like S2-DGRC/DRSC isolates.</desc>
+              <defs>
+                <marker id="s2-oarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--s-sub)" />
+                </marker>
+              </defs>
+
+              <!-- 1. Late Embryo -->
+              <text class="m" x="86" y="14" text-anchor="middle" font-size="7.4" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">1 · LATE EMBRYO</text>
+              <!-- Dorsal respiratory appendages (classic Drosophila egg) -->
+              <path d="M52,44 Q38,34 33,27" fill="none" stroke="var(--s-med)" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M52,48 Q35,44 30,40" fill="none" stroke="var(--s-med)" stroke-width="1.6" stroke-linecap="round" />
+              <!-- Oval embryo body -->
+              <ellipse cx="88" cy="52" rx="36" ry="18" fill="var(--s-med-soft)" stroke="var(--s-med)" stroke-width="1.6" />
+              <!-- Subtle segment arcs inside embryo -->
+              <path d="M68,36 Q65,52 68,68" fill="none" stroke="var(--s-med)" stroke-width="0.7" opacity="0.45" />
+              <path d="M81,34 Q78,52 81,70" fill="none" stroke="var(--s-med)" stroke-width="0.7" opacity="0.45" />
+              <path d="M95,34 Q92,52 95,70" fill="none" stroke="var(--s-med)" stroke-width="0.7" opacity="0.45" />
+              <path d="M108,37 Q105,52 108,67" fill="none" stroke="var(--s-med)" stroke-width="0.7" opacity="0.45" />
+              <text x="88" y="88" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--s-ink)">20–24 h embryo</text>
+              <text class="m" x="88" y="101" text-anchor="middle" font-size="6.4" fill="var(--s-sub)">D. melanogaster</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="138" y1="52" x2="206" y2="52" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#s2-oarr)" />
+              <text class="m" x="172" y="43" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--s-med)">Schneider</text>
+              <text class="m" x="172" y="64" text-anchor="middle" font-size="6.2" fill="var(--s-sub)">1972</text>
+
+              <!-- 2. Primary Culture Dish -->
+              <text class="m" x="282" y="14" text-anchor="middle" font-size="7.4" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">2 · PRIMARY ISOLATE</text>
+              <path d="M242,46 L242,60 A40,12 0 0 0 322,60 L322,46 Z" fill="var(--s-cnt-soft)" stroke="var(--s-cnt)" stroke-width="1.4" />
+              <ellipse cx="282" cy="46" rx="40" ry="12" fill="var(--s-bg)" stroke="var(--s-cnt)" stroke-width="1.4" />
+              <ellipse cx="282" cy="47.5" rx="34" ry="8.5" fill="var(--s-cnt-soft)" opacity="0.6" />
+              <g fill="var(--s-cnt)">
+                <circle cx="264" cy="47" r="2.2" /><circle cx="272" cy="49" r="1.8" /><circle cx="277" cy="44" r="2.4" />
+                <circle cx="285" cy="48" r="2.0" /><circle cx="294" cy="45" r="2.3" /><circle cx="301" cy="49" r="1.9" />
+              </g>
+              <text x="282" y="88" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--s-ink)">Primary culture</text>
+              <text class="m" x="282" y="101" text-anchor="middle" font-size="6.4" fill="var(--s-sub)">S1 · S2 · S3 lines</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="336" y1="52" x2="404" y2="52" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#s2-oarr)" />
+              <text class="m" x="370" y="43" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--s-cell)">serial</text>
+              <text class="m" x="370" y="64" text-anchor="middle" font-size="6.2" fill="var(--s-sub)">passaging</text>
+
+              <!-- 3. Macrophage-like S2 Cells -->
+              <text class="m" x="482" y="14" text-anchor="middle" font-size="7.4" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">3 · S2 LINE</text>
+              <!-- Cell 1 (round w/ nucleus) -->
+              <circle cx="446" cy="54" r="15" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.5" />
+              <circle cx="446" cy="54" r="6.2" fill="var(--s-cell)" opacity="0.32" stroke="var(--s-cell)" stroke-width="0.9" />
+              <!-- Cell 2 (gentle macrophage-like lobe + nucleus) -->
+              <path d="M475,37 C486,33 498,38 500,50 C502,60 494,71 482,70 C471,70 465,61 467,51 C468,44 470,40 475,37 Z" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.5" />
+              <circle cx="483" cy="53" r="6.5" fill="var(--s-cell)" opacity="0.32" stroke="var(--s-cell)" stroke-width="0.9" />
+              <!-- Cell 3 (smaller bright round) -->
+              <circle cx="517" cy="49" r="12.5" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.4" />
+              <circle cx="517" cy="49" r="5" fill="var(--s-cell)" opacity="0.32" stroke="var(--s-cell)" stroke-width="0.9" />
+              <text x="482" y="88" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--s-ink)">Macrophage-like</text>
+              <text class="m" x="482" y="101" text-anchor="middle" font-size="6.4" fill="var(--s-sub)">semi-adherent · 10–15 µm</text>
+
+              <!-- Dashed vertical divider -->
+              <line x1="564" y1="16" x2="564" y2="98" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- 4. Key Traits stacked pills -->
+              <text class="m" x="672" y="14" text-anchor="middle" font-size="7.4" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">KEY TRAITS</text>
+              <rect x="586" y="25" width="172" height="20" rx="6" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="0.9" />
+              <text class="m" x="672" y="38" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--s-cell)">22–25 °C · ambient air (no CO₂)</text>
+              <rect x="586" y="51" width="172" height="20" rx="6" fill="var(--s-cnt-soft)" stroke="var(--s-cnt)" stroke-width="0.9" />
+              <text class="m" x="672" y="64" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--s-cnt)">~18–24 h doubling · no trypsin</text>
+              <rect x="586" y="77" width="172" height="20" rx="6" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.9" />
+              <text class="m" x="672" y="90" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--s-cryo)">XX · ~4n (S2-DGRC / S2-DRSC)</text>
+            </svg>
+          </div>
+          <figcaption class="s2-caption"><strong>Figure 1 | Origin and key properties of <em>Drosophila</em> S2 cells.</strong> Derived by Imogene Schneider (1972) from 20–24 h late-stage embryos, S2 cells behave as semi-adherent, macrophage-like hemocytes that grow robustly in ambient air without CO₂. Note: long-term isolates differ in ploidy and exact media preference (check DGRC stock notes when comparing subclones).</figcaption>
+        </figure>
+      </section>
+
+      <!-- Part 1: Reagents & Media -->
+      <div class="proto-part-divider">Reagents &amp; Media</div>
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Materials</h2>
+        </div>
+        <ul class="reagent-list">
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="S2 cells frozen stock" />
+            <div class="reagent-text">
+              <strong><em>Drosophila melanogaster</em> S2 Cells<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono"><span class="storage-tag">Store in LN₂</span></span>
+              <p class="reagent-note">Semi-adherent embryonic cell line maintained at <strong>25 °C in room air (no CO₂ incubator)</strong>. Healthy cells detach easily by gentle pipetting without trypsin.</p>
+            </div>
+          </li>
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Shields and Sang M3 Powder" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>Shields and Sang M3 Insect Medium<sub class="state">(s)</sub></strong>
+                <span class="cat-no mono">(Sigma-Aldrich, S8398) · 39.36 g / bottle · <span class="storage-tag">Store at 4 °C</span></span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="Schneiders Drosophila Medium" />
+                <div class="reagent-alt-body">
+                  <strong>Schneider’s <em>Drosophila</em> Medium (SDM)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Gibco, 21720024) · <span class="storage-tag">Store at 4 °C</span></span>
+                </div>
+              </div>
+              <p class="reagent-note">Base insect medium. Powdered M3 uses KHCO₃ + BPYE; liquid SDM (500 mL) comes w/ L-glutamine &amp; NaHCO₃, or prepare from powder (<code>Sigma-Aldrich, S9895</code>) + NaHCO₃ + CaCl₂ (see <a href="#sdm-media">SDM recipe →</a>).</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="KHCO3" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>KHCO₃ (Potassium Bicarbonate)<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">MW 100.12 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Supplements M3 medium to 5 mM for atmospheric pH buffering (adjust base to <strong>pH 6.6</strong> before adding BPYE).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/khco3.svg" alt="Potassium bicarbonate structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Yeast Extract" />
+            <div class="reagent-text">
+              <strong>Yeast Extract<sub class="state">(s)</sub></strong>
+              <span class="cat-no mono">(Sigma-Aldrich, Y1000) · <span class="storage-tag">Store at RT</span></span>
+              <p class="reagent-note">BPYE nutrient supplement (0.1% w/v final) added after pH 6.6 adjustment of M3 + KHCO₃.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Bacto Peptone" />
+            <div class="reagent-text">
+              <strong>Bacto Peptone<sub class="state">(s)</sub></strong>
+              <span class="cat-no mono">(Difco, 211677) · <span class="storage-tag">Store at RT</span></span>
+              <p class="reagent-note">BPYE protein-hydrolysate supplement (0.25% w/v final) supporting rapid S2 growth in suspension/loose monolayers.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Penicillin-Streptomycin 100x" />
+            <div class="reagent-text">
+              <strong>Penicillin-Streptomycin (100×)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Gibco) · <span class="storage-tag">Store aliquots at −20 °C</span></span>
+              <p class="reagent-note">Optional antibiotic cocktail (1× final). Omit if maintaining antibiotic-free stock cultures.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Heat-inactivated FBS" />
+            <div class="reagent-text">
+              <strong>HI-FBS (Heat-Inactivated Fetal Bovine Serum)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono"><span class="storage-tag">Store at −20 °C / −80 °C</span> (HI: 4 °C)</span>
+              <p class="reagent-note">DGRC recommends high-grade HyClone serum (some lines grow poorly in alternate lots). Thaw at 4 °C O/N → RT ~1 h → heat-inactivate <strong>56 °C for 30–60 min</strong> → cool to RT before adding.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="DMSO" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>DMSO (Dimethyl Sulfoxide, cell-culture grade)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">irritant · skin permeation</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye/respiratory irritation (H315, H319, H335); combustible liquid (H227)" /></span>
+                  <span class="cat-no mono">MW 78.14 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Cryoprotectant used at <strong>10% (v/v)</strong> in freezing medium; remove completely by centrifugation upon thawing.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/dmso.svg" alt="DMSO structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="1x PBS" />
+            <div class="reagent-text">
+              <strong>1× PBS (sterile)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono"><a href="buffers.html#pbs">See 10× PBS recipe →</a> · <span class="storage-tag">Store at RT</span></span>
+              <p class="reagent-note">Used to make 1:100 dilutions (<code>10 µL</code> cell suspension + <code>990 µL</code> PBS) for hemocytometer counting.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Consumables" />
+            <div class="reagent-text">
+              <strong>Culture &amp; Cryo Consumables</strong>
+              <p class="reagent-note">T25 / T75 flasks, <code>15 mL</code> &amp; <code>50 mL</code> conical tubes, <code>0.22 µm</code> sterile bottle-top filters, <code>1 mL</code> cryovials, programmed cooling box (<code>−1 °C/min</code> at −80 °C), hemocytometer, inverted microscope, dry ice, and LN₂ tank.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Standalone M3-BPYE Media Card -->
+      <section class="recipe-card page-break-print" id="m3-bpye" data-scale-group data-base-vol="1000">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">M3-BPYE Complete Medium <span class="recipe-sub">10% HI-FBS</span></h2>
+            <div class="recipe-tags mono"><span>pH 6.6 (before BPYE)</span><span>·</span><span>0.22 µm sterile-filter</span><span>·</span><span><span class="storage-tag">Store at 4 °C</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+            <button type="button" class="scale-btn" data-target-vol="2000">2 L</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>1 L</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="M3 powder" /></td><td>Shields &amp; Sang M3 Powder<sub class="state">(s)</sub> <span class="cat-no mono">(Sigma-Aldrich, S8398)</span></td><td class="mono">1×</td><td>Powder</td><td class="col-num" data-amt="39.36" data-unit="g">39.36 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="KHCO3 amount" /></td><td>KHCO₃<sub class="state">(s)</sub></td><td class="mono">5 mM</td><td>Powder</td><td class="col-num" data-amt="0.5" data-unit="g">0.5 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Yeast Extract amount" /></td><td>Yeast Extract<sub class="state">(s)</sub> <span class="opt-badge">post-pH</span></td><td class="mono">0.1% (w/v)</td><td>Powder</td><td class="col-num" data-amt="1" data-unit="g">1 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Bacto Peptone amount" /></td><td>Bacto Peptone<sub class="state">(s)</sub> <span class="opt-badge">post-pH</span></td><td class="mono">0.25% (w/v)</td><td>Powder</td><td class="col-num" data-amt="2.5" data-unit="g">2.5 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Pen-Strep amount" /></td><td>Pen-Strep (100×)<sub class="state">(aq)</sub></td><td class="mono">1×</td><td class="mono">100×</td><td class="col-num" data-amt="10" data-unit="mL">10 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O base" /></td><td>ddH₂O <span class="cat-no mono">(bring base to vol. before FBS)</span></td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 L</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="HI-FBS amount" /></td><td>HI-FBS<sub class="state">(aq)</sub> <span class="opt-badge">add post-pH</span></td><td class="mono">10% (v/v)</td><td class="mono">100%</td><td class="col-num" data-amt="111" data-unit="mL">111 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>HI-FBS volume note:</strong> Adding <code>111 mL</code> HI-FBS to <code>1 L</code> M3-BPYE base yields exact <code>10.0% (v/v)</code> final (<code>1.11 L</code> total). Practical aliquot batches also support healthy S2 growth: <code>100 mL</code> → <code>9.1%</code>; <code>4</code> aliquots (<code>~90.9 mL</code>) → <code>8.3%</code>; <code>3</code> aliquots (<code>~84 mL</code>) → <code>7.8%</code>.</li>
+        </ul>
+      </section>
+
+      <!-- Standalone SDM Complete Medium Card -->
+      <section class="recipe-card" id="sdm-media" data-scale-group data-base-vol="1000">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">SDM Complete Medium <span class="recipe-sub">From powder (S9895) or liquid</span></h2>
+            <div class="recipe-tags mono"><span>pH 6.7 (via 9.2 → 6.7 cycle)</span><span>·</span><span>0.22 µm sterile-filter</span><span>·</span><span><span class="storage-tag">Store dark at 4 °C</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+            <button type="button" class="scale-btn" data-target-vol="2000">2 L</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>1 L</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM powder S9895" /></td><td>Schneider’s Medium Powder<sub class="state">(s)</sub> <span class="cat-no mono">(Sigma-Aldrich, S9895)</span></td><td class="mono">1×</td><td>Powder</td><td class="col-num" data-amt="24.5" data-unit="g">24.5 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM NaHCO3" /></td><td>NaHCO₃<sub class="state">(s)</sub> <span class="cat-no mono">(or 5.3 mL of 7.5% w/v)</span></td><td class="mono">4.8 mM</td><td>Powder</td><td class="col-num" data-amt="0.4" data-unit="g">0.4 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM CaCl2" /></td><td>CaCl₂ (anhydrous)<sub class="state">(s)</sub> <span class="opt-badge warn">add dropwise</span></td><td class="mono">5.4 mM</td><td>in 50 mL H₂O</td><td class="col-num" data-amt="0.6" data-unit="g">0.6 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM Pen-Strep" /></td><td>Pen-Strep (100×)<sub class="state">(aq)</sub> <span class="opt-badge">optional</span></td><td class="mono">1×</td><td class="mono">100×</td><td class="col-num" data-amt="10" data-unit="mL">10 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM ddH2O" /></td><td>ddH₂O <span class="cat-no mono">(RT; base vol.)</span></td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 L</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM HI-FBS" /></td><td>HI-FBS<sub class="state">(aq)</sub> <span class="opt-badge">add post-filter</span></td><td class="mono">10% (v/v)</td><td class="mono">100%</td><td class="col-num" data-amt="111" data-unit="mL">111 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Liquid shortcut (Gibco, 21720024):</strong> Already contains L-glutamine, NaHCO₃ &amp; CaCl₂ — simply add <strong>55.6 mL HI-FBS</strong> (true 10% v/v; or 50 mL → 9.1%) + optional <code>5 mL 100× Pen-Strep</code> per <code>500 mL</code> bottle. <strong>Check lot label</strong> for exact powder mass of <code>S9895</code>.</li>
+        </ul>
+      </section>
+
+      <!-- Standalone Freezing Medium Card -->
+      <section class="recipe-card" id="freeze-media" data-scale-group data-base-vol="10">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">S2 Freezing Medium <span class="recipe-sub">10% DMSO · fresh</span></h2>
+            <div class="recipe-tags mono"><span>Target: 5 × 10⁶ cells / 1 mL cryovial</span><span>·</span><span>Cool −1 °C/min at −80 °C → LN₂</span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="5">5 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="10">10 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>10 mL</span></th></tr>
+            </thead>
+            <tbody>
+              <tr class="has-alt">
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Complete M3-BPYE" /></td>
+                <td>
+                  <span class="reagent-main">M3-BPYE (10% HI-FBS)<sub class="state">(aq)</sub></span>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="SDM 10% HI-FBS" />
+                    <span class="reagent-alt-body">SDM (10% HI-FBS)<sub class="state">(aq)</sub></span>
+                  </div>
+                </td>
+                <td class="mono">90% (v/v)</td>
+                <td class="mono">1×</td>
+                <td class="col-num" data-amt="9" data-unit="mL">9 mL</td>
+              </tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Freeze DMSO" /></td><td>DMSO<sub class="state">(l)</sub> <span class="opt-badge warn">irritant</span></td><td class="mono">10% (v/v)</td><td class="mono">100%</td><td class="col-num" data-amt="1" data-unit="mL">1 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Cryopreservation serum option:</strong> DGRC recommends up to <strong>20% HI-FBS</strong> (+ <code>10% DMSO</code>) in freezing medium for sensitive <em>Drosophila</em> lines (<code>4–20 × 10⁶ cells/vial</code>).</li>
+        </ul>
+      </section>
+
+      <!-- Workflow Overview (Figure 2) -->
+      <section class="recipe-card" id="schematic">
+        <div class="proto-section-heading">
+          <h2>Workflow Overview</h2>
+          <span class="timing-label">25 °C · no CO₂ required</span>
+        </div>
+        <figure class="s2-fig" aria-label="General four-stage Drosophila S2 cell culture lifecycle">
+          <div class="s2-svg-wrap">
+            <svg viewBox="0 0 780 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="s2-f1-title s2-f1-desc">
+              <title id="s2-f1-title">General Drosophila S2 Cell Culture Lifecycle</title>
+              <desc id="s2-f1-desc">Four symmetrical stages of general Drosophila S2 cell culture: thawing a frozen cryovial (or settling a live flask) and removing DMSO; maintaining semi-adherent cells at 25 °C without CO2 in M3-BPYE or SDM with FBS; gently pipetting without trypsin for optional counting, subculturing, or downstream experiments; and cryopreserving in DMSO-containing medium via controlled-rate cooling at -80 °C before liquid N2 storage.</desc>
+              <defs>
+                <marker id="s2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--s-sub)" />
+                </marker>
+                <clipPath id="s2-flask-clip">
+                  <path d="M244,101 Q244,96 249,96 L283,96 L296,87 L303,97 L292,106 L296,120 Q297,126 291,126 L249,126 Q244,126 244,121 Z" />
+                </clipPath>
+              </defs>
+              <!-- Symmetrical 4-column headers (195 px each: 97.5, 292.5, 487.5, 682.5) -->
+              <text class="m" x="97.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">1 · THAW &amp; RECOVER</text>
+              <text class="m" x="292.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">2 · MAINTAIN (25 °C)</text>
+              <text class="m" x="487.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">3 · COUNT &amp; SPLIT</text>
+              <text class="m" x="682.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">4 · CRYOPRESERVE</text>
+              <!-- Broken vertical dividers -->
+              <line x1="195" y1="28" x2="195" y2="70" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="195" y1="130" x2="195" y2="188" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="390" y1="28" x2="390" y2="70" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="390" y1="130" x2="390" y2="188" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="585" y1="28" x2="585" y2="70" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="585" y1="130" x2="585" y2="188" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Stage 1: Cryovial -->
+              <rect x="33.5" y="30" width="128" height="18" rx="9" fill="var(--s-med-soft)" stroke="var(--s-med)" stroke-width="0.9" />
+              <text class="m" x="97.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--s-med)">frozen stock · vial</text>
+              <rect x="81" y="64" width="33" height="8" rx="2" fill="var(--s-bg)" stroke="var(--s-med)" stroke-width="1.5" />
+              <rect x="83" y="72" width="29" height="63" rx="6" fill="var(--s-med-soft)" stroke="var(--s-med)" stroke-width="1.6" />
+              <line x1="83" y1="95" x2="112" y2="95" stroke="var(--s-med)" stroke-width="1" stroke-dasharray="2 2" />
+              <text class="m" x="97.5" y="116" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--s-med)">cryo-</text>
+              <text class="m" x="97.5" y="125" text-anchor="middle" font-size="6.2" fill="var(--s-sub)">vial</text>
+              <text x="97.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--s-ink)">Thaw &amp; wash</text>
+              <text class="m" x="97.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--s-sub)">spin to remove DMSO</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="138" y1="100" x2="238" y2="100" stroke="var(--s-sub)" stroke-width="1.4" marker-end="url(#s2-arr)" />
+              <text class="m" x="195" y="90" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--s-cell)">seed</text>
+              <text class="m" x="195" y="114" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">fresh medium</text>
+
+              <!-- Stage 2: Canted-neck T-flask + culture dish at 25 C -->
+              <rect x="225.5" y="30" width="134" height="18" rx="9" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="0.9" />
+              <text class="m" x="292.5" y="42" text-anchor="middle" font-size="6.9" font-weight="600" fill="var(--s-cell)">M3-BPYE or SDM + FBS</text>
+              <text class="m" x="292.5" y="68" text-anchor="middle" font-size="6.7" font-weight="600" fill="var(--s-cell)">T-flask / plate</text>
+              <!-- Canted-neck T-flask (side profile w/ liquid & settled S2 cells) -->
+              <path d="M244,101 Q244,96 249,96 L283,96 L296,87 L303,97 L292,106 L296,120 Q297,126 291,126 L249,126 Q244,126 244,121 Z" fill="var(--s-bg)" />
+              <g clip-path="url(#s2-flask-clip)">
+                <rect x="242" y="109" width="58" height="20" fill="var(--s-cell-soft)" />
+                <line x1="242" y1="109" x2="300" y2="109" stroke="var(--s-cell)" stroke-width="0.8" opacity="0.55" />
+                <g fill="var(--s-cell)">
+                  <circle cx="252" cy="122.2" r="2.0" /><circle cx="260" cy="122.6" r="1.8" /><circle cx="268" cy="122.1" r="2.1" />
+                  <circle cx="277" cy="122.5" r="1.9" /><circle cx="285" cy="122.1" r="2.0" /><circle cx="264" cy="116.2" r="1.6" opacity="0.8" />
+                  <circle cx="279" cy="115.6" r="1.5" opacity="0.75" />
+                </g>
+              </g>
+              <path d="M244,101 Q244,96 249,96 L283,96 L296,87 L303,97 L292,106 L296,120 Q297,126 291,126 L249,126 Q244,126 244,121 Z" fill="none" stroke="var(--s-cell)" stroke-width="1.5" stroke-linejoin="round" />
+              <!-- Ribbed screw cap on canted neck -->
+              <g transform="translate(301,91) rotate(-35)">
+                <rect x="-1" y="-7.5" width="7.5" height="15" rx="1.8" fill="var(--s-cell)" opacity="0.88" />
+                <line x1="1.6" y1="-5.5" x2="1.6" y2="5.5" stroke="var(--s-bg)" stroke-width="0.8" opacity="0.65" />
+                <line x1="4.0" y1="-5.5" x2="4.0" y2="5.5" stroke="var(--s-bg)" stroke-width="0.8" opacity="0.65" />
+              </g>
+              <!-- Mini tilted culture plate / dish -->
+              <path d="M312,115 L312,122 A15.5,4.8 0 0 0 343,122 L343,115 Z" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.3" stroke-linejoin="round" />
+              <ellipse cx="327.5" cy="115" rx="15.5" ry="4.8" fill="var(--s-bg)" stroke="var(--s-cell)" stroke-width="1.3" />
+              <ellipse cx="327.5" cy="115.6" rx="12.5" ry="3.2" fill="var(--s-cell-soft)" opacity="0.7" />
+              <g fill="var(--s-cell)">
+                <circle cx="321" cy="116" r="1.2" /><circle cx="327" cy="116.8" r="1.3" /><circle cx="333.5" cy="115.7" r="1.1" />
+              </g>
+              <text x="292.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--s-ink)">Incubate in air</text>
+              <text class="m" x="292.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--s-sub)">25 °C · semi-adherent</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="351" y1="100" x2="440" y2="100" stroke="var(--s-sub)" stroke-width="1.4" marker-end="url(#s2-arr)" />
+              <text class="m" x="390" y="90" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--s-cnt)">gentle pipette</text>
+              <text class="m" x="390" y="114" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">no trypsin</text>
+
+              <!-- Stage 3: Hemocytometer grid -->
+              <rect x="427.5" y="30" width="120" height="18" rx="9" fill="var(--s-cnt-soft)" stroke="var(--s-cnt)" stroke-width="0.9" />
+              <text class="m" x="487.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--s-cnt)">density check</text>
+              <rect x="455.5" y="68" width="64" height="64" rx="5" fill="var(--s-bg)" stroke="var(--s-cnt)" stroke-width="1.6" />
+              <line x1="476.8" y1="68" x2="476.8" y2="132" stroke="var(--s-cnt)" stroke-width="0.7" opacity="0.55" />
+              <line x1="498.2" y1="68" x2="498.2" y2="132" stroke="var(--s-cnt)" stroke-width="0.7" opacity="0.55" />
+              <line x1="455.5" y1="89.3" x2="519.5" y2="89.3" stroke="var(--s-cnt)" stroke-width="0.7" opacity="0.55" />
+              <line x1="455.5" y1="110.7" x2="519.5" y2="110.7" stroke="var(--s-cnt)" stroke-width="0.7" opacity="0.55" />
+              <g fill="var(--s-cnt)">
+                <circle cx="466" cy="78" r="2.2" /><circle cx="487" cy="79" r="2.0" /><circle cx="508" cy="81" r="2.3" />
+                <circle cx="465" cy="99" r="2.0" /><circle cx="488" cy="100" r="2.4" /><circle cx="507" cy="99" r="2.0" />
+                <circle cx="468" cy="121" r="2.2" /><circle cx="486" cy="120" r="2.0" /><circle cx="510" cy="122" r="2.2" />
+              </g>
+              <text x="487.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--s-ink)">Subculture or use</text>
+              <text class="m" x="487.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--s-sub)">passage · expand · assay</text>
+
+              <!-- Arrow 3->4 -->
+              <line x1="532" y1="100" x2="628" y2="100" stroke="var(--s-sub)" stroke-width="1.4" marker-end="url(#s2-arr)" />
+              <text class="m" x="585" y="90" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--s-cryo)">DMSO</text>
+              <text class="m" x="585" y="114" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">+ FBS medium</text>
+
+              <!-- Stage 4: Freezing box -> LN2 -->
+              <rect x="622.5" y="30" width="120" height="18" rx="9" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.9" />
+              <text class="m" x="682.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--s-cryo)">−80 °C → LN₂</text>
+              <rect x="646.5" y="74" width="72" height="52" rx="6" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="1.6" />
+              <g fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0">
+                <circle cx="660" cy="89" r="5" /><circle cx="675" cy="89" r="5" /><circle cx="690" cy="89" r="5" /><circle cx="705" cy="89" r="5" />
+                <circle cx="660" cy="109" r="5" /><circle cx="675" cy="109" r="5" /><circle cx="690" cy="109" r="5" /><circle cx="705" cy="109" r="5" />
+              </g>
+              <text class="m" x="682.5" y="139" text-anchor="middle" font-size="6.5" fill="var(--s-cryo)">~−1 °C/min O/N</text>
+              <text x="682.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--s-ink)">Bank in LN₂</text>
+              <text class="m" x="682.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--s-sub)">long-term storage</text>
+            </svg>
+          </div>
+          <figcaption class="s2-caption"><strong>Figure 2 | General <em>Drosophila</em> S2 cell culture workflow.</strong> S2 cells grow semi-adherently at 25 °C in ambient air (no CO₂) in M3-BPYE or Schneider’s medium supplemented with FBS, and detach by gentle pipetting without trypsin. Specific spin speeds, seeding densities, serum percentages, and flask sizes depend on the subclone and downstream application; steps below give one validated setup.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Part 2: Procedure (I–IV split into standalone cards matching site convention) -->
+      <div class="proto-part-divider page-break-print">Procedure</div>
+
+      <section class="recipe-card" id="media-prep">
+        <div class="proto-section-heading">
+          <h2>I. Complete Media Preparation</h2>
+          <span class="timing-label">TIMING ~1.5 h + O/N FBS thaw</span>
+        </div>
+
+        <div class="critical-box">
+          <strong>Safety &amp; Aseptic Handling</strong>
+          Perform all open media, passaging, and freezing steps inside a biosafety cabinet (BSC) using sterile technique. Wear cryo gloves and eye/face protection when retrieving ampoules from <strong>liquid N₂</strong>. Always remove <strong>10% DMSO</strong> completely after thawing.
+        </div>
+
+        <figure class="s2-fig" id="s2-fbs-fig" aria-label="Heat-inactivation schedule for FBS aliquots">
+          <div class="s2-mini-wrap">
+            <svg viewBox="0 0 740 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FBS thawing and 56 °C heat-inactivation workflow">
+              <defs>
+                <marker id="s2-marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--s-sub)" />
+                </marker>
+              </defs>
+              <rect x="8" y="10" width="110" height="38" rx="6" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="1.1" />
+              <text class="m" x="63" y="26.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--s-cryo)">FBS at −80 °C</text>
+              <text class="m" x="63" y="39" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">frozen aliquots</text>
+              <line x1="122" y1="29" x2="148" y2="29" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#s2-marr)" />
+              <rect x="152" y="10" width="112" height="38" rx="6" fill="var(--s-cnt-soft)" stroke="var(--s-cnt)" stroke-width="1.1" />
+              <text class="m" x="208" y="26.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--s-cnt)">4 °C · O/N</text>
+              <text class="m" x="208" y="39" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">slow thaw</text>
+              <line x1="268" y1="29" x2="294" y2="29" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#s2-marr)" />
+              <rect x="298" y="10" width="104" height="38" rx="6" fill="var(--s-med-soft)" stroke="var(--s-med)" stroke-width="1.1" />
+              <text class="m" x="350" y="26.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--s-med)">RT · ~1 h</text>
+              <text class="m" x="350" y="39" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">equilibrate</text>
+              <line x1="406" y1="29" x2="432" y2="29" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#s2-marr)" />
+              <rect x="436" y="10" width="132" height="38" rx="6" fill="var(--s-heat-soft)" stroke="var(--s-heat)" stroke-width="1.2" />
+              <text class="m" x="502" y="26.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--s-heat)">56 °C · 30–60 min</text>
+              <text class="m" x="502" y="39" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">metal / water bath</text>
+              <line x1="572" y1="29" x2="598" y2="29" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#s2-marr)" />
+              <rect x="602" y="10" width="130" height="38" rx="6" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.1" />
+              <text class="m" x="667" y="26.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--s-cell)">Cool RT → Add</text>
+              <text class="m" x="667" y="39" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">0.22 µm filter mix</text>
+            </svg>
+          </div>
+          <figcaption class="s2-caption"><strong>HI-FBS (Heat-Inactivated Fetal Bovine Serum):</strong> FBS heated at <strong>56 °C for 30–60 min</strong> to irreversibly inactivate heat-labile <em>complement</em> proteins (which can cause cell lysis, clumping, or slow growth) while preserving most growth factors and hormones. Avoid heating &gt;60 min, as prolonged heat can degrade serum nutrients and promote precipitation.</figcaption>
+        </figure>
+
+        <p class="s2-opt-label">FBS Heat Inactivation (prepare HI-FBS before Option A / B)</p>
+        <ol class="steps-list s2-substeps">
+          <li>Thaw frozen FBS (<code>−20 to −30 °C</code> or <code>−80 °C</code> aliquots) at <strong>4 °C overnight</strong>; avoid repeated freeze–thaw cycles.</li>
+          <li>Equilibrate thawed serum to <strong>RT (~1 h)</strong>, swirling gently to mix without foaming.</li>
+          <li>Heat-inactivate in a <strong>56 °C water or metal bath for 30–60 min</strong> (swirl once midway for uniform heating; keep the serum level submerged).</li>
+          <li>Cool back to <strong>RT</strong> before adding to base medium and sterile-filtering (<code>0.22 µm</code>). Store any unused HI-FBS at <strong>4 °C</strong> (DGRC SOP).</li>
+        </ol>
+
+        <p class="s2-opt-label">Option A · M3-BPYE Complete Medium (1 L from powder)</p>
+        <ol class="steps-list">
+          <li>Add <strong>~500 mL ddH₂O</strong> to a clean 1 L bottle. Dissolve <strong>39.36 g</strong> (1 bottle) <strong>Shields &amp; Sang M3 powder</strong> (<code>Sigma-Aldrich, S8398</code>) and <strong>0.50 g KHCO₃</strong> completely.</li>
+          <li>Adjust <strong>pH to 6.6</strong> (calibrated meter or narrow-range pH 6–8 strips; usually minimal adjustment required).</li>
+          <li>Add <strong>1.00 g Yeast Extract</strong> (<code>Y1000</code>), <strong>2.50 g Bacto Peptone</strong> (<code>211677</code>), and <strong>10 mL 100× Pen-Strep</strong>. Bring base volume to <strong>1 L</strong> with ddH₂O.</li>
+          <li>Add cooled <strong>HI-FBS</strong> (<strong>111 mL</strong> for true 10% v/v; see <a href="#m3-bpye">aliquot options</a>), sterile-filter via <strong><code>0.22 µm</code></strong>, and store at <strong>4 °C</strong>.</li>
+        </ol>
+
+        <p class="s2-opt-label">Option B · Schneider’s <em>Drosophila</em> Medium (SDM, 1 L from S9895 powder)</p>
+        <ol class="steps-list" start="5">
+          <li><em>Liquid bottle shortcut:</em> For <strong>Gibco 21720024</strong> (<code>500 mL</code>), simply add <strong>55.6 mL HI-FBS</strong> (+ optional <code>5 mL 100× Pen-Strep</code>) and store at <strong>4 °C</strong> — skip Steps 6–9.</li>
+          <li>Disperse <strong>~24.5 g S9895 powder</strong> (check lot label) in <strong>~900 mL RT ddH₂O</strong> (<em>do not heat water</em>; suspension will be cloudy). Add <strong>0.4 g NaHCO₃</strong> (or <code>5.3 mL 7.5% w/v</code>) and stir until dissolved.</li>
+          <li><span class="step-key">pH cycling to clear:</span> Adjust pH <strong>up to 9.2 ± 0.2</strong> with NaOH and stir <strong>≥10 min</strong> (may stay turbid), then adjust pH <strong>down to 6.7 ± 0.2</strong> with HCl until the solution clears.</li>
+          <li>Dissolve <strong>0.6 g anhydrous CaCl₂</strong> (<code>Sigma-Aldrich, C5670</code>) separately in <strong>50 mL H₂O</strong>; add <strong>slowly dropwise</strong> while stirring rapidly to avoid precipitation.</li>
+          <li>Adjust pH <strong>0.1–0.3 below target</strong> (<code>~6.5–6.8</code> post-filter; ~360 mOsm ±5%), bring to <strong>1 L</strong> with H₂O, and sterile-filter immediately through <strong><code>0.22 µm</code></strong>. Store dark at <strong>4 °C</strong>; add <strong>10% HI-FBS</strong> (<code>111 mL/L</code>) before use.</li>
+        </ol>
+      </section>
+
+      <section class="recipe-card" id="thawing">
+        <div class="proto-section-heading">
+          <h2>II. Thawing S2 Cells from Liquid N₂</h2>
+          <span class="timing-label">TIMING ~15 min + 3 d</span>
+        </div>
+        <ol class="steps-list" start="10">
+          <li>Pre-warm complete <strong>M3-BPYE</strong> (or <strong>SDM + 10% HI-FBS</strong>) to <strong>25 °C</strong>. Pipette <strong>5 mL</strong> into a sterile 15 mL conical tube.</li>
+          <li>Retrieve one S2 cryovial from <strong>liquid N₂</strong>. Immediately thaw by adding <strong>500 µL</strong> warm medium into the vial and gently pipetting up and down until ice melts <em>(avoid hard pipetting against solid ice — alternatively, hand-warm or swirl in a 25–30 °C water bath until only a small ice crystal remains, sanitize the exterior, then gently transfer with 500 µL warm medium)</em>, and transfer the entire suspension into the prepared 15 mL tube.</li>
+          <li>Centrifuge at <strong>300 × g for 5 min</strong> <em>(up to 1,000 × g tolerated for rapid spin)</em>. Aspirate/discard supernatant completely to remove <strong>DMSO</strong>.</li>
+          <li>Gently resuspend the cell pellet in <strong>5 mL fresh 25 °C medium</strong> and transfer to a <strong>T25 flask (25 cm²)</strong>. Inspect under an inverted microscope (light debris post-thaw is normal — <strong>do not discard</strong>).</li>
+          <li>Incubate at <strong>25 °C (ambient air, no CO₂)</strong>. Check settling/morphology at <strong>30–60 min</strong> and culture undisturbed for <strong>~3 days</strong> until dense and healthy.</li>
+        </ol>
+      </section>
+
+      <section class="recipe-card" id="passaging">
+        <div class="proto-section-heading">
+          <h2>III. Passaging &amp; Hemocytometer Counting</h2>
+          <span class="timing-label">TIMING ~15 min q3–4 d</span>
+        </div>
+        <ol class="steps-list" start="15">
+          <li>Dislodge semi-adherent S2 cells by gently pipetting medium over the flask bottom several times (<em>no trypsin required</em>). Keep cells in suspension for transfer or counting.</li>
+          <li>To count, dilute <strong>10 µL cell suspension + 990 µL 1× PBS</strong> (<strong>1:100 dilution</strong>). Load onto a Neubauer hemocytometer and count 1 primary square (<code>0.1 µL</code>; average 4 corners for accuracy). Concentration = <strong>Count × 10⁶ cells/mL</strong>.</li>
+          <li>For routine expansion, seed <strong>~1.5–3 × 10⁶ cells per T75 flask</strong> in <code>10–15 mL</code> fresh medium (e.g., 1.5 mL of a dense T75 into 12–13.5 mL). Passage every <strong>3–4 days</strong> at <strong>25 °C</strong>; typical yield is <strong>~15–22 × 10⁶ cells per confluent T75</strong>.</li>
+        </ol>
+
+        <div class="s2-calc" id="s2-calc" aria-label="S2 hemocytometer and cryopreservation calculator">
+          <div class="s2-calc-head">
+            <span class="s2-calc-eyebrow">Cell Count &amp; Cryo Calculator</span>
+            <button type="button" class="s2-calc-reset" id="s2-reset">Reset defaults</button>
+          </div>
+          <div class="s2-calc-grid">
+            <div class="s2-field">
+              <label for="s2-cnt">Avg. count / square</label>
+              <div class="s2-input-wrap">
+                <input id="s2-cnt" type="number" min="0" step="0.5" value="28" inputmode="decimal" />
+                <span class="s2-unit">cells</span>
+              </div>
+            </div>
+            <div class="s2-field">
+              <label for="s2-dil">Dilution factor</label>
+              <div class="s2-input-wrap">
+                <input id="s2-dil" type="number" min="1" step="10" value="100" inputmode="numeric" />
+                <span class="s2-unit">×</span>
+              </div>
+            </div>
+            <div class="s2-field">
+              <label for="s2-vol">Resuspension vol.</label>
+              <div class="s2-input-wrap">
+                <input id="s2-vol" type="number" min="0.1" step="0.5" value="1" inputmode="decimal" />
+                <span class="s2-unit">mL</span>
+              </div>
+            </div>
+            <div class="s2-field">
+              <label for="s2-tgt">Target per vial / assay</label>
+              <div class="s2-input-wrap">
+                <input id="s2-tgt" type="number" min="0.5" step="0.5" value="5" inputmode="decimal" />
+                <span class="s2-unit">M</span>
+              </div>
+            </div>
+          </div>
+          <div class="s2-calc-foot">
+            <div class="s2-calc-math" id="s2-math">Total cells: <strong>28.0 M</strong> · Freeze vol. (5 M/mL): <strong>5.6 mL</strong></div>
+            <div class="s2-calc-result-group">
+              <span class="s2-calc-out" id="s2-out">28.0 × 10⁶ / mL</span>
+              <span class="s2-tier" id="s2-tier">5 vials (5 M)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="recipe-card" id="cryopreservation">
+        <div class="proto-section-heading">
+          <h2>IV. Cryopreservation (5 × 10⁶ cells / vial)</h2>
+          <span class="timing-label">TIMING ~20 min + O/N</span>
+        </div>
+        <ol class="steps-list" start="18">
+          <li>Harvest healthy log-phase cells (ideally ≥90% viability) and count as above. Pellet required cells at <strong>300 × g for 5 min</strong> and aspirate spent medium completely.</li>
+          <li>Gently resuspend pellet in fresh <strong><a href="#freeze-media">S2 Freezing Medium</a></strong> (M3-BPYE or SDM + 10–20% HI-FBS + <strong>10% DMSO</strong>) to <strong>5 × 10⁶ cells/mL</strong>.</li>
+          <li>Dispense <strong>1 mL per labeled cryovial</strong> (line, passage P#, date, <code>5M</code>, medium). Place immediately inside a <strong>programmed cooling box</strong> (~<code>−1 °C/min</code>) at <strong>−80 °C overnight</strong>.</li>
+          <li>Next day, transfer cryovials rapidly <strong>on dry ice</strong> into the <strong>liquid N₂ tank</strong> for long-term storage.</li>
+        </ol>
+
+        <div class="qc-box"><strong>QC Checkpoint</strong>Post-thaw recovery should show rising density of bright, round, phase-refractile S2 cells from Day 0 → Day 2 → Day 4. Test-thaw <strong>1 frozen vial</strong> whenever banking a large batch before discarding backup flasks.</div>
+        <div class="pause-box"><strong>Pause Point</strong>S2 stocks banked at <strong>5 × 10⁶ cells/vial</strong> in 10% DMSO remain viable in <strong>LN₂</strong> long-term.</div>
+      </section>
+
+      <!-- Culture Volumes, Media Transition, Troubleshooting & Recovery Schematic (Page 4) -->
+      <section class="recipe-card page-break-print" id="reference-tables">
+        <div class="proto-section-heading">
+          <h2>Culture Reference &amp; Troubleshooting</h2>
+          <span class="timing-label">DGRC guidelines</span>
+        </div>
+
+        <div class="s2-two-col">
+          <div>
+            <p class="s2-mini-head">Recommended Culture Volumes</p>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Culture Vessel</th><th class="col-num">Volume</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>6-well plate</td><td class="col-num">2 mL/well</td></tr>
+                  <tr><td>35 mm plate</td><td class="col-num">1 mL</td></tr>
+                  <tr><td>60 mm plate</td><td class="col-num">4 mL</td></tr>
+                  <tr><td>100 mm plate</td><td class="col-num">10 mL</td></tr>
+                  <tr><td>T25 flask (25 cm²)</td><td class="col-num">5 mL</td></tr>
+                  <tr><td>T75 flask (75 cm²)</td><td class="col-num">15 mL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <p class="s2-mini-head">Media Transition (M3 → New Medium)</p>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr><th>Passage</th><th class="col-num">M3-Based</th><th class="col-num">New (e.g. SDM)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono"><strong>P1</strong></td><td class="col-num">75%</td><td class="col-num">25%</td></tr>
+                  <tr><td class="mono"><strong>P2</strong></td><td class="col-num">50%</td><td class="col-num">50%</td></tr>
+                  <tr><td class="mono"><strong>P3</strong></td><td class="col-num">25%</td><td class="col-num">75%</td></tr>
+                  <tr><td class="mono"><strong>P4</strong></td><td class="col-num">0%</td><td class="col-num">100%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="s2-mini-note">Start in mid-log phase; seed slightly denser to offset adaptation loss and monitor morphology.</p>
+          </div>
+        </div>
+
+        <p class="s2-mini-head">Troubleshooting Quick Guide</p>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th>Issue</th><th>Possible Cause</th><th>Recommended Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Cells not attaching</strong></td><td>Insufficient settling time</td><td>Allow more time (30–60 min+) or replate to a smaller vessel</td></tr>
+              <tr><td><strong>High cell death</strong></td><td>Held too long at −80 °C / dry ice</td><td>Thaw cryopreserved ampoules promptly upon receipt</td></tr>
+              <tr><td><strong>Debris in culture</strong></td><td>Normal freeze-thaw / shipping stress</td><td><strong>Do not discard</strong> — allow recovery or move to a smaller vessel</td></tr>
+              <tr><td><strong>Slow growth</strong></td><td>Over-dilution or poor adaptation</td><td>Increase seeding density or shift down to a smaller vessel</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="s2-fig s2-fig-gap" id="s2-rec-fig" aria-label="Post-thaw recovery density progression from Day 0 to Day 4">
+          <div class="s2-svg-wrap">
+            <svg viewBox="0 0 780 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="s2-f2-title s2-f2-desc">
+              <title id="s2-f2-title">Typical Post-Thaw S2 Recovery Under Inverted Microscope</title>
+              <desc id="s2-f2-desc">Schematic microscope field progression for a thawed S2 cryovial in a T25 flask at 25 °C: Day 0 sparse cells with minor debris, Day 2 active proliferation with intermediate density, and Day 4 dense confluent lawn of bright round cells ready to split to T75 flasks.</desc>
+              <defs>
+                <marker id="s2-rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--s-sub)" />
+                </marker>
+              </defs>
+              <!-- Field 1: Day 0 -->
+              <circle cx="130" cy="56" r="42" fill="var(--s-bg)" stroke="var(--s-div)" stroke-width="1.8" />
+              <g fill="var(--s-cell)" opacity="0.85">
+                <circle cx="114" cy="44" r="2.2" /><circle cx="144" cy="49" r="2.0" /><circle cx="128" cy="68" r="2.3" />
+                <circle cx="140" cy="66" r="1.9" /><circle cx="118" cy="59" r="1.8" />
+              </g>
+              <g fill="var(--s-sub)" opacity="0.5">
+                <circle cx="109" cy="68" r="1.1" /><circle cx="135" cy="36" r="1.0" /><circle cx="151" cy="59" r="1.2" />
+              </g>
+              <text class="m" x="130" y="112" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--s-ink)">Day 0</text>
+              <text class="m" x="130" y="123" text-anchor="middle" font-size="6.4" fill="var(--s-sub)">sparse · minor debris</text>
+
+              <line x1="184" y1="56" x2="328" y2="56" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#s2-rarr)" />
+              <text class="m" x="256" y="47" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">25 °C · +48 h</text>
+
+              <!-- Field 2: Day 2 -->
+              <circle cx="390" cy="56" r="42" fill="var(--s-bg)" stroke="var(--s-cnt)" stroke-width="1.8" />
+              <g fill="var(--s-cell)" opacity="0.88">
+                <circle cx="366" cy="42" r="2.1" /><circle cx="378" cy="38" r="2.0" /><circle cx="395" cy="34" r="2.2" />
+                <circle cx="412" cy="44" r="2.0" /><circle cx="369" cy="56" r="2.2" /><circle cx="384" cy="52" r="1.9" />
+                <circle cx="398" cy="55" r="2.3" /><circle cx="414" cy="59" r="2.0" /><circle cx="375" cy="70" r="2.2" />
+                <circle cx="391" cy="68" r="2.0" /><circle cx="406" cy="73" r="2.1" /><circle cx="383" cy="80" r="1.9" />
+                <circle cx="364" cy="68" r="1.8" /><circle cx="405" cy="35" r="1.9" />
+              </g>
+              <text class="m" x="390" y="112" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--s-ink)">Day 2</text>
+              <text class="m" x="390" y="123" text-anchor="middle" font-size="6.4" fill="var(--s-sub)">dividing · bright round</text>
+
+              <line x1="444" y1="56" x2="588" y2="56" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#s2-rarr)" />
+              <text class="m" x="516" y="47" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">25 °C · +48 h</text>
+
+              <!-- Field 3: Day 4 -->
+              <circle cx="650" cy="56" r="42" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.8" />
+              <g fill="var(--s-cell)" opacity="0.92">
+                <circle cx="630" cy="36" r="2.1" /><circle cx="642" cy="30" r="2.0" /><circle cx="655" cy="28" r="2.2" /><circle cx="668" cy="33" r="2.0" />
+                <circle cx="622" cy="48" r="2.0" /><circle cx="635" cy="46" r="2.2" /><circle cx="647" cy="42" r="2.1" /><circle cx="661" cy="44" r="2.2" /><circle cx="675" cy="46" r="2.0" />
+                <circle cx="619" cy="60" r="2.1" /><circle cx="632" cy="59" r="2.0" /><circle cx="644" cy="56" r="2.3" /><circle cx="657" cy="57" r="2.1" /><circle cx="671" cy="59" r="2.2" /><circle cx="681" cy="57" r="1.9" />
+                <circle cx="627" cy="72" r="2.1" /><circle cx="640" cy="71" r="2.2" /><circle cx="653" cy="69" r="2.0" /><circle cx="666" cy="72" r="2.1" /><circle cx="676" cy="70" r="1.9" />
+                <circle cx="637" cy="83" r="2.0" /><circle cx="650" cy="84" r="2.2" /><circle cx="663" cy="81" r="2.0" />
+              </g>
+              <text class="m" x="650" y="112" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--s-ink)">Day 4</text>
+              <text class="m" x="650" y="123" text-anchor="middle" font-size="6.4" fill="var(--s-cell)">dense lawn · ready to split</text>
+            </svg>
+          </div>
+          <figcaption class="s2-caption"><strong>Figure 3 | Post-thaw S2 recovery benchmark (schematic).</strong> Typical density progression in a T25 flask at 25 °C: sparse single cells with mild debris on Day 0 expand into a dense lawn of uniform, bright, round cells by Day 4.</figcaption>
+        </figure>
+      </section>
+
+      <section class="recipe-card" id="notes">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Notes</h2>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Doubling time &amp; passage interval:</strong> At <strong>22–25 °C</strong>, S2 cells typically double every <strong>~18–24 h</strong> (closer to ~24 h at 25 °C; ~14–16 h at 27–28 °C, depending on serum and medium). Split every <strong>3–4 days</strong> before overgrowth degrades viability.</li>
+          <li><strong>Why no CO₂ is needed:</strong> Both Shields &amp; Sang M3 (buffered w/ KHCO₃) and Schneider’s <em>Drosophila</em> Medium (SDM) maintain stable pH near <code>6.6–6.8</code> in ambient air at <strong>25 °C</strong> — placing S2 flasks inside a 5% CO₂ mammalian incubator acidifies the medium and stresses the cells.</li>
+          <li><strong>Why heat-inactivate FBS at 56 °C for 30–60 min:</strong> Heat inactivation destroys heat-labile complement proteins that can reduce S2 viability and cause clumping (avoid &gt;60 min). Always allow FBS to return to RT before adding to medium and before sterile filtration.</li>
+          <li><strong>No trypsin needed:</strong> S2 cells adhere very loosely; vigorous-enough gentle pipetting lifts nearly the entire population without enzymatic damage. Do not split too sparsely — seeding below ~1–1.5 × 10⁶ cells per T75 slows recovery.</li>
+          <li><strong>Spin speed &amp; DMSO removal:</strong> <code>300 × g, 5 min</code> is the preferred gentle harvest/wash speed for routine S2 handling; brief <code>1,000 × g, 5 min</code> was also tolerated on thawing. Always aspirate thaw supernatant thoroughly so residual DMSO does not inhibit initial attachment/growth.</li>
+          <li><strong>Hemocytometer shortcut:</strong> With a <code>1:100</code> dilution (<code>10 µL</code> cells + <code>990 µL</code> PBS), a single large Neubauer square (<code>0.1 µL</code>) translates directly as <strong><code>Count × 10⁶ cells/mL</code></strong> (e.g., <code>28</code> counted in 1 mL suspension = <code>28 M</code> cells).</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Cherbas, L. <a href="https://dgrc.bio.indiana.edu/include/file/Cell%20CultureMedium.pdf" target="_blank" rel="noopener"><em>Protocol: Tissue Culture Medium (M3+BPYE)</em></a>. <strong>Drosophila Genomics Resource Center (DGRC)</strong>, Indiana University (Oct 21, 2008).</li>
+          <li>Luhur, A. <a href="https://dgrc.bio.indiana.edu/include/file/Drosophila_Cell_Line_SOP_Arrival.pdf" target="_blank" rel="noopener"><em>Standard Operating Procedure (SOP) for Handling Drosophila Cells</em></a>. <strong>Drosophila Genomics Resource Center (DGRC)</strong>, Indiana University (Feb 17, 2025).</li>
+          <li>Shields, G. &amp; Sang, J. H. Improved medium for culture of <em>Drosophila</em> embryonic cells. <em>Dros. Inf. Serv.</em> <strong>52</strong>, 161 (1977) — Sigma-Aldrich <code>S8398</code>.</li>
+          <li>Schneider, I. Cell lines derived from late embryonic stages of <em>Drosophila melanogaster</em>. <em>J. Embryol. Exp. Morphol.</em> <strong>27</strong>, 353–365 (1972).</li>
+          <li>Sigma-Aldrich Product Information: <a href="https://www.sigmaaldrich.com/US/en/product/sigma/s9895" target="_blank" rel="noopener">Schneider’s Insect Medium Powder (<code>S9895</code>)</a>; Gibco liquid SDM (<code>21720024</code>).</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="dna-fish.html">← DNA-FISH</a>
+        <a href="../index.html#protocols">Back to Protocols →</a>
+      </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261229-4"></script>
+  <script src="../section-nav.js?v=20261227-1"></script>
+  <script>
+    (function () {
+      var cnt = document.getElementById('s2-cnt');
+      var dil = document.getElementById('s2-dil');
+      var vol = document.getElementById('s2-vol');
+      var tgt = document.getElementById('s2-tgt');
+      var math = document.getElementById('s2-math');
+      var out = document.getElementById('s2-out');
+      var tier = document.getElementById('s2-tier');
+      var reset = document.getElementById('s2-reset');
+      if (!cnt || !out) return;
+      function update() {
+        var c = Math.max(0, Number(cnt.value) || 0);
+        var d = Number(dil.value) || 0;
+        var v = Number(vol.value) || 0;
+        var t = Number(tgt.value) || 0;
+        if (d <= 0 || v <= 0 || t <= 0) {
+          out.textContent = '—';
+          if (math) math.textContent = 'Enter positive dilution, volume, and target';
+          if (tier) tier.textContent = 'Check input';
+          return;
+        }
+        // Standard Neubauer square = 0.1 µL => × 10^4 per mL × dilution
+        var concM = (c * d) / 100; // in 10^6 cells/mL
+        var totalM = concM * v;
+        var vialsExact = totalM / t;
+        var vialsFloor = Math.floor(vialsExact);
+        out.textContent = concM.toFixed(1) + ' × 10⁶ / mL';
+        if (math) {
+          math.innerHTML = 'Total cells: <strong>' + totalM.toFixed(1) + ' M</strong> · Freeze vol. (' + t + ' M/mL): <strong>' + (totalM / t).toFixed(1) + ' mL</strong>';
+        }
+        if (tier) {
+          tier.textContent = vialsFloor + ' vials (' + t + ' M)';
+        }
+      }
+      [cnt, dil, vol, tgt].forEach(function (el) { el.addEventListener('input', update); });
+      if (reset) {
+        reset.addEventListener('click', function () {
+          cnt.value = '28';
+          dil.value = '100';
+          vol.value = '1';
+          tgt.value = '5';
+          update();
+        });
+      }
+      update();
+    })();
+  </script>
+</body>
+</html>

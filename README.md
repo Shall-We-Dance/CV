@@ -46,12 +46,12 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   - `NodePeek`
 - Each card includes a concise description, 1–2 action chips, tag, and language indicator.
 
-### Wet Lab & Protocols (14 Interactive Protocols + 1 Writing Guide)
+### Wet Lab & Protocols (17 Interactive Protocols + 1 Writing Guide)
 - Homepage index organized into a **6-category 2×3 grid** ordered from general solutions to specialized assays:
   - Available protocols appear as crimson buttons **above** the dashed divider; local protocols not yet formatted appear **below**.
   - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Organize & Write Protocols`** (`protocols/guideline.html`).
   - Compact reach-out card with direct `mailto:` and one-click **`Copy email`**.
-- **15 standalone pages** under `protocols/`, sharing `protocol.css` and `protocol.js`:
+- **18 standalone pages** under `protocols/`, sharing `protocol.css` and `protocol.js`:
   | Page | Version | Highlights |
   | --- | --- | --- |
   | `protocols/buffers.html` | `rev.1.2` | 10× PBS, PBSTx, 10× TBST (standard & alt), 1 M Tris-HCl pH 7.9, 1× TE, 50× TAE; batch volume scalers & section anchors |
@@ -70,11 +70,12 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   | `protocols/smart-seq2.html` | `rev.2.9` | Bulk Cell Lysis & 5× SSII Buffer scalers, `1 / 4 / 8 / 12 rxns` master-mix scalers for Pre-mix 1–3, SuperScript IV & II RT options, Vazyme TTE & NEB E3340 library prep sections |
   | `protocols/immunofluorescence.html` | `rev.1.8` | Buffer P & 3% BSA Blocking Buffer scalers, step-by-step wholemount/cell fixation, staining, and mounting |
   | `protocols/dna-fish.html` | `rev.1.2` | IF-FISH workflow, In-tube / On-slide mode badges, mouse & *Drosophila* probe oligo table, scaled buffers (`mL` & `µL`) |
+  | `protocols/s2-cell-culture.html` | `rev.1.0` | *Drosophila* S2 cell culture (DGRC-aligned): M3-BPYE & 10% DMSO freezing media scalers, FBS heat-inactivation & workflow SVGs, live hemocytometer/cryo calculator, culture volumes, media transition schedule, and troubleshooting guide |
   | `protocols/guideline.html` | `rev.1.0` | Authoring guide covering Nature Protocols–style layout, reagent checklists, physical-state subscripts, color callouts, inline mini buffer recipes, and thermal cycler tables |
 - **Shared interactive & print capabilities**:
   - Simplified `Hongjiang Liu Protocols` header (`← Home` + theme toggle) and sticky left-side **`ON THIS PAGE`** TOC sidebar (scroll-spy; collapsible dropdown at `≤ 1024 px`; hidden in print) on all 15 pages.
-  - Separated **`Reagents`** and **`Protocol`** sections, compact `(s)/(l)/(aq)` state subscripts, independent `or ☐` substitute checkboxes, purple `Store at RT / 4 °C / −20 °C` badges, symbol-coded `Pause Point` (purple `■`), `QC` (green `●`), and `Critical` (red `▲`) callouts, and **`Reset checks`** on all 14 protocol pages.
-  - **`PDF`** pill opens the matching vector PDF in a new tab (15 PDFs under `files/protocols/`; Print button removed).
+  - Separated **`Reagents`** and **`Protocol`** sections, compact `(s)/(l)/(aq)` state subscripts, independent `or ☐` substitute checkboxes, purple `Store at RT / 4 °C / −20 °C` badges, symbol-coded `Pause Point` (purple `■`), `QC` (green `●`), and `Critical` (red `▲`) callouts, and **`Reset checks`** on all 17 protocol pages.
+  - **`PDF`** pill opens the matching vector PDF in a new tab (18 PDFs under `files/protocols/`; Print button removed).
   - `@media print` overrides `html[data-theme="dark"]` explicitly so exported PDFs always render crisp dark ink on white paper even from dark mode, with a bottom-left footer linking back to `https://liuhj.org` for the latest web version.
 
 ### Academic Background, Recognition, Skills & Links
@@ -125,6 +126,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │   ├── phenol-chloroform.html
 │   ├── proteinase-k.html
 │   ├── rabbit-pab.html
+│   ├── s2-cell-culture.html
 │   ├── smart-seq2.html
 │   ├── trizol.html
 │   └── western-blot.html
@@ -133,9 +135,12 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │   └── protocols/           # Vector PDFs rendered from protocols/*.html
 │       ├── 6x_DNA_Loading_Buffer.pdf
 │       ├── Buffers_Stock_Recipes.pdf
+│       ├── Competent_E_coli_Inoue.pdf
 │       ├── DNA_FISH.pdf
+│       ├── Drosophila_S2_Cell_Culture.pdf
 │       ├── Endotoxin_Free_Plasmid_Miniprep.pdf
 │       ├── Enhanced_Gibson_Assembly.pdf
+│       ├── Homemade_Ni_IDA_Resin.pdf
 │       ├── Immunofluorescence.pdf
 │       ├── Nucleic_Acid_Decontaminant.pdf
 │       ├── PEG_Precipitation_Miniprep.pdf
