@@ -618,7 +618,7 @@
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM NaHCO3" /></td><td>NaHCO₃<sub class="state">(s)</sub> <span class="cat-no mono">(or 5.3 mL of 7.5% w/v)</span></td><td class="mono">4.8 mM</td><td>Powder</td><td class="col-num" data-amt="0.4" data-unit="g">0.4 g</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM CaCl2" /></td><td>CaCl₂ (anhydrous)<sub class="state">(s)</sub> <span class="opt-badge warn">add dropwise</span></td><td class="mono">5.4 mM</td><td>in 50 mL H₂O</td><td class="col-num" data-amt="0.6" data-unit="g">0.6 g</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM Pen-Strep" /></td><td>Pen-Strep (100×)<sub class="state">(aq)</sub> <span class="opt-badge">optional</span></td><td class="mono">1×</td><td class="mono">100×</td><td class="col-num" data-amt="10" data-unit="mL">10 mL</td></tr>
-              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM ddH2O" /></td><td>Tissue-culture H₂O <span class="cat-no mono">(RT; base vol.)</span></td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 L</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM ddH2O" /></td><td>ddH₂O <span class="cat-no mono">(RT; base vol.)</span></td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 L</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM HI-FBS" /></td><td>FBS (Heat-Inactivated)<sub class="state">(aq)</sub> <span class="opt-badge">add post-filter</span></td><td class="mono">10% (v/v)</td><td class="mono">100%</td><td class="col-num" data-amt="111" data-unit="mL">111 mL</td></tr>
             </tbody>
           </table>
@@ -849,7 +849,7 @@
         <p class="s2-opt-label">Option B · Schneider’s <em>Drosophila</em> Medium (SDM, 1 L from S9895 powder)</p>
         <ol class="steps-list" start="5">
           <li><em>Liquid bottle shortcut:</em> For <strong>Gibco 21720024</strong> (<code>500 mL</code>), simply add <strong>55.6 mL HI-FBS</strong> (+ optional <code>5 mL 100× Pen-Strep</code>) and store at <strong>4 °C</strong> — skip Steps 6–9.</li>
-          <li>Disperse <strong>~24.5 g S9895 powder</strong> (check lot label) in <strong>~900 mL RT tissue-culture H₂O</strong> (<em>do not heat water</em>; suspension will be cloudy). Add <strong>0.4 g NaHCO₃</strong> (or <code>5.3 mL 7.5% w/v</code>) and stir until dissolved.</li>
+          <li>Disperse <strong>~24.5 g S9895 powder</strong> (check lot label) in <strong>~900 mL RT ddH₂O</strong> (<em>do not heat water</em>; suspension will be cloudy). Add <strong>0.4 g NaHCO₃</strong> (or <code>5.3 mL 7.5% w/v</code>) and stir until dissolved.</li>
           <li><span class="step-key">pH cycling to clear:</span> Adjust pH <strong>up to 9.2 ± 0.2</strong> with NaOH and stir <strong>≥10 min</strong> (may stay turbid), then adjust pH <strong>down to 6.7 ± 0.2</strong> with HCl until the solution clears.</li>
           <li>Dissolve <strong>0.6 g anhydrous CaCl₂</strong> (<code>Sigma-Aldrich, C5670</code>) separately in <strong>50 mL H₂O</strong>; add <strong>slowly dropwise</strong> while stirring rapidly to avoid precipitation.</li>
           <li>Adjust pH <strong>0.1–0.3 below target</strong> (<code>~6.5–6.8</code> post-filter; ~360 mOsm ±5%), bring to <strong>1 L</strong> with H₂O, and sterile-filter immediately through <strong><code>0.22 µm</code></strong>. Store dark at <strong>4 °C</strong>; add <strong>10% HI-FBS</strong> (<code>111 mL/L</code>) before use.</li>
@@ -1064,6 +1064,7 @@
           <h2 class="recipe-title">Notes</h2>
         </div>
         <ul class="proto-notes">
+          <li><strong>Doubling time &amp; passage interval:</strong> At <strong>22–25 °C</strong>, S2 cells typically double every <strong>~18–24 h</strong> (closer to ~24 h at 25 °C; ~14–16 h at 27–28 °C, depending on serum and medium). Split every <strong>3–4 days</strong> before overgrowth degrades viability.</li>
           <li><strong>Why no CO₂ is needed:</strong> Both Shields &amp; Sang M3 (buffered w/ KHCO₃) and Schneider’s <em>Drosophila</em> Medium (SDM) maintain stable pH near <code>6.6–6.8</code> in ambient air at <strong>25 °C</strong> — placing S2 flasks inside a 5% CO₂ mammalian incubator acidifies the medium and stresses the cells.</li>
           <li><strong>Why heat-inactivate FBS at 56 °C for 1 h:</strong> Heat inactivation destroys complement proteins that can reduce S2 viability and cause clumping. Always allow FBS to return to RT before adding to medium and before sterile filtration.</li>
           <li><strong>No trypsin needed:</strong> S2 cells adhere very loosely; vigorous-enough gentle pipetting lifts nearly the entire population without enzymatic damage. Do not split too sparsely — seeding below ~1–1.5 × 10⁶ cells per T75 slows recovery.</li>
