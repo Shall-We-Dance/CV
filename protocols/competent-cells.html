@@ -61,6 +61,20 @@
       min-width: 680px;
       height: auto;
     }
+    .cc-mini-wrap {
+      background: var(--c-bg);
+      border: 1px solid var(--c-bd);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 6px 0 8px;
+      overflow-x: auto;
+    }
+    .cc-mini-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+    }
     .cc-fig svg text { font-family: 'Inter', -apple-system, sans-serif; }
     .cc-fig svg .m { font-family: 'JetBrains Mono', ui-monospace, monospace; }
     .cc-caption {
@@ -70,8 +84,9 @@
       color: var(--ink-muted);
     }
     .cc-caption strong { color: var(--ink); }
+    .cc-fig-gap { margin-top: 14px; }
     .cc-day {
-      margin: 11px 0 4px;
+      margin: 12px 0 5px;
       padding-bottom: 3px;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -82,15 +97,180 @@
     .cc-day:first-of-type { margin-top: 6px; }
     .cc-day-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
     .cc-day-time { font-size: 11.5px; color: var(--accent); font-family: var(--font-mono); }
-    .cc-calc-out {
-      padding: 6px 11px;
-      border-radius: 6px;
+
+    /* Redesigned CFU/ug Efficiency Calculator */
+    .cc-calc {
+      margin: 12px 0 14px;
       border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .cc-calc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
       background: var(--bg);
+    }
+    .cc-calc-eyebrow {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 10.5px;
       font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .cc-calc-reset {
+      padding: 2px 8px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cc-calc-reset:hover {
+      border-color: var(--border);
+      background: var(--bg-subtle);
+      color: var(--accent);
+    }
+    .cc-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+    }
+    .cc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .cc-field label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cc-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg);
+      padding: 0 9px;
+      height: 34px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cc-input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .cc-input-wrap input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
       color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 0;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .cc-input-wrap input::-webkit-outer-spin-button,
+    .cc-input-wrap input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .cc-unit {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-left: 5px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .cc-calc-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .cc-calc-math {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .cc-calc-math strong {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+    .cc-calc-result-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cc-calc-out {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+    .cc-tier {
+      display: inline-flex;
+      align-items: center;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .cc-tier.ultra {
+      color: #0F766E;
+      background: rgba(15, 118, 110, 0.10);
+      border-color: rgba(15, 118, 110, 0.28);
+    }
+    .cc-tier.good {
+      color: #1D4ED8;
+      background: rgba(29, 78, 216, 0.08);
+      border-color: rgba(29, 78, 216, 0.25);
+    }
+    .cc-tier.low {
+      color: #B45309;
+      background: rgba(217, 119, 6, 0.12);
+      border-color: rgba(217, 119, 6, 0.30);
+    }
+    .cc-tier.bad {
+      color: #B31B1B;
+      background: rgba(179, 27, 27, 0.09);
+      border-color: rgba(179, 27, 27, 0.28);
+    }
+    html[data-theme="dark"] .cc-tier.ultra { color: #2DD4BF; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); }
+    html[data-theme="dark"] .cc-tier.good { color: #60A5FA; background: rgba(96, 165, 250, 0.14); border-color: rgba(96, 165, 250, 0.32); }
+    html[data-theme="dark"] .cc-tier.low { color: #FBBF24; background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.32); }
+    html[data-theme="dark"] .cc-tier.bad { color: #F87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.32); }
+    @media (max-width: 600px) {
+      .cc-calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media print {
       .cc-fig {
@@ -112,32 +292,43 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .proto-header { margin-bottom: 5px; padding-bottom: 4px; }
-      .proto-title { font-size: 16.5pt; }
-      .proto-part-divider { margin: 5px 0 4px; }
-      #reagents { padding: 5px 9px; margin-bottom: 4px; }
-      #reagents .recipe-head { margin-bottom: 2px; padding-bottom: 0; }
-      #reagents .reagent-item { padding: 1.5px 0; }
-      #reagents .reagent-text { font-size: 6.9pt; line-height: 1.22; }
-      #reagents .reagent-note { font-size: 6.2pt; line-height: 1.19; margin-top: 0.5px; }
-      #reagents .chem-struct-sm img { height: 18pt; }
-      #reagents .ghs-icon { width: 11pt; height: 11pt; }
-      .recipe-card { padding: 5.5px 9px; margin-bottom: 4.5px; }
-      .recipe-head { margin-bottom: 2.5px; padding-bottom: 0; }
-      .recipe-title { font-size: 9.4pt; }
-      .proto-table td, .proto-table th { padding: 2px 6px; font-size: 6.8pt; }
-      .cc-svg-wrap { overflow: visible; padding: 5px 6px 3px; border: 0.75pt solid #D9D4CB; }
-      .cc-svg-wrap svg { min-width: 0; width: 100%; max-height: 118pt; margin: 0 auto; }
-      .cc-caption { margin-top: 2.5px; font-size: 6.3pt; line-height: 1.22; }
-      .cc-day { margin: 5px 0 2px; padding-bottom: 1.5px; }
-      .cc-day-title { font-size: 8.2pt; }
-      .cc-day-time { font-size: 6.8pt; }
-      #prep .steps-list li, #qc .steps-list li { margin-bottom: 1.8px; line-height: 1.23; font-size: 6.85pt; }
-      #prep .critical-box, #prep .pause-box, #qc .qc-box { padding: 2.8px 6px; margin: 2.8px 0; font-size: 6.45pt; line-height: 1.21; }
-      #qc .calc-bar { display: none; }
-      #comparison .proto-table td, #comparison .proto-table th { padding: 1.8px 5px; font-size: 6.5pt; }
-      #notes .proto-notes li { margin-bottom: 1.4px; font-size: 6.35pt; line-height: 1.2; }
-      #references .ref-list li { margin-bottom: 1.1px; font-size: 6.3pt; line-height: 1.2; }
+      .proto-header { margin-bottom: 8px; padding-bottom: 6px; }
+      .proto-title { font-size: 17.5pt; }
+      .proto-part-divider { margin: 7px 0 6px; }
+      #reagents { padding: 8px 11px; margin-bottom: 8px; }
+      #reagents .recipe-head { margin-bottom: 4px; padding-bottom: 0; }
+      #reagents .reagent-item { padding: 3.2px 0; }
+      #reagents .reagent-text { font-size: 7.4pt; line-height: 1.28; }
+      #reagents .reagent-note { font-size: 6.55pt; line-height: 1.24; margin-top: 1px; }
+      #reagents .chem-struct-sm img { height: 22pt; }
+      #reagents .ghs-icon { width: 12pt; height: 12pt; }
+      .recipe-card { padding: 8px 11px; margin-bottom: 8px; }
+      .recipe-head { margin-bottom: 4px; padding-bottom: 0; }
+      .recipe-title { font-size: 9.8pt; }
+      .proto-table td, .proto-table th { padding: 3.2px 7px; font-size: 7.3pt; }
+      #tb-buffer .proto-notes li, #sob-soc .proto-notes li { font-size: 6.75pt; line-height: 1.28; margin-top: 2px; }
+      .cc-svg-wrap { overflow: visible; padding: 6px 8px 5px; border: 0.75pt solid #D9D4CB; }
+      .cc-svg-wrap svg { min-width: 0; width: 100%; max-height: 146pt; margin: 0 auto; }
+      .cc-mini-wrap { overflow: visible; padding: 3px 5px; margin: 2.5px 0 3px; border: 0.75pt solid #D9D4CB; }
+      .cc-mini-wrap svg { min-width: 0; width: 100%; }
+      #cc-day4-fig svg { max-height: 44pt; }
+      #cc-qc-fig svg { max-height: 60pt; }
+      #cc-sens-fig svg { max-height: 138pt; }
+      .cc-fig-gap { margin-top: 8px; }
+      .cc-caption { margin-top: 3.5px; font-size: 6.55pt; line-height: 1.25; }
+      .cc-day { margin: 3.5px 0 1.5px; padding-bottom: 1px; }
+      .cc-day-title { font-size: 7.9pt; }
+      .cc-day-time { font-size: 6.5pt; }
+      #prep, #qc { padding: 5px 9px; margin-bottom: 4.5px; }
+      #prep .proto-section-heading, #qc .proto-section-heading { margin-bottom: 2px; }
+      #prep .proto-section-heading h2, #qc .proto-section-heading h2 { font-size: 9.4pt; }
+      #prep .steps-list, #qc .steps-list { margin: 2px 0; }
+      #prep .steps-list li, #qc .steps-list li { margin-bottom: 1.4px; line-height: 1.19; font-size: 6.5pt; }
+      #prep .critical-box, #prep .pause-box, #qc .qc-box { padding: 2.2px 6px; margin: 2.2px 0; font-size: 6.15pt; line-height: 1.18; }
+      #cc-calc { display: none !important; }
+      #comparison .proto-table td, #comparison .proto-table th { padding: 3px 6.5px; font-size: 7.1pt; }
+      #notes .proto-notes li { margin-bottom: 3px; font-size: 7.05pt; line-height: 1.3; }
+      #references .ref-list li { margin-bottom: 2.5px; font-size: 6.95pt; line-height: 1.28; }
     }
   </style>
   <script>
@@ -501,91 +692,91 @@
                 <marker id="cc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                   <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--c-sub)" />
                 </marker>
-                <clipPath id="cc-clip-t1"><path d="M268,66 L316,66 L316,110 L297,144 Q292,149 287,144 L268,110 Z" /></clipPath>
+                <clipPath id="cc-clip-t1"><path d="M266.5,67 L318.5,67 L318.5,112 L297.5,142 Q292.5,147 287.5,142 L266.5,112 Z" /></clipPath>
               </defs>
-              <!-- Headers -->
-              <text class="m" x="92" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">1 · 18 °C GROWTH</text>
-              <text class="m" x="292" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">2 · ICE &amp; TB WASH</text>
-              <text class="m" x="492" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">3 · 7% DMSO &amp; LN₂</text>
-              <text class="m" x="688" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">4 · HEAT SHOCK &amp; QC</text>
+              <!-- Symmetrical 4-column headers (195 px each: 97.5, 292.5, 487.5, 682.5) -->
+              <text class="m" x="97.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">1 · 18 °C GROWTH</text>
+              <text class="m" x="292.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">2 · TB WASH (0 °C)</text>
+              <text class="m" x="487.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">3 · FREEZE IN LN₂</text>
+              <text class="m" x="682.5" y="18" text-anchor="middle" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">4 · HEAT SHOCK &amp; QC</text>
               <!-- Broken vertical dividers -->
-              <line x1="191" y1="30" x2="191" y2="74" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="191" y1="126" x2="191" y2="186" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="392" y1="30" x2="392" y2="74" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="392" y1="126" x2="392" y2="186" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="592" y1="30" x2="592" y2="74" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="592" y1="126" x2="592" y2="186" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="195" y1="28" x2="195" y2="70" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="195" y1="130" x2="195" y2="188" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="390" y1="28" x2="390" y2="70" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="390" y1="130" x2="390" y2="188" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="585" y1="28" x2="585" y2="70" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="585" y1="130" x2="585" y2="188" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
 
               <!-- Stage 1: Erlenmeyer flask at 18 C -->
-              <rect x="34" y="32" width="116" height="17" rx="8.5" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="0.9" />
-              <text class="m" x="92" y="43.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--c-cell)">250 mL SOB · 250 rpm</text>
-              <!-- Flask -->
-              <path d="M80,66 L104,66 L104,84 L126,136 Q128,143 121,143 L63,143 Q56,143 58,136 L80,84 Z" fill="var(--c-bg)" stroke="var(--c-cell)" stroke-width="1.6" />
-              <path d="M68,116 L116,116 L124,136 Q126,141 120,141 L64,141 Q58,141 60,136 Z" fill="var(--c-cell-soft)" />
-              <text class="m" x="92" y="132" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-cell)">OD₆₀₀</text>
-              <text class="m" x="92" y="106" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">0.5–0.6</text>
-              <text x="92" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--c-ink)">Grow at 18 °C</text>
-              <text class="m" x="92" y="179" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">broad OD window · 40–44 h</text>
+              <rect x="37.5" y="30" width="120" height="18" rx="9" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="0.9" />
+              <text class="m" x="97.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--c-cell)">250 mL SOB · 250 rpm</text>
+              <!-- Flask body & clipped liquid -->
+              <path d="M87,66 L108,66 L108,85 L130,136 Q132,143 125,143 L70,143 Q63,143 65,136 L87,85 Z" fill="var(--c-bg)" stroke="var(--c-cell)" stroke-width="1.6" />
+              <path d="M77.5,112 L117.5,112 L127.5,136 Q129,141 123,141 L72,141 Q66,141 67.5,136 Z" fill="var(--c-cell-soft)" />
+              <text class="m" x="97.5" y="124.5" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--c-sub)">OD₆₀₀</text>
+              <text class="m" x="97.5" y="135.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="var(--c-cell)">0.5–0.6</text>
+              <text x="97.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--c-ink)">Grow at 18 °C</text>
+              <text class="m" x="97.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">broad OD · 40–44 h</text>
 
               <!-- Arrow 1->2 -->
-              <line x1="154" y1="100" x2="228" y2="100" stroke="var(--c-sub)" stroke-width="1.4" marker-end="url(#cc-arr)" />
-              <text class="m" x="191" y="90" text-anchor="middle" font-size="7" font-weight="700" fill="var(--c-ice)">ice 10 min</text>
-              <text class="m" x="191" y="114" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">2,500 × g</text>
+              <line x1="146" y1="100" x2="244" y2="100" stroke="var(--c-sub)" stroke-width="1.4" marker-end="url(#cc-arr)" />
+              <text class="m" x="195" y="90" text-anchor="middle" font-size="7" font-weight="700" fill="var(--c-ice)">ice 10 min</text>
+              <text class="m" x="195" y="114" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">2,500 × g</text>
 
-              <!-- Stage 2: Conical tube on ice + TB -->
-              <rect x="228" y="32" width="128" height="17" rx="8.5" fill="var(--c-ice-soft)" stroke="var(--c-ice)" stroke-width="0.9" />
-              <text class="m" x="292" y="43.5" text-anchor="middle" font-size="6.9" font-weight="600" fill="var(--c-ice)">Inoue TB · pH 6.7 · 0 °C</text>
+              <!-- Stage 2: Conical tube on ice + TB (no clipping text) -->
+              <rect x="226.5" y="30" width="132" height="18" rx="9" fill="var(--c-ice-soft)" stroke="var(--c-ice)" stroke-width="0.9" />
+              <text class="m" x="292.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--c-ice)">Inoue TB · pH 6.7</text>
               <g clip-path="url(#cc-clip-t1)">
-                <rect x="266" y="90" width="52" height="58" fill="var(--c-ice-soft)" />
-                <ellipse cx="292" cy="142" rx="11" ry="6" fill="var(--c-amb)" opacity="0.72" />
+                <rect x="264" y="84" width="57" height="64" fill="var(--c-ice-soft)" />
+                <ellipse cx="292.5" cy="140.5" rx="9" ry="4.5" fill="var(--c-amb)" opacity="0.78" />
               </g>
-              <path d="M268,66 L316,66 L316,110 L297,144 Q292,149 287,144 L268,110 Z" fill="none" stroke="var(--c-ice)" stroke-width="1.6" />
-              <rect x="264" y="61" width="56" height="5" rx="2" fill="var(--c-bg)" stroke="var(--c-ice)" stroke-width="1.5" />
-              <text class="m" x="292" y="83" text-anchor="middle" font-size="6.0" fill="var(--c-ice)">80→20 mL</text>
-              <text class="m" x="292" y="115" text-anchor="middle" font-size="6.4" font-weight="600" fill="var(--c-ink)">Mn²⁺ · Ca²⁺</text>
-              <text x="292" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--c-ink)">Wash &amp; keep ≤0 °C</text>
-              <text class="m" x="292" y="179" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">gentle swirl · drain dry</text>
+              <path d="M266.5,67 L318.5,67 L318.5,112 L297.5,142 Q292.5,147 287.5,142 L266.5,112 Z" fill="none" stroke="var(--c-ice)" stroke-width="1.6" />
+              <rect x="262.5" y="61" width="60" height="6" rx="2" fill="var(--c-bg)" stroke="var(--c-ice)" stroke-width="1.5" />
+              <!-- Text sits entirely inside wide 52px cylindrical barrel (y=84..112) -->
+              <text class="m" x="292.5" y="102" text-anchor="middle" font-size="7.3" font-weight="700" fill="var(--c-ice)">TB wash</text>
+              <text x="292.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--c-ink)">Keep at 0 °C</text>
+              <text class="m" x="292.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">40→10 mL · drain dry</text>
 
               <!-- Arrow 2->3 -->
-              <line x1="348" y1="100" x2="424" y2="100" stroke="var(--c-sub)" stroke-width="1.4" marker-end="url(#cc-arr)" />
-              <text class="m" x="392" y="90" text-anchor="middle" font-size="7" font-weight="700" fill="var(--c-dmso)">7% DMSO</text>
-              <text class="m" x="392" y="114" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">10 min ice</text>
+              <line x1="338" y1="100" x2="434" y2="100" stroke="var(--c-sub)" stroke-width="1.4" marker-end="url(#cc-arr)" />
+              <text class="m" x="390" y="90" text-anchor="middle" font-size="7" font-weight="700" fill="var(--c-dmso)">7% DMSO</text>
+              <text class="m" x="390" y="114" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">10 min ice</text>
 
               <!-- Stage 3: Aliquots + LN2 -->
-              <rect x="434" y="32" width="116" height="17" rx="8.5" fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="0.9" />
-              <text class="m" x="492" y="43.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--c-dmso)">NO glycerol · LN₂</text>
-              <!-- 96-well plate mini grid -->
-              <rect x="438" y="76" width="54" height="38" rx="4" fill="var(--c-bg)" stroke="var(--c-dmso)" stroke-width="1.4" />
-              <g fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="0.8">
-                <circle cx="449" cy="86" r="3" /><circle cx="459" cy="86" r="3" /><circle cx="469" cy="86" r="3" /><circle cx="479" cy="86" r="3" />
-                <circle cx="449" cy="95" r="3" /><circle cx="459" cy="95" r="3" /><circle cx="469" cy="95" r="3" /><circle cx="479" cy="95" r="3" />
-                <circle cx="449" cy="104" r="3" /><circle cx="459" cy="104" r="3" /><circle cx="469" cy="104" r="3" /><circle cx="479" cy="104" r="3" />
+              <rect x="427.5" y="30" width="120" height="18" rx="9" fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="0.9" />
+              <text class="m" x="487.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--c-dmso)">no glycerol · LN₂</text>
+              <!-- 96-well mini plate -->
+              <rect x="444" y="77" width="48" height="38" rx="4" fill="var(--c-bg)" stroke="var(--c-dmso)" stroke-width="1.5" />
+              <g fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="0.85">
+                <circle cx="453" cy="86.5" r="2.8" /><circle cx="463" cy="86.5" r="2.8" /><circle cx="473" cy="86.5" r="2.8" /><circle cx="483" cy="86.5" r="2.8" />
+                <circle cx="453" cy="96" r="2.8" /><circle cx="463" cy="96" r="2.8" /><circle cx="473" cy="96" r="2.8" /><circle cx="483" cy="96" r="2.8" />
+                <circle cx="453" cy="105.5" r="2.8" /><circle cx="463" cy="105.5" r="2.8" /><circle cx="473" cy="105.5" r="2.8" /><circle cx="483" cy="105.5" r="2.8" />
               </g>
-              <text class="m" x="465" y="128" text-anchor="middle" font-size="6.2" fill="var(--c-sub)">20 µL/well</text>
+              <text class="m" x="468" y="135" text-anchor="middle" font-size="6.4" fill="var(--c-sub)">20 µL/well</text>
               <!-- Microtube -->
-              <path d="M510,74 L536,74 L536,102 L526,120 Q523,124 520,120 L510,102 Z" fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="1.4" />
-              <rect x="507" y="70" width="32" height="4" rx="1.5" fill="var(--c-bg)" stroke="var(--c-dmso)" stroke-width="1.3" />
-              <text class="m" x="523" y="136" text-anchor="middle" font-size="6.2" fill="var(--c-sub)">200/300 µL</text>
-              <text x="492" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--c-ink)">Snap-freeze in LN₂</text>
-              <text class="m" x="492" y="179" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">store tightly at −80 °C</text>
+              <path d="M506,77 L532,77 L532,102 L522,118 Q519,121 516,118 L506,102 Z" fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="1.5" />
+              <rect x="503" y="72" width="32" height="5" rx="1.5" fill="var(--c-bg)" stroke="var(--c-dmso)" stroke-width="1.4" />
+              <text class="m" x="519" y="135" text-anchor="middle" font-size="6.4" fill="var(--c-sub)">200/300 µL</text>
+              <text x="487.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--c-ink)">Snap-freeze in LN₂</text>
+              <text class="m" x="487.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">store at −80 °C</text>
 
               <!-- Arrow 3->4 -->
-              <line x1="556" y1="100" x2="622" y2="100" stroke="var(--c-sub)" stroke-width="1.4" marker-end="url(#cc-arr)" />
-              <text class="m" x="592" y="90" text-anchor="middle" font-size="7" font-weight="700" fill="var(--c-heat)">42 °C</text>
-              <text class="m" x="592" y="114" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">30–90 s</text>
+              <line x1="544" y1="100" x2="628" y2="100" stroke="var(--c-sub)" stroke-width="1.4" marker-end="url(#cc-arr)" />
+              <text class="m" x="585" y="90" text-anchor="middle" font-size="7" font-weight="700" fill="var(--c-heat)">42 °C</text>
+              <text class="m" x="585" y="114" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">45 s</text>
 
               <!-- Stage 4: Agar plate QC -->
-              <rect x="630" y="32" width="116" height="17" rx="8.5" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="0.9" />
-              <text class="m" x="688" y="43.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--c-heat)">50 pg pUC19 · SOC</text>
-              <circle cx="688" cy="100" r="35" fill="var(--c-amb-soft)" stroke="var(--c-amb)" stroke-width="1.6" />
-              <circle cx="688" cy="100" r="30" fill="var(--c-bg)" stroke="var(--c-amb)" stroke-width="0.8" opacity="0.55" />
+              <rect x="622.5" y="30" width="120" height="18" rx="9" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="0.9" />
+              <text class="m" x="682.5" y="42" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--c-heat)">50 pg pUC19 · SOC</text>
+              <circle cx="682.5" cy="100" r="34" fill="var(--c-amb-soft)" stroke="var(--c-amb)" stroke-width="1.6" />
+              <circle cx="682.5" cy="100" r="29" fill="var(--c-bg)" stroke="var(--c-amb)" stroke-width="0.8" opacity="0.55" />
               <g fill="var(--c-cell)">
-                <circle cx="676" cy="88" r="2.6" /><circle cx="696" cy="84" r="2.2" /><circle cx="705" cy="98" r="2.6" />
-                <circle cx="685" cy="100" r="2.4" /><circle cx="671" cy="108" r="2.3" /><circle cx="697" cy="113" r="2.5" />
-                <circle cx="683" cy="119" r="2.0" />
+                <circle cx="670" cy="88" r="2.5" /><circle cx="690" cy="84" r="2.2" /><circle cx="699" cy="98" r="2.6" />
+                <circle cx="680" cy="100" r="2.4" /><circle cx="666" cy="107" r="2.3" /><circle cx="692" cy="113" r="2.5" />
+                <circle cx="678" cy="118" r="2.1" />
               </g>
-              <text x="688" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--c-ink)">QC: CFU / µg DNA</text>
-              <text class="m" x="688" y="179" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">target &gt;10⁷ (up to 10⁹)</text>
+              <text x="682.5" y="165" text-anchor="middle" font-size="9" font-weight="600" fill="var(--c-ink)">QC: CFU / µg DNA</text>
+              <text class="m" x="682.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--c-sub)">target &gt;10⁷ (up to 10⁹)</text>
             </svg>
           </div>
           <figcaption class="cc-caption"><strong>Figure 1 | Inoue method competent <em>E. coli</em> preparation and QC workflow.</strong> Growing DH5α at 18 °C produces high competence across a broad OD₆₀₀ window (0.4–0.9; optimal ~0.55–0.75). Cells are kept at 0 °C throughout washing with PIPES-buffered MnCl₂/CaCl₂/KCl Transformation Buffer (pH 6.7), treated with 7% DMSO (no glycerol), snap-frozen in liquid N₂, and QC-tested with 50 pg supercoiled pUC19 DNA. Adapted from Inoue et al. (1990) and Sambrook &amp; Russell (2001).</figcaption>
@@ -625,6 +816,54 @@
         </ol>
 
         <div class="cc-day"><span class="cc-day-title">Day 4 · Harvest, TB Wash, DMSO &amp; Snap-Freeze</span><span class="cc-day-time">TIMING ~1.5–2 h</span></div>
+        <figure class="cc-fig" id="cc-day4-fig" aria-label="Day 4 volume cascade from 250 mL SOB culture to frozen aliquots">
+          <div class="cc-mini-wrap">
+            <svg viewBox="0 0 740 72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Day 4 volume guide">
+              <defs>
+                <marker id="cc-marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--c-sub)" />
+                </marker>
+              </defs>
+              <!-- Box 1: 250 mL -->
+              <rect x="6" y="10" width="114" height="50" rx="7" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="1.2" />
+              <text class="m" x="63" y="29" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--c-cell)">250 mL SOB</text>
+              <text class="m" x="63" y="43" text-anchor="middle" font-size="7.4" fill="var(--c-ink)">OD₆₀₀ 0.55–0.6</text>
+              <text class="m" x="63" y="54" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">ice-water 10 min</text>
+
+              <line x1="124" y1="35" x2="146" y2="35" stroke="var(--c-sub)" stroke-width="1.3" marker-end="url(#cc-marr)" />
+
+              <!-- Box 2: 5 x 50 mL -->
+              <rect x="150" y="10" width="122" height="50" rx="7" fill="var(--c-ice-soft)" stroke="var(--c-ice)" stroke-width="1.2" />
+              <text class="m" x="211" y="29" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--c-ice)">5 × 50 mL</text>
+              <text class="m" x="211" y="43" text-anchor="middle" font-size="7.4" fill="var(--c-ink)">2,500 × g · 10 min</text>
+              <text class="m" x="211" y="54" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">4 °C · drain 1–2 min</text>
+
+              <line x1="276" y1="35" x2="298" y2="35" stroke="var(--c-sub)" stroke-width="1.3" marker-end="url(#cc-marr)" />
+
+              <!-- Box 3: 40 mL TB -->
+              <rect x="302" y="10" width="124" height="50" rx="7" fill="var(--c-ice-soft)" stroke="var(--c-ice)" stroke-width="1.2" />
+              <text class="m" x="364" y="29" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--c-ice)">40 mL TB/tube</text>
+              <text class="m" x="364" y="43" text-anchor="middle" font-size="7.4" fill="var(--c-ink)">10 min ice · spin</text>
+              <text class="m" x="364" y="54" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">total 200 mL · drain</text>
+
+              <line x1="430" y1="35" x2="452" y2="35" stroke="var(--c-sub)" stroke-width="1.3" marker-end="url(#cc-marr)" />
+
+              <!-- Box 4: 10 mL TB + DMSO -->
+              <rect x="456" y="10" width="132" height="50" rx="7" fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="1.2" />
+              <text class="m" x="522" y="29" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--c-dmso)">10 mL TB/tube</text>
+              <text class="m" x="522" y="43" text-anchor="middle" font-size="7.4" fill="var(--c-ink)">+ 750 µL DMSO (7%)</text>
+              <text class="m" x="522" y="54" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">pool · 10 min ice</text>
+
+              <line x1="592" y1="35" x2="614" y2="35" stroke="var(--c-sub)" stroke-width="1.3" marker-end="url(#cc-marr)" />
+
+              <!-- Box 5: Aliquots + LN2 -->
+              <rect x="618" y="10" width="116" height="50" rx="7" fill="var(--c-amb-soft)" stroke="var(--c-amb)" stroke-width="1.2" />
+              <text class="m" x="676" y="29" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--c-amb)">LN₂ → −80 °C</text>
+              <text class="m" x="676" y="43" text-anchor="middle" font-size="7.2" fill="var(--c-ink)">20 · 200 · 300 µL</text>
+              <text class="m" x="676" y="54" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">96-well · QC · stock</text>
+            </svg>
+          </div>
+        </figure>
         <ol class="steps-list" start="7">
           <li>Monitor OD₆₀₀ in the morning. When approaching <strong>0.55–0.6</strong>, immediately place the flask and <strong>five empty 50 mL Falcon tubes</strong> (or one chilled 500 mL centrifuge bottle) in an <strong>ice-water bath for 10 min</strong>. Pre-chill centrifuge to <strong>4 °C</strong>.</li>
           <li>Swirl the flask and aliquot <strong>50 mL culture per tube</strong> (keeping everything on ice). Centrifuge at <strong>2,500 × g, 10 min, 4 °C</strong> <em>(≈3,300 rpm benchtop; ~3,000 rpm J-6B; 3,900 rpm Sorvall GSA)</em>. Decant supernatant and invert tubes on paper towels for <strong>1–2 min</strong> to drain completely.</li>
@@ -653,12 +892,117 @@
           <li>Count colonies on the <strong>‘+’</strong> plate (ignore unusually tiny satellite colonies) and confirm <strong>0 colonies</strong> on the <strong>‘−’</strong> plate. For the default setup (50 pg DNA, 1,000 µL recovery, 50 µL plated → 2.5 pg plated): <strong>Efficiency (CFU/µg) = Colonies × 400,000</strong>.</li>
         </ol>
 
-        <div class="calc-bar" id="cc-calc">
-          <div class="calc-input-group"><span>Colonies</span><input id="cc-col" class="calc-input" type="number" min="0" step="1" value="500" style="width:68px;" /></div>
-          <div class="calc-input-group"><span>pUC19 (pg)</span><input id="cc-dna" class="calc-input" type="number" min="0.1" step="1" value="50" style="width:62px;" /></div>
-          <div class="calc-input-group"><span>Total (µL)</span><input id="cc-tot" class="calc-input" type="number" min="1" step="50" value="1000" style="width:72px;" /></div>
-          <div class="calc-input-group"><span>Plated (µL)</span><input id="cc-plt" class="calc-input" type="number" min="1" step="5" value="50" style="width:62px;" /></div>
-          <div class="cc-calc-out" id="cc-out">2.0 × 10⁸ CFU/µg</div>
+        <figure class="cc-fig" id="cc-qc-fig" aria-label="Transformation QC setup comparing positive pUC19 control and negative no-DNA control">
+          <div class="cc-mini-wrap">
+            <svg viewBox="0 0 740 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Positive and negative transformation QC plating scheme">
+              <defs>
+                <marker id="cc-qarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--c-sub)" />
+                </marker>
+              </defs>
+              <!-- Source tube -->
+              <rect x="6" y="25" width="90" height="54" rx="7" fill="var(--c-dmso-soft)" stroke="var(--c-dmso)" stroke-width="1.2" />
+              <text class="m" x="51" y="46" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--c-dmso)">200 µL QC</text>
+              <text class="m" x="51" y="59" text-anchor="middle" font-size="7" fill="var(--c-sub)">thaw on ice</text>
+              <text class="m" x="51" y="70" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">split 2 × 100</text>
+              <!-- Fork lines -->
+              <path d="M96,43 L114,43 L114,27 L128,27" fill="none" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+              <path d="M96,61 L114,61 L114,77 L128,77" fill="none" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+
+              <!-- Positive lane -->
+              <rect x="132" y="10" width="128" height="34" rx="6" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="1.1" />
+              <text class="m" x="196" y="24.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--c-cell)">‘+’  100 µL + 50 pg</text>
+              <text class="m" x="196" y="36.5" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">pUC19 (5 µL) · 30 min ice</text>
+
+              <line x1="262" y1="27" x2="280" y2="27" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+
+              <!-- Negative lane -->
+              <rect x="132" y="60" width="128" height="34" rx="6" fill="var(--c-bg)" stroke="var(--c-div)" stroke-width="1.1" />
+              <text class="m" x="196" y="74.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--c-sub)">‘−’  100 µL, no DNA</text>
+              <text class="m" x="196" y="86.5" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">neg. control · 30 min ice</text>
+
+              <line x1="262" y1="77" x2="280" y2="77" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+
+              <!-- Shared heat shock & recovery box -->
+              <rect x="284" y="10" width="118" height="84" rx="7" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="1.1" />
+              <text class="m" x="343" y="30" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--c-heat)">42 °C · 45 s</text>
+              <text class="m" x="343" y="44" text-anchor="middle" font-size="7.1" fill="var(--c-ink)">2 min on ice</text>
+              <line x1="300" y1="53" x2="386" y2="53" stroke="var(--c-div)" stroke-width="0.9" stroke-dasharray="2 2" />
+              <text class="m" x="343" y="68" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--c-ink)">+ 900 µL SOC</text>
+              <text class="m" x="343" y="81" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">1 mL · 37 °C · 1 h</text>
+
+              <line x1="404" y1="27" x2="430" y2="27" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+              <line x1="404" y1="77" x2="430" y2="77" stroke="var(--c-sub)" stroke-width="1.2" marker-end="url(#cc-qarr)" />
+              <text class="m" x="417" y="19" text-anchor="middle" font-size="6.2" fill="var(--c-sub)">50 µL</text>
+              <text class="m" x="417" y="69" text-anchor="middle" font-size="6.2" fill="var(--c-sub)">50 µL</text>
+
+              <!-- Plates -->
+              <circle cx="456" cy="27" r="19" fill="var(--c-amb-soft)" stroke="var(--c-amb)" stroke-width="1.3" />
+              <circle cx="456" cy="27" r="15.5" fill="var(--c-bg)" stroke="var(--c-amb)" stroke-width="0.6" opacity="0.6" />
+              <g fill="var(--c-cell)">
+                <circle cx="449" cy="21" r="1.8" /><circle cx="461" cy="19" r="1.6" /><circle cx="465" cy="30" r="1.8" />
+                <circle cx="455" cy="27" r="1.7" /><circle cx="447" cy="33" r="1.6" /><circle cx="459" cy="36" r="1.6" />
+              </g>
+              <text class="m" x="484" y="24" text-anchor="start" font-size="7.4" font-weight="700" fill="var(--c-cell)">LB+Amp (×2)</text>
+              <text class="m" x="484" y="36" text-anchor="start" font-size="6.7" fill="var(--c-sub)">count colonies</text>
+
+              <circle cx="456" cy="77" r="19" fill="var(--c-bg)" stroke="var(--c-div)" stroke-width="1.3" />
+              <text class="m" x="456" y="80" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--c-sub)">0</text>
+              <text class="m" x="484" y="74" text-anchor="start" font-size="7.4" font-weight="700" fill="var(--c-sub)">LB+Amp (‘−’)</text>
+              <text class="m" x="484" y="86" text-anchor="start" font-size="6.7" fill="var(--c-sub)">must be clean</text>
+
+              <!-- Formula callout -->
+              <rect x="572" y="16" width="160" height="72" rx="7" fill="var(--c-bg)" stroke="var(--c-bd)" stroke-width="1.2" />
+              <text class="m" x="652" y="33" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--c-sub)">DEFAULT MATH</text>
+              <text class="m" x="652" y="48" text-anchor="middle" font-size="7.2" fill="var(--c-ink)">50 pg × 50 / 1,000</text>
+              <text class="m" x="652" y="61" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--c-ice)">= 2.5 pg plated</text>
+              <text class="m" x="652" y="77" text-anchor="middle" font-size="8.1" font-weight="700" fill="var(--c-cell)">CFU/µg = N × 400,000</text>
+            </svg>
+          </div>
+        </figure>
+
+        <div class="cc-calc" id="cc-calc" aria-label="Transformation efficiency calculator">
+          <div class="cc-calc-head">
+            <span class="cc-calc-eyebrow">Efficiency Calculator</span>
+            <button type="button" class="cc-calc-reset" id="cc-reset">Reset defaults</button>
+          </div>
+          <div class="cc-calc-grid">
+            <div class="cc-field">
+              <label for="cc-col">Colonies (N)</label>
+              <div class="cc-input-wrap">
+                <input id="cc-col" type="number" min="0" step="1" value="500" inputmode="numeric" />
+                <span class="cc-unit">cfu</span>
+              </div>
+            </div>
+            <div class="cc-field">
+              <label for="cc-dna">pUC19 DNA</label>
+              <div class="cc-input-wrap">
+                <input id="cc-dna" type="number" min="0.1" step="1" value="50" inputmode="decimal" />
+                <span class="cc-unit">pg</span>
+              </div>
+            </div>
+            <div class="cc-field">
+              <label for="cc-tot">Total recovery</label>
+              <div class="cc-input-wrap">
+                <input id="cc-tot" type="number" min="1" step="50" value="1000" inputmode="numeric" />
+                <span class="cc-unit">µL</span>
+              </div>
+            </div>
+            <div class="cc-field">
+              <label for="cc-plt">Volume plated</label>
+              <div class="cc-input-wrap">
+                <input id="cc-plt" type="number" min="1" step="5" value="50" inputmode="numeric" />
+                <span class="cc-unit">µL</span>
+              </div>
+            </div>
+          </div>
+          <div class="cc-calc-foot">
+            <div class="cc-calc-math" id="cc-math">DNA plated: <strong>2.50 pg</strong> · Factor: <strong>× 400,000</strong></div>
+            <div class="cc-calc-result-group">
+              <span class="cc-calc-out" id="cc-out">2.0 × 10⁸ CFU/µg</span>
+              <span class="cc-tier ultra" id="cc-tier">Ultra-competent</span>
+            </div>
+          </div>
         </div>
 
         <div class="qc-box"><strong>QC Checkpoint</strong>Target transformation efficiency should exceed <strong>1 × 10⁷ CFU/µg pUC19 DNA</strong> (typically <strong>10⁸–10⁹ CFU/µg</strong> for well-prepared DH5α). Negative control (<strong>‘−’</strong>) must yield 0 colonies.</div>
@@ -684,6 +1028,89 @@
             </tbody>
           </table>
         </div>
+
+        <figure class="cc-fig cc-fig-gap" id="cc-sens-fig" aria-label="Key parameter sensitivity summary from Inoue et al. 1990">
+          <div class="cc-svg-wrap">
+            <svg viewBox="0 0 780 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cc-f2-title cc-f2-desc">
+              <title id="cc-f2-title">Key Parameter Sensitivity for the Inoue Method</title>
+              <desc id="cc-f2-desc">Three-panel visual summary: Panel A schematically contrasts the broad 18 degrees Celsius competence window (OD600 0.4 to 0.9, peak ~0.75) against the narrow 37 degrees Celsius peak (~0.45); Panel B shows relative efficiency by plasmid size from Inoue 1990 (4.4 to 7.3 kb at 100%, 10.3 kb at ~46%, 17.6 kb at ~15%); Panel C highlights critical do's and don'ts (pH 6.7 vs >7.0, 7% DMSO vs glycerol, polypropylene vs glass).</desc>
+              <!-- Vertical dividers -->
+              <line x1="274" y1="12" x2="274" y2="146" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="514" y1="12" x2="514" y2="146" stroke="var(--c-div)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Panel A: 18 C vs 37 C OD600 window (schematic) -->
+              <text class="m" x="18" y="20" font-size="8.2" font-weight="700" letter-spacing="0.04em" fill="var(--c-ink)">A · GROWTH TEMP &amp; OD₆₀₀</text>
+              <text class="m" x="260" y="20" text-anchor="end" font-size="6.4" fill="var(--c-sub)">schematic</text>
+              <!-- Plot box -->
+              <rect x="44" y="34" width="212" height="84" fill="var(--c-bg)" stroke="var(--c-div)" stroke-width="0.8" />
+              <!-- Target OD 0.5-0.6 shaded band -->
+              <rect x="123" y="34" width="27" height="84" fill="var(--c-cell-soft)" opacity="0.65" />
+              <!-- 18 C broad plateau curve -->
+              <path d="M52,110 C68,94 82,56 105,49 C128,43 162,41 190,42 C215,43 230,62 248,98" fill="none" stroke="var(--c-cell)" stroke-width="2.1" stroke-linecap="round" />
+              <!-- 37 C sharp narrow peak -->
+              <path d="M52,112 C75,111 90,104 102,70 C108,52 114,52 120,70 C130,101 146,111 195,113 L248,113" fill="none" stroke="var(--c-heat)" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" />
+              <!-- Peak markers -->
+              <circle cx="190" cy="42" r="2.6" fill="var(--c-cell)" />
+              <circle cx="111" cy="57" r="2.4" fill="var(--c-heat)" />
+              <!-- Labels inside plot cleanly separated -->
+              <text class="m" x="190" y="57" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--c-cell)">18 °C</text>
+              <text class="m" x="190" y="66" text-anchor="middle" font-size="5.9" fill="var(--c-sub)">0.4–0.9</text>
+              <text class="m" x="80" y="92" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--c-heat)">37 °C</text>
+              <!-- Axis labels -->
+              <text class="m" x="44" y="131" text-anchor="middle" font-size="6.5" fill="var(--c-sub)">0.2</text>
+              <text class="m" x="97" y="131" text-anchor="middle" font-size="6.5" fill="var(--c-sub)">0.4</text>
+              <text class="m" x="150" y="131" text-anchor="middle" font-size="6.5" fill="var(--c-sub)">0.6</text>
+              <text class="m" x="203" y="131" text-anchor="middle" font-size="6.5" fill="var(--c-sub)">0.8</text>
+              <text class="m" x="256" y="131" text-anchor="middle" font-size="6.5" fill="var(--c-sub)">1.0</text>
+              <text class="m" x="150" y="144" text-anchor="middle" font-size="6.8" fill="var(--c-sub)">OD₆₀₀ at harvest (shade: 0.5–0.6)</text>
+              <text class="m" x="26" y="76" text-anchor="middle" font-size="6.5" fill="var(--c-sub)" transform="rotate(-90 26 76)">Competence</text>
+
+              <!-- Panel B: Plasmid size effect (Inoue 1990) -->
+              <text class="m" x="292" y="20" font-size="8.2" font-weight="700" letter-spacing="0.04em" fill="var(--c-ink)">B · PLASMID SIZE</text>
+              <text class="m" x="498" y="20" text-anchor="end" font-size="6.4" fill="var(--c-sub)">Inoue 1990</text>
+              <!-- Row 1: 4.4-7.3 kb -->
+              <text class="m" x="292" y="54" font-size="7.3" font-weight="600" fill="var(--c-ink)">4.4–7.3 kb</text>
+              <rect x="358" y="42" width="106" height="17" rx="4" fill="var(--c-cell)" opacity="0.85" />
+              <text class="m" x="470" y="53.5" font-size="7.3" font-weight="700" fill="var(--c-cell)">100%</text>
+              <!-- Row 2: 10.3 kb -->
+              <text class="m" x="292" y="85" font-size="7.3" font-weight="600" fill="var(--c-ink)">10.3 kb</text>
+              <rect x="358" y="73" width="106" height="17" rx="4" fill="var(--c-div)" opacity="0.32" />
+              <rect x="358" y="73" width="49" height="17" rx="4" fill="var(--c-ice)" opacity="0.82" />
+              <text class="m" x="470" y="84.5" font-size="7.3" font-weight="700" fill="var(--c-ice)">~46%</text>
+              <!-- Row 3: 17.6 kb -->
+              <text class="m" x="292" y="116" font-size="7.3" font-weight="600" fill="var(--c-ink)">17.6 kb</text>
+              <rect x="358" y="104" width="106" height="17" rx="4" fill="var(--c-div)" opacity="0.32" />
+              <rect x="358" y="104" width="16" height="17" rx="4" fill="var(--c-amb)" opacity="0.85" />
+              <text class="m" x="470" y="115.5" font-size="7.3" font-weight="700" fill="var(--c-amb)">~15%</text>
+              <text class="m" x="394" y="143" text-anchor="middle" font-size="6.7" fill="var(--c-sub)">relative CFU/µg vs. 4.4–7.3 kb</text>
+
+              <!-- Panel C: Critical Do's & Don'ts -->
+              <text class="m" x="530" y="20" font-size="8.2" font-weight="700" letter-spacing="0.04em" fill="var(--c-ink)">C · DO &amp; AVOID</text>
+              <!-- Row 1: pH -->
+              <rect x="530" y="34" width="108" height="28" rx="6" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="0.9" />
+              <text class="m" x="584" y="46.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-cell)">✓ pH 6.7</text>
+              <text class="m" x="584" y="56.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">w/ KOH pre-Mn²⁺</text>
+              <rect x="646" y="34" width="118" height="28" rx="6" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="0.9" />
+              <text class="m" x="705" y="46.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-heat)">✗ pH &gt;7.0</text>
+              <text class="m" x="705" y="56.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">Mn²⁺ precipitates</text>
+              <!-- Row 2: Cryo -->
+              <rect x="530" y="72" width="108" height="28" rx="6" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="0.9" />
+              <text class="m" x="584" y="84.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-cell)">✓ 7% DMSO</text>
+              <text class="m" x="584" y="94.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">cryo + uptake</text>
+              <rect x="646" y="72" width="118" height="28" rx="6" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="0.9" />
+              <text class="m" x="705" y="84.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-heat)">✗ Glycerol</text>
+              <text class="m" x="705" y="94.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">inhibits DH5</text>
+              <!-- Row 3: Tube -->
+              <rect x="530" y="110" width="108" height="28" rx="6" fill="var(--c-cell-soft)" stroke="var(--c-cell)" stroke-width="0.9" />
+              <text class="m" x="584" y="122.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-cell)">✓ Polypropylene</text>
+              <text class="m" x="584" y="132.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">0.45 µm TB filter</text>
+              <rect x="646" y="110" width="118" height="28" rx="6" fill="var(--c-heat-soft)" stroke="var(--c-heat)" stroke-width="0.9" />
+              <text class="m" x="705" y="122.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--c-heat)">✗ Glass tubes</text>
+              <text class="m" x="705" y="132.5" text-anchor="middle" font-size="6.0" fill="var(--c-sub)">~10× lower CFU</text>
+            </svg>
+          </div>
+          <figcaption class="cc-caption"><strong>Figure 2 | Key factors governing Inoue transformation efficiency.</strong> (A) Growing at 18 °C avoids the sharp OD₆₀₀ bottleneck seen at 37 °C (schematic). (B) Relative efficiency across plasmid sizes reported in Inoue et al. (1990). (C) Three common bench errors that sharply drop yield: pH &gt;7.0 or autoclaving TB, substituting glycerol for DMSO, or using glass tubes during transformation.</figcaption>
+        </figure>
       </section>
 
       <section class="recipe-card" id="notes">
@@ -742,20 +1169,56 @@
       var tot = document.getElementById('cc-tot');
       var plt = document.getElementById('cc-plt');
       var out = document.getElementById('cc-out');
+      var math = document.getElementById('cc-math');
+      var tier = document.getElementById('cc-tier');
+      var reset = document.getElementById('cc-reset');
       if (!col || !out) return;
+      function fmtSci(val) {
+        var exp = Math.floor(Math.log10(val));
+        var mant = (val / Math.pow(10, exp)).toFixed(1);
+        if (mant === '10.0') { mant = '1.0'; exp += 1; }
+        var sup = String(exp).replace(/\d/g, function (ch) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[ch]; }).replace('-', '⁻');
+        return mant + ' × 10' + sup + ' CFU/µg';
+      }
       function update() {
         var c = Math.max(0, Number(col.value) || 0);
         var dPg = Number(dna.value) || 0;
         var t = Number(tot.value) || 0;
         var p = Number(plt.value) || 0;
-        if (dPg <= 0 || t <= 0 || p <= 0) { out.textContent = '—'; return; }
+        if (dPg <= 0 || t <= 0 || p <= 0) {
+          out.textContent = '—';
+          if (math) math.textContent = 'Enter positive DNA and volume values';
+          if (tier) { tier.className = 'cc-tier bad'; tier.textContent = 'Check input'; }
+          return;
+        }
+        var dnaPlated = dPg * (p / t);
+        var factor = Math.round(1e6 / dnaPlated);
+        if (math) {
+          math.innerHTML = 'DNA plated: <strong>' + (dnaPlated >= 1 ? dnaPlated.toFixed(2) : dnaPlated.toExponential(1)) + ' pg</strong> · Factor: <strong>× ' + factor.toLocaleString('en-US') + '</strong>';
+        }
         var eff = c * (t / p) / (dPg / 1e6);
-        if (eff === 0) { out.textContent = '0 CFU/µg'; return; }
-        var exp = Math.floor(Math.log10(eff));
-        var mant = (eff / Math.pow(10, exp)).toFixed(1);
-        out.textContent = mant + ' × 10' + String(exp).replace(/\d/g, function (ch) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[ch]; }).replace('-', '⁻') + ' CFU/µg';
+        if (eff === 0) {
+          out.textContent = '0 CFU/µg';
+          if (tier) { tier.className = 'cc-tier bad'; tier.textContent = 'No colonies'; }
+          return;
+        }
+        out.textContent = fmtSci(eff);
+        if (tier) {
+          if (eff >= 1e8) { tier.className = 'cc-tier ultra'; tier.textContent = 'Ultra-competent'; }
+          else if (eff >= 1e7) { tier.className = 'cc-tier good'; tier.textContent = 'Good (≥10⁷)'; }
+          else { tier.className = 'cc-tier low'; tier.textContent = 'Below target'; }
+        }
       }
       [col, dna, tot, plt].forEach(function (el) { el.addEventListener('input', update); });
+      if (reset) {
+        reset.addEventListener('click', function () {
+          col.value = '500';
+          dna.value = '50';
+          tot.value = '1000';
+          plt.value = '50';
+          update();
+        });
+      }
       update();
     })();
   </script>
