@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261227-2" />
-  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261228-3" />
   <style>
     /* Scoped palette for Smart-seq2 inline vector schematics */
     .ss2-fig {
@@ -762,20 +762,21 @@
         </div>
         <ol class="steps-list" start="4">
           <li>Add <strong>Pre-mix 1</strong> (2.25 µL per reaction) to the lysate, quickly vortex, spin down, and place immediately <strong>on ice</strong>.
-            <div class="table-wrap" style="margin-top:10px;">
-              <table class="proto-table">
+            <div class="table-wrap premix-wrap" style="margin-top:10px;">
+              <table class="proto-table premix-table">
                 <thead>
                   <tr>
                     <th>Component</th>
                     <th class="col-num">for <span data-rxn-label>1 rxn</span></th>
+                    <th class="premix-blank"></th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>Cell Lysis (from Step 3)</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td></tr>
-                  <tr><td>Oligo-dT₃₀VN Primer (10 µM)</td><td class="col-num" data-rxn-amt="1" data-rxn-unit="µL">1 µL</td></tr>
+                  <tr><td>Cell Lysis (from Step 3)</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td><td class="premix-blank"></td></tr>
+                  <tr class="premix-sep"><td>Oligo-dT₃₀VN Primer (10 µM)</td><td class="col-num" data-rxn-amt="1" data-rxn-unit="µL">1 µL</td><td class="premix-bracket" rowspan="3"><span class="premix-bracket-title">Pre-mix 1</span><span data-rxn-amt="2.25" data-rxn-unit="µL">2.25 µL</span></td></tr>
                   <tr><td>dNTP Mix (10 mM)</td><td class="col-num" data-rxn-amt="1" data-rxn-unit="µL">1 µL</td></tr>
                   <tr><td>ERCC spike-in <span class="opt-badge">optional</span></td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td></tr>
-                  <tr><td><strong>Pre-mix 1 (excl. lysate)</strong></td><td class="col-num" data-rxn-amt="2.25" data-rxn-unit="µL">2.25 µL</td></tr>
+                  <tr class="premix-total"><td>Total (incl. lysate)</td><td class="col-num" data-rxn-amt="4.25" data-rxn-unit="µL">4.25 µL</td><td class="premix-blank"></td></tr>
                 </tbody>
               </table>
             </div>
@@ -820,35 +821,35 @@
         </div>
         <ol class="steps-list" start="6">
           <li>Thaw reagents in advance. Assemble <strong>Pre-mix 2</strong> (4.95 µL), vortex, spin down, then add enzyme &amp; RNase inhibitor to complete <strong>RT Pre-mix</strong> (5.70 µL), vortex, spin down. <strong>▲ Keep ON ICE.</strong>
-            <div class="table-wrap" style="margin-top:10px;">
-              <table class="proto-table">
+            <div class="table-wrap premix-wrap" style="margin-top:10px;">
+              <table class="proto-table premix-table">
                 <thead>
                   <tr>
                     <th>Component</th>
                     <th>Stock</th>
                     <th>Final (10 µL)</th>
                     <th class="col-num">for <span data-rxn-label>1 rxn</span></th>
+                    <th class="premix-blank"></th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>SSIV Buffer</td><td class="mono">5×</td><td class="mono">1×</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td></tr>
+                  <tr><td>SSIV Buffer</td><td class="mono">5×</td><td class="mono">1×</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td><td class="premix-bracket" rowspan="6"><span class="premix-bracket-title">Pre-mix 2</span><span data-rxn-amt="4.95" data-rxn-unit="µL">4.95 µL</span></td></tr>
                   <tr><td>DTT</td><td class="mono">0.1 M</td><td class="mono">5 mM</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td></tr>
                   <tr><td>Betaine</td><td class="mono">5 M</td><td class="mono">1 M</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td></tr>
                   <tr><td>MgCl₂</td><td class="mono">1 M</td><td class="mono">6 mM</td><td class="col-num" data-rxn-amt="0.06" data-rxn-unit="µL">0.06 µL</td></tr>
                   <tr><td>TSO</td><td class="mono">100 µM</td><td class="mono">1 µM</td><td class="col-num" data-rxn-amt="0.1" data-rxn-unit="µL">0.1 µL</td></tr>
                   <tr><td>Nuclease-free water</td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="0.29" data-rxn-unit="µL">0.29 µL</td></tr>
-                  <tr><td><strong>Pre-mix 2 subtotal</strong></td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="4.95" data-rxn-unit="µL">4.95 µL</td></tr>
-                  <tr><td><em>SuperScript IV</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td></tr>
-                  <tr><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td></tr>
-                  <tr><td><strong>RT Pre-mix total</strong></td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="5.7" data-rxn-unit="µL">5.7 µL</td></tr>
+                  <tr class="premix-sep"><td><em>SuperScript IV</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td><td class="premix-blank"></td></tr>
+                  <tr class="premix-sep"><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td><td class="premix-blank"></td></tr>
+                  <tr class="premix-total"><td>RT Pre-mix total volume</td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="5.7" data-rxn-unit="µL">5.7 µL</td><td class="premix-blank"></td></tr>
                 </tbody>
               </table>
             </div>
           </li>
           <li>Add <strong>5.7 µL RT Pre-mix</strong> to each sample (~10 µL final reaction volume), mix gently by pipetting, and spin down.</li>
           <li>Incubate in a thermal cycler:
-            <div class="table-wrap" style="margin-top:8px;">
-              <table class="proto-table">
+            <div class="table-wrap cycler-wrap">
+              <table class="proto-table cycler-table">
                 <thead>
                   <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
                 </thead>
@@ -933,35 +934,35 @@
         </div>
         <ol class="steps-list" start="10">
           <li>Thaw reagents in advance. Assemble <strong>Pre-mix 2</strong> (4.95 µL), vortex, spin down, then add enzyme &amp; RNase inhibitor to complete <strong>RT Pre-mix</strong> (5.70 µL), vortex, spin down. <strong>▲ Keep ON ICE.</strong>
-            <div class="table-wrap" style="margin-top:10px;">
-              <table class="proto-table">
+            <div class="table-wrap premix-wrap" style="margin-top:10px;">
+              <table class="proto-table premix-table">
                 <thead>
                   <tr>
                     <th>Component</th>
                     <th>Stock</th>
                     <th>Final (10 µL)</th>
                     <th class="col-num">for <span data-rxn-label>1 rxn</span></th>
+                    <th class="premix-blank"></th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>SSII First Strand Buffer</td><td class="mono">5×</td><td class="mono">1×</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td></tr>
+                  <tr><td>SSII First Strand Buffer</td><td class="mono">5×</td><td class="mono">1×</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td><td class="premix-bracket" rowspan="6"><span class="premix-bracket-title">Pre-mix 2</span><span data-rxn-amt="4.95" data-rxn-unit="µL">4.95 µL</span></td></tr>
                   <tr><td>DTT</td><td class="mono">0.1 M</td><td class="mono">5 mM</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td></tr>
                   <tr><td>Betaine</td><td class="mono">5 M</td><td class="mono">1 M</td><td class="col-num" data-rxn-amt="2" data-rxn-unit="µL">2 µL</td></tr>
                   <tr><td>MgCl₂</td><td class="mono">1 M</td><td class="mono">6 mM</td><td class="col-num" data-rxn-amt="0.06" data-rxn-unit="µL">0.06 µL</td></tr>
                   <tr><td>TSO</td><td class="mono">100 µM</td><td class="mono">1 µM</td><td class="col-num" data-rxn-amt="0.1" data-rxn-unit="µL">0.1 µL</td></tr>
                   <tr><td>Nuclease-free water</td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="0.29" data-rxn-unit="µL">0.29 µL</td></tr>
-                  <tr><td><strong>Pre-mix 2 subtotal</strong></td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="4.95" data-rxn-unit="µL">4.95 µL</td></tr>
-                  <tr><td><em>SuperScript II</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td></tr>
-                  <tr><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td></tr>
-                  <tr><td><strong>RT Pre-mix total</strong></td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="5.7" data-rxn-unit="µL">5.7 µL</td></tr>
+                  <tr class="premix-sep"><td><em>SuperScript II</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num" data-rxn-amt="0.5" data-rxn-unit="µL">0.5 µL</td><td class="premix-blank"></td></tr>
+                  <tr class="premix-sep"><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td><td class="premix-blank"></td></tr>
+                  <tr class="premix-total"><td>RT Pre-mix total volume</td><td>—</td><td>—</td><td class="col-num" data-rxn-amt="5.7" data-rxn-unit="µL">5.7 µL</td><td class="premix-blank"></td></tr>
                 </tbody>
               </table>
             </div>
           </li>
           <li>Add <strong>5.7 µL RT Pre-mix</strong> to each sample (~10 µL final reaction volume), mix gently by pipetting, and spin down.</li>
           <li>Incubate in a thermal cycler:
-            <div class="table-wrap" style="margin-top:8px;">
-              <table class="proto-table">
+            <div class="table-wrap cycler-wrap">
+              <table class="proto-table cycler-table">
                 <thead>
                   <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
                 </thead>
@@ -1045,24 +1046,24 @@
         </div>
         <ol class="steps-list" start="14">
           <li>Thaw reagents in advance and assemble <strong>Pre-mix 3</strong> (15 µL per reaction):
-            <div class="table-wrap" style="margin-top:10px;">
-              <table class="proto-table">
+            <div class="table-wrap premix-wrap" style="margin-top:10px;">
+              <table class="proto-table premix-table">
                 <thead>
-                  <tr><th>Component</th><th class="col-num">for <span data-rxn-label>1 rxn</span></th></tr>
+                  <tr><th>Component</th><th class="col-num">for <span data-rxn-label>1 rxn</span></th><th class="premix-blank"></th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>First-strand cDNA (from Step 8/12)</td><td class="col-num" data-rxn-amt="10" data-rxn-unit="µL">10 µL</td></tr>
-                  <tr><td>KAPA HiFi HotStart ReadyMix (2×)</td><td class="col-num" data-rxn-amt="12.5" data-rxn-unit="µL">12.5 µL</td></tr>
+                  <tr><td>First-strand cDNA (from Step 8/12)</td><td class="col-num" data-rxn-amt="10" data-rxn-unit="µL">10 µL</td><td class="premix-blank"></td></tr>
+                  <tr class="premix-sep"><td>KAPA HiFi HotStart ReadyMix (2×)</td><td class="col-num" data-rxn-amt="12.5" data-rxn-unit="µL">12.5 µL</td><td class="premix-bracket" rowspan="3"><span class="premix-bracket-title">Pre-mix 3</span><span data-rxn-amt="15" data-rxn-unit="µL">15 µL</span></td></tr>
                   <tr><td>IS PCR Primers (10 µM)</td><td class="col-num" data-rxn-amt="0.25" data-rxn-unit="µL">0.25 µL</td></tr>
                   <tr><td>Nuclease-free Water</td><td class="col-num" data-rxn-amt="2.25" data-rxn-unit="µL">2.25 µL</td></tr>
-                  <tr><td><strong>Pre-mix 3 (excl. cDNA)</strong></td><td class="col-num" data-rxn-amt="15" data-rxn-unit="µL">15 µL</td></tr>
+                  <tr class="premix-total"><td>Total reaction volume</td><td class="col-num" data-rxn-amt="25" data-rxn-unit="µL">25 µL</td><td class="premix-blank"></td></tr>
                 </tbody>
               </table>
             </div>
           </li>
           <li>Add <strong>15 µL Pre-mix 3</strong> to each tube (25 µL total) and run PCR:
-            <div class="table-wrap" style="margin-top:8px;">
-              <table class="proto-table">
+            <div class="table-wrap cycler-wrap">
+              <table class="proto-table cycler-table">
                 <thead>
                   <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
                 </thead>
@@ -1138,24 +1139,24 @@
         </div>
         <ol class="steps-list" start="18">
           <li>Thaw reagents in advance and assemble <strong>Pre-mix 4</strong> (9 µL per reaction):
-            <div class="table-wrap" style="margin-top:8px;">
-              <table class="proto-table">
+            <div class="table-wrap premix-wrap" style="margin-top:8px;">
+              <table class="proto-table premix-table">
                 <thead>
-                  <tr><th>Component</th><th class="col-num">Vol. (µL)</th></tr>
+                  <tr><th>Component</th><th class="col-num">Vol. (µL)</th><th class="premix-blank"></th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Diluted cDNA (1 ng/µL)</td><td class="col-num">1 µL</td></tr>
-                  <tr><td>TTBL (5×, RT)</td><td class="col-num">2 µL</td></tr>
+                  <tr><td>Diluted cDNA (1 ng/µL)</td><td class="col-num">1 µL</td><td class="premix-blank"></td></tr>
+                  <tr class="premix-sep"><td>TTBL (5×, RT)</td><td class="col-num">2 µL</td><td class="premix-bracket" rowspan="3"><span class="premix-bracket-title">Pre-mix 4</span>9 µL</td></tr>
                   <tr><td>Nuclease-free water</td><td class="col-num">5.75 µL</td></tr>
                   <tr><td>TTE <span class="opt-badge warn">on ice, add last</span></td><td class="col-num">1.25 µL</td></tr>
-                  <tr><td><strong>Total (Pre-mix 4 = 9 µL)</strong></td><td class="col-num">10 µL</td></tr>
+                  <tr class="premix-total"><td>Total reaction volume</td><td class="col-num">10 µL</td><td class="premix-blank"></td></tr>
                 </tbody>
               </table>
             </div>
           </li>
           <li>Spin down and incubate at <strong>55 °C for exactly 10 min</strong>:
-            <div class="table-wrap" style="margin-top:8px;">
-              <table class="proto-table">
+            <div class="table-wrap cycler-wrap">
+              <table class="proto-table cycler-table">
                 <thead>
                   <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
                 </thead>
@@ -1197,16 +1198,16 @@
         </div>
         <ol class="steps-list" start="21">
           <li>Thaw reagents in advance and assemble the fragmentation reaction on ice (2.5 µL master mix + 7.5 µL cDNA):
-            <div class="table-wrap" style="margin-top:8px;">
-              <table class="proto-table">
+            <div class="table-wrap premix-wrap" style="margin-top:8px;">
+              <table class="proto-table premix-table">
                 <thead>
-                  <tr><th>Component</th><th class="col-num">Vol. (µL)</th></tr>
+                  <tr><th>Component</th><th class="col-num">Vol. (µL)</th><th class="premix-blank"></th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Diluted cDNA (1 ng/µL)</td><td class="col-num">7.5 µL</td></tr>
-                  <tr><td>NEBNext UltraExpress FS Reaction Buffer (yellow)</td><td class="col-num">2 µL</td></tr>
+                  <tr><td>Diluted cDNA (1 ng/µL)</td><td class="col-num">7.5 µL</td><td class="premix-blank"></td></tr>
+                  <tr class="premix-sep"><td>NEBNext UltraExpress FS Reaction Buffer (yellow)</td><td class="col-num">2 µL</td><td class="premix-bracket" rowspan="2"><span class="premix-bracket-title">Master mix</span>2.5 µL</td></tr>
                   <tr><td>NEBNext UltraExpress FS Enzyme Mix (yellow)</td><td class="col-num">0.5 µL</td></tr>
-                  <tr><td><strong>Total reaction volume</strong></td><td class="col-num">10 µL</td></tr>
+                  <tr class="premix-total"><td>Total reaction volume</td><td class="col-num">10 µL</td><td class="premix-blank"></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1223,26 +1224,26 @@
         </div>
         <ol class="steps-list" start="23">
           <li>Assemble <strong>Pre-mix 5</strong> (7.6 µL) and add dual-index primers:
-            <div class="table-wrap" style="margin-top:8px;">
-              <table class="proto-table">
+            <div class="table-wrap premix-wrap" style="margin-top:8px;">
+              <table class="proto-table premix-table">
                 <thead>
-                  <tr><th>Component</th><th class="col-num">Vol. (µL)</th></tr>
+                  <tr><th>Component</th><th class="col-num">Vol. (µL)</th><th class="premix-blank"></th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Tagmented DNA (from Step 20)</td><td class="col-num">12.5 µL</td></tr>
-                  <tr><td>TAB (5×, RT)</td><td class="col-num">5 µL</td></tr>
+                  <tr><td>Tagmented DNA (from Step 20)</td><td class="col-num">12.5 µL</td><td class="premix-blank"></td></tr>
+                  <tr class="premix-sep"><td>TAB (5×, RT)</td><td class="col-num">5 µL</td><td class="premix-bracket" rowspan="3"><span class="premix-bracket-title">Pre-mix 5</span>7.6 µL</td></tr>
                   <tr><td>Nuclease-free water</td><td class="col-num">2 µL</td></tr>
                   <tr><td>TAE <span class="opt-badge warn">on ice, add last</span></td><td class="col-num">0.6 µL</td></tr>
-                  <tr><td>Index primer 1 (N5)</td><td class="col-num">2.5 µL</td></tr>
-                  <tr><td>Index primer 2 (N7)</td><td class="col-num">2.5 µL</td></tr>
-                  <tr><td><strong>Total reaction volume</strong></td><td class="col-num">25.1 µL</td></tr>
+                  <tr class="premix-sep"><td>Index primer 1 (N5)</td><td class="col-num">2.5 µL</td><td class="premix-blank"></td></tr>
+                  <tr><td>Index primer 2 (N7)</td><td class="col-num">2.5 µL</td><td class="premix-blank"></td></tr>
+                  <tr class="premix-total"><td>Total reaction volume</td><td class="col-num">25.1 µL</td><td class="premix-blank"></td></tr>
                 </tbody>
               </table>
             </div>
           </li>
           <li>Run library amplification PCR:
-            <div class="table-wrap" style="margin-top:8px;">
-              <table class="proto-table">
+            <div class="table-wrap cycler-wrap">
+              <table class="proto-table cycler-table">
                 <thead>
                   <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
                 </thead>

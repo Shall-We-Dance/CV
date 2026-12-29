@@ -950,18 +950,157 @@ html[data-theme="dark"] {
 .cycler-wrap {
   width: fit-content;
   max-width: 100%;
-  margin: 10px 0 0;
+  margin: 8px 0 0;
+  background: transparent;
 }
 
 .cycler-table {
   width: auto;
-  min-width: 390px;
+  min-width: 0;
+  border-collapse: collapse;
+  background: transparent;
 }
 
 .cycler-table th,
 .cycler-table td {
   text-align: center;
-  padding: 8px 16px;
+  padding: 7px 14px;
+  background: transparent;
+  border: none;
+}
+
+/* Solid continuous grid around Temp · Time · Cycles; Purpose sits right-aligned & borderless */
+.cycler-table th:not(:last-child),
+.cycler-table td:not(:last-child) {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.cycler-table thead th:not(:last-child) {
+  border-top: 1.5px solid var(--border-strong);
+  border-bottom: 1.5px solid var(--border-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cycler-table tbody tr:last-child td:not(:last-child) {
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.cycler-table th:last-child,
+.cycler-table td:last-child {
+  text-align: right;
+  color: var(--cycler-purpose, #2f6da8);
+  font-weight: 500;
+  padding-left: 16px;
+  padding-right: 4px;
+  border: none;
+  white-space: nowrap;
+}
+
+.cycler-table thead th:last-child {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+html[data-theme="dark"] .cycler-table th:last-child,
+html[data-theme="dark"] .cycler-table td:last-child {
+  color: #7bb4e8;
+}
+
+/* Inline Pre-mix / reaction tables (dashed sub-mix dividers & right bracket column) */
+.premix-wrap {
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 0;
+  background: transparent;
+}
+
+.premix-table {
+  width: auto;
+  border-collapse: collapse;
+  background: transparent;
+  font-size: 13px;
+}
+
+.premix-table thead th {
+  text-align: left;
+  padding: 6px 12px;
+  border-top: none;
+  border-bottom: 1.5px solid var(--border-strong);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.premix-table thead th.col-num {
+  text-align: right;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.premix-table thead th.premix-blank,
+.premix-table tbody td.premix-blank {
+  border: none;
+  padding: 0;
+}
+
+.premix-table tbody td {
+  padding: 4.5px 12px;
+  border-bottom: none;
+  color: var(--ink-secondary);
+  vertical-align: middle;
+}
+
+.premix-table tbody td.col-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.premix-table tbody tr.premix-sep td:not(.premix-bracket):not(.premix-blank) {
+  border-top: 1px dashed var(--border-strong);
+}
+
+.premix-table tbody tr.premix-total td:not(.premix-blank) {
+  border-top: 1.5px solid var(--border-strong);
+  border-bottom: 1.5px solid var(--border-strong);
+  font-weight: 700;
+  color: var(--ink);
+  padding-top: 5.5px;
+  padding-bottom: 5.5px;
+}
+
+.premix-table tbody td.premix-bracket {
+  border-left: 1px dashed var(--border-strong);
+  border-top: 1px dashed var(--border-strong);
+  border-bottom: 1px dashed var(--border-strong);
+  text-align: center;
+  vertical-align: middle;
+  padding: 6px 14px;
+  white-space: nowrap;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.premix-bracket-title {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin-bottom: 1px;
 }
 
 .mini-table-wrap {
@@ -1383,7 +1522,7 @@ html[data-theme="dark"] {
   }
 
   .cycler-table {
-    min-width: 320px;
+    min-width: 0;
   }
 
   .cycler-table th,
@@ -1701,7 +1840,86 @@ html[data-theme="dark"] {
 
   .cycler-table th,
   .cycler-table td {
-    padding: 3.5px 10px;
+    padding: 3px 10px;
+  }
+
+  .cycler-table th:not(:last-child),
+  .cycler-table td:not(:last-child) {
+    border-top: 0.6pt solid #D9D4CB;
+    border-bottom: 0.6pt solid #D9D4CB;
+    border-right: 0.6pt solid #D9D4CB;
+  }
+
+  .cycler-table thead th:not(:last-child) {
+    border-top: 1pt solid #9E968B;
+    border-bottom: 1pt solid #9E968B;
+  }
+
+  .cycler-table tbody tr:last-child td:not(:last-child) {
+    border-bottom: 1pt solid #9E968B;
+  }
+
+  .cycler-table th:last-child,
+  .cycler-table td:last-child {
+    color: #2f6da8 !important;
+    border: none !important;
+    padding-left: 10px;
+  }
+
+  .two-col-mini {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 24px;
+  }
+
+  .two-col-mini .cycler-wrap {
+    overflow: visible;
+  }
+
+  .two-col-mini .cycler-table th,
+  .two-col-mini .cycler-table td {
+    padding: 3px 8px;
+  }
+
+  .premix-wrap {
+    margin-top: 5px;
+  }
+
+  .premix-table {
+    font-size: 7.4pt;
+  }
+
+  .premix-table thead th {
+    font-size: 7pt;
+    padding: 3px 8px;
+    border-bottom: 1pt solid #9E968B;
+  }
+
+  .premix-table tbody td {
+    padding: 2.3px 8px;
+  }
+
+  .premix-table tbody tr.premix-sep td:not(.premix-bracket):not(.premix-blank) {
+    border-top: 0.6pt dashed #9E968B;
+  }
+
+  .premix-table tbody tr.premix-total td:not(.premix-blank) {
+    border-top: 1pt solid #9E968B;
+    border-bottom: 1pt solid #9E968B;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  .premix-table tbody td.premix-bracket {
+    border-left: 0.6pt dashed #9E968B;
+    border-top: 0.6pt dashed #9E968B;
+    border-bottom: 0.6pt dashed #9E968B;
+    padding: 3px 9px;
+    font-size: 6.8pt;
+  }
+
+  .premix-bracket-title {
+    font-size: 7pt;
   }
 
   .mini-table-wrap .proto-table th,
@@ -1902,6 +2120,31 @@ html[data-theme="dark"] {
     margin-top: 4px;
     padding: 4px 8px;
     font-size: 7.8pt;
+  }
+
+  body.proto-guideline .recipe-card {
+    padding: 7px 11px;
+    margin-bottom: 5.5px;
+  }
+
+  body.proto-guideline .premix-table tbody td {
+    padding: 1.5px 7px;
+  }
+
+  body.proto-guideline .premix-table thead th {
+    padding: 2px 7px;
+  }
+
+  body.proto-guideline .cycler-table th,
+  body.proto-guideline .cycler-table td {
+    padding: 2px 9px;
+  }
+
+  body.proto-guideline .pause-box,
+  body.proto-guideline .qc-box,
+  body.proto-guideline .critical-box {
+    margin-top: 4.5px;
+    padding: 4.5px 8px;
   }
 
   .ref-card {

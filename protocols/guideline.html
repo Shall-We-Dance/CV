@@ -10,53 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261227-2" />
-  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
-  <style>
-    /* Scoped continuous solid grid preview for Section 6 PCR table (keeps card background) */
-    #cycler .cycler-wrap {
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      overflow: hidden;
-      background: transparent;
-    }
-    #cycler .cycler-table {
-      border-collapse: collapse;
-      background: transparent;
-    }
-    #cycler .cycler-table th,
-    #cycler .cycler-table td {
-      border: 1px solid var(--border);
-      background: transparent;
-    }
-    #cycler .cycler-table th {
-      border-top: none;
-      border-bottom: 1.5px solid var(--border-strong);
-    }
-    #cycler .cycler-table tr th:first-child,
-    #cycler .cycler-table tr td:first-child { border-left: none; }
-    #cycler .cycler-table tr th:last-child,
-    #cycler .cycler-table tr td:last-child { border-right: none; }
-    #cycler .cycler-table tbody tr:last-child td { border-bottom: none; }
-    @media print {
-      #cycler .cycler-wrap {
-        border: 0.75pt solid #B8B0A4;
-        border-radius: 4pt;
-      }
-      #cycler .cycler-table th,
-      #cycler .cycler-table td {
-        border: 0.6pt solid #D9D4CB;
-      }
-      #cycler .cycler-table th {
-        border-top: none;
-        border-bottom: 1pt solid #B8B0A4;
-      }
-      #cycler .cycler-table tr th:first-child,
-      #cycler .cycler-table tr td:first-child { border-left: none; }
-      #cycler .cycler-table tr th:last-child,
-      #cycler .cycler-table tr td:last-child { border-right: none; }
-      #cycler .cycler-table tbody tr:last-child td { border-bottom: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="protocol.css?v=20261228-3" />
   <script>
     (function () {
       try {
@@ -283,6 +237,27 @@
             </table>
           </div>
         </div>
+        <p style="margin:12px 0 6px;font-size:13.5px;color:var(--ink-secondary);line-height:1.55;">
+          For multi-stage reaction mixes (such as enzymes added last), inline component tables group the pooled sub-mix using dashed dividers and a right-hand bracket column (from <a href="smart-seq2.html#rt-ssii">Smart-seq2 · II.B →</a>):
+        </p>
+        <div class="table-wrap premix-wrap">
+          <table class="proto-table premix-table">
+            <thead>
+              <tr><th>Component</th><th>Stock</th><th>Final (10 µL)</th><th class="col-num">Vol. (µL)</th><th class="premix-blank"></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>SSII First Strand Buffer</td><td class="mono">5×</td><td class="mono">1×</td><td class="col-num">2.00</td><td class="premix-bracket" rowspan="6"><span class="premix-bracket-title">Pre-mix 2</span>4.95 µL</td></tr>
+              <tr><td>DTT</td><td class="mono">0.1 M</td><td class="mono">5 mM</td><td class="col-num">0.50</td></tr>
+              <tr><td>Betaine</td><td class="mono">5 M</td><td class="mono">1 M</td><td class="col-num">2.00</td></tr>
+              <tr><td>MgCl₂</td><td class="mono">1 M</td><td class="mono">6 mM</td><td class="col-num">0.06</td></tr>
+              <tr><td>TSO</td><td class="mono">100 µM</td><td class="mono">1 µM</td><td class="col-num">0.10</td></tr>
+              <tr><td>Nuclease-free water</td><td>—</td><td>—</td><td class="col-num">0.29</td></tr>
+              <tr class="premix-sep"><td><em>SuperScript II</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num">0.50</td><td class="premix-blank"></td></tr>
+              <tr class="premix-sep"><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num">0.25</td><td class="premix-blank"></td></tr>
+              <tr class="premix-total"><td>RT Pre-mix total volume</td><td>—</td><td>—</td><td class="col-num">5.70</td><td class="premix-blank"></td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- 6. Thermal Cycler / Incubation Example -->
@@ -291,7 +266,7 @@
           <h2>6. Thermal Cycler &amp; Incubation Conditions</h2>
         </div>
         <p style="margin:0 0 10px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
-          Every PCR or thermal incubation step uses a four-column table (<strong>Temp · Time · Cycles · Purpose</strong>) with shared cycles merged cleanly across rows. Below is a direct example from <a href="smart-seq2.html#preamp">Smart-seq2 · III. PCR Preamplification →</a> (<code>TIMING ~3 h</code>):
+          Every PCR or thermal incubation step uses a four-column table (<strong>Temp · Time · Cycles · Purpose</strong>) with solid continuous grid borders around the first three columns, shared cycles merged cleanly, and <strong>Purpose</strong> in steel blue, right-aligned outside the grid. Below is a direct example from <a href="smart-seq2.html#preamp">Smart-seq2 · III. PCR Preamplification →</a> (<code>TIMING ~3 h</code>):
         </p>
         <div class="table-wrap cycler-wrap">
           <table class="proto-table cycler-table">

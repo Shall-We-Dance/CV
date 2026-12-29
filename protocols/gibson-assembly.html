@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261227-2" />
-  <link rel="stylesheet" href="protocol.css?v=20261227-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261228-3" />
   <script>
     (function () {
       try {
@@ -297,8 +297,8 @@
         </div>
 
         <div class="two-col-mini">
-          <div class="table-wrap">
-            <table class="proto-table">
+          <div class="table-wrap premix-wrap">
+            <table class="proto-table premix-table">
               <thead>
                 <tr>
                   <th>Component</th>
@@ -310,13 +310,13 @@
                 <tr><td>Insert DNA</td><td class="col-num" id="gibson-out-ins">2 µL</td></tr>
                 <tr><td>2× Gibson Assembly Mix</td><td class="col-num" id="gibson-out-mix">5 µL</td></tr>
                 <tr><td>ddH₂O</td><td class="col-num" id="gibson-out-h2o">1.5 µL</td></tr>
-                <tr><td><strong>Total reaction volume</strong></td><td class="col-num" id="gibson-out-total">10 µL</td></tr>
+                <tr class="premix-total"><td>Total reaction volume</td><td class="col-num" id="gibson-out-total">10 µL</td></tr>
               </tbody>
             </table>
           </div>
 
-          <div class="table-wrap">
-            <table class="proto-table">
+          <div class="table-wrap cycler-wrap">
+            <table class="proto-table cycler-table">
               <thead>
                 <tr>
                   <th>Temp</th>
