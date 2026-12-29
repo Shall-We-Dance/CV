@@ -1820,7 +1820,29 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
 
 @page {
   size: letter;
-  margin: 0.4in 0.48in 0.46in;
+  margin: 0.50in 0.48in 0.46in;
+  @top-left {
+    content: "Hongjiang Liu · Wet Lab Protocols";
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 6.8pt;
+    font-weight: 500;
+    color: #57534E;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-center {
+    content: none;
+  }
+  @top-right {
+    content: "liuhj.org";
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 6.5pt;
+    color: #7A756D;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
   @bottom-left {
     content: "Hongjiang Liu · Exported from liuhj.org — find the latest web version at https://liuhj.org";
     font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -1833,6 +1855,12 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
     font-size: 7pt;
     color: #7A756D;
   }
+}
+
+@page :first {
+  margin-top: 0.4in;
+  @top-left { content: none; margin: 0; padding: 0; }
+  @top-right { content: none; margin: 0; padding: 0; }
 }
 
 @media print {

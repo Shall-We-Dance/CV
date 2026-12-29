@@ -1701,4 +1701,23 @@ ${bodyHtml}
     render();
     if (state.running) startTicking();
   })();
+
+  /* Dynamic per-protocol PDF running header (pages 2..N; page 1 stays clean) */
+  (function initPrintHeader() {
+    const titleEl = document.querySelector('.proto-title');
+    if (!titleEl) return;
+    const escCss = (s) => (s || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    const title = escCss(titleEl.textContent);
+    const pills = Array.from(document.querySelectorAll('.proto-meta .proto-meta-pill'))
+      .filter((el) => !el.classList.contains('pdf-pill'))
+      .map((el) => (el.textContent || '').replace(/\s+/g, ' ').trim());
+    const rev = pills.find((p) => /^rev\./i.test(p)) || '';
+    const updated = pills.find((p) => /^Updated\b/i.test(p)) || '';
+    const leftText = rev ? `${title} · ${escCss(rev)}` : title;
+    const rightText = updated ? `Hongjiang Liu · ${escCss(updated.replace(/^Updated\s+/i, ''))}` : 'Hongjiang Liu · liuhj.org';
+    const style = document.createElement('style');
+    style.id = 'proto-print-header';
+    style.textContent = `@page { @top-left { content: "${leftText}"; white-space: nowrap; } @top-right { content: "${rightText}"; white-space: nowrap; } } @page :first { margin-top: 0.4in; @top-left { content: none; margin: 0; padding: 0; } @top-right { content: none; margin: 0; padding: 0; } }`;
+    document.head.appendChild(style);
+  })();
 })();
