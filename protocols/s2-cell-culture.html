@@ -256,6 +256,9 @@
       font-weight: 700;
       color: var(--ink);
     }
+    .s2-substeps {
+      list-style-type: lower-alpha;
+    }
     .s2-two-col {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -288,19 +291,7 @@
       line-height: 1.4;
     }
     @media (max-width: 640px) {
-      .s2-intro-text {
-      margin: 0 0 10px;
-      font-size: 13.2px;
-      line-height: 1.55;
-      color: var(--ink-secondary);
-    }
-    .s2-opt-label {
-      margin: 9px 0 4px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .s2-two-col { grid-template-columns: 1fr; }
+      .s2-two-col { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
       .s2-calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -372,19 +363,7 @@
       #s2-calc { display: none !important; }
       #sdm-media .proto-notes li { font-size: 6.5pt; line-height: 1.23; }
       #reference-tables .proto-table td, #reference-tables .proto-table th { padding: 2.4px 6px; font-size: 6.85pt; line-height: 1.22; }
-      .s2-intro-text {
-      margin: 0 0 10px;
-      font-size: 13.2px;
-      line-height: 1.55;
-      color: var(--ink-secondary);
-    }
-    .s2-opt-label {
-      margin: 9px 0 4px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .s2-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+      .s2-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
       .s2-two-col .table-wrap { border: 0.75pt solid #9e968b; border-radius: 4.5pt; background: #faf8f4 !important; overflow: hidden; }
       #reference-tables .s2-mini-head { font-size: 8pt; margin: 4px 0 2.5px; }
       #reference-tables .s2-mini-note { font-size: 6.2pt; line-height: 1.24; margin-top: 3px; }
@@ -955,7 +934,16 @@
               <text class="m" x="667" y="39" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">0.22 µm filter mix</text>
             </svg>
           </div>
+          <figcaption class="s2-caption"><strong>HI-FBS (Heat-Inactivated Fetal Bovine Serum):</strong> FBS heated at <strong>56 °C for 30–60 min</strong> to irreversibly inactivate heat-labile <em>complement</em> proteins (which can cause cell lysis, clumping, or slow growth) while preserving most growth factors and hormones. Avoid heating &gt;60 min, as prolonged heat can degrade serum nutrients and promote precipitation.</figcaption>
         </figure>
+
+        <p class="s2-opt-label">FBS Heat Inactivation (prepare HI-FBS before Option A / B)</p>
+        <ol class="steps-list s2-substeps">
+          <li>Thaw frozen FBS (<code>−20 to −30 °C</code> or <code>−80 °C</code> aliquots) at <strong>4 °C overnight</strong>; avoid repeated freeze–thaw cycles.</li>
+          <li>Equilibrate thawed serum to <strong>RT (~1 h)</strong>, swirling gently to mix without foaming.</li>
+          <li>Heat-inactivate in a <strong>56 °C water or metal bath for 30–60 min</strong> (swirl once midway for uniform heating; keep the serum level submerged).</li>
+          <li>Cool back to <strong>RT</strong> before adding to base medium and sterile-filtering (<code>0.22 µm</code>). Store any unused HI-FBS at <strong>4 °C</strong> (DGRC SOP).</li>
+        </ol>
 
         <p class="s2-opt-label">Option A · M3-BPYE Complete Medium (1 L from powder)</p>
         <ol class="steps-list">
@@ -1185,7 +1173,7 @@
         <ul class="proto-notes">
           <li><strong>Doubling time &amp; passage interval:</strong> At <strong>22–25 °C</strong>, S2 cells typically double every <strong>~18–24 h</strong> (closer to ~24 h at 25 °C; ~14–16 h at 27–28 °C, depending on serum and medium). Split every <strong>3–4 days</strong> before overgrowth degrades viability.</li>
           <li><strong>Why no CO₂ is needed:</strong> Both Shields &amp; Sang M3 (buffered w/ KHCO₃) and Schneider’s <em>Drosophila</em> Medium (SDM) maintain stable pH near <code>6.6–6.8</code> in ambient air at <strong>25 °C</strong> — placing S2 flasks inside a 5% CO₂ mammalian incubator acidifies the medium and stresses the cells.</li>
-          <li><strong>Why heat-inactivate FBS at 56 °C for 1 h:</strong> Heat inactivation destroys complement proteins that can reduce S2 viability and cause clumping. Always allow FBS to return to RT before adding to medium and before sterile filtration.</li>
+          <li><strong>Why heat-inactivate FBS at 56 °C for 30–60 min:</strong> Heat inactivation destroys heat-labile complement proteins that can reduce S2 viability and cause clumping (avoid &gt;60 min). Always allow FBS to return to RT before adding to medium and before sterile filtration.</li>
           <li><strong>No trypsin needed:</strong> S2 cells adhere very loosely; vigorous-enough gentle pipetting lifts nearly the entire population without enzymatic damage. Do not split too sparsely — seeding below ~1–1.5 × 10⁶ cells per T75 slows recovery.</li>
           <li><strong>Spin speed &amp; DMSO removal:</strong> <code>300 × g, 5 min</code> is the preferred gentle harvest/wash speed for routine S2 handling; brief <code>1,000 × g, 5 min</code> was also tolerated on thawing. Always aspirate thaw supernatant thoroughly so residual DMSO does not inhibit initial attachment/growth.</li>
           <li><strong>Hemocytometer shortcut:</strong> With a <code>1:100</code> dilution (<code>10 µL</code> cells + <code>990 µL</code> PBS), a single large Neubauer square (<code>0.1 µL</code>) translates directly as <strong><code>Count × 10⁶ cells/mL</code></strong> (e.g., <code>28</code> counted in 1 mL suspension = <code>28 M</code> cells).</li>
