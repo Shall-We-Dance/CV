@@ -18,27 +18,27 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
    - Verify reagent catalog numbers against official vendor listings when requested.
 2. **Author `protocols/<slug>.html`**:
    - Use simplified header (`Hongjiang Liu` + `Protocols` subtitle, single `← Home` button, theme toggle — no homepage nav links).
-   - Include `rev.X.Y`, `Updated MMM D, YYYY`, `OVERALL TIMING ...`, and `Reset checks` / `PDF` (`target="_blank" rel="noopener"`, document icon, no `Print` button) actions.
+   - Include `rev.X.Y`, `Updated MMM D, YYYY`, `OVERALL TIMING ...` (for wet-lab protocols; omit on pure reference/guide cards), and `Reset checks` / `PDF` (`target="_blank" rel="noopener"`, document icon, no `Print` button) actions.
    - For multi-section protocols, place navigation links in a sticky left-side `ON THIS PAGE` sidebar (`.proto-layout` → `<aside class="proto-sidebar">` inside `.proto-container.has-sidebar`, **after** `<header class="proto-header">`).
    - Separate **Reagents & Buffers** and **Protocol** with `.proto-part-divider` (use `page-break-print` before `Protocol` on multi-page docs).
-   - List every reagent individually in a unified `<ul class="reagent-list">` (never a 3-column table; reserve `.proto-table` for stoichiometric recipes and oligo lists; never merge multiple reagents on one line). Use:
+   - List every reagent individually in a unified `<ul class="reagent-list">` (never a 3-column table; reserve `.proto-table` for stoichiometric recipes, oligo lists, and structured comparison/compatibility tables; never merge multiple reagents on one line). Use:
      - Interactive checkboxes (`.proto-check`)
-     - Canonical naming: `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`) — keep identical across all protocol pages; omit redundant stock conc. in recipe table component names when `Stock` / `Final Conc.` columns exist (`Tris-HCl (pH 8.0)(aq)`).
-     - Concise catalog format: `(Vendor, Catalog#)` (e.g., `(Invitrogen, 15568025)`, `(Sigma-Aldrich, C7631 / C8027)`), never `cat. no.`.
+     - Canonical naming: `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` in `Reagents` lists and inline prose (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`) — keep identical across all protocol pages; omit redundant stock conc. in recipe table rows when a `Stock` column exists (keep `(pH <X>)` where relevant to disambiguate).
+     - Concise catalog format: `(Vendor, Catalog#)` (e.g., `(Invitrogen, 15568025)`, `(Sigma-Aldrich, C7631 / C8027)`), never `cat. no.`, never fabricated.
      - Subscript physical states (`<sub class="state">(s)</sub>`, `<sub class="state">(l)</sub>`, `<sub class="state">(aq)</sub>`) placed **after** concentration/pH parentheticals.
      - Alternative rows with `.has-alt`, `.reagent-main`, `.reagent-alt` (`or ☐` with independent checkbox).
      - Per-reagent role, prep tip, or disposal notes directly underneath each reagent via `<p class="reagent-note">` rather than pooling them in `Notes`.
      - SDS-verified safety tags (`.opt-badge.warn`) + concentration-aware GHS diamonds (`protocols/assets/ghs/ghs0*.svg`) + RDKit/PubChem-verified 2D structures (`protocols/assets/chem/*.svg`; see Workflow 7).
      - Standardized purple storage tags (`<span class="storage-tag">Store at RT / 4 °C / −20 °C / −80 °C</span>`; always `RT`, never `R.T.`).
-   - Put each buffer in its own standalone `<section class="recipe-card">` with optional `data-scale-group` / `data-rxn-group` live calculators.
-   - Format steps with crimson colon-terminated lead-ins (`.step-key`), callout boxes **without** colored left borders using CSS geometric `::before` markers (`.pause-box` purple square `■`, `.qc-box` green dot `●`, `.critical-box` red triangle `▲` — never duplicate manual symbols inside `<strong>`), left-aligned compact inline mini buffer tables (`.inline-recipe-fit` / `.mini-table-wrap`), and left-aligned PCR tables (`.cycler-wrap`, `td[rowspan]` vertically centered).
-   - End with `References & Acknowledgment` and footer nav links.
+   - Put each buffer in its own standalone `<section class="recipe-card">` with optional `data-scale-group` / `data-rxn-group` live calculators; standalone 5-col and 6-col buffer recipe tables share fixed column widths (`protocol.css`) so `Reagent`, `Final Conc.`, `Stock`, and `for <vol>` align vertically across every buffer card.
+   - Format steps with crimson colon-terminated lead-ins (`.step-key`), callout boxes **without** colored left borders using CSS geometric `::before` markers (`.pause-box` purple square `■`, `.qc-box` green dot `●`, `.critical-box` red triangle `▲` — never duplicate manual symbols inside `<strong>`), single flush solid-framed inline mini buffer tables (`.inline-recipe-fit` / `.mini-table-wrap`), `.premix-table` pooled mixes with soft steel-blue bands, and 4-column continuous solid-grid PCR tables (`.cycler-wrap` / `.cycler-table`, `td[rowspan]` vertically centered, left-aligned steel-blue `Purpose`). Hide interactive web calculators (`display: none !important`) in `@media print`.
+   - End with `References & Acknowledgment` (rednote notes keep post date and omit IP province/location; never commit watermarked third-party photos) and footer nav links.
 3. **Promote on homepage (`app.js`)**:
    - Move the protocol link into the matching category's `available` array (`{ label: '<Name> →', href: 'protocols/<slug>.html' }`) and update `upcoming` chips (`availCount` updates automatically).
    - Bump `app.js?v=YYYYMMDD-N` in `index.html`.
 4. **Export printable PDF**:
-   - Render `files/protocols/<Name>.pdf` via headless Chrome (`--headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=...`) against a local HTTP server.
-   - Ensure `.proto-sidebar` is hidden in print and `html[data-theme="dark"]` is overridden inside `@media print`.
+   - Locally (macOS Chrome): render `files/protocols/<Name>.pdf` via headless Chrome (`--headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=...`) against a local HTTP server. In CI (Playwright): `scripts/build_pdfs.py` renders all unique `../files/protocols/*.pdf` links using `prefer_css_page_size=True, print_background=True`, and `scripts/test_site.py` validates regressions (`chromium` check).
+   - Ensure `.proto-sidebar` and interactive web calculators are hidden in print and `html[data-theme="dark"]` is overridden inside `@media print`.
 5. **Visual QA**:
    - Inspect every PDF page image for orphan headings, split reagent cards, blank cover pages, dark-mode bleed, or clipped tables.
    - Verify desktop (`1280px`) and mobile (`360px` / `390px`) layouts in headless Chrome (`scrollWidth === innerWidth`).
@@ -121,9 +121,9 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 1. **Self-contained inline `<svg>`**: Place inside `<figure>` with an accessible `role="img"`, `<title>`, `<desc>`, and `<figcaption>` (`Figure N | ...`). Define scoped CSS custom properties inside the protocol page's `<style>` block (avoid editing shared `protocol.css` unless reused across many pages).
 2. **Theme & print parity**: Provide light-mode defaults, `html[data-theme="dark"]` overrides, and explicit `@media print` light-on-white resets (with `overflow: visible` and `min-width: 0`). Use `max-height` in `@media print` if needed so the figure preserves a clean target PDF page count without orphan trailing pages.
 3. **Drawing hygiene & scientific accuracy**:
-   - Use 3–4 clear horizontal stages with `mono-svg` headers and broken vertical dashed dividers (gapped cleanly around transition arrows and labels).
-   - Draw closed microcentrifuge tubes (no stray floating diagonal cap lines). Represent emulsions with evenly dispersed droplets (not wall-bouncing arcs), and place pellets/liquid layers strictly inside `<clipPath>` so nothing clips past the outer tube wall.
-   - Preserve exact chemical/biological conventions (e.g., real concentrations/pH, antiparallel `5′`/`3′` oligo orientation, hydrogen-bond pairing ticks, distinct fluorophore puncta colors).
+   - Use 3–4 clear horizontal stages with `mono-svg` headers and broken vertical dashed dividers (gapped cleanly around transition arrows and labels) for workflows; for **multi-step chemical syntheses**, prefer **stacked balanced chemical reaction equations** (`⟶` / `⇄`, atom-balanced byproducts) over cramped horizontal cartoons.
+   - Draw closed microcentrifuge tubes (no stray floating diagonal cap lines), evenly dispersed emulsion droplets (not wall-bouncing arcs), pellets/liquid layers strictly inside `<clipPath>`, **epoxide `O` at the top apex** (never colliding with incoming bonds), and **`-OH` on independent vertical stems**. Always leave visible gaps between circles, bonds, boxes, and text labels. Label qualitative trend curves explicitly as `"schematic"` — never invent quantitative data.
+   - Add compact inline mini SVGs beside dense procedure steps (wrapping `.table-wrap` in the same flush solid outer border) or volume/QC flow strips where they replace walls of text.
    - Include a standalone comparison table as its own `<section class="recipe-card" id="comparison">` (and TOC entry) when benchmarking against commercial reagents.
 4. **Visual QA & page-count parity**:
    - Re-export the protocol PDF via headless Chrome and confirm the page count matches the target (tune `@media print` `max-height` / `#reagents` spacing if a figure or structure pushes an orphan trailing page).
@@ -149,7 +149,7 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
    - Keep `.reagent-row { align-items: flex-start; }` and `.reagent-visuals { align-self: center; }` so checkboxes stay flush with the bold reagent title, while `.chem-struct` uses a white rounded backing in dark mode and transparent backing in light/print mode.
 3. **Verify & ship**:
    - Confirm zero missing `assets/` references, regenerate affected `files/protocols/*.pdf`, verify page counts stay balanced, and visually check checkbox alignment and SVG legibility at `medium`/`high` resolution.
-   - Clean up temporary PubChem/RDKit scratch folders and bump `protocol.css?v=YYYYMMDD-N` whenever shared CSS changes.
+   - Clean up temporary PubChem/RDKit scratch folders (keep `.licenses/` outside the repo; cite PubChem CIDs and PUG REST/citation URLs in the PR summary or caption) and bump `protocol.css?v=YYYYMMDD-N` whenever shared CSS changes.
 
 ### Output
 - `protocols/assets/ghs/*.svg`, `protocols/assets/chem/*.svg`, updated `protocols/*.html` & `files/protocols/*.pdf`, and PR commit.

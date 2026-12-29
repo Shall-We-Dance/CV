@@ -15,21 +15,24 @@ Follow all repository protocol conventions strictly:
 3. Navigation: Place section links in a sticky left-side `ON THIS PAGE` sidebar (`.proto-layout` → `<aside class="proto-sidebar">` inside `.proto-container.has-sidebar`, placed AFTER `<header class="proto-header">`). It must collapse into a dropdown on `<=1024px` and hide in print.
 4. Structure: Separate `Reagents & Buffers` and `Protocol` with `.proto-part-divider` (use `page-break-print` before `Protocol` on multi-page docs). Keep every buffer as its own standalone `<section class="recipe-card">` with interactive `data-scale-group` / `data-rxn-group` calculators where useful.
 5. Reagents:
-   - Format every standalone `Reagents` section as `<ul class="reagent-list">` (never a 3-column table; keep `.proto-table` for stoichiometric recipes and oligo lists).
+   - Format every standalone `Reagents` section as `<ul class="reagent-list">` (never a 3-column table; keep `.proto-table` for stoichiometric recipes, oligo lists, and comparison/compatibility tables).
    - List every reagent on its own row with an interactive `.proto-check` checkbox (never combine multiple reagents on one line).
    - Place per-reagent roles, prep tips, or disposal notes directly underneath each item using `<p class="reagent-note">` rather than dumping them into `Notes`.
    - Format physical states as small subscripts: `<sub class="state">(s)</sub>`, `<sub class="state">(l)</sub>`, `<sub class="state">(aq)</sub>` placed AFTER concentration/pH parentheticals.
-   - Use canonical naming across all protocols: `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`).
+   - Use canonical naming in `Reagents` lists and prose: `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`); omit redundant stock conc. in recipe table rows when a `Stock` column is present.
    - Format substitutes with `.has-alt`, `.reagent-main`, and `.reagent-alt` (`or` + its own independent `.proto-check` checkbox + `.reagent-alt-body`).
    - Standardize all storage notes in purple using `<span class="storage-tag">Store at RT</span>` / `Store at 4 °C` / `Store at −20 °C` / `Store aliquots at −80 °C`. Always write `RT`, never `R.T.`.
-   - Format vendor/catalog numbers concisely as `(Vendor, Catalog#)` — omit `cat. no.`.
-   - Mark hazards with concentration-aware, SDS-verified `.opt-badge.warn` pills and matching GHS diamonds (`protocols/assets/ghs/ghs0*.svg`), and embed RDKit/PubChem-verified 2D structures (`protocols/assets/chem/*.svg`) inside `.reagent-row` (`.reagent-info` + `.reagent-visuals`, `align-items: flex-start` so checkboxes stay flush with titles; see `agent/IPO.md` Workflow 7).
-6. Procedure:
+   - Format vendor/catalog numbers concisely as `(Vendor, Catalog#)` — omit `cat. no.`, never guess catalog numbers.
+   - Mark hazards with concentration-aware, SDS-verified `.opt-badge.warn` pills and matching GHS diamonds (`protocols/assets/ghs/ghs0*.svg`), and embed RDKit/PubChem-verified 2D structures (`protocols/assets/chem/*.svg`) inside `.reagent-row` (`.reagent-info` + `.reagent-visuals`, `align-items: flex-start` so checkboxes stay flush with titles; see `agent/IPO.md` Workflow 7). Cite PubChem CIDs in the PR summary/caption; keep `.licenses/` in scratch.
+6. Tables & Procedure:
+   - Standalone 5- and 6-column Buffer Recipe tables inside `.recipe-card > .table-wrap` use flush solid outer borders and cross-table fixed column widths (`protocol.css`) so `Reagent`, `Final Conc.`, `Stock`, and `for <vol>` align vertically across every card on a page.
+   - All `Primers & Oligos` / `Probe Sets` tables share the identical `.oligo-table` schema (`Oligo` | `Sequence (5′ → 3′) & Notes`, `table-layout: fixed`).
+   - Inline mini buffer recipes (`.inline-recipe-fit` / `.mini-table-wrap`), `.premix-table` pooled mixes (soft steel-blue band: `tr.premix-group` / `tr.premix-member` / `tr.premix-subtotal` + solid `tr.premix-total`), and 4-column `.cycler-table` PCR tables (continuous solid grid incl. left-aligned steel-blue `Purpose`, merged `Cycles` vertically centered) each use a single flush solid outer border.
    - Use crimson `.step-key` pills ONLY on colon-terminated lead-in step labels (e.g., `Crosslinking:`, `Permeabilization:`).
    - Use `.pause-box` (purple `■`), `.qc-box` (green `●`), and `.critical-box` (red `▲`) rendered via CSS `::before` with NO colored `border-left` stripes and no duplicate manual symbols inside `<strong>`.
-   - When adding a mechanism/workflow schematic, use self-contained inline `<svg>` with scoped light/dark/`@media print` CSS tokens, closed tube rims, `<clipPath>` containment, broken stage dividers around arrows/labels, and verified `high`-res PDF inspection (see `agent/IPO.md` Workflow 6).
-   - Keep inline mini buffer recipes (`.inline-recipe-fit` / `.mini-table-wrap`) and thermal cycler tables (`.cycler-wrap`) compact and left-aligned, with merged `Cycles` cells vertically centered (`td[rowspan]`).
-   - Do not add `corrected` or `adjusted` badges. Close with `References & Acknowledgment` and footer nav links.
+   - When adding a mechanism/workflow schematic, use self-contained inline `<svg>` with scoped light/dark/`@media print` CSS tokens, closed tube rims, `<clipPath>` containment, broken stage dividers around arrows/labels, stacked balanced chemical reaction equations (`O`-top epoxides, vertical `-OH` stems) for multi-step syntheses, `"schematic"` labels on qualitative curves, and verified `high`-res PDF inspection (see `agent/IPO.md` Workflow 6).
+   - Hide interactive calculators (`display: none !important`) in `@media print`; style them as balanced 2-row cards (mono header + `Reset defaults`, equal-column grid w/ inline unit chips & hidden spinners, formula/result/tier footer).
+   - Do not add `corrected` or `adjusted` badges, omit redundant `EXAMPLE` labels, and omit unnecessary right-side red `.timing-label` subtitles. Do not commit watermarked third-party photos; rednote notes keep the post date and omit IP location. Close with `References & Acknowledgment` and footer nav links.
 7. Homepage & Assets:
    - Promote the protocol under the matching category's `available` list in `app.js` and bump `app.js?v=YYYYMMDD-N` in `index.html`.
    - Never overwrite `files/Hongjiang_Liu_CV.pdf`.
@@ -64,8 +67,9 @@ Run visual QA on the local preview server before updating the PR:
    - `document.documentElement.scrollWidth <= window.innerWidth` on every tested page.
 3. Inspect every page of regenerated `files/protocols/*.pdf` files for:
    - Clean US Letter pagination with no near-empty cover page or orphan trailing page (check `#reagents { break-inside: auto; }` and tune `@media print` SVG `max-height` / reagent padding if needed).
-   - Pure light-mode colors regardless of stored dark-mode preference.
-   - Crisp subscripts, visible checkboxes flush with bold reagent names, sharp GHS icons and 2D structures, purple storage text, centered `Cycles` rowspan cells, and hidden sidebar.
+   - Pure light-mode colors regardless of stored dark-mode preference, hidden web calculators, and hidden sidebar.
+   - Cross-table vertical alignment of `Reagent`, `Final Conc.`, `Stock`, and `for <vol>` across buffer cards on the same page.
+   - Crisp subscripts, visible checkboxes flush with bold reagent names, sharp GHS icons and 2D structures, zero SVG overlaps/clipping at `high` resolution, purple storage text, and centered `Cycles` rowspan cells.
 4. Remove any temporary diagnostic HTML files before finishing.
 ```
 
