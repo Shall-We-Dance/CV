@@ -1306,7 +1306,7 @@ ${bodyHtml}
     details.className = 'proto-timer-details';
     details.open = window.innerWidth > 1024;
     details.innerHTML = `
-      <summary class="proto-timer-summary">
+      <summary class="proto-timer-summary mono">
         <span>Timer</span>
         <span class="proto-timer-summary-live" data-timer-live></span>
       </summary>
