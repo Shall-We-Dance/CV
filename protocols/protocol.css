@@ -356,12 +356,23 @@ html[data-theme="dark"] .proto-meta-pill.storage {
   overflow-x: auto;
 }
 
-/* Unified solid outer frame for standalone Buffer Recipe tables */
+/* Unified solid outer frame for standalone Buffer Recipe tables (flush connected lines) */
 .recipe-card > .table-wrap {
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--bg);
-  padding: 4px 12px;
+  padding: 0;
+  overflow-x: auto;
+}
+
+.recipe-card > .table-wrap .proto-table th:first-child,
+.recipe-card > .table-wrap .proto-table td:first-child {
+  padding-left: 12px;
+}
+
+.recipe-card > .table-wrap .proto-table th:last-child,
+.recipe-card > .table-wrap .proto-table td:last-child {
+  padding-right: 12px;
 }
 
 .recipe-card > .table-wrap .proto-table th {
@@ -878,6 +889,8 @@ html[data-theme="dark"] .chem-struct-caption {
   display: inline-block;
   width: fit-content;
   max-width: 100%;
+  padding: 0;
+  overflow: hidden;
 }
 
 .inline-recipe-title {
@@ -963,14 +976,14 @@ html[data-theme="dark"] {
   background: var(--border-strong);
 }
 
+/* Thermal cycler table: closed solid grid on Temp · Time · Cycles ONLY; Purpose outside */
 .cycler-wrap {
   width: fit-content;
   max-width: 100%;
   margin: 8px 0 0;
-  padding: 8px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--bg);
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 .cycler-table {
@@ -984,27 +997,36 @@ html[data-theme="dark"] {
 .cycler-table td {
   text-align: center;
   padding: 7px 14px;
-  background: transparent;
-  border: none;
 }
 
-/* Solid continuous grid around Temp · Time · Cycles; Purpose sits right-aligned & borderless */
 .cycler-table th:not(:last-child),
 .cycler-table td:not(:last-child) {
+  background: var(--bg);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   border-right: 1px solid var(--border);
 }
 
+.cycler-table th:first-child,
+.cycler-table td:first-child {
+  border-left: 1px solid var(--border-strong);
+}
+
+/* Strong right outer edge on Cycles column (rowspan-safe: skips rows with only 3 DOM cells) */
+.cycler-table th:nth-child(3):not(:last-child),
+.cycler-table td:nth-child(3):not(:last-child) {
+  border-right: 1px solid var(--border-strong);
+}
+
 .cycler-table thead th:not(:last-child) {
-  border-top: 1.5px solid var(--border-strong);
+  border-top: 1px solid var(--border-strong);
   border-bottom: 1.5px solid var(--border-strong);
   color: var(--ink);
   font-weight: 600;
 }
 
 .cycler-table tbody tr:last-child td:not(:last-child) {
-  border-bottom: 1.5px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .cycler-table th:last-child,
@@ -1015,6 +1037,7 @@ html[data-theme="dark"] {
   padding-left: 14px;
   padding-right: 4px;
   border: none;
+  background: transparent;
   white-space: nowrap;
 }
 
@@ -1030,15 +1053,16 @@ html[data-theme="dark"] .cycler-table td:last-child {
   color: #7bb4e8;
 }
 
-/* Inline Pre-mix / reaction tables (dashed sub-mix dividers & right bracket column) */
+/* Inline Pre-mix / reaction tables: flush solid outer frame, dashed inner sub-mix dividers */
 .premix-wrap {
   width: fit-content;
   max-width: 100%;
   margin: 8px 0 0;
-  padding: 8px 12px;
+  padding: 0;
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--bg);
+  overflow-x: auto;
 }
 
 .premix-table {
@@ -1094,7 +1118,7 @@ html[data-theme="dark"] .cycler-table td:last-child {
 
 .premix-table tbody tr.premix-total td:not(.premix-blank) {
   border-top: 1.5px solid var(--border-strong);
-  border-bottom: 1.5px solid var(--border-strong);
+  border-bottom: none;
   font-weight: 700;
   color: var(--ink);
   padding-top: 5.5px;
@@ -1115,6 +1139,10 @@ html[data-theme="dark"] .cycler-table td:last-child {
   line-height: 1.35;
 }
 
+.premix-table tbody tr:first-child td.premix-bracket {
+  border-top: none;
+}
+
 .premix-bracket-title {
   display: block;
   font-family: var(--font-sans);
@@ -1129,10 +1157,11 @@ html[data-theme="dark"] .cycler-table td:last-child {
   width: fit-content;
   max-width: 100%;
   margin: 6px 0 0;
-  padding: 4px 10px;
+  padding: 0;
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--bg);
+  overflow-x: auto;
 }
 
 .inline-recipe .mini-table-wrap {
@@ -1870,20 +1899,29 @@ html[data-theme="dark"] .cycler-table td:last-child {
 
   .recipe-card > .table-wrap,
   .premix-wrap,
-  .cycler-wrap,
   .mini-table-wrap {
-    border: 0.75pt solid #b8b0a4;
-    border-radius: 5pt;
+    border: 0.75pt solid #9e968b;
+    border-radius: 4.5pt;
     background: #faf8f4 !important;
+    padding: 0 !important;
+    overflow: hidden;
   }
 
-  .recipe-card > .table-wrap {
-    padding: 1.5px 7px;
+  .recipe-card > .table-wrap .proto-table th:first-child,
+  .recipe-card > .table-wrap .proto-table td:first-child {
+    padding-left: 8px;
+  }
+
+  .recipe-card > .table-wrap .proto-table th:last-child,
+  .recipe-card > .table-wrap .proto-table td:last-child {
+    padding-right: 8px;
   }
 
   .cycler-wrap {
-    margin-top: 3.5px;
-    padding: 3px 7px;
+    margin-top: 4px;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
   }
 
   .cycler-table th,
@@ -1893,24 +1931,36 @@ html[data-theme="dark"] .cycler-table td:last-child {
 
   .cycler-table th:not(:last-child),
   .cycler-table td:not(:last-child) {
-    border-top: 0.6pt solid #D9D4CB;
-    border-bottom: 0.6pt solid #D9D4CB;
-    border-right: 0.6pt solid #D9D4CB;
+    background: #faf8f4 !important;
+    border-top: 0.6pt solid #d9d4cb;
+    border-bottom: 0.6pt solid #d9d4cb;
+    border-right: 0.6pt solid #d9d4cb;
+  }
+
+  .cycler-table th:first-child,
+  .cycler-table td:first-child {
+    border-left: 0.75pt solid #9e968b;
+  }
+
+  .cycler-table th:nth-child(3):not(:last-child),
+  .cycler-table td:nth-child(3):not(:last-child) {
+    border-right: 0.75pt solid #9e968b;
   }
 
   .cycler-table thead th:not(:last-child) {
-    border-top: 1pt solid #9E968B;
-    border-bottom: 1pt solid #9E968B;
+    border-top: 0.75pt solid #9e968b;
+    border-bottom: 1pt solid #9e968b;
   }
 
   .cycler-table tbody tr:last-child td:not(:last-child) {
-    border-bottom: 1pt solid #9E968B;
+    border-bottom: 0.75pt solid #9e968b;
   }
 
   .cycler-table th:last-child,
   .cycler-table td:last-child {
     color: #2f6da8 !important;
     border: none !important;
+    background: transparent !important;
     padding-left: 10px;
   }
 
@@ -1930,8 +1980,7 @@ html[data-theme="dark"] .cycler-table td:last-child {
   }
 
   .premix-wrap {
-    margin-top: 3.5px;
-    padding: 3px 7px;
+    margin-top: 4px;
   }
 
   .premix-table {
@@ -1941,7 +1990,7 @@ html[data-theme="dark"] .cycler-table td:last-child {
   .premix-table thead th {
     font-size: 7pt;
     padding: 3px 8px;
-    border-bottom: 1pt solid #9E968B;
+    border-bottom: 1pt solid #9e968b;
   }
 
   .premix-table tbody td {
@@ -1949,22 +1998,26 @@ html[data-theme="dark"] .cycler-table td:last-child {
   }
 
   .premix-table tbody tr.premix-sep td:not(.premix-bracket):not(.premix-blank) {
-    border-top: 0.6pt dashed #9E968B;
+    border-top: 0.6pt dashed #9e968b;
   }
 
   .premix-table tbody tr.premix-total td:not(.premix-blank) {
-    border-top: 1pt solid #9E968B;
-    border-bottom: 1pt solid #9E968B;
+    border-top: 1pt solid #9e968b;
+    border-bottom: none;
     padding-top: 3px;
     padding-bottom: 3px;
   }
 
   .premix-table tbody td.premix-bracket {
-    border-left: 0.6pt dashed #9E968B;
-    border-top: 0.6pt dashed #9E968B;
-    border-bottom: 0.6pt dashed #9E968B;
+    border-left: 0.6pt dashed #9e968b;
+    border-top: 0.6pt dashed #9e968b;
+    border-bottom: 0.6pt dashed #9e968b;
     padding: 3px 9px;
     font-size: 6.8pt;
+  }
+
+  .premix-table tbody tr:first-child td.premix-bracket {
+    border-top: none;
   }
 
   .premix-bracket-title {
@@ -1979,9 +2032,14 @@ html[data-theme="dark"] .cycler-table td:last-child {
   .inline-recipe {
     margin-top: 6px;
     padding: 6px 9px;
-    border: 0.75pt solid #b8b0a4;
-    border-radius: 5pt;
+    border: 0.75pt solid #9e968b;
+    border-radius: 4.5pt;
     background: #faf8f4 !important;
+  }
+
+  .inline-recipe-fit {
+    padding: 0 !important;
+    overflow: hidden;
   }
 
   .inline-recipe .mini-table-wrap {

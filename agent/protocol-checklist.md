@@ -16,9 +16,9 @@
 - [ ] Homepage scroll-spy highlights every intermediate short section (including `#skills` before `#links`) across tall viewports (`>= 900px`).
 - [ ] `.step-key` crimson highlights used only on colon-terminated lead-in labels.
 - [ ] No `corrected` / `adjusted` inline badges.
-- [ ] Standalone Buffer Recipes (`.recipe-card > .table-wrap`), inline mini buffer boxes (`.inline-recipe`), Pre-mix tables (`.premix-wrap` / `.premix-table`), and PCR tables (`.cycler-wrap` / `.cycler-table`) each carry a **solid rounded outer border** with subtle `var(--bg)` inset fill (`#faf8f4` in print) and no nested double frames.
-- [ ] `.premix-table` uses solid top/bottom rules, dashed horizontal dividers before add-last enzymes/primers, and a dashed right-side bracket column (`rowspan`) preserving live `data-rxn-amt` scaling.
-- [ ] `.cycler-table` uses solid continuous grid borders around `Temp · Time · Cycles` only (`rowspan` merged and vertically centered) and a borderless, **left-aligned**, steel-blue `Purpose` column (`#2f6da8` light/print, `#7bb4e8` dark).
+- [ ] Standalone Buffer Recipes (`.recipe-card > .table-wrap`), inline mini buffer boxes (`.inline-recipe-fit`), and Pre-mix tables (`.premix-wrap` / `.premix-table`) use a **flush solid outer border** (`padding: 0`) so internal lines connect edge-to-edge with subtle `var(--bg)` fill (`#faf8f4` in print) and no double borders.
+- [ ] `.premix-table` uses solid header/total dividers, dashed horizontal dividers before add-last enzymes/primers, and a dashed right-side bracket column (`rowspan`) preserving live `data-rxn-amt` scaling.
+- [ ] `.cycler-table` encloses **`Temp · Time · Cycles` only** in a closed solid grid (`rowspan`-safe right border via `:nth-child(3):not(:last-child)`), leaving **`Purpose` completely outside the table border** (no border/fill), **left-aligned**, and steel blue (`#2f6da8` light/print, `#7bb4e8` dark).
 - [ ] No redundant `EXAMPLE` box headers or unnecessary right-side red `.timing-label` subtitles.
 - [ ] `Reagents` and `Protocol` separated by `.proto-part-divider`.
 - [ ] `?v=YYYYMMDD-N` bumped on all modified CSS/JS files across every referencing HTML page.
