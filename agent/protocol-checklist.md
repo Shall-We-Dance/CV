@@ -16,7 +16,10 @@
 - [ ] Homepage scroll-spy highlights every intermediate short section (including `#skills` before `#links`) across tall viewports (`>= 900px`).
 - [ ] `.step-key` crimson highlights used only on colon-terminated lead-in labels.
 - [ ] No `corrected` / `adjusted` inline badges.
-- [ ] Inline mini tables and PCR tables are compact and left-aligned; merged `Cycles` cells are vertically centered.
+- [ ] Standalone Buffer Recipes (`.recipe-card > .table-wrap`), inline mini buffer boxes (`.inline-recipe`), Pre-mix tables (`.premix-wrap` / `.premix-table`), and PCR tables (`.cycler-wrap` / `.cycler-table`) each carry a **solid rounded outer border** with subtle `var(--bg)` inset fill (`#faf8f4` in print) and no nested double frames.
+- [ ] `.premix-table` uses solid top/bottom rules, dashed horizontal dividers before add-last enzymes/primers, and a dashed right-side bracket column (`rowspan`) preserving live `data-rxn-amt` scaling.
+- [ ] `.cycler-table` uses solid continuous grid borders around `Temp · Time · Cycles` only (`rowspan` merged and vertically centered) and a borderless, **left-aligned**, steel-blue `Purpose` column (`#2f6da8` light/print, `#7bb4e8` dark).
+- [ ] No redundant `EXAMPLE` box headers or unnecessary right-side red `.timing-label` subtitles.
 - [ ] `Reagents` and `Protocol` separated by `.proto-part-divider`.
 - [ ] `?v=YYYYMMDD-N` bumped on all modified CSS/JS files across every referencing HTML page.
 - [ ] Print PDF `@bottom-left` footer includes `liuhj.org` export/latest-version note.
