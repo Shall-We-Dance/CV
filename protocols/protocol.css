@@ -2556,7 +2556,7 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
 }
 
 /* ==========================================================================
-   Export dropdown menu (OneNote / Notion) — injected by protocol.js
+   Export dropdown menu (Rich HTML / Markdown) — injected by protocol.js
    ========================================================================== */
 .proto-export {
   position: relative;
@@ -2589,7 +2589,7 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
   top: calc(100% + 6px);
   right: 0;
   z-index: 60;
-  min-width: 236px;
+  min-width: 264px;
   padding: 6px;
   border-radius: 10px;
   border: 1px solid var(--border-strong);
@@ -2606,13 +2606,30 @@ html[data-theme="dark"] .proto-export-menu {
 }
 
 .proto-export-group {
-  padding: 5px 10px 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 10px 4px;
   font-family: var(--font-mono);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
+}
+
+.proto-export-apps {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+
+.proto-export-ext {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .proto-export-item {

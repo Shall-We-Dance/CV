@@ -1160,8 +1160,8 @@ ${bodyHtml}
     wrap.className = 'proto-export';
     wrap.setAttribute('data-export-wrap', '');
 
-    const onenoteIcon = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#7719AA"/><path d="M5 11.5V4.5h1.5l3 4.6V4.5H11v7H9.5l-3-4.6v4.6H5z" fill="#fff"/></svg>';
-    const notionIcon = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#FFFFFF" stroke="#1F1D1A" stroke-width="1.2"/><path d="M4.8 11.4V4.6h1.6l3.2 4.6V4.6h1.5v6.8H9.5L6.3 6.8v4.6H4.8z" fill="#1F1D1A"/></svg>';
+    const htmlIcon = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5.5 4.8 2.3 8 5.5 11.2"/><polyline points="10.5 4.8 13.7 8 10.5 11.2"/><line x1="8.9" y1="3.6" x2="7.1" y2="12.4"/></svg>';
+    const mdIcon = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><rect x="1.2" y="2.8" width="13.6" height="10.4" rx="2" stroke="currentColor" stroke-width="1.25"/><path d="M3.6 10.4V5.6h1.3l1.3 2.1 1.3-2.1h1.3v4.8H7.5V7.7l-1.3 2-1.3-2v2.7H3.6z" fill="currentColor"/><path d="M11.6 5.6v3.1h1.2l-1.8 1.9-1.8-1.9h1.2V5.6h1.2z" fill="currentColor"/></svg>';
 
     wrap.innerHTML = `
       <button type="button" class="btn-secondary proto-export-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="proto-export-menu">
@@ -1170,24 +1170,30 @@ ${bodyHtml}
         <svg class="proto-export-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div id="proto-export-menu" class="proto-export-menu" role="menu" hidden>
-        <div class="proto-export-group">OneNote</div>
-        <button type="button" class="proto-export-item" role="menuitem" data-export="onenote-copy">
-          <span class="proto-export-item-lead"><span class="proto-export-icon">${onenoteIcon}</span>Copy for OneNote</span>
-          <span class="proto-export-hint">Rich HTML</span>
+        <div class="proto-export-group">
+          <span>Rich HTML <span class="proto-export-ext">(.html)</span></span>
+          <span class="proto-export-apps">OneNote · Word · Apple Notes</span>
+        </div>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="html-copy">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${htmlIcon}</span>Copy Rich HTML</span>
+          <span class="proto-export-hint">Paste</span>
         </button>
-        <button type="button" class="proto-export-item" role="menuitem" data-export="onenote-html">
-          <span class="proto-export-item-lead"><span class="proto-export-icon">${onenoteIcon}</span>Download .html</span>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="html-download">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${htmlIcon}</span>Download .html</span>
           <span class="proto-export-hint">+ PNG figs</span>
         </button>
         <div class="proto-export-sep" role="separator"></div>
-        <div class="proto-export-group">Notion</div>
-        <button type="button" class="proto-export-item" role="menuitem" data-export="notion-copy">
-          <span class="proto-export-item-lead"><span class="proto-export-icon">${notionIcon}</span>Copy for Notion</span>
-          <span class="proto-export-hint">Markdown</span>
+        <div class="proto-export-group">
+          <span>Markdown <span class="proto-export-ext">(.md)</span></span>
+          <span class="proto-export-apps">Notion · Obsidian · Feishu</span>
+        </div>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="md-copy">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${mdIcon}</span>Copy Markdown</span>
+          <span class="proto-export-hint">Paste</span>
         </button>
-        <button type="button" class="proto-export-item" role="menuitem" data-export="notion-md">
-          <span class="proto-export-item-lead"><span class="proto-export-icon">${notionIcon}</span>Download .md</span>
-          <span class="proto-export-hint">Import file</span>
+        <button type="button" class="proto-export-item" role="menuitem" data-export="md-download">
+          <span class="proto-export-item-lead"><span class="proto-export-icon">${mdIcon}</span>Download .md</span>
+          <span class="proto-export-hint">Import</span>
         </button>
       </div>
     `;
@@ -1231,24 +1237,24 @@ ${bodyHtml}
         const base = getBaseFilename();
         const meta = getHeaderMeta();
 
-        if (mode === 'notion-copy') {
+        if (mode === 'md-copy') {
           const md = buildMarkdown();
-          await copyMarkdown(md, 'Copied Markdown — paste into Notion (⌘V / Ctrl+V)');
-        } else if (mode === 'notion-md') {
+          await copyMarkdown(md, 'Copied Markdown — paste into Notion, Obsidian, or Feishu');
+        } else if (mode === 'md-download') {
           const md = buildMarkdown();
-          downloadFile(`${base}_Notion.md`, md, 'text/markdown;charset=utf-8');
-          showToast(`Downloaded ${base}_Notion.md`);
-        } else if (mode === 'onenote-copy') {
+          downloadFile(`${base}.md`, md, 'text/markdown;charset=utf-8');
+          showToast(`Downloaded ${base}.md`);
+        } else if (mode === 'html-copy') {
           const bodyHtml = buildBodyHtml(null);
           const md = buildMarkdown();
-          await copyRichHtml(bodyHtml, md, 'Copied rich HTML — paste into OneNote (⌘V / Ctrl+V)');
-        } else if (mode === 'onenote-html') {
+          await copyRichHtml(bodyHtml, md, 'Copied Rich HTML — paste into OneNote, Word, or Apple Notes');
+        } else if (mode === 'html-download') {
           showToast('Rendering diagrams…');
           const svgMap = await buildSvgImageMap();
           const bodyHtml = buildBodyHtml(svgMap);
           const fullHtml = wrapStandaloneHtml(meta.title, bodyHtml);
-          downloadFile(`${base}_OneNote.html`, fullHtml, 'text/html;charset=utf-8');
-          showToast(`Downloaded ${base}_OneNote.html`);
+          downloadFile(`${base}.html`, fullHtml, 'text/html;charset=utf-8');
+          showToast(`Downloaded ${base}.html`);
         }
       });
     });
