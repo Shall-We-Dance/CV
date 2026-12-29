@@ -244,6 +244,12 @@
       white-space: nowrap;
     }
     html[data-theme="dark"] .s2-tier { color: #2DD4BF; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); }
+    .s2-opt-label {
+      margin: 9px 0 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
     .s2-two-col {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -276,7 +282,13 @@
       line-height: 1.4;
     }
     @media (max-width: 640px) {
-      .s2-two-col { grid-template-columns: 1fr; }
+      .s2-opt-label {
+      margin: 9px 0 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .s2-two-col { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
       .s2-calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -320,18 +332,26 @@
       .s2-svg-wrap svg { min-width: 0; width: 100%; max-height: 148pt; margin: 0 auto; }
       .s2-mini-wrap { overflow: visible; padding: 3.5px 5px; margin: 3px 0 4px; border: 0.75pt solid #D9D4CB; }
       .s2-mini-wrap svg { min-width: 0; width: 100%; }
-      #s2-fbs-fig svg { max-height: 44pt; }
-      #s2-rec-fig svg { max-height: 92pt; }
+      #s2-fbs-fig svg { max-height: 36pt; }
+      #s2-rec-fig svg { max-height: 88pt; }
       .s2-caption { margin-top: 3px; font-size: 6.45pt; line-height: 1.24; }
-      .s2-sub-head { margin: 5px 0 2px; padding-bottom: 1.2px; }
-      .s2-sub-title { font-size: 8.3pt; }
-      .s2-sub-time { font-size: 6.7pt; }
-      #procedure .steps-list { margin: 2px 0; }
-      #procedure .steps-list li { margin-bottom: 1.7px; line-height: 1.21; font-size: 6.75pt; }
-      #procedure .critical-box, #procedure .pause-box, #procedure .qc-box { padding: 2.6px 6.5px; margin: 2.6px 0; font-size: 6.35pt; line-height: 1.2; }
+      #media-prep .s2-opt-label { font-size: 7.0pt; font-weight: 700; margin: 3.5px 0 1.5px; color: #1F1D1A; }
+      #media-prep, #thawing, #passaging, #cryopreservation { padding: 4.8px 9px; margin-bottom: 4px; }
+      #media-prep .proto-section-heading, #thawing .proto-section-heading, #passaging .proto-section-heading, #cryopreservation .proto-section-heading { margin-bottom: 2px; }
+      #media-prep .proto-section-heading h2, #thawing .proto-section-heading h2, #passaging .proto-section-heading h2, #cryopreservation .proto-section-heading h2 { font-size: 8.8pt; }
+      #media-prep .steps-list, #thawing .steps-list, #passaging .steps-list, #cryopreservation .steps-list { margin: 1.5px 0; }
+      #media-prep .steps-list li, #thawing .steps-list li, #passaging .steps-list li, #cryopreservation .steps-list li { margin-bottom: 1.25px; line-height: 1.17; font-size: 6.35pt; }
+      #media-prep .critical-box, #cryopreservation .pause-box, #cryopreservation .qc-box { padding: 2px 5.5px; margin: 2px 0; font-size: 6.0pt; line-height: 1.16; }
       #s2-calc { display: none !important; }
+      #sdm-media .proto-notes li { font-size: 6.5pt; line-height: 1.23; }
       #reference-tables .proto-table td, #reference-tables .proto-table th { padding: 2.4px 6px; font-size: 6.85pt; line-height: 1.22; }
-      .s2-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+      .s2-opt-label {
+      margin: 9px 0 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .s2-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
       .s2-two-col .table-wrap { border: 0.75pt solid #9e968b; border-radius: 4.5pt; background: #faf8f4 !important; overflow: hidden; }
       #reference-tables .s2-mini-head { font-size: 8pt; margin: 4px 0 2.5px; }
       #reference-tables .s2-mini-note { font-size: 6.2pt; line-height: 1.24; margin-top: 3px; }
@@ -411,9 +431,13 @@
             <nav class="proto-toc" aria-label="Section navigation">
               <a href="#reagents">Reagents</a>
               <a href="#m3-bpye">M3-BPYE Media</a>
+              <a href="#sdm-media">SDM Media</a>
               <a href="#freeze-media">Freezing Media</a>
               <a href="#schematic">Overview</a>
-              <a href="#procedure">I–IV. Procedure</a>
+              <a href="#media-prep">I. Media Prep</a>
+              <a href="#thawing">II. Thawing</a>
+              <a href="#passaging">III. Passaging &amp; Counting</a>
+              <a href="#cryopreservation">IV. Cryopreservation</a>
               <a href="#reference-tables">Volumes &amp; Adaptation</a>
               <a href="#notes">Notes</a>
               <a href="#references">References</a>
@@ -449,10 +473,10 @@
                 <input class="proto-check" type="checkbox" aria-label="Schneiders Drosophila Medium" />
                 <div class="reagent-alt-body">
                   <strong>Schneider’s <em>Drosophila</em> Medium (SDM)<sub class="state">(aq)</sub></strong>
-                  <span class="cat-no mono"><span class="storage-tag">Store at 4 °C</span></span>
+                  <span class="cat-no mono">(Gibco, 21720024) · <span class="storage-tag">Store at 4 °C</span></span>
                 </div>
               </div>
-              <p class="reagent-note">Base insect medium. Powdered M3 is supplemented with KHCO₃ + BPYE below; liquid SDM is ready to supplement directly with 10% HI-FBS.</p>
+              <p class="reagent-note">Base insect medium. Powdered M3 uses KHCO₃ + BPYE; liquid SDM (500 mL) comes w/ L-glutamine &amp; NaHCO₃, or prepare from powder (<code>Sigma-Aldrich, S9895</code>) + NaHCO₃ + CaCl₂ (see <a href="#sdm-media">SDM recipe →</a>).</p>
             </div>
           </li>
           <li class="reagent-item">
@@ -568,6 +592,39 @@
         </div>
         <ul class="proto-notes">
           <li><strong>FBS volume note:</strong> Adding <code>111 mL</code> HI-FBS to <code>1 L</code> M3-BPYE base yields exact <code>10.0% (v/v)</code> final (<code>1.11 L</code> total). Practical aliquot batches also support healthy S2 growth: <code>100 mL</code> → <code>9.1%</code>; <code>4</code> aliquots (<code>~90.9 mL</code>) → <code>8.3%</code>; <code>3</code> aliquots (<code>~84 mL</code>) → <code>7.8%</code>.</li>
+        </ul>
+      </section>
+
+      <!-- Standalone SDM Complete Medium Card -->
+      <section class="recipe-card" id="sdm-media" data-scale-group data-base-vol="1000">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">SDM Complete Medium <span class="recipe-sub">From powder (S9895) or liquid</span></h2>
+            <div class="recipe-tags mono"><span>pH 6.7 (via 9.2 → 6.7 cycle)</span><span>·</span><span>0.22 µm sterile-filter</span><span>·</span><span><span class="storage-tag">Store dark at 4 °C</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="500">500 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="1000">1 L</button>
+            <button type="button" class="scale-btn" data-target-vol="2000">2 L</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>1 L</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM powder S9895" /></td><td>Schneider’s Medium Powder<sub class="state">(s)</sub> <span class="cat-no mono">(Sigma-Aldrich, S9895)</span></td><td class="mono">1×</td><td>Powder</td><td class="col-num" data-amt="24.5" data-unit="g">24.5 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM NaHCO3" /></td><td>NaHCO₃<sub class="state">(s)</sub> <span class="cat-no mono">(or 5.3 mL of 7.5% w/v)</span></td><td class="mono">4.8 mM</td><td>Powder</td><td class="col-num" data-amt="0.4" data-unit="g">0.4 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM CaCl2" /></td><td>CaCl₂ (anhydrous)<sub class="state">(s)</sub> <span class="opt-badge warn">add dropwise</span></td><td class="mono">5.4 mM</td><td>in 50 mL H₂O</td><td class="col-num" data-amt="0.6" data-unit="g">0.6 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM Pen-Strep" /></td><td>Pen-Strep (100×)<sub class="state">(aq)</sub> <span class="opt-badge">optional</span></td><td class="mono">1×</td><td class="mono">100×</td><td class="col-num" data-amt="10" data-unit="mL">10 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM ddH2O" /></td><td>Tissue-culture H₂O <span class="cat-no mono">(RT; base vol.)</span></td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 1 L</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDM HI-FBS" /></td><td>FBS (Heat-Inactivated)<sub class="state">(aq)</sub> <span class="opt-badge">add post-filter</span></td><td class="mono">10% (v/v)</td><td class="mono">100%</td><td class="col-num" data-amt="111" data-unit="mL">111 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Liquid shortcut (Gibco, 21720024):</strong> Already contains L-glutamine, NaHCO₃ &amp; CaCl₂ — simply add <strong>55.6 mL HI-FBS</strong> (true 10% v/v; or 50 mL → 9.1%) + optional <code>5 mL 100× Pen-Strep</code> per <code>500 mL</code> bottle. <strong>Check lot label</strong> for exact powder mass of <code>S9895</code>.</li>
         </ul>
       </section>
 
@@ -718,21 +775,20 @@
         </figure>
       </section>
 
-      <!-- Part 2: Procedure -->
+      <!-- Part 2: Procedure (I–IV split into standalone cards matching site convention) -->
       <div class="proto-part-divider page-break-print">Procedure</div>
 
-      <section class="recipe-card" id="procedure">
+      <section class="recipe-card" id="media-prep">
         <div class="proto-section-heading">
-          <h2>I–IV. Media Prep, Thawing, Passaging &amp; Freezing</h2>
-          <span class="timing-label">25 °C · no CO₂</span>
+          <h2>I. Complete Media Preparation</h2>
+          <span class="timing-label">TIMING ~1.5 h + O/N FBS thaw</span>
         </div>
 
         <div class="critical-box">
           <strong>Safety &amp; Aseptic Handling</strong>
-          Perform all open media, passaging, and freezing steps inside a biosafety cabinet (BSC) using sterile technique. Wear cryo gloves and eye/face protection when retrieving ampoules from <strong>liquid N₂</strong> (vials may trap liquid and pop upon warming). Always wash away <strong>10% DMSO</strong> immediately after thawing.
+          Perform all open media, passaging, and freezing steps inside a biosafety cabinet (BSC) using sterile technique. Wear cryo gloves and eye/face protection when retrieving ampoules from <strong>liquid N₂</strong>. Always remove <strong>10% DMSO</strong> completely after thawing.
         </div>
 
-        <div class="s2-sub-head"><span class="s2-sub-title">I. Complete M3-BPYE Preparation (1 L batch)</span><span class="s2-sub-time">TIMING ~1.5 h + O/N FBS thaw</span></div>
         <figure class="s2-fig" id="s2-fbs-fig" aria-label="Heat-inactivation schedule for FBS aliquots">
           <div class="s2-mini-wrap">
             <svg viewBox="0 0 740 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FBS thawing and 56 °C heat-inactivation workflow">
@@ -754,7 +810,7 @@
               <text class="m" x="350" y="39" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">equilibrate</text>
               <line x1="406" y1="29" x2="432" y2="29" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#s2-marr)" />
               <rect x="436" y="10" width="132" height="38" rx="6" fill="var(--s-heat-soft)" stroke="var(--s-heat)" stroke-width="1.2" />
-              <text class="m" x="502" y="26.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--s-heat)">56 °C · 1 h</text>
+              <text class="m" x="502" y="26.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--s-heat)">56 °C · 30–60 min</text>
               <text class="m" x="502" y="39" text-anchor="middle" font-size="6.7" fill="var(--s-sub)">metal / water bath</text>
               <line x1="572" y1="29" x2="598" y2="29" stroke="var(--s-sub)" stroke-width="1.2" marker-end="url(#s2-marr)" />
               <rect x="602" y="10" width="130" height="38" rx="6" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.1" />
@@ -763,27 +819,47 @@
             </svg>
           </div>
         </figure>
+
+        <p class="s2-opt-label">Option A · M3-BPYE Complete Medium (1 L from powder)</p>
         <ol class="steps-list">
-          <li>Add <strong>~500 mL ddH₂O</strong> to a clean 1 L bottle. Dissolve <strong>39.36 g</strong> (1 bottle) <strong>Shields &amp; Sang M3 powder</strong> and <strong>0.50 g KHCO₃</strong> completely.</li>
-          <li>Adjust <strong>pH to 6.6</strong> (check with calibrated pH meter or narrow-range pH 6–8 strips).</li>
-          <li>Add <strong>1.00 g Yeast Extract</strong>, <strong>2.50 g Bacto Peptone</strong>, and <strong>10 mL 100× Pen-Strep</strong>. Bring base volume to <strong>1 L</strong> with ddH₂O.</li>
-          <li>Thaw and heat-inactivate <strong>FBS</strong> as illustrated above (<code>−80 °C → 4 °C O/N → RT 1 h → 56 °C 1 h → RT</code>), then add <strong>111 mL</strong> (10% v/v final; see <a href="#m3-bpye">aliquot options</a>) to the M3-BPYE base.</li>
-          <li>Sterile-filter complete medium through a <strong><code>0.22 µm</code> bottle-top filter</strong> into sterile bottles. Label and store at <strong>4 °C</strong>.</li>
+          <li>Add <strong>~500 mL ddH₂O</strong> to a clean 1 L bottle. Dissolve <strong>39.36 g</strong> (1 bottle) <strong>Shields &amp; Sang M3 powder</strong> (<code>Sigma-Aldrich, S8398</code>) and <strong>0.50 g KHCO₃</strong> completely.</li>
+          <li>Adjust <strong>pH to 6.6</strong> (calibrated meter or narrow-range pH 6–8 strips; usually minimal adjustment required).</li>
+          <li>Add <strong>1.00 g Yeast Extract</strong> (<code>Y1000</code>), <strong>2.50 g Bacto Peptone</strong> (<code>211677</code>), and <strong>10 mL 100× Pen-Strep</strong>. Bring base volume to <strong>1 L</strong> with ddH₂O.</li>
+          <li>Add cooled heat-inactivated <strong>FBS</strong> (<strong>111 mL</strong> for true 10% v/v; see <a href="#m3-bpye">aliquot options</a>), sterile-filter via <strong><code>0.22 µm</code></strong>, and store at <strong>4 °C</strong>.</li>
         </ol>
 
-        <div class="s2-sub-head"><span class="s2-sub-title">II. Thawing S2 Cells from Liquid N₂</span><span class="s2-sub-time">TIMING ~15 min + 3 d</span></div>
-        <ol class="steps-list" start="6">
+        <p class="s2-opt-label">Option B · Schneider’s <em>Drosophila</em> Medium (SDM, 1 L from S9895 powder)</p>
+        <ol class="steps-list" start="5">
+          <li><em>Liquid bottle shortcut:</em> For <strong>Gibco 21720024</strong> (<code>500 mL</code>), simply add <strong>55.6 mL HI-FBS</strong> (+ optional <code>5 mL 100× Pen-Strep</code>) and store at <strong>4 °C</strong> — skip Steps 6–9.</li>
+          <li>Disperse <strong>~24.5 g S9895 powder</strong> (check lot label) in <strong>~900 mL RT tissue-culture H₂O</strong> (<em>do not heat water</em>; suspension will be cloudy). Add <strong>0.4 g NaHCO₃</strong> (or <code>5.3 mL 7.5% w/v</code>) and stir until dissolved.</li>
+          <li><span class="step-key">pH cycling to clear:</span> Adjust pH <strong>up to 9.2 ± 0.2</strong> with NaOH and stir <strong>≥10 min</strong> (may stay turbid), then adjust pH <strong>down to 6.7 ± 0.2</strong> with HCl until the solution clears.</li>
+          <li>Dissolve <strong>0.6 g anhydrous CaCl₂</strong> (<code>Sigma-Aldrich, C5670</code>) separately in <strong>50 mL H₂O</strong>; add <strong>slowly dropwise</strong> while stirring rapidly to avoid precipitation.</li>
+          <li>Adjust pH <strong>0.1–0.3 below target</strong> (<code>~6.5–6.8</code> post-filter; ~360 mOsm ±5%), bring to <strong>1 L</strong> with H₂O, and sterile-filter immediately through <strong><code>0.22 µm</code></strong>. Store dark at <strong>4 °C</strong>; add <strong>10% HI-FBS</strong> (<code>111 mL/L</code>) before use.</li>
+        </ol>
+      </section>
+
+      <section class="recipe-card" id="thawing">
+        <div class="proto-section-heading">
+          <h2>II. Thawing S2 Cells from Liquid N₂</h2>
+          <span class="timing-label">TIMING ~15 min + 3 d</span>
+        </div>
+        <ol class="steps-list" start="10">
           <li>Pre-warm complete <strong>M3-BPYE</strong> (or <strong>SDM + 10% HI-FBS</strong>) to <strong>25 °C</strong>. Pipette <strong>5 mL</strong> into a sterile 15 mL conical tube.</li>
           <li>Retrieve one S2 cryovial from <strong>liquid N₂</strong>. Immediately thaw by adding <strong>500 µL</strong> warm medium into the vial and gently pipetting up and down until ice melts, then transfer the entire suspension into the prepared 15 mL tube.</li>
           <li>Centrifuge at <strong>300 × g for 5 min</strong> <em>(up to 1,000 × g tolerated for rapid spin)</em>. Aspirate/discard supernatant completely to remove <strong>DMSO</strong>.</li>
-          <li>Gently resuspend the cell pellet in <strong>5 mL fresh 25 °C medium</strong> and transfer to a <strong>T25 flask (25 cm²)</strong>. Inspect under an inverted microscope (expect light cell debris immediately after thawing).</li>
-          <li>Incubate at <strong>25 °C (ambient air, no CO₂)</strong>. Check settling/morphology at <strong>1 h</strong> (optional) and culture undisturbed for <strong>~3 days</strong> until dense and healthy.</li>
+          <li>Gently resuspend the cell pellet in <strong>5 mL fresh 25 °C medium</strong> and transfer to a <strong>T25 flask (25 cm²)</strong>. Inspect under an inverted microscope (light debris post-thaw is normal — <strong>do not discard</strong>).</li>
+          <li>Incubate at <strong>25 °C (ambient air, no CO₂)</strong>. Check settling/morphology at <strong>30–60 min</strong> and culture undisturbed for <strong>~3 days</strong> until dense and healthy.</li>
         </ol>
+      </section>
 
-        <div class="s2-sub-head"><span class="s2-sub-title">III. Passaging &amp; Hemocytometer Counting</span><span class="s2-sub-time">TIMING ~15 min q3–4 d</span></div>
-        <ol class="steps-list" start="11">
+      <section class="recipe-card" id="passaging">
+        <div class="proto-section-heading">
+          <h2>III. Passaging &amp; Hemocytometer Counting</h2>
+          <span class="timing-label">TIMING ~15 min q3–4 d</span>
+        </div>
+        <ol class="steps-list" start="15">
           <li>Dislodge semi-adherent S2 cells by gently pipetting medium over the flask bottom several times (<em>no trypsin required</em>). Keep cells in suspension for transfer or counting.</li>
-          <li>To count, dilute <strong>10 µL cell suspension + 990 µL 1× PBS</strong> (<strong>1:100 dilution</strong>). Load onto a Neubauer hemocytometer and count 1 primary square (<code>0.1 µL</code>; average 4 corners for higher accuracy). Concentration = <strong>Count × 10⁶ cells/mL</strong>.</li>
+          <li>To count, dilute <strong>10 µL cell suspension + 990 µL 1× PBS</strong> (<strong>1:100 dilution</strong>). Load onto a Neubauer hemocytometer and count 1 primary square (<code>0.1 µL</code>; average 4 corners for accuracy). Concentration = <strong>Count × 10⁶ cells/mL</strong>.</li>
           <li>For routine expansion, seed <strong>~1.5–3 × 10⁶ cells per T75 flask</strong> in <code>10–15 mL</code> fresh medium (e.g., 1.5 mL of a dense T75 into 12–13.5 mL). Passage every <strong>3–4 days</strong> at <strong>25 °C</strong>; typical yield is <strong>~15–22 × 10⁶ cells per confluent T75</strong>.</li>
         </ol>
 
@@ -823,24 +899,29 @@
             </div>
           </div>
           <div class="s2-calc-foot">
-            <div class="s2-calc-math" id="s2-math">Total cells: <strong>28.0 M</strong> · Freeze vol. (10% DMSO): <strong>5.6 mL</strong></div>
+            <div class="s2-calc-math" id="s2-math">Total cells: <strong>28.0 M</strong> · Freeze vol. (5 M/mL): <strong>5.6 mL</strong></div>
             <div class="s2-calc-result-group">
               <span class="s2-calc-out" id="s2-out">28.0 × 10⁶ / mL</span>
               <span class="s2-tier" id="s2-tier">5 vials (5 M)</span>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="s2-sub-head"><span class="s2-sub-title">IV. Cryopreservation (5 × 10⁶ cells / vial)</span><span class="s2-sub-time">TIMING ~20 min + O/N</span></div>
-        <ol class="steps-list" start="14">
+      <section class="recipe-card" id="cryopreservation">
+        <div class="proto-section-heading">
+          <h2>IV. Cryopreservation (5 × 10⁶ cells / vial)</h2>
+          <span class="timing-label">TIMING ~20 min + O/N</span>
+        </div>
+        <ol class="steps-list" start="18">
           <li>Harvest healthy log-phase cells (ideally ≥90% viability) and count as above. Pellet required cells at <strong>300 × g for 5 min</strong> and aspirate spent medium completely.</li>
-          <li>Gently resuspend pellet in fresh <strong><a href="#freeze-media">S2 Freezing Medium</a></strong> (M3-BPYE or SDM + 10% HI-FBS + <strong>10% DMSO</strong>) to <strong>5 × 10⁶ cells/mL</strong>.</li>
-          <li>Dispense <strong>1 mL per labeled cryovial</strong> (label: line, passage P#, date, <code>5M</code>, medium). Place immediately inside a <strong>programmed cooling box</strong> (~<code>−1 °C/min</code>) at <strong>−80 °C overnight</strong>.</li>
+          <li>Gently resuspend pellet in fresh <strong><a href="#freeze-media">S2 Freezing Medium</a></strong> (M3-BPYE or SDM + 10–20% HI-FBS + <strong>10% DMSO</strong>) to <strong>5 × 10⁶ cells/mL</strong>.</li>
+          <li>Dispense <strong>1 mL per labeled cryovial</strong> (line, passage P#, date, <code>5M</code>, medium). Place immediately inside a <strong>programmed cooling box</strong> (~<code>−1 °C/min</code>) at <strong>−80 °C overnight</strong>.</li>
           <li>Next day, transfer cryovials rapidly <strong>on dry ice</strong> into the <strong>liquid N₂ tank</strong> for long-term storage.</li>
         </ol>
 
-        <div class="qc-box"><strong>QC Checkpoint</strong>Post-thaw recovery should show rising density of bright, round, phase-refractile S2 cells from Day 0 → Day 2 → Day 4. Test-thaw <strong>1 frozen vial</strong> (e.g., P2 stock) whenever banking a large batch before discarding backup flasks.</div>
-        <div class="pause-box"><strong>Pause Point</strong>S2 stocks banked at <strong>5 × 10⁶ cells/vial</strong> in 10% DMSO remain viable in <strong>LN₂</strong> long-term (confirmed robust recovery upon P2 thaw test).</div>
+        <div class="qc-box"><strong>QC Checkpoint</strong>Post-thaw recovery should show rising density of bright, round, phase-refractile S2 cells from Day 0 → Day 2 → Day 4. Test-thaw <strong>1 frozen vial</strong> whenever banking a large batch before discarding backup flasks.</div>
+        <div class="pause-box"><strong>Pause Point</strong>S2 stocks banked at <strong>5 × 10⁶ cells/vial</strong> in 10% DMSO remain viable in <strong>LN₂</strong> long-term.</div>
       </section>
 
       <!-- Culture Volumes, Media Transition, Troubleshooting & Recovery Schematic (Page 4) -->
@@ -982,6 +1063,7 @@
           <li>Luhur, A. <a href="https://dgrc.bio.indiana.edu/include/file/Drosophila_Cell_Line_SOP_Arrival.pdf" target="_blank" rel="noopener"><em>Standard Operating Procedure (SOP) for Handling Drosophila Cells</em></a>. <strong>Drosophila Genomics Resource Center (DGRC)</strong>, Indiana University (Feb 17, 2025).</li>
           <li>Shields, G. &amp; Sang, J. H. Improved medium for culture of <em>Drosophila</em> embryonic cells. <em>Dros. Inf. Serv.</em> <strong>52</strong>, 161 (1977) — Sigma-Aldrich <code>S8398</code>.</li>
           <li>Schneider, I. Cell lines derived from late embryonic stages of <em>Drosophila melanogaster</em>. <em>J. Embryol. Exp. Morphol.</em> <strong>27</strong>, 353–365 (1972).</li>
+          <li>Sigma-Aldrich Product Information: <a href="https://www.sigmaaldrich.com/US/en/product/sigma/s9895" target="_blank" rel="noopener">Schneider’s Insect Medium Powder (<code>S9895</code>)</a>; Gibco liquid SDM (<code>21720024</code>).</li>
         </ol>
       </section>
 
