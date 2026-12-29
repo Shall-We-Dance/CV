@@ -17,7 +17,8 @@
 - [ ] `.step-key` crimson highlights used only on colon-terminated lead-in labels.
 - [ ] No `corrected` / `adjusted` inline badges.
 - [ ] Standalone Buffer Recipes (`.recipe-card > .table-wrap`), inline mini buffer boxes (`.inline-recipe-fit`), Pre-mix tables (`.premix-wrap` / `.premix-table`), and PCR tables (`.cycler-wrap` / `.cycler-table`) each use a **single flush solid outer border** (`padding: 0`, no double outer borders) so internal lines connect edge-to-edge with subtle `var(--bg)` fill (`#faf8f4` in print).
-- [ ] `.premix-table` groups pooled sub-mixes via an inline shaded `tr.premix-subtotal` row (with dashed bottom divider before add-last enzymes/primers) and a solid `tr.premix-total` row (preserving live `data-rxn-amt` scaling; no floating right-side bracket column).
+- [ ] `.premix-table` groups pooled sub-mixes inside a soft steel-blue band (`tr.premix-group` header + indented `tr.premix-member` rows + bold `tr.premix-subtotal` footer), separated cleanly from unshaded individually added samples/enzymes/primers (`tr.premix-stage` where helpful) and closed by a solid `tr.premix-total` row (preserving live `data-rxn-amt` scaling; no floating right-side bracket column, no decorative colored `border-left`).
+- [ ] All `Primers & Oligos` and `Probe Sets` tables use unified `<table class="proto-table oligo-table">` inside `.table-wrap` (`.col-check` checkbox, bold sans-serif `.oligo-name` + optional `.opt-badge`/`.oligo-sub`, `.seq-mono` `5′ → 3′` sequence + optional `.oligo-note`/`.storage-tag`).
 - [ ] `.cycler-table` draws continuous solid grid borders across **all 4 columns including `Purpose`** (merged `Cycles` vertically centered), with `Purpose` left-aligned and steel blue (`#2f6da8` light/print, `#7bb4e8` dark).
 - [ ] No redundant `EXAMPLE` box headers or unnecessary right-side red `.timing-label` subtitles.
 - [ ] `Reagents` and `Protocol` separated by `.proto-part-divider`.

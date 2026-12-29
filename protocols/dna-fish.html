@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261227-2" />
-  <link rel="stylesheet" href="protocol.css?v=20261228-4" />
+  <link rel="stylesheet" href="protocol.css?v=20261228-5" />
   <style>
     .df-fig {
       margin: 0;
@@ -572,19 +572,19 @@
               </div>
             </div>
             <div class="table-wrap">
-              <table class="proto-table">
+              <table class="proto-table oligo-table">
                 <thead>
-                  <tr><th>Probe</th><th>Sequence (5′ → 3′)</th></tr>
+                  <tr><th class="col-check"></th><th>Probe</th><th>Sequence (5′ → 3′)</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td class="mono" style="white-space:nowrap;"><strong>mm-L1-1</strong></td><td class="seq-mono">5′-Cy3-AGG ACA CAT GCT CCA CTA TGT TCA TAG CAG-3′</td></tr>
-                  <tr><td class="mono" style="white-space:nowrap;"><strong>mm-L1-2</strong></td><td class="seq-mono">5′-Cy3-AGA TGC CCA TGA ACA TAC AAG AAG CCT ACA GAA CT-3′</td></tr>
-                  <tr><td class="mono" style="white-space:nowrap;"><strong>mm-B1-1</strong></td><td class="seq-mono">5′-Cy5-GCC TGG TCT ACA GAG TGA GTT CCA GGA CAG-3′</td></tr>
-                  <tr><td class="mono" style="white-space:nowrap;"><strong>mm-B1-2</strong></td><td class="seq-mono">5′-Cy5-CAG CAC TTG GGA GGC AGA GGC AGG CGG ATT-3′</td></tr>
-                  <tr><td class="mono" style="white-space:nowrap;"><strong>mm-Major-Satellite</strong></td><td class="seq-mono">5′-647-GGA AAA TTT AGA AAT GTC CAC TG-3′</td></tr>
-                  <tr><td class="mono" style="white-space:nowrap;"><strong>dm-(AATAT)₆</strong></td><td class="seq-mono">5′-488-AAT ATA ATA TAA TAT AAT ATA ATA TAA TAT-3′</td></tr>
-                  <tr><td class="mono" style="white-space:nowrap;"><strong>dm-(AAGAG)₆</strong></td><td class="seq-mono">5′-ATTO488-AAG AGA AGA GAA GAG AAG AGA AGA GAA GAG-3′</td></tr>
-                  <tr><td class="mono" style="white-space:nowrap;"><strong>dm-IGS</strong> <span class="opt-badge">240 bp unit</span></td><td class="seq-mono">5′-647-AGT GAA AAA TGT TGA AAT ATT CCC ATA TTC TCT AAG TAT TAT AGA GAA AAG CCA TTT TAG TGA ATG GA-3′</td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="mm-L1-1" /></td><td class="oligo-name-cell"><span class="oligo-name">mm-L1-1</span><span class="oligo-sub">Mouse</span></td><td><span class="seq-mono">5′-Cy3-AGG ACA CAT GCT CCA CTA TGT TCA TAG CAG-3′</span></td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="mm-L1-2" /></td><td class="oligo-name-cell"><span class="oligo-name">mm-L1-2</span><span class="oligo-sub">Mouse</span></td><td><span class="seq-mono">5′-Cy3-AGA TGC CCA TGA ACA TAC AAG AAG CCT ACA GAA CT-3′</span></td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="mm-B1-1" /></td><td class="oligo-name-cell"><span class="oligo-name">mm-B1-1</span><span class="oligo-sub">Mouse</span></td><td><span class="seq-mono">5′-Cy5-GCC TGG TCT ACA GAG TGA GTT CCA GGA CAG-3′</span></td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="mm-B1-2" /></td><td class="oligo-name-cell"><span class="oligo-name">mm-B1-2</span><span class="oligo-sub">Mouse</span></td><td><span class="seq-mono">5′-Cy5-CAG CAC TTG GGA GGC AGA GGC AGG CGG ATT-3′</span></td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="mm-Major-Satellite" /></td><td class="oligo-name-cell"><span class="oligo-name">mm-Major-Satellite</span><span class="oligo-sub">Mouse</span></td><td><span class="seq-mono">5′-647-GGA AAA TTT AGA AAT GTC CAC TG-3′</span></td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="dm-(AATAT)6" /></td><td class="oligo-name-cell"><span class="oligo-name">dm-(AATAT)₆</span><span class="oligo-sub"><em>Drosophila</em></span></td><td><span class="seq-mono">5′-488-AAT ATA ATA TAA TAT AAT ATA ATA TAA TAT-3′</span></td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="dm-(AAGAG)6" /></td><td class="oligo-name-cell"><span class="oligo-name">dm-(AAGAG)₆</span><span class="oligo-sub"><em>Drosophila</em></span></td><td><span class="seq-mono">5′-ATTO488-AAG AGA AGA GAA GAG AAG AGA AGA GAA GAG-3′</span></td></tr>
+                  <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="dm-IGS" /></td><td class="oligo-name-cell"><span class="oligo-name">dm-IGS</span> <span class="opt-badge">240 bp unit</span><span class="oligo-sub"><em>Drosophila</em></span></td><td><span class="seq-mono">5′-647-AGT GAA AAA TGT TGA AAT ATT CCC ATA TTC TCT AAG TAT TAT AGA GAA AAG CCA TTT TAG TGA ATG GA-3′</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -598,9 +598,9 @@
             </div>
             <figure class="df-fig" aria-label="DNA-FISH workflow and probe hybridization schematic">
               <div class="df-svg-wrap">
-                <svg viewBox="0 0 780 250" role="img" aria-labelledby="df-svg-title df-svg-desc" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 780 218" role="img" aria-labelledby="df-svg-title df-svg-desc" xmlns="http://www.w3.org/2000/svg">
                   <title id="df-svg-title">DNA-FISH Workflow and Probe Hybridization Schematic</title>
-                  <desc id="df-svg-desc">Four-stage schematic showing sample preparation (4% formaldehyde fixation, permeabilization, optional HCl histone removal, RNase A digestion, and ethanol dehydration), thermal DNA denaturation (80-94 °C for 10 min in 50% formamide / 2x SSC), overnight hybridization of fluorophore-labeled ssDNA oligo probes to the complementary genomic target (37-65 °C O/N with blocking DNA and DXS), and 2x SSC washing with Hoechst/DAPI counterstain for confocal imaging.</desc>
+                  <desc id="df-svg-desc">Simplified four-stage schematic: fixed and permeabilized nucleus treated with RNase A, dsDNA thermal denaturation in 50% formamide / 2x SSC with a floating 5-prime dye-labeled ssDNA probe, overnight annealing of the probe to the complementary strand inside a wide flat denaturation bubble, and 2x SSC wash with Hoechst/DAPI mounting to visualize discrete locus puncta.</desc>
                   <defs>
                     <marker id="df-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
                       <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--df-sub)" />
@@ -608,152 +608,131 @@
                   </defs>
 
                   <!-- Stage headers -->
-                  <text x="92" y="20" text-anchor="middle" font-size="9.2" font-weight="600" letter-spacing="0.07em" fill="var(--df-muted)" class="mono-svg">1 · PREP &amp; RNase</text>
+                  <text x="92" y="20" text-anchor="middle" font-size="9.2" font-weight="600" letter-spacing="0.07em" fill="var(--df-muted)" class="mono-svg">1 · FIX &amp; RNase</text>
                   <text x="294" y="20" text-anchor="middle" font-size="9.2" font-weight="600" letter-spacing="0.07em" fill="var(--df-muted)" class="mono-svg">2 · DENATURE</text>
                   <text x="498" y="20" text-anchor="middle" font-size="9.2" font-weight="600" letter-spacing="0.07em" fill="var(--df-muted)" class="mono-svg">3 · HYBRIDIZE (O/N)</text>
                   <text x="692" y="20" text-anchor="middle" font-size="9.2" font-weight="600" letter-spacing="0.07em" fill="var(--df-muted)" class="mono-svg">4 · WASH &amp; IMAGE</text>
 
                   <!-- Broken dashed stage dividers -->
-                  <line x1="189" y1="34" x2="189" y2="86" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
-                  <line x1="189" y1="142" x2="189" y2="232" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
-                  <line x1="396" y1="34" x2="396" y2="86" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
-                  <line x1="396" y1="142" x2="396" y2="232" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
-                  <line x1="600" y1="34" x2="600" y2="86" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
-                  <line x1="600" y1="142" x2="600" y2="232" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
+                  <line x1="189" y1="32" x2="189" y2="82" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
+                  <line x1="189" y1="138" x2="189" y2="200" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
+                  <line x1="396" y1="32" x2="396" y2="82" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
+                  <line x1="396" y1="138" x2="396" y2="200" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
+                  <line x1="600" y1="32" x2="600" y2="82" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
+                  <line x1="600" y1="138" x2="600" y2="200" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
 
-                  <!-- ===== Stage 1: Fixed & Permeabilized Cell + RNase A ===== -->
-                  <circle cx="92" cy="112" r="52" fill="var(--df-cell-bg)" stroke="var(--df-line)" stroke-width="1.5" stroke-dasharray="5 3" />
-                  <!-- Inner nucleus -->
-                  <circle cx="92" cy="112" r="38" fill="var(--df-box)" stroke="var(--df-dna-light)" stroke-width="1.4" />
-                  <!-- Compact dsDNA segment inside nucleus -->
-                  <line x1="66" y1="99" x2="118" y2="99" stroke="var(--df-dna)" stroke-width="2" stroke-linecap="round" />
-                  <line x1="66" y1="109" x2="118" y2="109" stroke="var(--df-dna-light)" stroke-width="2" stroke-linecap="round" />
-                  <line x1="73" y1="99" x2="73" y2="109" stroke="var(--df-line)" stroke-width="1.1" />
-                  <line x1="82" y1="99" x2="82" y2="109" stroke="var(--df-line)" stroke-width="1.1" />
-                  <line x1="92" y1="99" x2="92" y2="109" stroke="var(--df-line)" stroke-width="1.1" />
-                  <line x1="102" y1="99" x2="102" y2="109" stroke="var(--df-line)" stroke-width="1.1" />
-                  <line x1="111" y1="99" x2="111" y2="109" stroke="var(--df-line)" stroke-width="1.1" />
-                  <!-- Degraded RNA line + tiny X -->
-                  <path d="M 73 123 Q 80 119 87 123 T 101 123" fill="none" stroke="var(--df-rna)" stroke-width="1.3" stroke-dasharray="2.5 2" />
-                  <text x="106" y="126" font-size="8.5" font-weight="700" fill="var(--df-probe)" class="mono-svg">×</text>
-                  <text x="92" y="136" text-anchor="middle" font-size="6.4" fill="var(--df-rna)" class="mono-svg">RNA cleared</text>
-                  <!-- Tiny label above cell -->
-                  <text x="92" y="51" text-anchor="middle" font-size="7.5" fill="var(--df-muted)" class="mono-svg">fixed nucleus · permeabilized</text>
-                  <!-- Stage 1 bottom captions -->
-                  <text x="92" y="186" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--df-ink)">4% FMA · Buffer P</text>
-                  <text x="92" y="199" text-anchor="middle" font-size="7.6" fill="var(--df-muted)" class="mono-svg">opt. 0.1 M HCl (5 min)</text>
-                  <text x="92" y="212" text-anchor="middle" font-size="7.6" fill="var(--df-muted)" class="mono-svg">RNase A · 70/90/100% EtOH</text>
-                  <text x="92" y="226" text-anchor="middle" font-size="7.2" fill="var(--df-pill-tx)" class="mono-svg">(IF-FISH: IF first + re-fix)</text>
+                  <!-- ===== Stage 1: Fixed Nucleus + RNase A ===== -->
+                  <circle cx="92" cy="108" r="46" fill="var(--df-cell-bg)" stroke="var(--df-line)" stroke-width="1.4" stroke-dasharray="5 3" />
+                  <circle cx="92" cy="108" r="33" fill="var(--df-box)" stroke="var(--df-dna-light)" stroke-width="1.4" />
+                  <!-- dsDNA duplex -->
+                  <line x1="68" y1="96" x2="116" y2="96" stroke="var(--df-dna)" stroke-width="2" stroke-linecap="round" />
+                  <line x1="68" y1="106" x2="116" y2="106" stroke="var(--df-dna-light)" stroke-width="2" stroke-linecap="round" />
+                  <line x1="74" y1="96" x2="74" y2="106" stroke="var(--df-line)" stroke-width="1.1" />
+                  <line x1="83" y1="96" x2="83" y2="106" stroke="var(--df-line)" stroke-width="1.1" />
+                  <line x1="92" y1="96" x2="92" y2="106" stroke="var(--df-line)" stroke-width="1.1" />
+                  <line x1="101" y1="96" x2="101" y2="106" stroke="var(--df-line)" stroke-width="1.1" />
+                  <line x1="110" y1="96" x2="110" y2="106" stroke="var(--df-line)" stroke-width="1.1" />
+                  <!-- Degraded RNA -->
+                  <path d="M 74 121 Q 81 117 88 121 T 102 121" fill="none" stroke="var(--df-rna)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+                  <text x="108" y="124" font-size="8.5" font-weight="700" fill="var(--df-probe)" class="mono-svg">×</text>
+                  <!-- Captions (2 concise lines) -->
+                  <text x="92" y="176" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--df-ink)">4% FMA · Buffer P</text>
+                  <text x="92" y="191" text-anchor="middle" font-size="7.6" fill="var(--df-muted)" class="mono-svg">RNase A · EtOH series</text>
 
                   <!-- Arrow 1 -> 2 -->
-                  <line x1="158" y1="112" x2="215" y2="112" stroke="var(--df-sub)" stroke-width="1.5" marker-end="url(#df-arr)" />
-                  <text x="189" y="102" text-anchor="middle" font-size="7.6" font-weight="700" fill="var(--df-probe)" class="mono-svg">80–94 °C</text>
-                  <text x="189" y="125" text-anchor="middle" font-size="7.4" fill="var(--df-muted)" class="mono-svg">10 min</text>
+                  <line x1="150" y1="108" x2="215" y2="108" stroke="var(--df-sub)" stroke-width="1.5" marker-end="url(#df-arr)" />
+                  <text x="189" y="98" text-anchor="middle" font-size="7.6" font-weight="700" fill="var(--df-probe)" class="mono-svg">80–94 °C</text>
+                  <text x="189" y="122" text-anchor="middle" font-size="7.4" fill="var(--df-muted)" class="mono-svg">10 min</text>
 
-                  <!-- ===== Stage 2: DNA Denaturation (opened bubble + unbound probe) ===== -->
-                  <!-- Buffer pill -->
-                  <rect x="228" y="42" width="132" height="18" rx="9" fill="var(--df-pill-bg)" stroke="var(--df-pill-bd)" stroke-width="1" />
-                  <text x="294" y="54" text-anchor="middle" font-size="7.3" font-weight="600" fill="var(--df-pill-tx)" class="mono-svg">50% formamide · 2× SSC</text>
+                  <!-- ===== Stage 2: Flat Denaturation Bubble ===== -->
+                  <rect x="228" y="38" width="132" height="17" rx="8.5" fill="var(--df-pill-bg)" stroke="var(--df-pill-bd)" stroke-width="0.9" />
+                  <text x="294" y="49.5" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--df-pill-tx)" class="mono-svg">50% formamide · 2× SSC</text>
 
-                  <!-- Top dsDNA strand with clean denaturation bubble -->
-                  <path d="M 222 106 L 248 106 C 266 106, 268 78, 294 78 C 320 78, 322 106, 340 106 L 366 106" fill="none" stroke="var(--df-dna)" stroke-width="2.1" stroke-linecap="round" />
-                  <!-- Bottom dsDNA strand with clean denaturation bubble -->
-                  <path d="M 222 118 L 248 118 C 266 118, 268 146, 294 146 C 320 146, 322 118, 340 118 L 366 118" fill="none" stroke="var(--df-dna-light)" stroke-width="2.1" stroke-linecap="round" />
+                  <!-- Top dsDNA strand (flat shelf x=258..330, y=76) -->
+                  <path d="M 222 102 L 242 102 C 250 102, 252 76, 258 76 L 330 76 C 336 76, 338 102, 346 102 L 366 102" fill="none" stroke="var(--df-dna)" stroke-width="2.1" stroke-linecap="round" />
+                  <!-- Bottom dsDNA strand (flat shelf x=258..330, y=140) -->
+                  <path d="M 222 114 L 242 114 C 250 114, 252 140, 258 140 L 330 140 C 336 140, 338 114, 346 114 L 366 114" fill="none" stroke="var(--df-dna-light)" stroke-width="2.1" stroke-linecap="round" />
                   <!-- Flanking base-pair ticks -->
-                  <line x1="229" y1="106" x2="229" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="237" y1="106" x2="237" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="245" y1="106" x2="245" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="343" y1="106" x2="343" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="351" y1="106" x2="351" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="359" y1="106" x2="359" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
+                  <line x1="227" y1="102" x2="227" y2="114" stroke="var(--df-line)" stroke-width="1.2" />
+                  <line x1="235" y1="102" x2="235" y2="114" stroke="var(--df-line)" stroke-width="1.2" />
+                  <line x1="351" y1="102" x2="351" y2="114" stroke="var(--df-line)" stroke-width="1.2" />
+                  <line x1="359" y1="102" x2="359" y2="114" stroke="var(--df-line)" stroke-width="1.2" />
 
-                  <!-- Floating fluorescent ssDNA probe hovering inside bubble (5'-dye on right, antiparallel to target) -->
-                  <line x1="270" y1="112" x2="318" y2="112" stroke="var(--df-probe)" stroke-width="2.4" stroke-linecap="round" />
-                  <circle cx="322" cy="112" r="7" fill="var(--df-probe-bg)" />
-                  <circle cx="322" cy="112" r="4" fill="var(--df-probe)" />
-                  <text x="294" y="160" text-anchor="middle" font-size="7" font-weight="600" fill="var(--df-probe)" class="mono-svg">FISH probe (5′-dye)</text>
-                  <text x="220" y="101" text-anchor="start" font-size="6.8" fill="var(--df-muted)" class="mono-svg">5′</text>
-                  <text x="368" y="101" text-anchor="end" font-size="6.8" fill="var(--df-muted)" class="mono-svg">3′</text>
+                  <!-- Floating fluorescent ssDNA probe centered inside bubble -->
+                  <line x1="268" y1="108" x2="314" y2="108" stroke="var(--df-probe)" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="318" cy="108" r="6.5" fill="var(--df-probe-bg)" />
+                  <circle cx="318" cy="108" r="3.8" fill="var(--df-probe)" />
+                  <text x="220" y="96" text-anchor="start" font-size="6.8" fill="var(--df-muted)" class="mono-svg">5′</text>
+                  <text x="368" y="96" text-anchor="end" font-size="6.8" fill="var(--df-muted)" class="mono-svg">3′</text>
 
-                  <!-- Stage 2 bottom captions -->
-                  <text x="294" y="186" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--df-ink)">Denature dsDNA</text>
-                  <text x="294" y="199" text-anchor="middle" font-size="7.5" fill="var(--df-muted)" class="mono-svg">on-slide: thermocycler</text>
-                  <text x="294" y="212" text-anchor="middle" font-size="7.4" fill="var(--df-probe)" class="mono-svg">94 °C: ↑ FISH · ↓ IF signal</text>
-                  <text x="294" y="226" text-anchor="middle" font-size="7.2" fill="var(--df-muted)" class="mono-svg">min. denature: 2 min</text>
+                  <!-- Captions (2 concise lines) -->
+                  <text x="294" y="176" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--df-ink)">Denature dsDNA</text>
+                  <text x="294" y="191" text-anchor="middle" font-size="7.6" font-weight="600" fill="var(--df-probe)" class="mono-svg">FISH probe (5′-dye)</text>
 
                   <!-- Arrow 2 -> 3 -->
-                  <line x1="373" y1="112" x2="420" y2="112" stroke="var(--df-sub)" stroke-width="1.5" marker-end="url(#df-arr)" />
-                  <text x="396" y="102" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--df-ink)" class="mono-svg">X °C O/N</text>
-                  <text x="396" y="125" text-anchor="middle" font-size="7.2" fill="var(--df-muted)" class="mono-svg">37–65 °C</text>
+                  <line x1="373" y1="108" x2="420" y2="108" stroke="var(--df-sub)" stroke-width="1.5" marker-end="url(#df-arr)" />
+                  <text x="396" y="98" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--df-ink)" class="mono-svg">X °C O/N</text>
+                  <text x="396" y="122" text-anchor="middle" font-size="7.2" fill="var(--df-muted)" class="mono-svg">37–65 °C</text>
 
-                  <!-- ===== Stage 3: Probe Hybridization ===== -->
-                  <!-- Hybridized probe legend pill -->
-                  <rect x="434" y="42" width="128" height="18" rx="9" fill="var(--df-probe-bg)" stroke="var(--df-probe)" stroke-width="0.9" />
-                  <text x="498" y="54" text-anchor="middle" font-size="7.3" font-weight="600" fill="var(--df-probe)" class="mono-svg">Target-specific annealing</text>
+                  <!-- ===== Stage 3: Probe Hybridization (flat bottom shelf, ZERO clipping) ===== -->
+                  <rect x="434" y="38" width="128" height="17" rx="8.5" fill="var(--df-probe-bg)" stroke="var(--df-probe)" stroke-width="0.9" />
+                  <text x="498" y="49.5" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--df-probe)" class="mono-svg">Target-specific annealing</text>
 
-                  <!-- Top dsDNA strand -->
-                  <path d="M 426 106 L 452 106 C 470 106, 472 78, 498 78 C 524 78, 526 106, 544 106 L 570 106" fill="none" stroke="var(--df-dna)" stroke-width="2.1" stroke-linecap="round" />
-                  <!-- Bottom dsDNA strand (target locus) -->
-                  <path d="M 426 118 L 452 118 C 470 118, 472 146, 498 146 C 524 146, 526 118, 544 118 L 570 118" fill="none" stroke="var(--df-dna-light)" stroke-width="2.1" stroke-linecap="round" />
+                  <!-- Top dsDNA strand (flat shelf x=462..534, y=76) -->
+                  <path d="M 426 102 L 446 102 C 454 102, 456 76, 462 76 L 534 76 C 540 76, 542 102, 550 102 L 570 102" fill="none" stroke="var(--df-dna)" stroke-width="2.1" stroke-linecap="round" />
+                  <!-- Bottom dsDNA strand (flat shelf x=462..534, y=140) -->
+                  <path d="M 426 114 L 446 114 C 454 114, 456 140, 462 140 L 534 140 C 540 140, 542 114, 550 114 L 570 114" fill="none" stroke="var(--df-dna-light)" stroke-width="2.1" stroke-linecap="round" />
                   <!-- Flanking base-pair ticks -->
-                  <line x1="433" y1="106" x2="433" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="441" y1="106" x2="441" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="449" y1="106" x2="449" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="547" y1="106" x2="547" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="555" y1="106" x2="555" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="563" y1="106" x2="563" y2="118" stroke="var(--df-line)" stroke-width="1.2" />
+                  <line x1="431" y1="102" x2="431" y2="114" stroke="var(--df-line)" stroke-width="1.2" />
+                  <line x1="439" y1="102" x2="439" y2="114" stroke="var(--df-line)" stroke-width="1.2" />
+                  <line x1="555" y1="102" x2="555" y2="114" stroke="var(--df-line)" stroke-width="1.2" />
+                  <line x1="563" y1="102" x2="563" y2="114" stroke="var(--df-line)" stroke-width="1.2" />
 
-                  <!-- Annealed FISH probe tightly paired to bottom strand -->
-                  <line x1="476" y1="132" x2="522" y2="132" stroke="var(--df-probe)" stroke-width="2.5" stroke-linecap="round" />
-                  <!-- Base-pairing ticks probe <-> target strand -->
-                  <line x1="480" y1="132" x2="480" y2="143" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
-                  <line x1="488" y1="132" x2="488" y2="145" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
-                  <line x1="496" y1="132" x2="496" y2="146" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
-                  <line x1="504" y1="132" x2="504" y2="145" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
-                  <line x1="512" y1="132" x2="512" y2="144" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
-                  <line x1="520" y1="132" x2="520" y2="140" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
-                  <!-- Glowing 5' fluorophore on hybridized probe -->
-                  <circle cx="526" cy="132" r="7.5" fill="var(--df-probe-bg)" />
-                  <circle cx="526" cy="132" r="4.2" fill="var(--df-probe)" />
-                  <text x="498" y="160" text-anchor="middle" font-size="6.9" font-weight="600" fill="var(--df-probe)" class="mono-svg">Cy3 · Cy5 · 488 · 647</text>
+                  <!-- Annealed FISH probe fully inside flat shelf (x=468..516, y=126) -->
+                  <line x1="468" y1="126" x2="516" y2="126" stroke="var(--df-probe)" stroke-width="2.4" stroke-linecap="round" />
+                  <!-- Five equal-length perpendicular base-pairing ticks (y=126..140) -->
+                  <line x1="473" y1="126" x2="473" y2="140" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
+                  <line x1="483" y1="126" x2="483" y2="140" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
+                  <line x1="493" y1="126" x2="493" y2="140" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
+                  <line x1="503" y1="126" x2="503" y2="140" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
+                  <line x1="513" y1="126" x2="513" y2="140" stroke="var(--df-probe)" stroke-width="1.2" opacity="0.85" />
+                  <!-- Glowing 5' fluorophore clearly inside bubble (max x=526.5 < 534, max y=132.5 < 140) -->
+                  <circle cx="520" cy="126" r="6.5" fill="var(--df-probe-bg)" />
+                  <circle cx="520" cy="126" r="3.8" fill="var(--df-probe)" />
 
-                  <!-- Stage 3 bottom captions -->
-                  <text x="498" y="186" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--df-ink)">Hyb Solution [+]</text>
-                  <text x="498" y="199" text-anchor="middle" font-size="7.5" fill="var(--df-muted)" class="mono-svg">10% DXS crowding agent</text>
-                  <text x="498" y="212" text-anchor="middle" font-size="7.4" fill="var(--df-muted)" class="mono-svg">Salmon sperm / Cot-1 block</text>
-                  <text x="498" y="226" text-anchor="middle" font-size="7.2" fill="var(--df-muted)" class="mono-svg">humidified chamber (on-slide)</text>
+                  <!-- Captions (2 concise lines) -->
+                  <text x="498" y="176" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--df-ink)">Hyb Solution [+]</text>
+                  <text x="498" y="191" text-anchor="middle" font-size="7.6" fill="var(--df-muted)" class="mono-svg">DXS · blocking DNA</text>
 
                   <!-- Arrow 3 -> 4 -->
-                  <line x1="576" y1="112" x2="625" y2="112" stroke="var(--df-sub)" stroke-width="1.5" marker-end="url(#df-arr)" />
-                  <text x="600" y="102" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--df-dapi-tx)" class="mono-svg">2× SSC</text>
-                  <text x="600" y="125" text-anchor="middle" font-size="7.2" fill="var(--df-muted)" class="mono-svg">wash, RT</text>
+                  <line x1="576" y1="108" x2="625" y2="108" stroke="var(--df-sub)" stroke-width="1.5" marker-end="url(#df-arr)" />
+                  <text x="600" y="98" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--df-dapi-tx)" class="mono-svg">2× SSC</text>
+                  <text x="600" y="122" text-anchor="middle" font-size="7.2" fill="var(--df-muted)" class="mono-svg">wash, RT</text>
 
                   <!-- ===== Stage 4: Washed, Counterstained & Mounted ===== -->
-                  <!-- Glass coverslip & slide mount bar -->
-                  <rect x="642" y="158" width="100" height="7" rx="2" fill="var(--df-box)" stroke="var(--df-line)" stroke-width="1.2" />
-                  <line x1="654" y1="154" x2="730" y2="154" stroke="var(--df-dna-light)" stroke-width="1.5" />
-                  <!-- Hoechst / DAPI nucleus -->
-                  <circle cx="692" cy="110" r="39" fill="var(--df-dapi-bg)" stroke="var(--df-dapi-bd)" stroke-width="1.6" />
-                  <text x="692" y="61" text-anchor="middle" font-size="7.3" font-weight="600" fill="var(--df-dapi-tx)" class="mono-svg">Hoechst / DAPI</text>
-                  <!-- Two-color FISH puncta with soft halos -->
-                  <circle cx="678" cy="100" r="8.5" fill="var(--df-probe-bg)" />
-                  <circle cx="678" cy="100" r="4.2" fill="var(--df-probe)" />
-                  <circle cx="708" cy="118" r="8.5" fill="var(--df-probe-bg)" />
-                  <circle cx="708" cy="118" r="4.2" fill="var(--df-probe)" />
-                  <circle cx="706" cy="96" r="7.5" fill="var(--df-g488-bg)" />
-                  <circle cx="706" cy="96" r="3.6" fill="var(--df-g488)" />
-                  <circle cx="676" cy="121" r="7.5" fill="var(--df-g488-bg)" />
-                  <circle cx="676" cy="121" r="3.6" fill="var(--df-g488)" />
-                  <!-- Minimal legend inside bottom caption area -->
-                  <text x="692" y="186" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--df-ink)">Mount &amp; Image</text>
-                  <text x="692" y="199" text-anchor="middle" font-size="7.5" fill="var(--df-muted)" class="mono-svg">10–20 µL antifade + seal</text>
-                  <text x="692" y="212" text-anchor="middle" font-size="7.4" fill="var(--df-dapi-tx)" class="mono-svg">discrete locus puncta</text>
-                  <text x="692" y="226" text-anchor="middle" font-size="7.2" fill="var(--df-pill-tx)" class="mono-svg">store −20 °C or 4 °C</text>
+                  <text x="692" y="57" text-anchor="middle" font-size="7.3" font-weight="600" fill="var(--df-dapi-tx)" class="mono-svg">Hoechst / DAPI</text>
+                  <circle cx="692" cy="105" r="36" fill="var(--df-dapi-bg)" stroke="var(--df-dapi-bd)" stroke-width="1.5" />
+                  <!-- Two-color FISH puncta -->
+                  <circle cx="679" cy="96" r="8" fill="var(--df-probe-bg)" />
+                  <circle cx="679" cy="96" r="4" fill="var(--df-probe)" />
+                  <circle cx="707" cy="113" r="8" fill="var(--df-probe-bg)" />
+                  <circle cx="707" cy="113" r="4" fill="var(--df-probe)" />
+                  <circle cx="705" cy="92" r="7" fill="var(--df-g488-bg)" />
+                  <circle cx="705" cy="92" r="3.4" fill="var(--df-g488)" />
+                  <circle cx="677" cy="115" r="7" fill="var(--df-g488-bg)" />
+                  <circle cx="677" cy="115" r="3.4" fill="var(--df-g488)" />
+                  <!-- Coverslip & slide bar -->
+                  <line x1="656" y1="145" x2="728" y2="145" stroke="var(--df-dna-light)" stroke-width="1.4" />
+                  <rect x="646" y="148" width="92" height="6" rx="2" fill="var(--df-box)" stroke="var(--df-line)" stroke-width="1.1" />
+
+                  <!-- Captions (2 concise lines) -->
+                  <text x="692" y="176" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--df-ink)">Mount &amp; Image</text>
+                  <text x="692" y="191" text-anchor="middle" font-size="7.6" fill="var(--df-muted)" class="mono-svg">antifade · locus puncta</text>
                 </svg>
               </div>
               <figcaption class="df-caption">
                 <strong>Figure 1 | DNA-FISH workflow and probe hybridization schematic.</strong>
-                Samples are fixed (4% formaldehyde), permeabilized with Buffer P, digested with RNase A (clearing RNA to reduce off-target binding), and dehydrated through an ethanol series. Heating at 80–94 °C in 50% formamide / 2× SSC denatures genomic dsDNA so fluorophore-labeled ssDNA oligo probes (5′-Cy3, Cy5, 488/ATTO488, or 647) can anneal overnight to complementary target loci in the presence of DXS and blocking DNA (salmon sperm or Cot-1). Stringent 2× SSC washes, Hoechst 33342 / DAPI nuclear counterstaining, and antifade mounting resolve target loci as discrete fluorescent puncta.
+                Fixed, permeabilized nuclei are digested with RNase A and dehydrated in ethanol, then denatured at 80–94 °C in 50% formamide / 2× SSC. Fluorophore-labeled ssDNA probes (5′-Cy3, Cy5, 488/ATTO488, or 647) anneal overnight with DXS and blocking DNA (salmon sperm or Cot-1), followed by 2× SSC washes, Hoechst/DAPI staining, and antifade mounting.
               </figcaption>
             </figure>
           </section>
