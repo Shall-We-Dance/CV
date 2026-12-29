@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261227-2" />
-  <link rel="stylesheet" href="protocol.css?v=20261228-3" />
+  <link rel="stylesheet" href="protocol.css?v=20261228-4" />
   <script>
     (function () {
       try {
@@ -238,23 +238,24 @@
           </div>
         </div>
         <p style="margin:12px 0 6px;font-size:13.5px;color:var(--ink-secondary);line-height:1.55;">
-          For multi-stage reaction mixes (such as enzymes added last), inline component tables sit in a solid outer frame and group pooled sub-mixes using dashed inner dividers and a right-hand bracket column (from <a href="smart-seq2.html#rt-ssii">Smart-seq2 · II.B →</a>):
+          For multi-stage reaction mixes (such as enzymes added last), inline component tables sit in a single solid outer frame with an inline shaded subtotal row and dashed divider separating add-last reagents (from <a href="smart-seq2.html#rt-ssii">Smart-seq2 · II.B →</a>):
         </p>
         <div class="table-wrap premix-wrap">
           <table class="proto-table premix-table">
             <thead>
-              <tr><th>Component</th><th>Stock</th><th>Final (10 µL)</th><th class="col-num">Vol. (µL)</th><th class="premix-blank"></th></tr>
+              <tr><th>Component</th><th>Stock</th><th>Final (10 µL)</th><th class="col-num">Vol. (µL)</th></tr>
             </thead>
             <tbody>
-              <tr><td>SSII First Strand Buffer</td><td class="mono">5×</td><td class="mono">1×</td><td class="col-num">2.00</td><td class="premix-bracket" rowspan="6"><span class="premix-bracket-title">Pre-mix 2</span>4.95 µL</td></tr>
+              <tr><td>SSII First Strand Buffer</td><td class="mono">5×</td><td class="mono">1×</td><td class="col-num">2.00</td></tr>
               <tr><td>DTT</td><td class="mono">0.1 M</td><td class="mono">5 mM</td><td class="col-num">0.50</td></tr>
               <tr><td>Betaine</td><td class="mono">5 M</td><td class="mono">1 M</td><td class="col-num">2.00</td></tr>
               <tr><td>MgCl₂</td><td class="mono">1 M</td><td class="mono">6 mM</td><td class="col-num">0.06</td></tr>
               <tr><td>TSO</td><td class="mono">100 µM</td><td class="mono">1 µM</td><td class="col-num">0.10</td></tr>
               <tr><td>Nuclease-free water</td><td>—</td><td>—</td><td class="col-num">0.29</td></tr>
-              <tr class="premix-sep"><td><em>SuperScript II</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num">0.50</td><td class="premix-blank"></td></tr>
-              <tr class="premix-sep"><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num">0.25</td><td class="premix-blank"></td></tr>
-              <tr class="premix-total"><td>RT Pre-mix total volume</td><td>—</td><td>—</td><td class="col-num">5.70</td><td class="premix-blank"></td></tr>
+              <tr class="premix-subtotal"><td>Pre-mix 2 subtotal</td><td>—</td><td>—</td><td class="col-num">4.95</td></tr>
+              <tr><td><em>SuperScript II</em></td><td class="mono">200 U/µL</td><td class="mono">10 U/µL</td><td class="col-num">0.50</td></tr>
+              <tr class="premix-sep"><td>RNase Inhibitor</td><td class="mono">40 U/µL</td><td class="mono">1 U/µL</td><td class="col-num">0.25</td></tr>
+              <tr class="premix-total"><td>RT Pre-mix total volume</td><td>—</td><td>—</td><td class="col-num">5.70</td></tr>
             </tbody>
           </table>
         </div>
@@ -266,7 +267,7 @@
           <h2>6. Thermal Cycler &amp; Incubation Conditions</h2>
         </div>
         <p style="margin:0 0 10px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
-          Every PCR or thermal incubation step uses a four-column table (<strong>Temp · Time · Cycles · Purpose</strong>) with a closed solid grid enclosing only the first three columns (shared cycles merged cleanly) and <strong>Purpose</strong> in steel blue, left-aligned completely outside the bordered table. Below is a direct example from <a href="smart-seq2.html#preamp">Smart-seq2 · III. PCR Preamplification →</a> (<code>TIMING ~3 h</code>):
+          Every PCR or thermal incubation step uses a four-column table (<strong>Temp · Time · Cycles · Purpose</strong>) inside a single solid rounded outer frame, with continuous grid lines connecting flush across all four columns (shared cycles merged cleanly) and <strong>Purpose</strong> in steel blue, left-aligned. Below is a direct example from <a href="smart-seq2.html#preamp">Smart-seq2 · III. PCR Preamplification →</a> (<code>TIMING ~3 h</code>):
         </p>
         <div class="table-wrap cycler-wrap">
           <table class="proto-table cycler-table">
