@@ -1163,6 +1163,14 @@ ${bodyHtml}
     const htmlIcon = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5.5 4.8 2.3 8 5.5 11.2"/><polyline points="10.5 4.8 13.7 8 10.5 11.2"/><line x1="8.9" y1="3.6" x2="7.1" y2="12.4"/></svg>';
     const mdIcon = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><rect x="1.2" y="2.8" width="13.6" height="10.4" rx="2" stroke="currentColor" stroke-width="1.25"/><path d="M3.6 10.4V5.6h1.3l1.3 2.1 1.3-2.1h1.3v4.8H7.5V7.7l-1.3 2-1.3-2v2.7H3.6z" fill="currentColor"/><path d="M11.6 5.6v3.1h1.2l-1.8 1.9-1.8-1.9h1.2V5.6h1.2z" fill="currentColor"/></svg>';
 
+    const onenoteIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#7719AA"/><path d="M4.8 11.6V4.4h1.6l3.2 4.8V4.4H11.2v7.2H9.6L6.4 6.8v4.8H4.8z" fill="#fff"/></svg>';
+    const wordIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#185ABD"/><path d="M3.5 4.6h1.4l1.1 4.8 1.2-4.8h1.5l1.2 4.8 1.1-4.8h1.4l-1.7 6.8H9.2L8 6.9l-1.2 4.5H5.2L3.5 4.6z" fill="#fff"/></svg>';
+    const appleNotesIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#FFFFFF" stroke="#CFC7BA" stroke-width="0.9"/><path d="M1 3.8A2.8 2.8 0 0 1 3.8 1h8.4A2.8 2.8 0 0 1 15 3.8V5H1V3.8z" fill="#F5C518"/><line x1="3.4" y1="8.1" x2="12.6" y2="8.1" stroke="#CFC7BA" stroke-width="0.9"/><line x1="3.4" y1="10.6" x2="12.6" y2="10.6" stroke="#CFC7BA" stroke-width="0.9"/><line x1="3.4" y1="13" x2="9.4" y2="13" stroke="#CFC7BA" stroke-width="0.9"/></svg>';
+
+    const notionIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#FFFFFF" stroke="#1F1D1A" stroke-width="1.15"/><path d="M4.8 11.5V4.5h1.6l3.2 4.7V4.5H11.1v7H9.6L6.3 6.8v4.7H4.8z" fill="#1F1D1A"/></svg>';
+    const obsidianIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#6D28D9"/><path d="M8.8 3.2 5.4 6.2l-.7 3.9 2.6 2.8 3.5-1.4.6-4.1-2.6-4.2z" fill="#DDD6FE"/><path d="M8.8 3.2 7.3 12.9l3.5-1.4.6-4.1-2.6-4.2z" fill="#A78BFA"/><path d="M5.4 6.2l2.7 1.3-.8 5.4-2.6-2.8.7-3.9z" fill="#8B5CF6"/></svg>';
+    const feishuIcon = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.8" fill="#EBF3FF"/><path d="M3.4 4.1c2.1.7 4.4 2.1 5.9 3.7L5.6 10.6C4.4 8.6 3.5 6.4 3.4 4.1z" fill="#00D6B9"/><path d="M12.6 5.2c-1.8.8-3.8 2.2-5.4 3.9L5.6 10.6l2.9 1.6c1.9-1.9 3.4-4.2 4.1-7z" fill="#3370FF"/></svg>';
+
     wrap.innerHTML = `
       <button type="button" class="btn-secondary proto-export-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="proto-export-menu">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1172,7 +1180,13 @@ ${bodyHtml}
       <div id="proto-export-menu" class="proto-export-menu" role="menu" hidden>
         <div class="proto-export-group">
           <span>Rich HTML <span class="proto-export-ext">(.html)</span></span>
-          <span class="proto-export-apps">OneNote · Word · Apple Notes</span>
+          <span class="proto-export-apps">
+            <span class="proto-export-app">${onenoteIcon}OneNote</span>
+            <span class="proto-export-app-sep" aria-hidden="true">·</span>
+            <span class="proto-export-app">${wordIcon}Word</span>
+            <span class="proto-export-app-sep" aria-hidden="true">·</span>
+            <span class="proto-export-app">${appleNotesIcon}Apple Notes</span>
+          </span>
         </div>
         <button type="button" class="proto-export-item" role="menuitem" data-export="html-copy">
           <span class="proto-export-item-lead"><span class="proto-export-icon">${htmlIcon}</span>Copy Rich HTML</span>
@@ -1185,7 +1199,13 @@ ${bodyHtml}
         <div class="proto-export-sep" role="separator"></div>
         <div class="proto-export-group">
           <span>Markdown <span class="proto-export-ext">(.md)</span></span>
-          <span class="proto-export-apps">Notion · Obsidian · Feishu</span>
+          <span class="proto-export-apps">
+            <span class="proto-export-app">${notionIcon}Notion</span>
+            <span class="proto-export-app-sep" aria-hidden="true">·</span>
+            <span class="proto-export-app">${obsidianIcon}Obsidian</span>
+            <span class="proto-export-app-sep" aria-hidden="true">·</span>
+            <span class="proto-export-app">${feishuIcon}Feishu</span>
+          </span>
         </div>
         <button type="button" class="proto-export-item" role="menuitem" data-export="md-copy">
           <span class="proto-export-item-lead"><span class="proto-export-icon">${mdIcon}</span>Copy Markdown</span>
