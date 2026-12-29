@@ -356,6 +356,33 @@ html[data-theme="dark"] .proto-meta-pill.storage {
   overflow-x: auto;
 }
 
+/* Unified solid outer frame for standalone Buffer Recipe tables (flush connected lines) */
+.recipe-card > .table-wrap {
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg);
+  padding: 0;
+  overflow-x: auto;
+}
+
+.recipe-card > .table-wrap .proto-table th:first-child,
+.recipe-card > .table-wrap .proto-table td:first-child {
+  padding-left: 12px;
+}
+
+.recipe-card > .table-wrap .proto-table th:last-child,
+.recipe-card > .table-wrap .proto-table td:last-child {
+  padding-right: 12px;
+}
+
+.recipe-card > .table-wrap .proto-table th {
+  border-top: none;
+}
+
+.recipe-card > .table-wrap .proto-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .proto-table {
   width: 100%;
   border-collapse: collapse;
@@ -851,8 +878,8 @@ html[data-theme="dark"] .chem-struct-caption {
 .inline-recipe {
   margin-top: 8px;
   padding: 9px 12px;
-  border-radius: 7px;
-  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
   background: var(--bg);
   font-size: 12.5px;
   color: var(--ink-secondary);
@@ -862,6 +889,8 @@ html[data-theme="dark"] .chem-struct-caption {
   display: inline-block;
   width: fit-content;
   max-width: 100%;
+  padding: 0;
+  overflow: hidden;
 }
 
 .inline-recipe-title {
@@ -947,27 +976,298 @@ html[data-theme="dark"] {
   background: var(--border-strong);
 }
 
+/* Thermal cycler table: single solid outer frame, full 4-col grid, steel-blue left-aligned Purpose */
 .cycler-wrap {
   width: fit-content;
   max-width: 100%;
-  margin: 10px 0 0;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg);
+  overflow-x: auto;
 }
 
 .cycler-table {
   width: auto;
-  min-width: 390px;
+  min-width: 0;
+  border-collapse: collapse;
+  background: transparent;
 }
 
 .cycler-table th,
 .cycler-table td {
   text-align: center;
-  padding: 8px 16px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  background: transparent;
+}
+
+.cycler-table thead th {
+  border-top: none;
+  border-bottom: 1.5px solid var(--border-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cycler-table th:first-child,
+.cycler-table td:first-child {
+  border-left: none;
+}
+
+.cycler-table th:last-child,
+.cycler-table td:last-child {
+  text-align: left;
+  color: var(--cycler-purpose, #2f6da8);
+  font-weight: 500;
+  padding-left: 14px;
+  padding-right: 14px;
+  border-right: none;
+  white-space: nowrap;
+}
+
+.cycler-table thead th:last-child {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.cycler-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+html[data-theme="dark"] .cycler-table th:last-child,
+html[data-theme="dark"] .cycler-table td:last-child {
+  color: #7bb4e8;
+}
+
+/* Inline Pre-mix / reaction tables: flush solid outer frame, tinted pooled-group band */
+.premix-wrap {
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg);
+  overflow-x: auto;
+}
+
+.premix-table {
+  width: auto;
+  border-collapse: collapse;
+  background: transparent;
+  font-size: 13px;
+}
+
+.premix-table thead th {
+  text-align: left;
+  padding: 6px 12px;
+  border-top: none;
+  border-bottom: 1.5px solid var(--border-strong);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.premix-table thead th.col-num {
+  text-align: right;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.premix-table tbody td {
+  padding: 4.5px 12px;
+  border-bottom: none;
+  color: var(--ink-secondary);
+  vertical-align: middle;
+}
+
+.premix-table tbody td.col-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.premix-table tbody tr.premix-group td {
+  background: rgba(47, 109, 168, 0.105);
+  border-top: 1px solid rgba(47, 109, 168, 0.28);
+  border-bottom: 1px solid rgba(47, 109, 168, 0.16);
+  padding-top: 3.5px;
+  padding-bottom: 3.5px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #255a8c;
+}
+
+.premix-table tbody tr.premix-group .premix-hint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+  margin-left: 6px;
+}
+
+.premix-table tbody tr.premix-member td {
+  background: rgba(47, 109, 168, 0.055);
+  color: var(--ink);
+}
+
+.premix-table tbody tr.premix-member td:first-child {
+  padding-left: 20px;
+}
+
+.premix-table tbody tr.premix-stage td {
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 4px;
+  padding-bottom: 2px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.premix-table tbody tr.premix-sep td {
+  border-top: 1px dashed var(--border-strong);
+}
+
+.premix-table tbody tr.premix-subtotal td {
+  background: rgba(47, 109, 168, 0.105);
+  border-top: 1px solid rgba(47, 109, 168, 0.24);
+  border-bottom: 1px solid rgba(47, 109, 168, 0.28);
+  font-weight: 600;
+  color: #1f4d78;
+  padding-top: 4.5px;
+  padding-bottom: 4.5px;
+}
+
+html[data-theme="dark"] .premix-table tbody tr.premix-group td,
+html[data-theme="dark"] .premix-table tbody tr.premix-subtotal td {
+  background: rgba(123, 180, 232, 0.15);
+  border-color: rgba(123, 180, 232, 0.3);
+  color: #8cc2f0;
+}
+
+html[data-theme="dark"] .premix-table tbody tr.premix-group .premix-hint {
+  color: var(--ink-muted);
+}
+
+html[data-theme="dark"] .premix-table tbody tr.premix-member td {
+  background: rgba(123, 180, 232, 0.08);
+  color: var(--ink);
+}
+
+.premix-table tbody tr.premix-total td {
+  border-top: 1.5px solid var(--border-strong);
+  border-bottom: none;
+  font-weight: 700;
+  color: var(--ink);
+  padding-top: 5.5px;
+  padding-bottom: 5.5px;
+}
+
+.premix-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Unified Primers, Oligos & Probe Sets table — identical schema across all protocols */
+.oligo-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.oligo-table th.col-check,
+.oligo-table td.col-check {
+  width: 34px;
+}
+
+.oligo-table thead th {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.oligo-table th.oligo-name-col,
+.oligo-table td.oligo-name-cell {
+  width: 190px;
+  padding-right: 16px;
+  white-space: nowrap;
+}
+
+.oligo-table td {
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+.oligo-name {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.oligo-sub {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.oligo-table .seq-mono {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.oligo-note {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .oligo-table {
+    table-layout: auto;
+    min-width: 520px;
+  }
 }
 
 .mini-table-wrap {
   width: fit-content;
   max-width: 100%;
   margin: 6px 0 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg);
+  overflow-x: auto;
+}
+
+.inline-recipe .mini-table-wrap {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .mini-table-wrap .proto-table {
@@ -1383,7 +1683,7 @@ html[data-theme="dark"] {
   }
 
   .cycler-table {
-    min-width: 320px;
+    min-width: 0;
   }
 
   .cycler-table th,
@@ -1695,13 +1995,184 @@ html[data-theme="dark"] {
     background: rgba(91, 58, 158, 0.05) !important;
   }
 
+  .recipe-card > .table-wrap,
+  .premix-wrap,
+  .cycler-wrap,
+  .mini-table-wrap {
+    border: 0.75pt solid #9e968b;
+    border-radius: 4.5pt;
+    background: #faf8f4 !important;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  .recipe-card > .table-wrap .proto-table th:first-child,
+  .recipe-card > .table-wrap .proto-table td:first-child {
+    padding-left: 8px;
+  }
+
+  .recipe-card > .table-wrap .proto-table th:last-child,
+  .recipe-card > .table-wrap .proto-table td:last-child {
+    padding-right: 8px;
+  }
+
   .cycler-wrap {
-    margin-top: 6px;
+    margin-top: 4px;
   }
 
   .cycler-table th,
   .cycler-table td {
-    padding: 3.5px 10px;
+    padding: 3px 10px;
+    border-bottom: 0.6pt solid #d9d4cb;
+    border-right: 0.6pt solid #d9d4cb;
+    background: transparent !important;
+  }
+
+  .cycler-table thead th {
+    border-top: none;
+    border-bottom: 1pt solid #9e968b;
+  }
+
+  .cycler-table th:first-child,
+  .cycler-table td:first-child {
+    border-left: none;
+  }
+
+  .cycler-table th:last-child,
+  .cycler-table td:last-child {
+    color: #2f6da8 !important;
+    border-right: none;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .cycler-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .two-col-mini {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 24px;
+  }
+
+  .two-col-mini .cycler-table th,
+  .two-col-mini .cycler-table td {
+    padding: 3px 8px;
+  }
+
+  .premix-wrap {
+    margin-top: 4px;
+  }
+
+  .premix-table {
+    font-size: 7.4pt;
+  }
+
+  .premix-table thead th {
+    font-size: 7pt;
+    padding: 3px 8px;
+    border-bottom: 1pt solid #9e968b;
+  }
+
+  .premix-table tbody td {
+    padding: 1.8px 8px;
+  }
+
+  .premix-table tbody tr.premix-group td {
+    background: #e7eff7 !important;
+    border-top: 0.6pt solid #a7c0d8;
+    border-bottom: 0.5pt solid #c4d5e6;
+    padding-top: 1.4px;
+    padding-bottom: 1.4px;
+    font-size: 6.3pt;
+    color: #255a8c !important;
+  }
+
+  .premix-table tbody tr.premix-group .premix-hint {
+    font-size: 6pt;
+    color: #5c6875 !important;
+  }
+
+  .premix-table tbody tr.premix-member td {
+    background: #f2f6fa !important;
+  }
+
+  .premix-table tbody tr.premix-member td:first-child {
+    padding-left: 14px;
+  }
+
+  .premix-table tbody tr.premix-stage td {
+    border-top: 0.6pt dashed #9e968b;
+    padding-top: 1.5px;
+    padding-bottom: 0.8px;
+    font-size: 6.1pt;
+    color: #6b645c !important;
+  }
+
+  .premix-table tbody tr.premix-sep td {
+    border-top: 0.6pt dashed #9e968b;
+  }
+
+  .premix-table tbody tr.premix-subtotal td {
+    background: #e7eff7 !important;
+    border-top: 0.6pt solid #b2c7dc;
+    border-bottom: 0.6pt solid #a7c0d8;
+    color: #1f4d78 !important;
+    padding-top: 1.7px;
+    padding-bottom: 1.7px;
+  }
+
+  .premix-table tbody tr.premix-total td {
+    border-top: 1pt solid #9e968b;
+    border-bottom: none;
+    padding-top: 2.2px;
+    padding-bottom: 2.2px;
+  }
+
+  .premix-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .oligo-table {
+    table-layout: fixed;
+    min-width: 0;
+  }
+
+  .oligo-table th.col-check,
+  .oligo-table td.col-check {
+    width: 24px;
+  }
+
+  .oligo-table thead th {
+    font-size: 7pt;
+  }
+
+  .oligo-table td {
+    padding: 4px 8px;
+  }
+
+  .oligo-table th.oligo-name-col,
+  .oligo-table td.oligo-name-cell {
+    width: 128pt;
+    padding-right: 10px;
+    white-space: nowrap;
+  }
+
+  .oligo-sub {
+    font-size: 6.5pt;
+    margin-top: 1px;
+  }
+
+  .oligo-table .seq-mono {
+    font-size: 7.4pt;
+    line-height: 1.35;
+  }
+
+  .oligo-note {
+    font-size: 6.8pt;
+    line-height: 1.32;
+    margin-top: 1.5px;
   }
 
   .mini-table-wrap .proto-table th,
@@ -1712,6 +2183,21 @@ html[data-theme="dark"] {
   .inline-recipe {
     margin-top: 6px;
     padding: 6px 9px;
+    border: 0.75pt solid #9e968b;
+    border-radius: 4.5pt;
+    background: #faf8f4 !important;
+  }
+
+  .inline-recipe-fit {
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  .inline-recipe .mini-table-wrap {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
   }
 
   .pause-box,
@@ -1902,6 +2388,47 @@ html[data-theme="dark"] {
     margin-top: 4px;
     padding: 4px 8px;
     font-size: 7.8pt;
+  }
+
+  body.proto-guideline .recipe-card {
+    padding: 4.5px 9px;
+    margin-bottom: 4px;
+  }
+
+  body.proto-guideline .premix-table tbody td {
+    padding: 0.9px 6px;
+  }
+
+  body.proto-guideline .premix-table tbody tr.premix-member td:first-child {
+    padding-left: 12px;
+  }
+
+  body.proto-guideline .premix-table tbody tr.premix-group td,
+  body.proto-guideline .premix-table tbody tr.premix-stage td {
+    padding-top: 0.9px;
+    padding-bottom: 0.9px;
+  }
+
+  body.proto-guideline .premix-table tbody tr.premix-subtotal td,
+  body.proto-guideline .premix-table tbody tr.premix-total td {
+    padding-top: 1.1px;
+    padding-bottom: 1.1px;
+  }
+
+  body.proto-guideline .premix-table thead th {
+    padding: 1.3px 6px;
+  }
+
+  body.proto-guideline .cycler-table th,
+  body.proto-guideline .cycler-table td {
+    padding: 1.1px 8px;
+  }
+
+  body.proto-guideline .pause-box,
+  body.proto-guideline .qc-box,
+  body.proto-guideline .critical-box {
+    margin-top: 3.5px;
+    padding: 3.5px 8px;
   }
 
   .ref-card {
