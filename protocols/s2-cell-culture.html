@@ -244,6 +244,12 @@
       white-space: nowrap;
     }
     html[data-theme="dark"] .s2-tier { color: #2DD4BF; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); }
+    .s2-intro-text {
+      margin: 0 0 10px;
+      font-size: 13.2px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
     .s2-opt-label {
       margin: 9px 0 4px;
       font-size: 12.5px;
@@ -282,7 +288,13 @@
       line-height: 1.4;
     }
     @media (max-width: 640px) {
-      .s2-opt-label {
+      .s2-intro-text {
+      margin: 0 0 10px;
+      font-size: 13.2px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .s2-opt-label {
       margin: 9px 0 4px;
       font-size: 12.5px;
       font-weight: 700;
@@ -316,13 +328,13 @@
       .proto-header { margin-bottom: 7px; padding-bottom: 5px; }
       .proto-title { font-size: 17pt; }
       .proto-part-divider { margin: 6px 0 5px; }
-      #reagents { padding: 7px 10px; margin-bottom: 6px; }
-      #reagents .recipe-head { margin-bottom: 3px; padding-bottom: 0; }
-      #reagents .reagent-item { padding: 2.6px 0; }
-      #reagents .reagent-text { font-size: 7.25pt; line-height: 1.26; }
-      #reagents .reagent-note { font-size: 6.45pt; line-height: 1.22; margin-top: 0.8px; }
-      #reagents .chem-struct-sm img { height: 20pt; }
-      #reagents .ghs-icon { width: 11.5pt; height: 11.5pt; }
+      #reagents { padding: 5.5px 9px; margin-bottom: 4px; }
+      #reagents .recipe-head { margin-bottom: 2px; padding-bottom: 0; }
+      #reagents .reagent-item { padding: 1.7px 0; }
+      #reagents .reagent-text { font-size: 6.9pt; line-height: 1.22; }
+      #reagents .reagent-note { font-size: 6.15pt; line-height: 1.19; margin-top: 0.5px; }
+      #reagents .chem-struct-sm img { height: 18pt; }
+      #reagents .ghs-icon { width: 11pt; height: 11pt; }
       .recipe-card { padding: 7px 10px; margin-bottom: 6.5px; }
       .recipe-head { margin-bottom: 3.5px; padding-bottom: 0; }
       .recipe-title { font-size: 9.6pt; }
@@ -333,8 +345,23 @@
       .s2-mini-wrap { overflow: visible; padding: 3.5px 5px; margin: 3px 0 4px; border: 0.75pt solid #D9D4CB; }
       .s2-mini-wrap svg { min-width: 0; width: 100%; }
       #s2-fbs-fig svg { max-height: 36pt; }
+      #s2-origin-fig svg { max-height: 68pt; }
       #s2-rec-fig svg { max-height: 88pt; }
-      .s2-caption { margin-top: 3px; font-size: 6.45pt; line-height: 1.24; }
+      #about-s2 { padding: 5.5px 9px; margin-bottom: 5px; }
+      #about-s2 p.s2-intro-text { font-size: 6.95pt; line-height: 1.28; margin: 0 0 3.5px; }
+      #m3-bpye, #sdm-media, #freeze-media { padding: 4.5px 9px; margin-bottom: 4px; }
+      #m3-bpye .recipe-head, #sdm-media .recipe-head, #freeze-media .recipe-head { margin-bottom: 2px; }
+      #m3-bpye .recipe-title, #sdm-media .recipe-title, #freeze-media .recipe-title { font-size: 9.0pt; }
+      #m3-bpye .proto-table td, #m3-bpye .proto-table th,
+      #sdm-media .proto-table td, #sdm-media .proto-table th,
+      #freeze-media .proto-table td, #freeze-media .proto-table th { padding: 1.8px 6px; font-size: 6.65pt; line-height: 1.2; }
+      #m3-bpye .proto-notes li, #sdm-media .proto-notes li, #freeze-media .proto-notes li { font-size: 6.1pt; line-height: 1.19; }
+      #schematic { padding: 5px 8px; margin-bottom: 0; }
+      #schematic .proto-section-heading { margin-bottom: 2px; }
+      #schematic .proto-section-heading h2 { font-size: 9.0pt; }
+      #schematic .s2-svg-wrap { padding: 4px 6px 3px; }
+      #schematic .s2-svg-wrap svg { max-height: 112pt; }
+      .s2-caption { margin-top: 2.5px; font-size: 6.15pt; line-height: 1.2; }
       #media-prep .s2-opt-label { font-size: 7.0pt; font-weight: 700; margin: 3.5px 0 1.5px; color: #1F1D1A; }
       #media-prep, #thawing, #passaging, #cryopreservation { padding: 4.8px 9px; margin-bottom: 4px; }
       #media-prep .proto-section-heading, #thawing .proto-section-heading, #passaging .proto-section-heading, #cryopreservation .proto-section-heading { margin-bottom: 2px; }
@@ -345,7 +372,13 @@
       #s2-calc { display: none !important; }
       #sdm-media .proto-notes li { font-size: 6.5pt; line-height: 1.23; }
       #reference-tables .proto-table td, #reference-tables .proto-table th { padding: 2.4px 6px; font-size: 6.85pt; line-height: 1.22; }
-      .s2-opt-label {
+      .s2-intro-text {
+      margin: 0 0 10px;
+      font-size: 13.2px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .s2-opt-label {
       margin: 9px 0 4px;
       font-size: 12.5px;
       font-weight: 700;
@@ -429,6 +462,7 @@
           <details class="proto-toc-details" open>
             <summary class="proto-toc-summary mono">On this page</summary>
             <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#about-s2">About S2 Cells</a>
               <a href="#reagents">Reagents</a>
               <a href="#m3-bpye">M3-BPYE Media</a>
               <a href="#sdm-media">SDM Media</a>
@@ -445,6 +479,91 @@
           </details>
         </aside>
         <div class="proto-content">
+
+      <!-- Background: What are S2 cells & Origin (Figure 1) -->
+      <section class="recipe-card" id="about-s2">
+        <div class="recipe-head">
+          <h2 class="recipe-title">About S2 Cells <span class="recipe-sub">Origin &amp; key biology</span></h2>
+        </div>
+        <p class="s2-intro-text"><strong>Schneider 2 (S2)</strong> is a continuous <em>Drosophila melanogaster</em> cell line established in <strong>1972</strong> by Dr. Imogene Schneider from dissociated <strong>20–24 h late-stage embryos</strong> (shortly before hatching). S2 cells display a round, <strong>macrophage-like (hemocyte-like)</strong> phenotype with semi-adherent growth at ambient temperature and no CO₂ requirement. Originally predominantly diploid (mostly female XX), many modern isolates (e.g., <code>S2-DGRC</code>, <code>S2-DRSC</code>) have drifted to predominantly <strong>tetraploid-like</strong> karyotypes; they are widely used for RNAi screens, innate immunity, chromatin biology, and protein expression.</p>
+        <figure class="s2-fig" id="s2-origin-fig" aria-label="Origin and key characteristics of Drosophila S2 cells">
+          <div class="s2-svg-wrap" style="padding:9px 10px 7px;">
+            <svg viewBox="0 0 780 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="s2-orig-title s2-orig-desc">
+              <title id="s2-orig-title">Origin of Drosophila Schneider 2 (S2) Cells</title>
+              <desc id="s2-orig-desc">Schematic showing Drosophila melanogaster late embryo at 20 to 24 hours after egg laying with dorsal appendages, dissociated by Imogene Schneider in 1972 into primary culture yielding S1, S2, and S3 lines, maturing into continuous round macrophage-like semi-adherent S2 cells characterized by 22 to 25 °C CO2-free growth, ~18 to 24 h doubling, and commonly tetraploid-like S2-DGRC/DRSC isolates.</desc>
+              <defs>
+                <marker id="s2-oarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--s-sub)" />
+                </marker>
+              </defs>
+
+              <!-- 1. Late Embryo -->
+              <text class="m" x="86" y="14" text-anchor="middle" font-size="7.4" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">1 · LATE EMBRYO</text>
+              <!-- Dorsal respiratory appendages (classic Drosophila egg) -->
+              <path d="M52,44 Q38,34 33,27" fill="none" stroke="var(--s-med)" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M52,48 Q35,44 30,40" fill="none" stroke="var(--s-med)" stroke-width="1.6" stroke-linecap="round" />
+              <!-- Oval embryo body -->
+              <ellipse cx="88" cy="52" rx="36" ry="18" fill="var(--s-med-soft)" stroke="var(--s-med)" stroke-width="1.6" />
+              <!-- Subtle segment arcs inside embryo -->
+              <path d="M68,36 Q65,52 68,68" fill="none" stroke="var(--s-med)" stroke-width="0.7" opacity="0.45" />
+              <path d="M81,34 Q78,52 81,70" fill="none" stroke="var(--s-med)" stroke-width="0.7" opacity="0.45" />
+              <path d="M95,34 Q92,52 95,70" fill="none" stroke="var(--s-med)" stroke-width="0.7" opacity="0.45" />
+              <path d="M108,37 Q105,52 108,67" fill="none" stroke="var(--s-med)" stroke-width="0.7" opacity="0.45" />
+              <text x="88" y="88" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--s-ink)">20–24 h embryo</text>
+              <text class="m" x="88" y="101" text-anchor="middle" font-size="6.4" fill="var(--s-sub)">D. melanogaster</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="138" y1="52" x2="206" y2="52" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#s2-oarr)" />
+              <text class="m" x="172" y="43" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--s-med)">Schneider</text>
+              <text class="m" x="172" y="64" text-anchor="middle" font-size="6.2" fill="var(--s-sub)">1972</text>
+
+              <!-- 2. Primary Culture Dish -->
+              <text class="m" x="282" y="14" text-anchor="middle" font-size="7.4" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">2 · PRIMARY ISOLATE</text>
+              <path d="M242,46 L242,60 A40,12 0 0 0 322,60 L322,46 Z" fill="var(--s-cnt-soft)" stroke="var(--s-cnt)" stroke-width="1.4" />
+              <ellipse cx="282" cy="46" rx="40" ry="12" fill="var(--s-bg)" stroke="var(--s-cnt)" stroke-width="1.4" />
+              <ellipse cx="282" cy="47.5" rx="34" ry="8.5" fill="var(--s-cnt-soft)" opacity="0.6" />
+              <g fill="var(--s-cnt)">
+                <circle cx="264" cy="47" r="2.2" /><circle cx="272" cy="49" r="1.8" /><circle cx="277" cy="44" r="2.4" />
+                <circle cx="285" cy="48" r="2.0" /><circle cx="294" cy="45" r="2.3" /><circle cx="301" cy="49" r="1.9" />
+              </g>
+              <text x="282" y="88" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--s-ink)">Primary culture</text>
+              <text class="m" x="282" y="101" text-anchor="middle" font-size="6.4" fill="var(--s-sub)">S1 · S2 · S3 lines</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="336" y1="52" x2="404" y2="52" stroke="var(--s-sub)" stroke-width="1.3" marker-end="url(#s2-oarr)" />
+              <text class="m" x="370" y="43" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--s-cell)">serial</text>
+              <text class="m" x="370" y="64" text-anchor="middle" font-size="6.2" fill="var(--s-sub)">passaging</text>
+
+              <!-- 3. Macrophage-like S2 Cells -->
+              <text class="m" x="482" y="14" text-anchor="middle" font-size="7.4" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">3 · S2 LINE</text>
+              <!-- Cell 1 (round w/ nucleus) -->
+              <circle cx="446" cy="54" r="15" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.5" />
+              <circle cx="446" cy="54" r="6.2" fill="var(--s-cell)" opacity="0.32" stroke="var(--s-cell)" stroke-width="0.9" />
+              <!-- Cell 2 (gentle macrophage-like lobe + nucleus) -->
+              <path d="M475,37 C486,33 498,38 500,50 C502,60 494,71 482,70 C471,70 465,61 467,51 C468,44 470,40 475,37 Z" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.5" />
+              <circle cx="483" cy="53" r="6.5" fill="var(--s-cell)" opacity="0.32" stroke="var(--s-cell)" stroke-width="0.9" />
+              <!-- Cell 3 (smaller bright round) -->
+              <circle cx="517" cy="49" r="12.5" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="1.4" />
+              <circle cx="517" cy="49" r="5" fill="var(--s-cell)" opacity="0.32" stroke="var(--s-cell)" stroke-width="0.9" />
+              <text x="482" y="88" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--s-ink)">Macrophage-like</text>
+              <text class="m" x="482" y="101" text-anchor="middle" font-size="6.4" fill="var(--s-sub)">semi-adherent · 10–15 µm</text>
+
+              <!-- Dashed vertical divider -->
+              <line x1="564" y1="16" x2="564" y2="98" stroke="var(--s-div)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- 4. Key Traits stacked pills -->
+              <text class="m" x="672" y="14" text-anchor="middle" font-size="7.4" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">KEY TRAITS</text>
+              <rect x="586" y="25" width="172" height="20" rx="6" fill="var(--s-cell-soft)" stroke="var(--s-cell)" stroke-width="0.9" />
+              <text class="m" x="672" y="38" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--s-cell)">22–25 °C · ambient air (no CO₂)</text>
+              <rect x="586" y="51" width="172" height="20" rx="6" fill="var(--s-cnt-soft)" stroke="var(--s-cnt)" stroke-width="0.9" />
+              <text class="m" x="672" y="64" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--s-cnt)">~18–24 h doubling · no trypsin</text>
+              <rect x="586" y="77" width="172" height="20" rx="6" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.9" />
+              <text class="m" x="672" y="90" text-anchor="middle" font-size="7.1" font-weight="600" fill="var(--s-cryo)">XX · ~4n (S2-DGRC / S2-DRSC)</text>
+            </svg>
+          </div>
+          <figcaption class="s2-caption"><strong>Figure 1 | Origin and key properties of <em>Drosophila</em> S2 cells.</strong> Derived by Imogene Schneider (1972) from 20–24 h late-stage embryos, S2 cells behave as semi-adherent, macrophage-like hemocytes that grow robustly in ambient air without CO₂. Note: long-term isolates differ in ploidy and exact media preference (check DGRC stock notes when comparing subclones).</figcaption>
+        </figure>
+      </section>
 
       <!-- Part 1: Reagents & Media -->
       <div class="proto-part-divider">Reagents &amp; Media</div>
@@ -562,7 +681,7 @@
       </section>
 
       <!-- Standalone M3-BPYE Media Card -->
-      <section class="recipe-card" id="m3-bpye" data-scale-group data-base-vol="1000">
+      <section class="recipe-card page-break-print" id="m3-bpye" data-scale-group data-base-vol="1000">
         <div class="recipe-head">
           <div>
             <h2 class="recipe-title">M3-BPYE Complete Medium <span class="recipe-sub">10% HI-FBS</span></h2>
@@ -670,7 +789,7 @@
         </ul>
       </section>
 
-      <!-- Workflow Overview (Figure 1) -->
+      <!-- Workflow Overview (Figure 2) -->
       <section class="recipe-card" id="schematic">
         <div class="proto-section-heading">
           <h2>Workflow Overview</h2>
@@ -789,7 +908,7 @@
               <text class="m" x="682.5" y="180" text-anchor="middle" font-size="7.1" fill="var(--s-sub)">long-term storage</text>
             </svg>
           </div>
-          <figcaption class="s2-caption"><strong>Figure 1 | General <em>Drosophila</em> S2 cell culture workflow.</strong> S2 cells grow semi-adherently at 25 °C in ambient air (no CO₂) in M3-BPYE or Schneider’s medium supplemented with FBS, and detach by gentle pipetting without trypsin. Specific spin speeds, seeding densities, serum percentages, and flask sizes depend on the subclone and downstream application; steps below give one validated setup.</figcaption>
+          <figcaption class="s2-caption"><strong>Figure 2 | General <em>Drosophila</em> S2 cell culture workflow.</strong> S2 cells grow semi-adherently at 25 °C in ambient air (no CO₂) in M3-BPYE or Schneider’s medium supplemented with FBS, and detach by gentle pipetting without trypsin. Specific spin speeds, seeding densities, serum percentages, and flask sizes depend on the subclone and downstream application; steps below give one validated setup.</figcaption>
         </figure>
       </section>
 
@@ -1055,7 +1174,7 @@
               <text class="m" x="650" y="123" text-anchor="middle" font-size="6.4" fill="var(--s-cell)">dense lawn · ready to split</text>
             </svg>
           </div>
-          <figcaption class="s2-caption"><strong>Figure 2 | Post-thaw S2 recovery benchmark (schematic).</strong> Typical density progression in a T25 flask at 25 °C: sparse single cells with mild debris on Day 0 expand into a dense lawn of uniform, bright, round cells by Day 4.</figcaption>
+          <figcaption class="s2-caption"><strong>Figure 3 | Post-thaw S2 recovery benchmark (schematic).</strong> Typical density progression in a T25 flask at 25 °C: sparse single cells with mild debris on Day 0 expand into a dense lawn of uniform, bright, round cells by Day 4.</figcaption>
         </figure>
       </section>
 
