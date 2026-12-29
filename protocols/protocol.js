@@ -1306,7 +1306,7 @@ ${bodyHtml}
     details.className = 'proto-timer-details';
     details.open = window.innerWidth > 1024;
     details.innerHTML = `
-      <summary class="proto-timer-summary mono">
+      <summary class="proto-timer-summary">
         <span>Timer</span>
         <span class="proto-timer-summary-live" data-timer-live></span>
       </summary>
@@ -1324,10 +1324,18 @@ ${bodyHtml}
           ${PRESETS.map((p) => `<button type="button" class="proto-timer-chip" data-timer-preset="${p.sec}">${p.label}</button>`).join('')}
         </div>
         <div class="proto-timer-inputs">
-          <input type="number" min="0" max="999" value="15" inputmode="numeric" aria-label="Minutes" data-timer-min />
-          <span class="proto-timer-unit">m</span>
-          <input type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="Seconds" data-timer-sec />
-          <span class="proto-timer-unit">s</span>
+          <label class="proto-timer-unit-box">
+            <input type="number" min="0" value="0" inputmode="numeric" aria-label="Hours" data-timer-hr />
+            <span>h</span>
+          </label>
+          <label class="proto-timer-unit-box">
+            <input type="number" min="0" value="15" inputmode="numeric" aria-label="Minutes" data-timer-min />
+            <span>m</span>
+          </label>
+          <label class="proto-timer-unit-box">
+            <input type="number" min="0" value="0" inputmode="numeric" aria-label="Seconds" data-timer-sec />
+            <span>s</span>
+          </label>
         </div>
         <div class="proto-timer-actions">
           <button type="button" class="proto-timer-start" data-timer-toggle>Start</button>
@@ -1343,6 +1351,7 @@ ${bodyHtml}
     const liveSummary = details.querySelector('[data-timer-live]');
     const fill = details.querySelector('[data-timer-fill]');
     const muteBtn = details.querySelector('[data-timer-mute]');
+    const hrInput = details.querySelector('[data-timer-hr]');
     const minInput = details.querySelector('[data-timer-min]');
     const secInput = details.querySelector('[data-timer-sec]');
     const toggleBtn = details.querySelector('[data-timer-toggle]');
@@ -1453,8 +1462,12 @@ ${bodyHtml}
 
     function syncInputsToTotal() {
       const totalSec = Math.round(state.totalMs / 1000);
-      minInput.value = String(Math.floor(totalSec / 60));
-      secInput.value = String(totalSec % 60);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      hrInput.value = String(h);
+      minInput.value = String(m);
+      secInput.value = String(s);
     }
 
     function getCurrentElapsed() {
@@ -1498,6 +1511,7 @@ ${bodyHtml}
         card.classList.toggle('is-running', state.running);
         card.classList.toggle('is-done', state.done);
         toggleBtn.textContent = state.running ? 'Pause' : (state.done ? 'Restart' : (state.remainingMs < state.totalMs && state.remainingMs > 0 ? 'Resume' : 'Start'));
+        hrInput.disabled = state.running;
         minInput.disabled = state.running;
         secInput.disabled = state.running;
         statusEl.textContent = state.done ? 'Time is up!' : '';
@@ -1560,9 +1574,12 @@ ${bodyHtml}
     }
 
     function readInputsMs() {
-      const m = Math.max(0, Math.min(999, parseInt(minInput.value || '0', 10) || 0));
-      const s = Math.max(0, Math.min(59, parseInt(secInput.value || '0', 10) || 0));
-      return (m * 60 + s) * 1000;
+      const h = Math.max(0, parseInt(hrInput.value || '0', 10) || 0);
+      const m = Math.max(0, parseInt(minInput.value || '0', 10) || 0);
+      const s = Math.max(0, parseInt(secInput.value || '0', 10) || 0);
+      const maxSec = 99 * 3600 + 59 * 60 + 59;
+      const totalSec = Math.min(maxSec, h * 3600 + m * 60 + s);
+      return totalSec * 1000;
     }
 
     function setDuration(ms) {
@@ -1605,11 +1622,13 @@ ${bodyHtml}
       });
     });
 
-    [minInput, secInput].forEach((inp) => {
-      inp.addEventListener('change', () => {
+    [hrInput, minInput, secInput].forEach((inp) => {
+      const applyNormalized = () => {
         if (state.running || state.mode === 'stopwatch') return;
         setDuration(readInputsMs());
-      });
+      };
+      inp.addEventListener('change', applyNormalized);
+      inp.addEventListener('blur', applyNormalized);
       inp.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && !state.running && state.mode === 'countdown') {
           const ms = readInputsMs();
@@ -1653,11 +1672,13 @@ ${bodyHtml}
         state.totalMs = ms;
         state.remainingMs = ms;
         state.done = false;
+        syncInputsToTotal();
       } else if (state.remainingMs === state.totalMs) {
         const ms = readInputsMs();
         if (ms <= 0) return;
         state.totalMs = ms;
         state.remainingMs = ms;
+        syncInputsToTotal();
       }
       state.running = true;
       state.endTime = Date.now() + state.remainingMs;
