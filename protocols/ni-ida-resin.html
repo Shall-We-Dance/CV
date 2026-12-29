@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homemade Ni-IDA Resin &amp; His-Tag Purification — Hongjiang Liu</title>
+  <meta name="description" content="Homemade Ni-IDA agarose CL-4B resin synthesis (inline epichlorohydrin activation, IDA coupling, and Ni2+ charging scalers + mini reaction schematics) plus downstream His-tagged protein gravity-column purification (native/denaturing buffers, SDS-PAGE QC, and chemical compatibility)." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261228-6" />
+  <style>
+    /* Scoped palette for Ni-IDA synthesis & His-tag capture SVGs */
+    .ni-fig {
+      --n-bg: #FAF8F4;
+      --n-bd: #E5DFD5;
+      --n-ink: #1F1D1A;
+      --n-sub: #57534E;
+      --n-div: #CFC7BA;
+      --n-bead: #64748B;
+      --n-bead-soft: rgba(100, 116, 139, 0.14);
+      --n-ech: #B31B1B;
+      --n-ech-soft: rgba(179, 27, 27, 0.09);
+      --n-ida: #6D28D9;
+      --n-ida-soft: rgba(109, 40, 217, 0.10);
+      --n-ni: #0E7490;
+      --n-ni-soft: rgba(6, 182, 212, 0.20);
+      --n-ni-bead: rgba(34, 211, 238, 0.24);
+      --n-his: #C2410C;
+      --n-his-soft: rgba(234, 88, 12, 0.14);
+      margin: 0;
+    }
+    html[data-theme="dark"] .ni-fig {
+      --n-bg: #1B1917;
+      --n-bd: #332F2B;
+      --n-ink: #F5F2EC;
+      --n-sub: #B8B0A4;
+      --n-div: #443E38;
+      --n-bead: #94A3B8;
+      --n-bead-soft: rgba(148, 163, 184, 0.16);
+      --n-ech: #F87171;
+      --n-ech-soft: rgba(248, 113, 113, 0.14);
+      --n-ida: #C4B5FD;
+      --n-ida-soft: rgba(167, 139, 250, 0.15);
+      --n-ni: #22D3EE;
+      --n-ni-soft: rgba(34, 211, 238, 0.22);
+      --n-ni-bead: rgba(34, 211, 238, 0.24);
+      --n-his: #FB923C;
+      --n-his-soft: rgba(251, 146, 60, 0.18);
+    }
+    .ni-svg-wrap {
+      background: var(--n-bg);
+      border: 1px solid var(--n-bd);
+      border-radius: 10px;
+      padding: 12px 10px 8px;
+      overflow-x: auto;
+    }
+    .ni-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+    .ni-mini-wrap {
+      display: inline-block;
+      margin: 8px 0 2px;
+      padding: 6px 10px;
+      background: var(--n-bg);
+      border: 1px solid var(--n-bd);
+      border-radius: 8px;
+      max-width: 100%;
+      overflow-x: auto;
+      vertical-align: top;
+    }
+    .ni-mini-wrap svg { display: block; height: auto; }
+    .ni-inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .ni-inline-row .table-wrap {
+      margin-top: 0;
+      flex: 1 1 320px;
+      min-width: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--bg);
+      padding: 0;
+      overflow-x: auto;
+    }
+    .ni-inline-row .table-wrap .proto-table th:first-child,
+    .ni-inline-row .table-wrap .proto-table td:first-child { padding-left: 10px; }
+    .ni-inline-row .table-wrap .proto-table th:last-child,
+    .ni-inline-row .table-wrap .proto-table td:last-child { padding-right: 10px; }
+    .ni-inline-row .table-wrap .proto-table th { border-top: none; }
+    .ni-inline-row .table-wrap .proto-table tbody tr:last-child td { border-bottom: none; }
+    #purification .cat-no { display: inline; margin-left: 5px; }
+    .ni-inline-row .ni-mini-wrap { margin: 0; flex: 0 0 auto; }
+    .ni-inline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 7px;
+      margin-bottom: 5px;
+    }
+    .ni-inline-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .ni-fig svg text { font-family: 'Inter', -apple-system, sans-serif; }
+    .ni-fig svg .m { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .ni-caption {
+      margin: 8px 0 0;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .ni-caption strong { color: var(--ink); }
+    .ni-sub-head {
+      margin: 12px 0 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    @media print {
+      .ni-fig {
+        --n-bg: #FAF8F4 !important;
+        --n-bd: #D9D4CB !important;
+        --n-ink: #1F1D1A !important;
+        --n-sub: #57534E !important;
+        --n-div: #CFC7BA !important;
+        --n-bead: #475569 !important;
+        --n-bead-soft: rgba(100, 116, 139, 0.14) !important;
+        --n-ech: #B31B1B !important;
+        --n-ech-soft: rgba(179, 27, 27, 0.09) !important;
+        --n-ida: #5B21B6 !important;
+        --n-ida-soft: rgba(109, 40, 217, 0.10) !important;
+        --n-ni: #0E7490 !important;
+        --n-ni-soft: rgba(6, 182, 212, 0.22) !important;
+        --n-ni-bead: rgba(34, 211, 238, 0.28) !important;
+        --n-his: #C2410C !important;
+        --n-his-soft: rgba(234, 88, 12, 0.14) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .proto-header { margin-bottom: 5px; padding-bottom: 4px; }
+      .proto-title { font-size: 16.5pt; }
+      .proto-part-divider { margin: 5px 0 4px; }
+      #reagents { padding: 5px 9px; margin-bottom: 4px; }
+      #reagents .recipe-head { margin-bottom: 2px; padding-bottom: 0; }
+      #reagents .reagent-item { padding: 1.1px 0; }
+      #reagents .reagent-text { font-size: 6.9pt; line-height: 1.22; }
+      #reagents .reagent-note { font-size: 6.1pt; line-height: 1.18; margin-top: 0.5px; }
+      #reagents .chem-struct-sm img { height: 17pt; }
+      #reagents .ghs-icon { width: 11pt; height: 11pt; }
+      .his-buf-card { padding: 5px 9px; margin-bottom: 4.5px; }
+      .his-buf-card .recipe-head { margin-bottom: 2.5px; padding-bottom: 0; }
+      .his-buf-card .recipe-title { font-size: 9.2pt; }
+      .his-buf-card .proto-table td, .his-buf-card .proto-table th { padding: 2px 6px; font-size: 6.9pt; }
+      #schematic { padding: 5px 8px; margin-bottom: 0; }
+      #schematic .proto-section-heading { margin-bottom: 2.5px; }
+      #schematic .proto-section-heading h2 { font-size: 9pt; }
+      .recipe-card { padding: 6px 10px; margin-bottom: 5px; }
+      .proto-table td, .proto-table th { padding: 2.3px 6px; font-size: 7.0pt; }
+      .ni-svg-wrap { overflow: visible; padding: 4px 6px 3px; border: 0.75pt solid #D9D4CB; }
+      .ni-svg-wrap svg { min-width: 0; width: 100%; max-height: 118pt; margin: 0 auto; }
+      .ni-caption { margin-top: 2.5px; font-size: 6.2pt; line-height: 1.22; }
+      .ni-inline-head { margin-top: 3px; margin-bottom: 2px; }
+      .ni-inline-label { font-size: 6.4pt; }
+      .ni-inline-row { flex-wrap: nowrap; gap: 8px; margin-top: 3px; break-inside: avoid; page-break-inside: avoid; }
+      .ni-inline-row .table-wrap { flex: 1 1 auto; border: 0.75pt solid #9e968b; border-radius: 4.5pt; background: #faf8f4 !important; padding: 0 !important; overflow: hidden; }
+      .ni-inline-row .table-wrap .proto-table th:first-child,
+      .ni-inline-row .table-wrap .proto-table td:first-child { padding-left: 7px; }
+      .ni-inline-row .table-wrap .proto-table th:last-child,
+      .ni-inline-row .table-wrap .proto-table td:last-child { padding-right: 7px; }
+      .ni-mini-wrap { padding: 4px 6px; margin: 3px 0 0; border: 0.75pt solid #D9D4CB; overflow: visible; }
+      .ni-mini-wrap svg { max-width: 155pt; }
+      .ni-sub-head { margin: 5px 0 2px; font-size: 7.6pt; }
+      #purification > p { font-size: 6.9pt !important; line-height: 1.25 !important; margin: 0 0 4px !important; }
+      #purification .proto-table td, #purification .proto-table th { padding: 2.2px 6px; font-size: 6.9pt; line-height: 1.24; }
+      #purification .steps-list { margin: 3px 0 4px; }
+      #purification .steps-list li { margin-bottom: 2.2px !important; line-height: 1.24 !important; font-size: 6.95pt !important; }
+      #purification { padding: 5.5px 9px !important; margin-bottom: 4.5px !important; }
+      #purification .proto-section-heading { margin-bottom: 2.5px !important; }
+      #purification .proto-section-heading h2 { font-size: 9.8pt !important; }
+      #purification .ni-sub-head { margin: 5px 0 2px !important; font-size: 7.5pt !important; }
+      #synthesis .steps-list li { margin-bottom: 2.0px; line-height: 1.22; font-size: 6.8pt; }
+      #synthesis .critical-box, #synthesis .qc-box, #synthesis .pause-box,
+      #purification .critical-box, #purification .qc-box { padding: 3px 6.5px; margin: 3px 0; font-size: 6.5pt; line-height: 1.22; }
+      #comparison, #notes, #references { padding: 5px 9px; margin-bottom: 4px; }
+      #comparison .proto-table td, #comparison .proto-table th { padding: 2px 6px; font-size: 6.85pt; line-height: 1.22; }
+      #comparison .recipe-head, #notes .recipe-head, #references .recipe-head { margin-bottom: 1.5px; padding-bottom: 0; }
+      #comparison .recipe-title, #notes .recipe-title, #references .recipe-title { font-size: 9.4pt; }
+      #notes .proto-notes { margin: 0; }
+      #notes .proto-notes li { margin-bottom: 1.6px; font-size: 6.55pt; line-height: 1.22; }
+      #references .ref-list { margin: 0; }
+      #references .ref-list li { margin-bottom: 1.3px; font-size: 6.45pt; line-height: 1.22; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Core Benchwork</span>
+        <span>/</span>
+        <span>Homemade Ni-IDA Resin</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Core Benchwork · Protein Purification</p>
+            <h1 class="proto-title">Homemade Ni-IDA Resin</h1>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--ink-secondary);">Epichlorohydrin activation, iminodiacetic acid (IDA) coupling, Ni²⁺ charging on agarose CL-4B, and downstream His-tagged protein purification</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Dec 28, 2026</span>
+              <span class="proto-meta-pill storage">SYNTHESIS ~19–20 h</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/Homemade_Ni_IDA_Resin.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#his-lysis">Lysis Buffer</a>
+              <a href="#his-wash">Wash Buffer</a>
+              <a href="#his-elution">Elution Buffer</a>
+              <a href="#schematic">Overview</a>
+              <a href="#synthesis">I. Resin Synthesis</a>
+              <a href="#purification">II. His-Tag Purification</a>
+              <a href="#compatibility">Compatibility</a>
+              <a href="#comparison">Ni-IDA vs Ni-NTA</a>
+              <a href="#notes">Notes</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+        <div class="proto-content">
+
+      <!-- Part 1: Reagents & Buffers -->
+      <div class="proto-part-divider">Reagents &amp; Buffers</div>
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Reagents &amp; Materials</h2>
+        </div>
+        <ul class="reagent-list">
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Agarose CL-4B" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>Cross-Linked Agarose CL-4B<sub class="state">(aq)</sub></strong>
+                <span class="cat-no mono">(Cytiva, 17015001) · <span class="storage-tag">Store at 4 °C</span></span>
+              </div>
+              <div class="reagent-alt">
+                <span class="reagent-alt-tag">or</span>
+                <input class="proto-check" type="checkbox" aria-label="CL-6B or Sepharose 4FF or 6FF" />
+                <div class="reagent-alt-body">
+                  <strong>CL-6B / Sepharose 4FF / Sepharose 6FF<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono"><span class="storage-tag">Store at 4 °C</span> (do not freeze)</span>
+                </div>
+              </div>
+              <p class="reagent-note">Macroporous agarose bead backbone supplying hydroxyl groups for epoxy activation; vacuum-drain to a moist cake before weighing. CL-6B and 4FF/6FF offer higher rigidity and flow rates.</p>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="DMSO" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>DMSO (Dimethyl Sulfoxide)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">irritant · skin permeation</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin, eye, and respiratory irritation (H315, H319, H335); combustible liquid (H227)" /></span>
+                  <span class="cat-no mono">MW 78.14 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Polar aprotic co-solvent that improves miscibility between epichlorohydrin and the hydrated agarose gel. Rapidly carries dissolved toxic reagents across skin and nitrile gloves.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/dmso.svg" alt="DMSO structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Epichlorohydrin" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>ECH (Epichlorohydrin)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">fume hood · flammable · corrosive · toxic · carcinogen</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Flammable liquid and vapor (H226)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Acute Toxicity" title="GHS06: Toxic if swallowed, in contact with skin, or inhaled (H301, H311, H331/H330)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: May cause cancer (H350); skin/respiratory sensitizer (H317, H334)" />
+                  </span>
+                  <span class="cat-no mono">MW 92.52 · <span class="storage-tag">Store at RT</span> (flammable cabinet)</span>
+                  <p class="reagent-note">Bifunctional electrophile that grafts reactive epoxide groups onto agarose hydroxyls under basic conditions. Handle strictly in a certified fume hood with butyl/laminate gloves.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ech.svg" alt="Epichlorohydrin structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="NaOH" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>NaOH (Sodium Hydroxide pellets)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">corrosive</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314); corrosive to metals (H290)" /></span>
+                  <span class="cat-no mono">(Sigma-Aldrich, S5881) · MW 40.00 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Deprotonates agarose hydroxyls to nucleophiles for ECH ring-opening / substitution; keep tightly capped (hygroscopic).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/naoh.svg" alt="Sodium hydroxide structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Sodium carbonate" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Na₂CO₃ (Sodium Carbonate, anhydrous)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">irritant</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Causes serious eye irritation (H319)" /></span>
+                  <span class="cat-no mono">MW 105.99 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Strong alkaline buffer (~pH 11.5) for IDA coupling; <code>2 M</code> (21.2 g / 100 mL) sits right near the 20 °C saturation limit (~21.5 g / 100 mL).</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/na2co3.svg" alt="Sodium carbonate structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Iminodiacetic acid" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>IDA (Iminodiacetic Acid)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">irritant</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin, eye, and respiratory irritation (H315, H319, H335)" /></span>
+                  <span class="cat-no mono">MW 133.10 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Tridentate metal-chelating ligand (1 N + 2 O donor atoms); its secondary amine attacks the activated epoxide ring to form a stable covalent tether.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ida.svg" alt="Iminodiacetic acid structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Sodium borohydride" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>NaBH₄ (Sodium Borohydride)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">water-reactive · H₂ gas · corrosive · toxic · repro. toxic</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable / Water-reactive" title="GHS02: In contact with water releases flammable H2 gas (H260)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Acute Toxicity" title="GHS06: Toxic if swallowed (H301)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: May damage fertility or the unborn child (H360FD)" />
+                  </span>
+                  <span class="cat-no mono">MW 37.84 · <span class="storage-tag">Store at RT</span> (dry, desiccated)</span>
+                  <p class="reagent-note">Suppresses oxidative yellowing and side-reactions during 16 h alkaline coupling; generates H₂ gas slowly in water — keep the reaction vessel vented.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/nabh4.svg" alt="Sodium borohydride structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Nickel sulfate" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>NiSO₄·6H₂O (Nickel(II) Sulfate Hexahydrate)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">sensitizer · carcinogen · aquatic hazard</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant / Sensitizer" title="GHS07: Harmful if swallowed/inhaled; skin sensitizer (H302, H315, H317, H332)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: May cause cancer by inhalation (H350i); suspected mutagen (H341); repro. toxic (H360D); organ toxicity (H372)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Very toxic to aquatic life with long-lasting effects (H410)" />
+                  </span>
+                  <span class="cat-no mono">MW 262.85 (anhydr. 154.76) · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Supplies Ni²⁺ ions that chelate onto immobilized IDA, turning the beads pale turquoise-blue. Collect all Ni²⁺ washes as heavy-metal hazardous waste.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/niso4.svg" alt="Nickel sulfate structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Ethanol and 1x PBS" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>EtOH (Ethanol)<sub class="state">(l)</sub></strong> &amp; <strong>1× PBS</strong>
+                  <span class="opt-badge warn">flammable · irritant</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Highly flammable liquid and vapor (H225)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" />
+                  </span>
+                  <span class="cat-no mono"><span class="storage-tag">Store at RT</span> · <a href="buffers.html#pbs">See 10× PBS recipe →</a></span>
+                  <p class="reagent-note">Combined as <code>1× PBS, 20% (v/v) EtOH</code> to inhibit microbial growth during long-term 4 °C resin storage.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ethanol.svg" alt="Ethanol structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Standalone His-Tag Purification Buffer Recipe Cards -->
+      <section class="recipe-card his-buf-card" id="his-lysis" data-scale-group data-base-vol="100">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">His-Tag Lysis / Equilibration Buffer <span class="recipe-sub">Native or denaturing</span></h2>
+            <div class="recipe-tags mono"><span>pH 8.0 (adjust w/ NaOH)</span><span>·</span><span><span class="storage-tag">Store at 4 °C</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>100 mL</span></th></tr>
+            </thead>
+            <tbody>
+              <tr class="has-alt">
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Lysis NaH2PO4" /></td>
+                <td>
+                  <span class="reagent-main">NaH₂PO₄ (anhydrous)<sub class="state">(s)</sub></span>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Lysis NaH2PO4 monohydrate" />
+                    <span class="reagent-alt-body">NaH₂PO₄·H₂O<sub class="state">(s)</sub> · <span data-amt="0.69" data-unit="g">0.69 g</span></span>
+                  </div>
+                </td>
+                <td class="mono">50 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="0.6" data-unit="g">0.6 g</td>
+              </tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Lysis NaCl" /></td><td>NaCl<sub class="state">(s)</sub></td><td class="mono">300 mM</td><td>Powder</td><td class="col-num" data-amt="1.75" data-unit="g">1.75 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Lysis Urea" /></td><td>Urea<sub class="state">(s)</sub> <span class="opt-badge">optional · denaturing</span></td><td class="mono">8 M</td><td>Powder</td><td class="col-num" data-amt="48.05" data-unit="g">48.05 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Lysis ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 100 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recipe-card his-buf-card" id="his-wash" data-scale-group data-base-vol="100">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">His-Tag Wash Buffer <span class="recipe-sub">Low imidazole</span></h2>
+            <div class="recipe-tags mono"><span>pH 8.0 (adjust w/ NaOH)</span><span>·</span><span><span class="storage-tag">Store at 4 °C</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>100 mL</span></th></tr>
+            </thead>
+            <tbody>
+              <tr class="has-alt">
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Wash NaH2PO4" /></td>
+                <td>
+                  <span class="reagent-main">NaH₂PO₄ (anhydrous)<sub class="state">(s)</sub></span>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Wash NaH2PO4 monohydrate" />
+                    <span class="reagent-alt-body">NaH₂PO₄·H₂O<sub class="state">(s)</sub> · <span data-amt="0.69" data-unit="g">0.69 g</span></span>
+                  </div>
+                </td>
+                <td class="mono">50 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="0.6" data-unit="g">0.6 g</td>
+              </tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Wash NaCl" /></td><td>NaCl<sub class="state">(s)</sub></td><td class="mono">300 mM</td><td>Powder</td><td class="col-num" data-amt="1.75" data-unit="g">1.75 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Wash Imidazole" /></td><td>Imidazole<sub class="state">(s)</sub> <span class="cat-no mono">10 mM: <span data-amt="0.07" data-unit="g">0.07 g</span></span></td><td class="mono">10–20 mM</td><td>Powder</td><td class="col-num" data-amt="0.14" data-unit="g">0.14 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Wash Urea" /></td><td>Urea<sub class="state">(s)</sub> <span class="opt-badge">optional · denaturing</span></td><td class="mono">8 M</td><td>Powder</td><td class="col-num" data-amt="48.05" data-unit="g">48.05 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Wash ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 100 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recipe-card his-buf-card" id="his-elution" data-scale-group data-base-vol="100">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">His-Tag Elution Buffer <span class="recipe-sub">High imidazole</span></h2>
+            <div class="recipe-tags mono"><span>pH 8.0 (adjust w/ NaOH)</span><span>·</span><span><span class="storage-tag">Store at 4 °C</span></span></div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="100">100 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>100 mL</span></th></tr>
+            </thead>
+            <tbody>
+              <tr class="has-alt">
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Elution NaH2PO4" /></td>
+                <td>
+                  <span class="reagent-main">NaH₂PO₄ (anhydrous)<sub class="state">(s)</sub></span>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="Elution NaH2PO4 monohydrate" />
+                    <span class="reagent-alt-body">NaH₂PO₄·H₂O<sub class="state">(s)</sub> · <span data-amt="0.69" data-unit="g">0.69 g</span></span>
+                  </div>
+                </td>
+                <td class="mono">50 mM</td>
+                <td>Powder</td>
+                <td class="col-num" data-amt="0.6" data-unit="g">0.6 g</td>
+              </tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Elution NaCl" /></td><td>NaCl<sub class="state">(s)</sub></td><td class="mono">300 mM</td><td>Powder</td><td class="col-num" data-amt="1.75" data-unit="g">1.75 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Elution Imidazole" /></td><td>Imidazole<sub class="state">(s)</sub></td><td class="mono">300 mM</td><td>Powder</td><td class="col-num" data-amt="2.04" data-unit="g">2.04 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Elution Urea" /></td><td>Urea<sub class="state">(s)</sub> <span class="opt-badge">optional · denaturing</span></td><td class="mono">8 M</td><td>Powder</td><td class="col-num" data-amt="48.05" data-unit="g">48.05 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Elution ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 100 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Overview Schematic (Figure 1) -->
+      <section class="recipe-card" id="schematic">
+        <div class="proto-section-heading">
+          <h2>Synthesis &amp; His-Tag Capture Overview</h2>
+          <span class="timing-label">3-step synthesis → capture</span>
+        </div>
+        <figure class="ni-fig" aria-label="Four-stage Ni-IDA agarose resin synthesis and 6xHis protein binding schematic">
+          <div class="ni-svg-wrap">
+            <svg viewBox="0 0 780 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ni-svg-title ni-svg-desc">
+              <title id="ni-svg-title">Homemade Ni-IDA Resin Synthesis and His-Tag Capture</title>
+              <desc id="ni-svg-desc">Four-stage schematic: epichlorohydrin activation of cross-linked agarose CL-4B in DMSO and NaOH, covalent coupling of tridentate iminodiacetic acid in 2 M Na2CO3 with NaBH4, Ni2+ charging in 100 mM NiSO4 forming pale turquoise-blue Ni-IDA resin with three open coordination sites, and storage in 1x PBS / 20% ethanol or capture of 6xHis-tagged recombinant protein.</desc>
+              <defs>
+                <marker id="ni-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--n-sub)" />
+                </marker>
+              </defs>
+              <!-- Stage Headers -->
+              <text class="m" x="92" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-sub)">1 · EPOXY ACTIVATION</text>
+              <text class="m" x="291" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-sub)">2 · IDA COUPLING</text>
+              <text class="m" x="492" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-sub)">3 · Ni²⁺ CHARGING</text>
+              <text class="m" x="689" y="18" text-anchor="middle" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-sub)">4 · STORE &amp; CAPTURE</text>
+              <!-- Broken vertical dividers -->
+              <line x1="189" y1="30" x2="189" y2="74" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="189" y1="130" x2="189" y2="188" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="392" y1="30" x2="392" y2="74" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="392" y1="130" x2="392" y2="188" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="592" y1="30" x2="592" y2="74" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="592" y1="130" x2="592" y2="188" stroke="var(--n-div)" stroke-width="1" stroke-dasharray="3 3" />
+              <!-- Stage 1 -->
+              <rect x="30" y="34" width="124" height="17" rx="8.5" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="0.9" />
+              <text class="m" x="92" y="45.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--n-ech)">ECH · NaOH · DMSO</text>
+              <circle cx="54" cy="100" r="24" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.5" />
+              <text class="m" x="54" y="98" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ink)">CL-4B</text>
+              <text class="m" x="54" y="108" text-anchor="middle" font-size="6.1" fill="var(--n-sub)">bead</text>
+              <line x1="78" y1="100" x2="96" y2="100" stroke="var(--n-bead)" stroke-width="1.6" />
+              <text class="m" x="104" y="103" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ink)">O</text>
+              <line x1="112" y1="100" x2="128" y2="100" stroke="var(--n-ech)" stroke-width="1.6" />
+              <polygon points="128,100 144,88 144,112" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="1.5" stroke-linejoin="round" />
+              <circle cx="144" cy="100" r="5" fill="var(--n-bg)" />
+              <text class="m" x="144" y="103" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--n-ech)">O</text>
+              <text class="m" x="128" y="128" text-anchor="middle" font-size="6.8" fill="var(--n-ech)">epoxide ring</text>
+              <text x="92" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--n-ink)">Epoxy-activated bead</text>
+              <text class="m" x="92" y="179" text-anchor="middle" font-size="7.2" fill="var(--n-sub)">water wash &amp; drain</text>
+              <!-- Arrow 1->2 -->
+              <line x1="162" y1="100" x2="207" y2="100" stroke="var(--n-sub)" stroke-width="1.4" marker-end="url(#ni-arr)" />
+              <text class="m" x="189" y="90" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--n-ech)">2 h</text>
+              <text class="m" x="189" y="114" text-anchor="middle" font-size="6.8" fill="var(--n-sub)">RT</text>
+              <!-- Stage 2 -->
+              <rect x="225" y="34" width="132" height="17" rx="8.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="0.9" />
+              <text class="m" x="291" y="45.5" text-anchor="middle" font-size="6.9" font-weight="600" fill="var(--n-ida)">2 M Na₂CO₃ · NaBH₄</text>
+              <circle cx="242" cy="100" r="24" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.5" />
+              <text class="m" x="242" y="98" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ink)">CL-4B</text>
+              <text class="m" x="242" y="108" text-anchor="middle" font-size="6.1" fill="var(--n-sub)">bead</text>
+              <path d="M 266,100 L 298,100" stroke="var(--n-bead)" stroke-width="1.6" />
+              <text class="m" x="282" y="94" text-anchor="middle" font-size="6.2" fill="var(--n-sub)">OH</text>
+              <circle cx="308" cy="100" r="8.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.4" />
+              <text class="m" x="308" y="103" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ida)">N</text>
+              <line x1="314" y1="94" x2="334" y2="79" stroke="var(--n-ida)" stroke-width="1.5" />
+              <line x1="314" y1="106" x2="334" y2="121" stroke="var(--n-ida)" stroke-width="1.5" />
+              <rect x="333" y="69" width="32" height="16" rx="4" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
+              <text class="m" x="349" y="80" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--n-ida)">COO⁻</text>
+              <rect x="333" y="115" width="32" height="16" rx="4" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
+              <text class="m" x="349" y="126" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--n-ida)">COO⁻</text>
+              <text x="291" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--n-ink)">IDA-agarose chelator</text>
+              <text class="m" x="291" y="179" text-anchor="middle" font-size="7.2" fill="var(--n-sub)">tridentate (1 N, 2 O)</text>
+              <!-- Arrow 2->3 -->
+              <line x1="372" y1="100" x2="412" y2="100" stroke="var(--n-sub)" stroke-width="1.4" marker-end="url(#ni-arr)" />
+              <text class="m" x="392" y="90" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--n-ida)">16 h</text>
+              <text class="m" x="392" y="114" text-anchor="middle" font-size="6.8" fill="var(--n-sub)">RT</text>
+              <!-- Stage 3 -->
+              <rect x="434" y="34" width="116" height="17" rx="8.5" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="0.9" />
+              <text class="m" x="492" y="45.5" text-anchor="middle" font-size="7" font-weight="600" fill="var(--n-ni)">100 mM NiSO₄</text>
+              <circle cx="442" cy="100" r="24" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.6" />
+              <text class="m" x="442" y="98" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
+              <text class="m" x="442" y="108" text-anchor="middle" font-size="6" fill="var(--n-ink)">bead</text>
+              <line x1="466" y1="100" x2="486" y2="100" stroke="var(--n-bead)" stroke-width="1.6" />
+              <circle cx="494" cy="100" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.3" />
+              <text class="m" x="494" y="103" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ida)">N</text>
+              <circle cx="513" cy="79" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
+              <text class="m" x="513" y="82" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ida)">O⁻</text>
+              <circle cx="513" cy="121" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
+              <text class="m" x="513" y="124" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ida)">O⁻</text>
+              <line x1="502" y1="100" x2="528" y2="100" stroke="var(--n-ni)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <line x1="519" y1="84" x2="532" y2="93" stroke="var(--n-ni)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <line x1="519" y1="116" x2="532" y2="107" stroke="var(--n-ni)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <circle cx="540" cy="100" r="12" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.7" />
+              <text class="m" x="540" y="103" text-anchor="middle" font-size="8" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
+              <text x="492" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--n-ink)">Pale blue Ni-IDA resin</text>
+              <text class="m" x="492" y="179" text-anchor="middle" font-size="7.2" fill="var(--n-sub)">3 donor bonds · 3 open</text>
+              <!-- Arrow 3->4 -->
+              <line x1="564" y1="100" x2="609" y2="100" stroke="var(--n-sub)" stroke-width="1.4" marker-end="url(#ni-arr)" />
+              <text class="m" x="592" y="90" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--n-ni)">1 h</text>
+              <text class="m" x="592" y="114" text-anchor="middle" font-size="6.8" fill="var(--n-sub)">RT</text>
+              <!-- Stage 4 -->
+              <rect x="626" y="34" width="126" height="17" rx="8.5" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="0.9" />
+              <text class="m" x="689" y="45.5" text-anchor="middle" font-size="6.9" font-weight="600" fill="var(--n-ink)">1× PBS · 20% EtOH</text>
+              <circle cx="638" cy="100" r="22" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.6" />
+              <text class="m" x="638" y="98" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
+              <text class="m" x="638" y="107" text-anchor="middle" font-size="5.8" fill="var(--n-ink)">4 °C</text>
+              <line x1="660" y1="100" x2="671" y2="100" stroke="var(--n-ni)" stroke-width="1.5" />
+              <circle cx="683" cy="100" r="11.5" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.7" />
+              <text class="m" x="683" y="103" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
+              <line x1="692" y1="93" x2="707" y2="85" stroke="var(--n-his)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <line x1="692" y1="107" x2="707" y2="115" stroke="var(--n-his)" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <rect x="706" y="74" width="26" height="16" rx="4" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
+              <text class="m" x="719" y="85" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-his)">His</text>
+              <rect x="706" y="110" width="26" height="16" rx="4" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
+              <text class="m" x="719" y="121" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-his)">His</text>
+              <path d="M 732,82 Q 740,91 740,100 Q 740,109 732,118" fill="none" stroke="var(--n-his)" stroke-width="1.5" />
+              <rect x="740" y="83" width="28" height="34" rx="8" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.4" />
+              <text class="m" x="754" y="98" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--n-his)">His-</text>
+              <text class="m" x="754" y="107" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--n-his)">POI</text>
+              <text x="689" y="164" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--n-ink)">Store 4 °C · His-tag pull</text>
+              <text class="m" x="689" y="179" text-anchor="middle" font-size="7.2" fill="var(--n-sub)">elute w/ imidazole</text>
+            </svg>
+          </div>
+          <figcaption class="ni-caption"><strong>Figure 1 | Three-step synthesis of homemade Ni-IDA agarose resin and 6×His protein capture.</strong> Epichlorohydrin (ECH) grafts reactive epoxides onto agarose CL-4B hydroxyls under alkaline DMSO conditions. Iminodiacetic acid (IDA) opens the epoxide ring at pH ~11.5 (with NaBH₄ preventing oxidation) to yield a tridentate chelator (1 N + 2 O donors). Charging with 100 mM NiSO₄ turns the beads pale turquoise-blue and leaves three open coordination sites on octahedral Ni²⁺ for capturing imidazole rings of 6×His-tagged proteins. Structures verified via PubChem (CIDs 679, 7835, 8897, 10340, 4311764, 14798, 24586) and rendered with RDKit.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Part 2: Procedure -->
+      <div class="proto-part-divider page-break-print">Procedure</div>
+
+      <!-- I. Resin Synthesis (with inline recipe cards + mini SVGs) -->
+      <section class="recipe-card" id="synthesis">
+        <div class="proto-section-heading">
+          <h2>I. Resin Synthesis</h2>
+          <span class="timing-label">TIMING ~19–20 h (incl. 16 h coupling)</span>
+        </div>
+
+        <div class="critical-box">
+          <strong>Safety &amp; Waste</strong>
+          <strong>Epichlorohydrin (ECH)</strong> is flammable, corrosive, acutely toxic, and carcinogenic — handle exclusively in a certified <strong>fume hood</strong> with butyl-rubber or laminate gloves (DMSO permeates nitrile rapidly). <strong>NaBH₄</strong> releases flammable H₂ gas on water contact — keep the vessel <strong>vented</strong>. Never pour ECH/DMSO or <strong>NiSO₄</strong> washes down the drain; segregate organic-halogenated and heavy-metal waste per EHS SOP.
+        </div>
+
+        <ol class="steps-list">
+          <li><span class="step-key">Wash &amp; drain agarose matrix:</span> Transfer <strong>cross-linked agarose CL-4B</strong> (or CL-6B / Sepharose 4FF / 6FF) to a sintered-glass Büchner funnel, wash thoroughly with ddH₂O to remove storage ethanol, and vacuum-drain to a moist cake (do not over-dry until cracked). Weigh out <strong>10 g</strong> drained resin.</li>
+
+          <li data-scale-group data-base-vol="10"><span class="step-key">Epoxy activation (fume hood):</span> Suspend drained CL-4B in DMSO + ECH, add NaOH, and stir/rotate gently at <strong>RT for 2 h</strong>. Use a glass or chemically compatible container (ECH attacks polystyrene).
+            <div class="ni-inline-head">
+              <span class="ni-inline-label">Activation Mix · per moist drained agarose cake</span>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn active" data-target-vol="10">10 g</button>
+                <button type="button" class="scale-btn" data-target-vol="20">20 g</button>
+                <button type="button" class="scale-btn" data-target-vol="50">50 g</button>
+              </div>
+            </div>
+            <div class="ni-inline-row">
+              <div class="table-wrap">
+                <table class="proto-table">
+                  <thead>
+                    <tr><th class="col-check"></th><th>Reagent</th><th>Role</th><th class="col-num">for <span data-vol-label data-vol-unit="g">10 g</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Drained CL-4B" /></td><td>Agarose CL-4B (drained)<sub class="state">(aq)</sub></td><td>Matrix (or CL-6B / 4FF / 6FF)</td><td class="col-num" data-amt="10" data-unit="g">10 g</td></tr>
+                    <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Activation DMSO" /></td><td>DMSO<sub class="state">(l)</sub> <span class="opt-badge warn">irritant</span></td><td>Co-solvent</td><td class="col-num" data-amt="12" data-unit="mL">12 mL</td></tr>
+                    <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Activation ECH" /></td><td>ECH (Epichlorohydrin)<sub class="state">(l)</sub> <span class="opt-badge warn">fume hood · toxic</span></td><td>Epoxide activator</td><td class="col-num" data-amt="10" data-unit="mL">10 mL</td></tr>
+                    <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Activation NaOH" /></td><td>NaOH<sub class="state">(s)</sub> <span class="opt-badge warn">corrosive</span></td><td>Alkaline catalyst</td><td class="col-num" data-amt="0.5" data-unit="g">0.5 g</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ni-fig ni-mini-wrap">
+                <svg viewBox="0 0 156 82" width="156" height="82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 1: Epoxy activation of agarose CL-4B">
+                  <text class="m" x="78" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-ech)">1 · EPOXY ACTIVATION</text>
+                  <circle cx="38" cy="46" r="20" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
+                  <text class="m" x="38" y="45" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-ink)">CL-4B</text>
+                  <text class="m" x="38" y="53" text-anchor="middle" font-size="5.6" fill="var(--n-sub)">–OH</text>
+                  <line x1="58" y1="46" x2="76" y2="46" stroke="var(--n-bead)" stroke-width="1.5" />
+                  <text class="m" x="83" y="48.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ink)">O</text>
+                  <line x1="90" y1="46" x2="106" y2="46" stroke="var(--n-ech)" stroke-width="1.5" />
+                  <polygon points="106,46 122,35 122,57" fill="var(--n-ech-soft)" stroke="var(--n-ech)" stroke-width="1.4" stroke-linejoin="round" />
+                  <circle cx="122" cy="46" r="4.5" fill="var(--n-bg)" />
+                  <text class="m" x="122" y="48.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-ech)">O</text>
+                  <text class="m" x="78" y="76" text-anchor="middle" font-size="6.4" fill="var(--n-sub)">ECH · NaOH · DMSO (2 h RT)</text>
+                </svg>
+              </div>
+            </div>
+          </li>
+
+          <li><span class="step-key">Wash activated resin:</span> Filter in the fume hood (collect ECH/DMSO filtrate in halogenated organic waste). Wash thoroughly with excess ddH₂O until the filtrate smells free of ECH and returns close to neutral pH, then vacuum-drain to a moist cake.</li>
+
+          <li><span class="step-key">Prepare Na₂CO₃ coupling solution:</span> Dissolve anhydrous <strong>Na₂CO₃</strong> (<strong>21.2 g</strong> per 100 mL ddH₂O) to make <strong>2 M Na₂CO₃</strong> (near saturation at 20 °C; stir thoroughly, warming gently to 30–35 °C if needed, then cool to RT).</li>
+
+          <li data-scale-group data-base-vol="10"><span class="step-key">IDA coupling (O/N, vented):</span> Add 2 M Na₂CO₃ + IDA + NaBH₄ to drained activated resin. Mix gently (keep cap loose / <strong>vented</strong> to release trace H₂ gas) and react at <strong>RT for 16 h</strong>.
+            <div class="ni-inline-head">
+              <span class="ni-inline-label">IDA Coupling Mix · per activated drained resin</span>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn active" data-target-vol="10">10 g</button>
+                <button type="button" class="scale-btn" data-target-vol="20">20 g</button>
+                <button type="button" class="scale-btn" data-target-vol="50">50 g</button>
+              </div>
+            </div>
+            <div class="ni-inline-row">
+              <div class="table-wrap">
+                <table class="proto-table">
+                  <thead>
+                    <tr><th class="col-check"></th><th>Reagent</th><th>Role / Stock</th><th class="col-num">for <span data-vol-label data-vol-unit="g">10 g</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Activated resin" /></td><td>Epoxy-activated resin<sub class="state">(aq)</sub></td><td>From Step 3, drained</td><td class="col-num" data-amt="10" data-unit="g">10 g</td></tr>
+                    <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Na2CO3 2M" /></td><td>Na₂CO₃ (2 M)<sub class="state">(aq)</sub> <span class="opt-badge warn">irritant</span></td><td>pH ~11.5 (21.2 g / 100 mL)</td><td class="col-num" data-amt="10" data-unit="mL">10 mL</td></tr>
+                    <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Coupling IDA" /></td><td>IDA<sub class="state">(s)</sub> <span class="opt-badge warn">irritant</span></td><td>Tridentate ligand</td><td class="col-num" data-amt="1" data-unit="g">1 g</td></tr>
+                    <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Coupling NaBH4" /></td><td>NaBH₄<sub class="state">(s)</sub> <span class="opt-badge warn">H₂ gas · vent</span></td><td>Anti-oxidation (40 mg / 10 g)</td><td class="col-num" data-amt="0.04" data-unit="g">0.04 g</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ni-fig ni-mini-wrap">
+                <svg viewBox="0 0 156 82" width="156" height="82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 2: IDA coupling to activated agarose">
+                  <text class="m" x="78" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-ida)">2 · IDA COUPLING</text>
+                  <circle cx="32" cy="44" r="19" fill="var(--n-bead-soft)" stroke="var(--n-bead)" stroke-width="1.4" />
+                  <text class="m" x="32" y="46.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--n-ink)">CL-4B</text>
+                  <line x1="51" y1="44" x2="77" y2="44" stroke="var(--n-bead)" stroke-width="1.5" />
+                  <text class="m" x="64" y="39" text-anchor="middle" font-size="5.6" fill="var(--n-sub)">OH</text>
+                  <circle cx="86" cy="44" r="7.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.3" />
+                  <text class="m" x="86" y="46.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--n-ida)">N</text>
+                  <line x1="92" y1="39" x2="108" y2="27" stroke="var(--n-ida)" stroke-width="1.4" />
+                  <line x1="92" y1="49" x2="108" y2="61" stroke="var(--n-ida)" stroke-width="1.4" />
+                  <rect x="108" y="19" width="30" height="14" rx="3.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
+                  <text class="m" x="123" y="28.5" text-anchor="middle" font-size="6.2" font-weight="600" fill="var(--n-ida)">COO⁻</text>
+                  <rect x="108" y="54" width="30" height="14" rx="3.5" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1" />
+                  <text class="m" x="123" y="63.5" text-anchor="middle" font-size="6.2" font-weight="600" fill="var(--n-ida)">COO⁻</text>
+                  <text class="m" x="78" y="76" text-anchor="middle" font-size="6.4" fill="var(--n-sub)">2 M Na₂CO₃ · NaBH₄ (16 h)</text>
+                </svg>
+              </div>
+            </div>
+          </li>
+
+          <li><span class="step-key">Wash coupled resin:</span> Vacuum-filter and wash the resin thoroughly with excess ddH₂O until the wash filtrate is neutral (~pH 7), then vacuum-drain.</li>
+
+          <li data-scale-group data-base-vol="100"><span class="step-key">Ni²⁺ charging:</span> Resuspend IDA-coupled resin in <strong>100 mM NiSO₄</strong> (e.g., 2–3 bed volumes) and stir gently at <strong>RT for 1 h</strong>.
+            <div class="ni-inline-head">
+              <span class="ni-inline-label">100 mM NiSO₄ Charging Solution</span>
+              <div class="recipe-controls">
+                <button type="button" class="scale-btn" data-target-vol="50">50 mL</button>
+                <button type="button" class="scale-btn active" data-target-vol="100">100 mL</button>
+                <button type="button" class="scale-btn" data-target-vol="250">250 mL</button>
+              </div>
+            </div>
+            <div class="ni-inline-row">
+              <div class="table-wrap">
+                <table class="proto-table">
+                  <thead>
+                    <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock</th><th class="col-num">for <span data-vol-label>100 mL</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="has-alt">
+                      <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NiSO4 hexahydrate" /></td>
+                      <td>
+                        <span class="reagent-main">NiSO₄·6H₂O<sub class="state">(s)</sub> <span class="opt-badge warn">carcinogen · aquatic</span></span>
+                        <div class="reagent-alt">
+                          <span class="reagent-alt-tag">or</span>
+                          <input class="proto-check" type="checkbox" aria-label="Anhydrous NiSO4" />
+                          <span class="reagent-alt-body">NiSO₄ (anhydrous)<sub class="state">(s)</sub> · <span data-amt="1.55" data-unit="g">1.55 g</span></span>
+                        </div>
+                      </td>
+                      <td class="mono">100 mM</td>
+                      <td>Powder</td>
+                      <td class="col-num" data-amt="2.63" data-unit="g">2.63 g</td>
+                    </tr>
+                    <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NiSO4 water" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 100 mL</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ni-fig ni-mini-wrap">
+                <svg viewBox="0 0 156 82" width="156" height="82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 3: Ni2+ charging on IDA-agarose">
+                  <text class="m" x="78" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-ni)">3 · Ni²⁺ CHARGING</text>
+                  <circle cx="32" cy="44" r="19" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.5" />
+                  <text class="m" x="32" y="43" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
+                  <text class="m" x="32" y="51" text-anchor="middle" font-size="5.4" fill="var(--n-ink)">bead</text>
+                  <line x1="51" y1="44" x2="68" y2="44" stroke="var(--n-bead)" stroke-width="1.4" />
+                  <circle cx="75" cy="44" r="6.8" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
+                  <text class="m" x="75" y="46.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--n-ida)">N</text>
+                  <circle cx="92" cy="26" r="6.8" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
+                  <text class="m" x="92" y="28.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--n-ida)">O⁻</text>
+                  <circle cx="92" cy="61" r="6.8" fill="var(--n-ida-soft)" stroke="var(--n-ida)" stroke-width="1.2" />
+                  <text class="m" x="92" y="63.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--n-ida)">O⁻</text>
+                  <line x1="82" y1="44" x2="108" y2="44" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <line x1="97" y1="31" x2="111" y2="38" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <line x1="97" y1="57" x2="111" y2="50" stroke="var(--n-ni)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <circle cx="119" cy="44" r="11" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.6" />
+                  <text class="m" x="119" y="46.8" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
+                  <text class="m" x="78" y="76" text-anchor="middle" font-size="6.4" fill="var(--n-sub)">100 mM NiSO₄ (1 h RT)</text>
+                </svg>
+              </div>
+            </div>
+          </li>
+
+          <li><span class="step-key">Final wash &amp; storage:</span> Filter in the hood (collect Ni²⁺ filtrate as heavy-metal waste), wash thoroughly with excess ddH₂O until the filtrate is colorless, and vacuum-drain. Resuspend in <strong>1× PBS, 20% (v/v) EtOH</strong> (typically 1:1 slurry, 50% resin) and store at <strong>4 °C</strong>.</li>
+        </ol>
+
+        <div class="qc-box"><strong>QC Checkpoint</strong>Finished beads should display a uniform <strong>pale turquoise / cyan-blue</strong> tint (confirming Ni²⁺ chelation on IDA). Before first use, wash out the 20% ethanol with binding buffer and confirm binding/purity with a known His-tagged control protein.</div>
+        <div class="pause-box"><strong>Pause Point</strong>Finished Ni-IDA resin in <strong>1× PBS, 20% (v/v) EtOH</strong> is stable at <strong>4 °C</strong> for months to years. <strong>Never freeze agarose resin</strong> (ice crystals fracture the beads). Uncharged IDA-agarose (after Step 6) can likewise be stored at <strong>4 °C</strong> in 20% EtOH until charging with Ni²⁺, Co²⁺, Cu²⁺, or Zn²⁺.</div>
+      </section>
+
+      <!-- II. Downstream His-Tag Protein Purification (from Zylome 03/2026 manual) -->
+      <section class="recipe-card" id="purification">
+        <div class="proto-section-heading">
+          <h2>II. His-Tag Protein Purification <span class="opt-badge">gravity column</span></h2>
+        </div>
+
+        <ol class="steps-list" start="9">
+          <li><span class="step-key">Pack &amp; rinse column:</span> Stand the gravity column upright for a few minutes to let resin settle. Remove the top cap then bottom plug, let storage buffer drain by gravity, and rinse with pure water (mild resuspension of beads does not harm performance). <em>(If gravity flow is too fast on pre-packed columns, attach a syringe needle to restrict flow — smaller bore / higher gauge = slower; handle safely and recap immediately after use.)</em></li>
+          <li><span class="step-key">Equilibrate:</span> Pass <strong>5 CV (column volumes) <a href="#his-lysis">Lysis Buffer</a></strong> through the column; repeat <strong>2–3×</strong>.</li>
+          <li><span class="step-key">Bind sample:</span> Load clarified lysate with a <strong>≥2 min residence time</strong>; collect <strong>flow-through (FT)</strong> and optionally re-apply to boost capture. <em>Batch option:</em> rotate lysate + resin at <strong>4 °C for 2–4 h</strong> (or <strong>37 °C for 30 min–2 h</strong>), then drain and save FT.
+            <div style="margin-top:6px;">
+              <div class="ni-fig ni-mini-wrap">
+                <svg viewBox="0 0 156 82" width="156" height="82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 4: His-tagged protein binding to Ni-IDA bead">
+                  <text class="m" x="78" y="12" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--n-his)">4 · 6×His CAPTURE</text>
+                  <circle cx="28" cy="44" r="17" fill="var(--n-ni-bead)" stroke="var(--n-ni)" stroke-width="1.5" />
+                  <text class="m" x="28" y="46.5" text-anchor="middle" font-size="6.1" font-weight="700" fill="var(--n-ni)">Ni-IDA</text>
+                  <line x1="45" y1="44" x2="56" y2="44" stroke="var(--n-ni)" stroke-width="1.4" />
+                  <circle cx="66" cy="44" r="10" fill="var(--n-ni-soft)" stroke="var(--n-ni)" stroke-width="1.5" />
+                  <text class="m" x="66" y="46.8" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--n-ni)">Ni²⁺</text>
+                  <line x1="74" y1="38" x2="88" y2="31" stroke="var(--n-his)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <line x1="74" y1="50" x2="88" y2="57" stroke="var(--n-his)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <rect x="87" y="21" width="24" height="14" rx="3.5" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
+                  <text class="m" x="99" y="30.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--n-his)">His</text>
+                  <rect x="87" y="53" width="24" height="14" rx="3.5" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.1" />
+                  <text class="m" x="99" y="62.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--n-his)">His</text>
+                  <path d="M 111,28 Q 118,36 118,44 Q 118,52 111,60" fill="none" stroke="var(--n-his)" stroke-width="1.4" />
+                  <rect x="118" y="29" width="27" height="30" rx="7" fill="var(--n-his-soft)" stroke="var(--n-his)" stroke-width="1.3" />
+                  <text class="m" x="131.5" y="42.5" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--n-his)">His-</text>
+                  <text class="m" x="131.5" y="50.5" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--n-his)">POI</text>
+                  <text class="m" x="78" y="76" text-anchor="middle" font-size="6.4" fill="var(--n-sub)">bind → wash → 300 mM Imid.</text>
+                </svg>
+              </div>
+            </div>
+          </li>
+          <li><span class="step-key">Wash:</span> Wash with <strong>10–15 CV <a href="#his-wash">Wash Buffer</a></strong> (collect wash fraction). Adjust imidazole (typically 10–20 mM) if non-specific contaminants persist.</li>
+          <li><span class="step-key">Elute in fractions:</span> Elute with <strong>5–10 CV <a href="#his-elution">Elution Buffer</a></strong> (300 mM imidazole), collecting <strong>1 CV per tube</strong> so peak purity and concentration can be selected individually.</li>
+          <li><span class="step-key">SDS-PAGE QC:</span> Run input (<strong>soluble supernatant or inclusion-body extract</strong>), <strong>flow-through</strong>, <strong>wash</strong>, and <strong>each elution fraction</strong> side by side on SDS-PAGE to verify yield and purity.</li>
+        </ol>
+
+        <h3 class="ni-sub-head" id="compatibility">Chemical Compatibility <span class="opt-badge">short-term RT exposure</span></h3>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th>Category</th><th>Compatible Reagents (max tested)</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Reducing agents</strong></td><td class="mono">5 mM TCEP · 20 mM β-ME · 10 mM GSH</td><td><strong>▲ Avoid DTT</strong> — reduces/strips Ni²⁺; substitute TCEP</td></tr>
+              <tr><td><strong>Denaturants</strong></td><td class="mono">8 M Urea · 6 M GuHCl</td><td>Use for inclusion bodies / denaturing purification</td></tr>
+              <tr><td><strong>Detergents</strong></td><td class="mono">2% Triton X-100 · 2% Tween-20 · 2% NP-40 · 1% CHAPS · 2% Na cholate</td><td>Non-ionic, zwitterionic &amp; bile-salt compatible</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Ni-IDA vs Ni-NTA -->
+      <section class="recipe-card" id="comparison">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Ni-IDA vs. Ni-NTA <span class="recipe-sub">Quick practical comparison</span></h2>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr><th>Property</th><th>Ni-IDA (this protocol)</th><th>Ni-NTA (commercial standard)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Chelation geometry</strong></td><td>Tridentate (1 N + 2 O)</td><td>Tetradentate (1 N + 3 O)</td></tr>
+              <tr><td><strong>Open sites on Ni²⁺</strong></td><td class="mono">3</td><td class="mono">2</td></tr>
+              <tr><td><strong>Binding capacity</strong></td><td>Higher (more accessible Ni²⁺)</td><td>Moderate–high</td></tr>
+              <tr><td><strong>Ni²⁺ leaching / stability</strong></td><td>Slightly higher (sensitive to EDTA/DTT/low pH)</td><td>Lower (stronger Ni²⁺ retention)</td></tr>
+              <tr><td><strong>Cost &amp; prep</strong></td><td>Very low cost; 3-step homemade synthesis</td><td>Higher cost; usually purchased pre-charged</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recipe-card" id="notes">
+        <div class="recipe-head">
+          <h2 class="recipe-title">Notes</h2>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Why 2 M Na₂CO₃ is near saturation:</strong> Anhydrous Na₂CO₃ (MW 105.99) saturates near <code>2.03 M</code> (21.5 g / 100 mL) at 20 °C. Add solid slowly to water with stirring; if using Na₂CO₃·10H₂O (MW 286.14), the required mass increases to 57.2 g / 100 mL.</li>
+          <li><strong>Role of NaBH₄:</strong> Trace sodium borohydride reduces aldehyde/carbonyl side-products and inhibits oxidative yellowing of agarose under high-pH coupling for 16 h. Do not substitute a sealed pressure tube, as slow hydrolysis produces H₂ gas.</li>
+          <li><strong>Alternative agarose backbones:</strong> Cross-linked <strong>CL-4B</strong> has larger pores (good for bulky complexes); <strong>CL-6B</strong> increases matrix rigidity; <strong>Sepharose 4FF / 6FF</strong> (Fast Flow) supports higher linear flow rates in FPLC / ÄKTA columns.</li>
+          <li><strong>DTT incompatibility:</strong> Both homemade Ni-IDA and commercial Ni-IDA/NTA resins degrade with DTT (Ni²⁺ reduction/leaching). Switch to <code>TCEP (≤5 mM)</code>, <code>β-ME (≤20 mM)</code>, or <code>GSH (≤10 mM)</code> whenever reducing conditions are required.</li>
+          <li><strong>Regeneration / stripping:</strong> To recharge spent resin after repeated His-tag runs, strip metal ions with <code>50 mM EDTA</code> (in PBS/NaCl), wash thoroughly with ddH₂O, and re-run Step 7–8 (<code>100 mM NiSO₄</code>, 1 h, then water wash).</li>
+        </ul>
+      </section>
+
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Resin synthesis note: “自制 Ni-IDA 填料，纯化 his 标签重组蛋白” — <strong>麦田与地铁（问鼎科技&amp;赛乐美）</strong>, rednote (Jan 24, 2026).</li>
+          <li>Purification manual: “Ni IDA/NTA 预装重力柱” — <strong>Zylome / 赛乐美（问鼎科技生物试剂）</strong>, Version 03/2026.</li>
+          <li>Porath, J., Carlsson, J., Olsson, I. &amp; Belfrage, G. Metal chelate affinity chromatography, a new approach to protein fractionation. <em>Nature</em> <strong>258</strong>, 598–599 (1975).</li>
+          <li>Sundberg, L. &amp; Porath, J. Preparation of adsorbents for biospecific affinity chromatography. I. Attachment of group-containing ligands to insoluble polymers by means of bifunctional oxiranes. <em>J. Chromatogr. A</em> <strong>90</strong>, 87–98 (1974).</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a href="rabbit-pab.html">← Rabbit pAb Production</a>
+        <a href="western-blot.html">Western Blot →</a>
+      </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261227-1"></script>
+  <script src="../section-nav.js?v=20261227-1"></script>
+</body>
+</html>
