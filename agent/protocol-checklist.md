@@ -3,20 +3,23 @@
 - [ ] HTML tag balance verified (`div`, `aside`, `details`, `nav`, `section`, `main`).
 - [ ] Left TOC sidebar (`.proto-layout`) sits **inside** `.proto-container.has-sidebar`, **after** `<header class="proto-header">`.
 - [ ] Protocol header keeps `Hongjiang Liu` + `Protocols` subtitle + `← Home` + theme toggle on one row at `360px` and `1280px`.
-- [ ] Standalone `Reagents` sections use `<ul class="reagent-list">` (not a 3-column table); every reagent has its own row and checkbox (no merged reagent lines), with per-reagent role/tips directly underneath (`<p class="reagent-note">`).
-- [ ] Hazardous reagents carry SDS-verified `.opt-badge.warn` text tags and matching GHS diamonds (`protocols/assets/ghs/ghs0*.svg`); small molecules include RDKit/PubChem-verified 2D structures (`protocols/assets/chem/*.svg`) inside `.chem-struct` (white background chip in dark mode, transparent in light/print).
-- [ ] Reagent names follow canonical order `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` across all protocols (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`).
-- [ ] Catalog numbers use concise `(Vendor, Catalog#)` format (zero `cat. no.` prefixes).
+- [ ] Standalone `Reagents` sections use `<ul class="reagent-list">` (not a 3-column table; reserve `.proto-table` for stoichiometric recipes, oligo lists, and comparison/compatibility tables); every reagent has its own row and checkbox (no merged reagent lines), with per-reagent role/tips directly underneath (`<p class="reagent-note">`).
+- [ ] Hazardous reagents carry SDS-verified `.opt-badge.warn` text tags and matching GHS diamonds (`protocols/assets/ghs/ghs0*.svg`); small molecules include RDKit/PubChem-verified 2D structures (`protocols/assets/chem/*.svg`) inside `.chem-struct` (white background chip in dark mode, transparent in light/print). `.licenses/` kept in scratch (never committed); PubChem CIDs & citations noted in PR summary or caption.
+- [ ] Reagent names follow canonical order `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` in `Reagents` lists and inline text (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`); redundant stock conc. omitted inside recipe table rows when a `Stock` column is present (keep `(pH <X>)` where relevant).
+- [ ] Catalog numbers use concise `(Vendor, Catalog#)` format (zero `cat. no.` prefixes; never fabricate unverified catalog numbers).
 - [ ] Physical states use `<sub class="state">(s)</sub>` / `(l)` / `(aq)`.
 - [ ] Every `or` alternative has its own independent `.proto-check` checkbox inside `.reagent-alt` (with `.has-alt` + `.reagent-main`).
 - [ ] All storage notes use purple `<span class="storage-tag">Store at ...</span>` with `RT` (zero `R.T.` left).
 - [ ] Zero purely decorative colored `border-left` stripes on cards, lists, or callouts; `.pause-box` (purple `■`), `.qc-box` (green `●`), and `.critical-box` (red `▲`) render via CSS `::before` with no duplicate manual symbols inside `<strong>`.
 - [ ] No redundant duplicate description text next to buttons/fields; no nested modals/dialogs/popups.
-- [ ] Inline SVG diagrams use scoped light/dark/`@media print` CSS tokens, closed tube rims, clipped contents (`<clipPath>`), broken dividers around arrow labels, accurate orientation (e.g., antiparallel 5′/3′), and zero label overlaps at `high` PDF resolution.
+- [ ] Inline SVG diagrams use scoped light/dark/`@media print` CSS tokens, closed tube rims, clipped contents (`<clipPath>`), broken dividers around arrow labels, accurate orientation (e.g., antiparallel 5′/3′), O-top epoxides / vertical `-OH` stems for chemical equations (stacked rows for multi-step syntheses), `"schematic"` label on qualitative curves, and zero overlaps/clipping verified at `high` PDF resolution (both main figures and inline mini SVGs).
 - [ ] Homepage scroll-spy highlights every intermediate short section (including `#skills` before `#links`) across tall viewports (`>= 900px`).
 - [ ] `.step-key` crimson highlights used only on colon-terminated lead-in labels.
 - [ ] No `corrected` / `adjusted` inline badges.
-- [ ] Standalone Buffer Recipes (`.recipe-card > .table-wrap`), inline mini buffer boxes (`.inline-recipe-fit`), Pre-mix tables (`.premix-wrap` / `.premix-table`), and PCR tables (`.cycler-wrap` / `.cycler-table`) each use a **single flush solid outer border** (`padding: 0`, no double outer borders) so internal lines connect edge-to-edge with subtle `var(--bg)` fill (`#faf8f4` in print).
+- [ ] Standalone Buffer Recipes (`.recipe-card > .table-wrap`), inline mini buffer boxes (`.inline-recipe-fit` / `.mini-table-wrap`), inline step table+SVG wrappers (`.ni-inline-row .table-wrap`), Pre-mix tables (`.premix-wrap` / `.premix-table`), and PCR tables (`.cycler-wrap` / `.cycler-table`) each use a **single flush solid outer border** (`padding: 0`, no double outer borders) so internal lines connect edge-to-edge with subtle `var(--bg)` fill (`#faf8f4` in print).
+- [ ] Standalone 5-column & 6-column Buffer Recipe tables within each protocol align vertically via `table-layout: fixed` in `protocol.css` (`.col-check` + `Reagent` + fixed % widths for `Final Conc.` / `Stock` / `for <vol>`; `table-layout: auto; min-width: 480px` on `<= 640px`).
+- [ ] Interactive web calculators (when included) use a balanced 2-row card layout (mono header + `Reset defaults`, equal-column grid w/ inline units & hidden native spinners, live formula/result/tier footer) and are hidden in `@media print`.
+- [ ] No watermarked third-party photos committed; rednote acknowledgments include post date and omit IP province/location.
 - [ ] `.premix-table` groups pooled sub-mixes inside a soft steel-blue band (`tr.premix-group` header + indented `tr.premix-member` rows + bold `tr.premix-subtotal` footer), separated cleanly from unshaded individually added samples/enzymes/primers (`tr.premix-stage` where helpful) and closed by a solid `tr.premix-total` row (preserving live `data-rxn-amt` scaling; no floating right-side bracket column, no decorative colored `border-left`).
 - [ ] All `Primers & Oligos` and `Probe Sets` tables use the exact same `<table class="proto-table oligo-table">` schema inside `.table-wrap` (`table-layout: fixed`, identical headers **`Oligo`** and **`Sequence (5′ → 3′) & Notes`**, fixed widths `.col-check` + `.oligo-name-col`, bold `.oligo-name` + `.oligo-sub`, `.seq-mono` + optional `.oligo-note` — no inline descriptor pills widening the name column).
 - [ ] `.cycler-table` draws continuous solid grid borders across **all 4 columns including `Purpose`** (merged `Cycles` vertically centered), with `Purpose` left-aligned and steel blue (`#2f6da8` light/print, `#7bb4e8` dark).
@@ -24,7 +27,7 @@
 - [ ] `Reagents` and `Protocol` separated by `.proto-part-divider`.
 - [ ] `?v=YYYYMMDD-N` bumped on all modified CSS/JS files across every referencing HTML page.
 - [ ] Print PDF `@bottom-left` footer includes `liuhj.org` export/latest-version note.
-- [ ] All affected PDFs regenerated and visually inspected (no blank page 1, no dark-mode bleed, no hidden-text overflow).
+- [ ] All affected PDFs regenerated and visually inspected (no blank page 1, no dark-mode bleed, no hidden-text overflow); GitHub Actions `chromium` check (`scripts/test_site.py`) green before merge.
 - [ ] `files/Hongjiang_Liu_CV.pdf` untouched.
 - [ ] `/agent/` is NOT linked anywhere on the website.
 - [ ] Temporary QA files removed before commit.

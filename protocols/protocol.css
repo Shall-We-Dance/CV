@@ -383,6 +383,62 @@ html[data-theme="dark"] .proto-meta-pill.storage {
   border-bottom: none;
 }
 
+/* Cross-table aligned columns for standalone 5- & 6-column Buffer Recipe tables */
+.recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) {
+  table-layout: fixed;
+}
+
+.recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) th:nth-child(1),
+.recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) td:nth-child(1) {
+  width: 34px;
+}
+
+.recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) th:nth-child(3),
+.recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) td:nth-child(3) {
+  width: 17%;
+}
+
+.recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) th:nth-child(4),
+.recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) td:nth-child(4) {
+  width: 14%;
+}
+
+.recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) th:nth-child(5),
+.recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) td:nth-child(5) {
+  width: 18%;
+}
+
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) {
+  table-layout: fixed;
+}
+
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) th:nth-child(1),
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) td:nth-child(1) {
+  width: 34px;
+}
+
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) th:nth-child(3),
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) td:nth-child(3),
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) th:nth-child(4),
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) td:nth-child(4),
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) th:nth-child(5),
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) td:nth-child(5) {
+  width: 14%;
+}
+
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) th:nth-child(6),
+.recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) td:nth-child(6) {
+  width: 15%;
+}
+
+@media (max-width: 640px) {
+  .recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child),
+  .recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) {
+    table-layout: auto;
+    min-width: 480px;
+  }
+}
+
 .proto-table {
   width: 100%;
   border-collapse: collapse;
@@ -2137,6 +2193,19 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
   .oligo-table {
     table-layout: fixed;
     min-width: 0;
+  }
+
+  .recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child),
+  .recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) {
+    table-layout: fixed;
+    min-width: 0;
+  }
+
+  .recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) th:nth-child(1),
+  .recipe-card:not(#adjuvant) > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(5):last-child) td:nth-child(1),
+  .recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) th:nth-child(1),
+  .recipe-card > .table-wrap > .proto-table:has(> thead > tr > th.col-check:first-child):has(> thead > tr > th:nth-child(6):last-child) td:nth-child(1) {
+    width: 24px;
   }
 
   .oligo-table th.col-check,
