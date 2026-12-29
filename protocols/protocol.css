@@ -206,6 +206,21 @@ html[data-theme="dark"] .proto-meta-pill.storage {
   grid-row: 3;
 }
 
+.proto-subtitle {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.abbr-key {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.4px;
+  text-underline-offset: 2px;
+  color: var(--ink);
+}
+
 .proto-meta {
   grid-column: 1 / -1;
   grid-row: 4;
@@ -1866,6 +1881,16 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
   .proto-header-top,
   .proto-header-top > div:first-child {
     display: block;
+  }
+
+  .proto-subtitle {
+    margin: 2px 0 0;
+    font-size: 9pt;
+    color: #3f3a34;
+  }
+
+  .abbr-key {
+    color: #1f1d1a;
   }
 
   .proto-main {
