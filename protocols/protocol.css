@@ -168,19 +168,19 @@ html[data-theme="dark"] .proto-meta-pill.storage {
 }
 
 .proto-header-top {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 24px;
 }
 
 .proto-header-top > div:first-child {
-  flex: 1 1 0;
-  min-width: 0;
+  display: contents;
 }
 
 .proto-eyebrow {
+  grid-column: 1;
+  grid-row: 1;
   margin: 0 0 8px;
   font-size: 11px;
   font-weight: 500;
@@ -190,6 +190,8 @@ html[data-theme="dark"] .proto-meta-pill.storage {
 }
 
 .proto-title {
+  grid-column: 1;
+  grid-row: 2;
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(26px, 3.6vw, 34px);
@@ -199,9 +201,17 @@ html[data-theme="dark"] .proto-meta-pill.storage {
   color: var(--ink);
 }
 
+.proto-header-top > div:first-child > p:not(.proto-eyebrow) {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
 .proto-meta {
+  grid-column: 1 / -1;
+  grid-row: 4;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px 14px;
   margin-top: 12px;
   font-size: 12px;
@@ -226,25 +236,31 @@ html[data-theme="dark"] .proto-meta-pill.storage {
 }
 
 .proto-header-actions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
   flex-shrink: 0;
-  padding-top: 2px;
+  padding-bottom: 2px;
 }
 
 @media (max-width: 720px) {
   .proto-header-top {
-    flex-wrap: wrap;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .proto-header-top > div:first-child {
-    flex: 1 1 100%;
+    display: block;
   }
 
   .proto-header-actions {
     flex-wrap: wrap;
-    padding-top: 0;
+    align-self: flex-start;
+    padding-bottom: 0;
   }
 }
 
@@ -1845,6 +1861,11 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
   .proto-breadcrumb,
   .toast {
     display: none !important;
+  }
+
+  .proto-header-top,
+  .proto-header-top > div:first-child {
+    display: block;
   }
 
   .proto-main {
