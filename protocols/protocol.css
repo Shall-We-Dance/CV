@@ -169,10 +169,15 @@ html[data-theme="dark"] .proto-meta-pill.storage {
 
 .proto-header-top {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 16px;
+  gap: 16px 24px;
+}
+
+.proto-header-top > div:first-child {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .proto-eyebrow {
@@ -222,9 +227,25 @@ html[data-theme="dark"] .proto-meta-pill.storage {
 
 .proto-header-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
   flex-shrink: 0;
+  padding-top: 2px;
+}
+
+@media (max-width: 720px) {
+  .proto-header-top {
+    flex-wrap: wrap;
+  }
+
+  .proto-header-top > div:first-child {
+    flex: 1 1 100%;
+  }
+
+  .proto-header-actions {
+    flex-wrap: wrap;
+    padding-top: 0;
+  }
 }
 
 .proto-jump {
