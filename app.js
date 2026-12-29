@@ -200,9 +200,10 @@ const PROTOCOLS = [
       { label: 'Endo-Free Miniprep →', href: 'protocols/endo-free-miniprep.html' },
       { label: 'Western Blot →', href: 'protocols/western-blot.html' },
       { label: 'Rabbit pAb Production →', href: 'protocols/rabbit-pab.html' },
-      { label: 'Homemade Ni-IDA Resin →', href: 'protocols/ni-ida-resin.html' }
+      { label: 'Homemade Ni-IDA Resin →', href: 'protocols/ni-ida-resin.html' },
+      { label: 'Competent E. coli (Inoue) →', href: 'protocols/competent-cells.html' }
     ],
-    upcoming: ['Flow Cytometry', 'Competent Cell Prep']
+    upcoming: ['Flow Cytometry']
   },
   {
     category: 'Molecular Engineering',
