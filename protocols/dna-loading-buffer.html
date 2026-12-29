@@ -69,6 +69,85 @@
     }
     .ldb-fig svg text { font-family: 'Inter', -apple-system, sans-serif; }
     .ldb-fig svg .m { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    /* 2x2 molecular mechanism grid (Figure 2) */
+    .ldb-mol-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ldb-mol-card {
+      background: var(--l-bg);
+      border: 1px solid var(--l-bd);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ldb-mol-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ldb-mol-name {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--l-ink);
+    }
+    .ldb-mol-tag {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10.2px;
+      color: var(--l-sub);
+    }
+    .ldb-chem-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--l-bd);
+      border-radius: 7px;
+      padding: 6px 8px;
+      min-height: 76px;
+    }
+    .ldb-chem-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+    }
+    .ldb-chem-item img {
+      display: block;
+      height: 54px;
+      width: auto;
+      max-width: 100%;
+    }
+    .ldb-chem-item.dye img { height: 48px; max-width: 132px; }
+    .ldb-chem-lbl {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      color: #57534E;
+      white-space: nowrap;
+    }
+    .ldb-mol-mini {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ldb-mol-desc {
+      margin: 0;
+      font-size: 11.8px;
+      line-height: 1.44;
+      color: var(--l-sub);
+    }
+    .ldb-mol-desc strong { color: var(--l-ink); }
+    @media (max-width: 680px) {
+      .ldb-mol-grid { grid-template-columns: 1fr; }
+    }
     @media print {
       .ldb-fig {
         --l-bg: #FAF8F4 !important;
@@ -91,30 +170,38 @@
       }
       .ldb-svg-wrap {
         overflow: visible;
-        padding: 5px 8px 4px;
+        padding: 6px 8px 5px;
         border: 0.75pt solid #D9D4CB;
       }
       .ldb-svg-wrap svg {
         min-width: 0;
         width: auto;
         max-width: 100%;
-        max-height: 134pt;
+        max-height: 152pt;
         margin: 0 auto;
       }
-      .ldb-caption { margin-top: 2.5px; font-size: 6.5pt; line-height: 1.24; }
-      #schematic { padding: 6px 10px; margin-bottom: 0; }
-      #schematic .proto-section-heading { margin-bottom: 3px; }
-      #recipe, #procedure { padding: 6px 10px; margin-bottom: 5px; }
-      #recipe .recipe-head { margin-bottom: 4px; padding-bottom: 0; }
-      #procedure .proto-section-heading { margin-bottom: 3px; }
-      #procedure .steps-list { margin: 2px 0 4px; }
-      #procedure .steps-list li { margin-bottom: 2px; line-height: 1.28; font-size: 7.4pt; }
-      #procedure .pause-box { padding: 3.5px 7px; margin: 3.5px 0; font-size: 7.1pt; }
-      #procedure .proto-notes { margin: 2px 0 0; }
-      #procedure .proto-notes li { margin-bottom: 1.5px; font-size: 7.1pt; }
-      .proto-table td, .proto-table th { padding: 2.5px 6px; font-size: 7.4pt; }
-      .proto-part-divider { margin: 5px 0 4px; }
-      .proto-header { margin-bottom: 6px; padding-bottom: 6px; }
+      .ldb-caption { margin-top: 3px; font-size: 6.8pt; line-height: 1.26; }
+      #schematic { padding: 7px 10px; margin-bottom: 7px; }
+      #molecular { padding: 7px 10px; margin-bottom: 0; }
+      #schematic .proto-section-heading, #molecular .proto-section-heading { margin-bottom: 4px; }
+      .ldb-mol-grid { gap: 7px; }
+      .ldb-mol-card {
+        background: #FAF8F4 !important;
+        border: 0.75pt solid #D9D4CB;
+        padding: 6px 8px;
+        gap: 4px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .ldb-mol-name { font-size: 8.2pt; }
+      .ldb-mol-tag { font-size: 6.2pt; }
+      .ldb-chem-row { min-height: 46pt; padding: 3px 5px; gap: 12px; border: 0.5pt solid #E5DFD5; }
+      .ldb-chem-item img { height: 38pt; }
+      .ldb-chem-item.dye img { height: 34pt; max-width: 96pt; }
+      .ldb-chem-lbl { font-size: 5.7pt; }
+      .ldb-mol-desc { font-size: 6.7pt; line-height: 1.26; }
+      #recipe, #procedure { padding: 8px 12px; margin-bottom: 8px; }
+      .proto-table td, .proto-table th { padding: 3.5px 6px; }
     }
   </style>
   <script>
@@ -188,7 +275,8 @@
             <nav class="proto-toc" aria-label="Section navigation">
               <a href="#recipe">Reagents &amp; Recipe</a>
               <a href="#procedure">Procedure</a>
-              <a href="#schematic">Schematic</a>
+              <a href="#schematic">How It Works</a>
+              <a href="#molecular">Molecules</a>
             </nav>
           </details>
         </aside>
@@ -329,6 +417,7 @@
       </section>
       </div>
 
+      <div class="proto-part-divider page-break-print">Mechanism &amp; Molecules</div>
       <section class="recipe-card" id="schematic">
         <div class="proto-section-heading">
           <h2>How 6× Loading Buffer Works</h2>
@@ -444,6 +533,166 @@
             </svg>
           </div>
           <figcaption class="ldb-caption"><strong>Figure 1 | Role and electrophoresis behavior of 6× glycerol-based DNA loading buffer.</strong> Mixing DNA 5:1 (v/v) with 6× buffer gives 5% final glycerol so the sample sinks cleanly into the bottom of a submerged agarose well without diffusing into running buffer. During electrophoresis toward the positive (+) anode, optional xylene cyanol FF (XCFF, cyan) migrates near ~3–5 kb dsDNA and bromophenol blue (BPB, royal blue) near ~300–500 bp (exact apparent sizes vary slightly with agarose percentage and TAE vs. TBE buffer).</figcaption>
+        </figure>
+      </section>
+
+      <section class="recipe-card" id="molecular">
+        <div class="proto-section-heading">
+          <h2>Molecular Mechanism: Why Each Component Works</h2>
+          <span class="timing-label">Density · charge · chelation · pH</span>
+        </div>
+        <figure class="ldb-fig">
+          <div class="ldb-mol-grid">
+            <!-- Card 1: Glycerol -->
+            <div class="ldb-mol-card">
+              <div class="ldb-mol-head">
+                <h3 class="ldb-mol-name">Glycerol (30% → 5% final)</h3>
+                <span class="ldb-mol-tag">ρ = 1.26 g/mL · MW 92.09</span>
+              </div>
+              <div class="ldb-chem-row">
+                <div class="ldb-chem-item">
+                  <img src="assets/chem/glycerol.svg" alt="Glycerol 2D chemical structure" />
+                  <span class="ldb-chem-lbl">C₃H₈O₃ (3 –OH H-bond donors)</span>
+                </div>
+              </div>
+              <svg class="ldb-mol-mini" viewBox="0 0 300 66" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of DNA floating without glycerol versus sinking to well floor with 5 percent glycerol">
+                <defs>
+                  <marker id="m-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--l-bpb)" />
+                  </marker>
+                  <marker id="m-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--l-plus)" />
+                  </marker>
+                </defs>
+                <!-- Left: No glycerol (floats out) -->
+                <rect x="6" y="4" width="134" height="58" rx="6" fill="var(--l-buf)" stroke="var(--l-bd)" stroke-width="1" />
+                <text class="m" x="73" y="16" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--l-plus)">No glycerol (ρ ≈ 1.00)</text>
+                <path d="M36,28 L52,28 L52,52 L94,52 L94,28 L110,28" fill="none" stroke="var(--l-gel-bd)" stroke-width="1.3" />
+                <path d="M62,38 Q68,26 73,21" fill="none" stroke="var(--l-plus)" stroke-width="1.2" stroke-dasharray="2 1.5" marker-end="url(#m-arr-g)" />
+                <path d="M84,38 Q78,26 79,22" fill="none" stroke="var(--l-plus)" stroke-width="1.2" stroke-dasharray="2 1.5" marker-end="url(#m-arr-g)" />
+                <circle cx="64" cy="40" r="2.2" fill="var(--l-dna)" opacity="0.6" />
+                <circle cx="80" cy="42" r="2.2" fill="var(--l-dna)" opacity="0.6" />
+                <text class="m" x="73" y="59" text-anchor="middle" font-size="6.4" fill="var(--l-sub)">diffuses / drifts out</text>
+
+                <!-- Right: 5% glycerol (sinks cleanly) -->
+                <rect x="160" y="4" width="134" height="58" rx="6" fill="var(--l-buf)" stroke="var(--l-bd)" stroke-width="1" />
+                <text class="m" x="227" y="16" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--l-bpb)">5% glycerol (ρ ≈ 1.012)</text>
+                <path d="M190,28 L206,28 L206,52 L248,52 L248,28 L264,28" fill="none" stroke="var(--l-gel-bd)" stroke-width="1.3" />
+                <rect x="207.5" y="38" width="39" height="13" rx="1.5" fill="var(--l-bpb)" opacity="0.82" />
+                <line x1="215" y1="22" x2="215" y2="35" stroke="var(--l-bpb)" stroke-width="1.5" marker-end="url(#m-arr-b)" />
+                <text class="m" x="233" y="31" text-anchor="middle" font-size="5.6" font-weight="600" fill="var(--l-bpb)">Fg&gt;Fb</text>
+                <text class="m" x="227" y="59" text-anchor="middle" font-size="6.4" fill="var(--l-sub)">sinks flat to floor</text>
+              </svg>
+              <p class="ldb-mol-desc"><strong>Why it sinks DNA:</strong> Glycerol packs three hydrophilic –OH groups that hydrogen-bond tightly with water, raising liquid density above TAE/TBE (~1.00 g/mL). In a submerged well, net downward buoyancy pulls DNA straight to the bottom — and unlike sucrose, it stays liquid at −20 °C.</p>
+            </div>
+
+            <!-- Card 2: Tracking dyes (BPB & XCFF) -->
+            <div class="ldb-mol-card">
+              <div class="ldb-mol-head">
+                <h3 class="ldb-mol-name">BPB &amp; XCFF Tracking Dyes</h3>
+                <span class="ldb-mol-tag">anions at pH 7.5</span>
+              </div>
+              <div class="ldb-chem-row">
+                <div class="ldb-chem-item dye">
+                  <img src="assets/chem/bpb.svg" alt="Bromophenol Blue 2D chemical structure" />
+                  <span class="ldb-chem-lbl">BPB · MW 670.0 · q = −2</span>
+                </div>
+                <div class="ldb-chem-item dye">
+                  <img src="assets/chem/xcff.svg" alt="Xylene Cyanol FF 2D chemical structure" />
+                  <span class="ldb-chem-lbl">XCFF · MW 538.6 · q = −1</span>
+                </div>
+              </div>
+              <svg class="ldb-mol-mini" viewBox="0 0 300 66" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Negatively charged dyes migrating toward the positive anode at different speeds">
+                <defs>
+                  <marker id="m-arr-x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--l-xcff)" />
+                  </marker>
+                  <marker id="m-arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--l-dna)" />
+                  </marker>
+                </defs>
+                <rect x="6" y="4" width="288" height="58" rx="6" fill="var(--l-gel)" stroke="var(--l-bd)" stroke-width="1" />
+                <text class="m" x="18" y="37" font-size="11" font-weight="700" fill="var(--l-sub)">−</text>
+                <text class="m" x="279" y="37" font-size="11" font-weight="700" fill="var(--l-plus)">+</text>
+                <!-- XCFF slow -->
+                <circle cx="48" cy="20" r="6" fill="var(--l-xcff)" />
+                <text class="m" x="48" y="22.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="#FFFFFF">−1</text>
+                <line x1="58" y1="20" x2="128" y2="20" stroke="var(--l-xcff)" stroke-width="1.5" marker-end="url(#m-arr-x)" />
+                <text class="m" x="136" y="22.5" font-size="6.8" fill="var(--l-xcff)">XCFF (slow · ~3–5 kb)</text>
+                <!-- DNA backbone -->
+                <line x1="42" y1="35" x2="195" y2="35" stroke="var(--l-dna)" stroke-width="1.6" stroke-dasharray="4 2" marker-end="url(#m-arr-d)" />
+                <text class="m" x="204" y="37.5" font-size="6.8" fill="var(--l-dna)">dsDNA (PO₄⁻)</text>
+                <!-- BPB fast -->
+                <circle cx="48" cy="50" r="6" fill="var(--l-bpb)" />
+                <text class="m" x="48" y="52.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="#FFFFFF">−2</text>
+                <line x1="58" y1="50" x2="210" y2="50" stroke="var(--l-bpb)" stroke-width="1.7" marker-end="url(#m-arr-b)" />
+                <text class="m" x="216" y="52.5" font-size="6.8" font-weight="700" fill="var(--l-bpb)">BPB (fast)</text>
+              </svg>
+              <p class="ldb-mol-desc"><strong>Why BPB outruns XCFF:</strong> Both migrate toward the (+) anode like DNA's phosphate backbone. Even though <strong>BPB</strong> has a higher MW (670 vs. 539), it is a <strong>dianion (q = −2)</strong> at pH 7.5 whereas <strong>XCFF</strong> carries net <strong>q = −1</strong> (2 –SO₃⁻ minus 1 iminium⁺), so BPB runs far ahead.</p>
+            </div>
+
+            <!-- Card 3: EDTA -->
+            <div class="ldb-mol-card">
+              <div class="ldb-mol-head">
+                <h3 class="ldb-mol-name">EDTA (50 mM → 8.3 mM, opt.)</h3>
+                <span class="ldb-mol-tag">MW 292.24 · hexadentate</span>
+              </div>
+              <div class="ldb-chem-row">
+                <div class="ldb-chem-item">
+                  <img src="assets/chem/edta.svg" alt="EDTA 2D chemical structure" />
+                  <span class="ldb-chem-lbl">C₁₀H₁₆N₂O₈ (4 –COO⁻ + 2 N)</span>
+                </div>
+              </div>
+              <svg class="ldb-mol-mini" viewBox="0 0 300 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EDTA chelating magnesium ions to keep DNase inactive">
+                <rect x="6" y="4" width="288" height="46" rx="6" fill="var(--l-gel)" stroke="var(--l-bd)" stroke-width="1" />
+                <!-- EDTA claw trapping Mg2+ -->
+                <path d="M58,14 Q36,27 58,40" fill="none" stroke="var(--l-xcff)" stroke-width="2" stroke-linecap="round" />
+                <path d="M86,14 Q108,27 86,40" fill="none" stroke="var(--l-xcff)" stroke-width="2" stroke-linecap="round" />
+                <circle cx="72" cy="27" r="9" fill="var(--l-xcff-soft)" stroke="var(--l-xcff)" stroke-width="1.3" />
+                <text class="m" x="72" y="29.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--l-xcff)">Mg²⁺</text>
+                <text class="m" x="115" y="23" font-size="7" font-weight="600" fill="var(--l-ink)">sequestered</text>
+                <text class="m" x="115" y="34" font-size="6.4" fill="var(--l-sub)">(2 N + 4 –COO⁻)</text>
+                <line x1="184" y1="27" x2="204" y2="27" stroke="var(--l-sub)" stroke-width="1.2" stroke-dasharray="2 2" />
+                <rect x="210" y="13" width="70" height="28" rx="6" fill="var(--l-bg)" stroke="var(--l-plus)" stroke-width="1.1" stroke-dasharray="3 2" />
+                <text class="m" x="245" y="25" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--l-plus)">DNase OFF</text>
+                <text class="m" x="245" y="35" text-anchor="middle" font-size="6.1" fill="var(--l-sub)">no Mg²⁺ cofactor</text>
+              </svg>
+              <p class="ldb-mol-desc"><strong>DNase shield:</strong> Four carboxylates and two amines grip divalent cations (<strong>Mg²⁺, Ca²⁺</strong>) tightly. Without Mg²⁺ cofactors, trace DNases stay inactive, preventing DNA smearing or degradation during storage.</p>
+            </div>
+
+            <!-- Card 4: Tris-HCl -->
+            <div class="ldb-mol-card">
+              <div class="ldb-mol-head">
+                <h3 class="ldb-mol-name">Tris-HCl (10 mM, pH 7.5, opt.)</h3>
+                <span class="ldb-mol-tag">MW 121.14 · pKₐ ≈ 8.1</span>
+              </div>
+              <div class="ldb-chem-row">
+                <div class="ldb-chem-item">
+                  <img src="assets/chem/tris.svg" alt="Tris 2D chemical structure" />
+                  <span class="ldb-chem-lbl">C₄H₁₁NO₃ (amine buffer)</span>
+                </div>
+              </div>
+              <svg class="ldb-mol-mini" viewBox="0 0 300 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bromophenol Blue color transition from yellow at acidic pH to deep blue at pH 7.5">
+                <defs>
+                  <linearGradient id="bpb-ph" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#EAB308" />
+                    <stop offset="35%" stop-color="#65A30D" />
+                    <stop offset="60%" stop-color="#2563EB" />
+                    <stop offset="100%" stop-color="#1D4ED8" />
+                  </linearGradient>
+                </defs>
+                <rect x="6" y="4" width="288" height="46" rx="6" fill="var(--l-gel)" stroke="var(--l-bd)" stroke-width="1" />
+                <rect x="24" y="16" width="252" height="10" rx="5" fill="url(#bpb-ph)" />
+                <!-- Marker at pH 7.5 -->
+                <line x1="226" y1="11" x2="226" y2="30" stroke="var(--l-ink)" stroke-width="1.6" />
+                <text class="m" x="40" y="39" text-anchor="middle" font-size="6.4" fill="#A16207">pH 3.0 · yellow</text>
+                <text class="m" x="122" y="39" text-anchor="middle" font-size="6.4" fill="var(--l-sub)">pH 4.6 transition</text>
+                <text class="m" x="226" y="39" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--l-bpb)">pH 7.5 · blue (BPB²⁻)</text>
+              </svg>
+              <p class="ldb-mol-desc"><strong>pH &amp; color lock:</strong> Buffers water or unbuffered PCR mixes near neutrality, suppressing acid-driven DNA depurination and keeping <strong>BPB</strong> in its deprotonated <strong>royal blue dianion (BPB²⁻)</strong> form rather than drifting yellow below pH ~4.6.</p>
+            </div>
+          </div>
+          <figcaption class="ldb-caption"><strong>Figure 2 | Molecular roles of 6× DNA loading buffer components.</strong> 2D chemical structures verified in PubChem (glycerol CID 753, BPB CID 8272, XCFF CID 44135495, EDTA CID 6049, Tris CID 6503) and rendered with RDKit. Glycerol governs physical well sinking; net negative charge governs dye migration; optional EDTA and Tris protect DNA integrity and tracking-dye color.</figcaption>
         </figure>
       </section>
 
