@@ -153,13 +153,29 @@
       padding: 8px 13px;
       border-bottom: 1px solid var(--border);
     }
-    .sb-calc-eyebrow {
+    .sb-mode-tabs {
+      display: inline-flex;
+      padding: 2px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      gap: 2px;
+    }
+    .sb-mode-btn {
+      padding: 3px 10px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-muted);
       font-family: var(--font-mono);
       font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sb-mode-btn:hover { color: var(--ink); }
+    .sb-mode-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
     .sb-calc-presets {
       display: flex;
@@ -168,13 +184,13 @@
       gap: 5px;
     }
     .sb-preset-btn {
-      padding: 2.5px 8px;
+      padding: 2.5px 7px;
       border: 1px solid var(--border);
       border-radius: 5px;
       background: var(--bg);
       color: var(--ink-secondary);
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10.2px;
       cursor: pointer;
     }
     .sb-preset-btn:hover,
@@ -183,18 +199,90 @@
       color: var(--accent);
       background: var(--accent-soft);
     }
-    .sb-calc-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      padding: 11px 13px;
+    .sb-calc-controls {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      padding: 11px 13px 10px;
+      flex-wrap: wrap;
     }
-    .sb-field label {
-      display: block;
+    .sb-vol-field {
+      flex: 0 0 98px;
+    }
+    .sb-sliders-wrap {
+      flex: 1 1 260px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+    }
+    .sb-sliders-wrap.is-single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sb-field label,
+    .sb-slider-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
       margin-bottom: 4px;
       font-size: 11.2px;
       font-weight: 600;
       color: var(--ink-secondary);
+    }
+    .sb-slider-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: #0F766E;
+    }
+    .sb-slider-val.amber { color: #B45309; }
+    html[data-theme="dark"] .sb-slider-val { color: #5EEAD4; }
+    html[data-theme="dark"] .sb-slider-val.amber { color: #FBBF24; }
+    .sb-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+      margin: 7px 0 4px;
+    }
+    .sb-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #0F766E;
+      border: 2px solid var(--bg);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+    .sb-range::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #0F766E;
+      border: 2px solid var(--bg);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+    .sb-range.amber::-webkit-slider-thumb { background: #B45309; }
+    .sb-range.amber::-moz-range-thumb { background: #B45309; }
+    html[data-theme="dark"] .sb-range::-webkit-slider-thumb { background: #5EEAD4; }
+    html[data-theme="dark"] .sb-range::-moz-range-thumb { background: #5EEAD4; }
+    html[data-theme="dark"] .sb-range.amber::-webkit-slider-thumb { background: #FBBF24; }
+    html[data-theme="dark"] .sb-range.amber::-moz-range-thumb { background: #FBBF24; }
+    .sb-range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-muted);
     }
     .sb-input-wrap {
       display: flex;
@@ -208,7 +296,7 @@
     .sb-input-wrap input {
       width: 100%;
       min-width: 0;
-      padding: 6px 2px;
+      padding: 5.5px 2px;
       border: none;
       background: transparent;
       color: var(--ink);
@@ -226,31 +314,118 @@
       font-size: 11px;
       color: var(--ink-muted);
     }
+    /* Interactive retention plot */
+    .sb-plot-wrap {
+      padding: 4px 13px 8px;
+      --p-bg: #FAF8F4;
+      --p-bd: #E5DFD5;
+      --p-grid: rgba(87, 83, 78, 0.16);
+      --p-ink: #1F1D1A;
+      --p-sub: #57534E;
+      --p-tgt: #0F766E;
+      --p-tgt-fill: rgba(15, 118, 110, 0.24);
+      --p-big: #B45309;
+      --p-big-fill: rgba(217, 119, 6, 0.14);
+      --p-sm: #7C3AED;
+      --p-sm-fill: rgba(124, 58, 237, 0.12);
+      --p-warn: #B31B1B;
+    }
+    html[data-theme="dark"] .sb-plot-wrap {
+      --p-bg: #1E1C19;
+      --p-bd: #3A3631;
+      --p-grid: rgba(181, 175, 166, 0.16);
+      --p-ink: #F2EFEA;
+      --p-sub: #B5AFA6;
+      --p-tgt: #5EEAD4;
+      --p-tgt-fill: rgba(45, 212, 191, 0.24);
+      --p-big: #FBBF24;
+      --p-big-fill: rgba(251, 191, 36, 0.16);
+      --p-sm: #C4B5FD;
+      --p-sm-fill: rgba(167, 139, 250, 0.14);
+      --p-warn: #F87171;
+    }
+    .sb-plot-frame {
+      position: relative;
+      border: 1px solid var(--p-bd);
+      border-radius: 7px;
+      background: var(--p-bg);
+      padding: 6px 8px 4px;
+    }
+    .sb-plot-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: var(--font-mono);
+      touch-action: none;
+    }
+    .sb-plot-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .sb-legend-items {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+    .sb-legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10.2px;
+      color: var(--ink-secondary);
+    }
+    .sb-legend-dot i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+    }
+    .sb-hover-readout {
+      font-family: var(--font-mono);
+      font-size: 10.2px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
     .sb-calc-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px 14px;
+      gap: 6px 14px;
       padding: 9px 13px;
       border-top: 1px solid var(--border);
       background: var(--bg);
     }
     .sb-calc-math {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11.4px;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
     }
     .sb-calc-math strong { color: var(--ink-secondary); font-weight: 600; }
     .sb-calc-out {
       font-family: var(--font-mono);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #0F766E;
       font-variant-numeric: tabular-nums;
     }
     html[data-theme="dark"] .sb-calc-out { color: #5EEAD4; }
+    .sb-calc-note {
+      padding: 0 13px 8px;
+      font-size: 10.6px;
+      line-height: 1.38;
+      color: var(--ink-muted);
+      background: var(--bg);
+    }
     .sb-subnote {
       margin: 4px 0 0;
       padding-left: 16px;
@@ -267,7 +442,8 @@
     .sb-lead strong { color: var(--ink); }
     @media (max-width: 640px) {
       .sb-key-grid { grid-template-columns: 1fr; }
-      .sb-calc-grid { grid-template-columns: 1fr; }
+      .sb-sliders-wrap { grid-template-columns: 1fr; }
+      .sb-vol-field { flex: 1 1 100%; }
     }
     @media print {
       .sb-fig {
@@ -775,44 +951,69 @@
             </div>
             <p class="sb-formula">*<strong>Eff. PEG</strong> = fraction of <em>stock SPRI buffer</em> in the reaction assuming negligible PEG in the starting sample: <code>f₁ = r₁ / (1 + r₁)</code> and <code>f₂ = (r₁ + r₂) / (1 + r₁ + r₂)</code>. Exact bp cutoffs vary with DNA concentration, buffer salts, temperature, and vendor formulation — always verify on TapeStation/Bioanalyzer.</p>
 
-            <!-- Interactive web calculator (hidden in print) -->
-            <div class="sb-calc" id="sb-calc" aria-label="SPRI bead ratio and PEG carry-over calculator">
+            <!-- Interactive web simulator & calculator (hidden in print) -->
+            <div class="sb-calc" id="sb-calc" aria-label="Interactive SPRI size-selection retention curve simulator and PEG carry-over calculator">
               <div class="sb-calc-head">
-                <span class="sb-calc-eyebrow">SPRI Ratio &amp; PEG Carry-Over Calculator</span>
-                <div class="sb-calc-presets">
-                  <button type="button" class="sb-preset-btn active" data-sb-preset="100,0.55,0.20">0.55×/+0.20×</button>
-                  <button type="button" class="sb-preset-btn" data-sb-preset="100,0.60,0.20">0.60×/+0.20×</button>
-                  <button type="button" class="sb-preset-btn" data-sb-preset="25,1.0,0">1.0× (SS2)</button>
-                  <button type="button" class="sb-preset-btn" data-sb-preset="50,1.8,0">1.8× PCR</button>
+                <div class="sb-mode-tabs" role="tablist" aria-label="Selection mode">
+                  <button type="button" class="sb-mode-btn" role="tab" aria-selected="false" data-sb-mode="single">Single-Sided</button>
+                  <button type="button" class="sb-mode-btn active" role="tab" aria-selected="true" data-sb-mode="double">Double-Sided</button>
                 </div>
+                <div class="sb-calc-presets" id="sb-presets"></div>
               </div>
-              <div class="sb-calc-grid">
-                <div class="sb-field">
-                  <label for="sb-vol">Sample volume</label>
+
+              <div class="sb-calc-controls">
+                <div class="sb-field sb-vol-field">
+                  <label for="sb-vol">Sample vol.</label>
                   <div class="sb-input-wrap">
                     <input id="sb-vol" type="number" min="1" step="5" value="100" inputmode="decimal" />
                     <span class="sb-unit">µL</span>
                   </div>
                 </div>
-                <div class="sb-field">
-                  <label for="sb-r1">1st ratio (r₁)</label>
-                  <div class="sb-input-wrap">
-                    <input id="sb-r1" type="number" min="0.1" step="0.05" value="0.55" inputmode="decimal" />
-                    <span class="sb-unit">×</span>
+
+                <div class="sb-sliders-wrap" id="sb-sliders-wrap">
+                  <div>
+                    <div class="sb-slider-label">
+                      <span id="sb-r1-title">1st cut (r₁)</span>
+                      <span class="sb-slider-val amber" id="sb-r1-val">0.55× (~480 bp)</span>
+                    </div>
+                    <input class="sb-range amber" id="sb-r1" type="range" min="0.40" max="1.20" step="0.05" value="0.55" aria-label="First bead ratio" />
+                    <div class="sb-range-ticks" id="sb-r1-ticks"><span>0.4×</span><span>0.6×</span><span>0.8×</span><span>1.0×</span><span>1.2×</span></div>
                   </div>
-                </div>
-                <div class="sb-field">
-                  <label for="sb-r2">2nd add (+r₂, 0 = single)</label>
-                  <div class="sb-input-wrap">
-                    <input id="sb-r2" type="number" min="0" step="0.05" value="0.20" inputmode="decimal" />
-                    <span class="sb-unit">×</span>
+                  <div id="sb-r2-wrap">
+                    <div class="sb-slider-label">
+                      <span>2nd add (+r₂)</span>
+                      <span class="sb-slider-val" id="sb-r2-val">+0.20× → 0.75×</span>
+                    </div>
+                    <input class="sb-range" id="sb-r2" type="range" min="0.05" max="1.00" step="0.05" value="0.20" aria-label="Second bead ratio increment" />
+                    <div class="sb-range-ticks"><span>+0.05×</span><span>+0.30×</span><span>+0.55×</span><span>+0.80×</span><span>+1.00×</span></div>
                   </div>
                 </div>
               </div>
+
+              <div class="sb-plot-wrap">
+                <div class="sb-plot-frame">
+                  <svg id="sb-plot" viewBox="0 0 680 194" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic dsDNA fragment retention curve by length">
+                    <g id="sb-plot-grid"></g>
+                    <g id="sb-plot-curves"></g>
+                    <g id="sb-plot-markers"></g>
+                    <g id="sb-plot-hover" style="display:none">
+                      <line id="sb-hover-line" y1="20" y2="158" stroke="var(--p-ink)" stroke-width="0.9" stroke-dasharray="2.5,2" opacity="0.55" />
+                      <circle id="sb-hover-dot" r="3.6" fill="var(--p-tgt)" stroke="var(--p-bg)" stroke-width="1.3" />
+                    </g>
+                    <rect x="46" y="20" width="610" height="138" fill="transparent" id="sb-plot-hit" style="cursor:crosshair" />
+                  </svg>
+                </div>
+                <div class="sb-plot-legend">
+                  <div class="sb-legend-items" id="sb-legend"></div>
+                  <div class="sb-hover-readout" id="sb-hover-out">Hover curve to inspect fragment size</div>
+                </div>
+              </div>
+
               <div class="sb-calc-foot">
-                <div class="sb-calc-math" id="sb-math">R1: <strong>55.0 µL</strong> (total 155 µL · PEG <strong>35.5%</strong>) · R2: <strong>+20.0 µL</strong> (total 175 µL · PEG <strong>42.9%</strong>)</div>
-                <div class="sb-calc-out" id="sb-out">Cumul. 0.75×</div>
+                <div class="sb-calc-math" id="sb-math"></div>
+                <div class="sb-calc-out" id="sb-out"></div>
               </div>
+              <div class="sb-calc-note">Schematic dsDNA retention curves aligned to typical AMPure XP / SPRIselect trends (pH-, temperature-, and input-dependent; always verify exact bp cutoffs on TapeStation/Bioanalyzer).</div>
             </div>
           </section>
 
@@ -1453,56 +1654,405 @@
       var volEl = document.getElementById('sb-vol');
       var r1El = document.getElementById('sb-r1');
       var r2El = document.getElementById('sb-r2');
+      var r1Title = document.getElementById('sb-r1-title');
+      var r1Val = document.getElementById('sb-r1-val');
+      var r1Ticks = document.getElementById('sb-r1-ticks');
+      var r2Wrap = document.getElementById('sb-r2-wrap');
+      var r2Val = document.getElementById('sb-r2-val');
+      var slidersWrap = document.getElementById('sb-sliders-wrap');
+      var presetsEl = document.getElementById('sb-presets');
+      var modeBtns = Array.from(document.querySelectorAll('[data-sb-mode]'));
       var mathEl = document.getElementById('sb-math');
       var outEl = document.getElementById('sb-out');
-      var presets = Array.from(document.querySelectorAll('[data-sb-preset]'));
-      if (!volEl || !outEl) return;
+      var gridG = document.getElementById('sb-plot-grid');
+      var curvesG = document.getElementById('sb-plot-curves');
+      var markersG = document.getElementById('sb-plot-markers');
+      var legendEl = document.getElementById('sb-legend');
+      var hoverG = document.getElementById('sb-plot-hover');
+      var hoverLine = document.getElementById('sb-hover-line');
+      var hoverDot = document.getElementById('sb-hover-dot');
+      var hoverOut = document.getElementById('sb-hover-out');
+      var hitRect = document.getElementById('sb-plot-hit');
+      var svgEl = document.getElementById('sb-plot');
+      if (!volEl || !r1El || !r2El || !gridG) return;
 
-      function fmt(n) {
-        return Number(n.toFixed(1)).toString();
+      var NS = 'http://www.w3.org/2000/svg';
+      var X0 = 46, X1 = 656, Y0 = 20, Y1 = 158;
+      var LMIN = 50, LMAX = 2000;
+      var LOG_MIN = Math.log10(LMIN), LOG_SPAN = Math.log10(LMAX) - LOG_MIN;
+      var K_STEEP = 6.5;
+
+      // Empirical anchor points matching typical AMPure XP / SPRIselect dsDNA curves & tables above
+      var ANCHORS = [
+        [0.40, 760], [0.50, 550], [0.60, 420], [0.70, 340], [0.80, 290],
+        [0.90, 245], [1.00, 210], [1.20, 155], [1.50, 120], [1.80, 95], [2.20, 75]
+      ];
+
+      var PRESETS = {
+        single: [
+          { label: '0.5×', v: 50, r1: 0.50 },
+          { label: '0.6×', v: 50, r1: 0.60 },
+          { label: '0.8×', v: 50, r1: 0.80 },
+          { label: '1.0× (SS2)', v: 25, r1: 1.00 },
+          { label: '1.2×', v: 50, r1: 1.20 },
+          { label: '1.8× PCR', v: 50, r1: 1.80 }
+        ],
+        double: [
+          { label: '0.50/+0.20', v: 100, r1: 0.50, r2: 0.20 },
+          { label: '0.55/+0.20', v: 100, r1: 0.55, r2: 0.20 },
+          { label: '0.60/+0.20', v: 100, r1: 0.60, r2: 0.20 },
+          { label: '0.60/+0.30', v: 100, r1: 0.60, r2: 0.30 },
+          { label: '0.80/+0.20', v: 100, r1: 0.80, r2: 0.20 }
+        ]
+      };
+
+      var mode = 'double';
+      var savedSingleR1 = 1.00;
+      var savedDoubleR1 = 0.55;
+      var savedDoubleR2 = 0.20;
+
+      function el(tag, attrs, parent) {
+        var n = document.createElementNS(NS, tag);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(n);
+        return n;
       }
+
+      function fmt(n, d) {
+        return Number(n.toFixed(d == null ? 1 : d)).toString();
+      }
+
+      function fmtBp(bp) {
+        if (bp >= 1000) return (bp / 1000).toFixed(2).replace(/\.?0+$/, '') + ' kb';
+        return Math.round(bp / 5) * 5 + ' bp';
+      }
+
+      function l50(r) {
+        if (r <= ANCHORS[0][0]) return ANCHORS[0][1];
+        var last = ANCHORS[ANCHORS.length - 1];
+        if (r >= last[0]) return last[1];
+        for (var i = 0; i < ANCHORS.length - 1; i++) {
+          var a = ANCHORS[i], b = ANCHORS[i + 1];
+          if (r >= a[0] && r <= b[0]) {
+            var t = (Math.log(r) - Math.log(a[0])) / (Math.log(b[0]) - Math.log(a[0]));
+            return Math.exp(Math.log(a[1]) + t * (Math.log(b[1]) - Math.log(a[1])));
+          }
+        }
+        return 210;
+      }
+
+      function pBind(L, r) {
+        return 1 / (1 + Math.pow(l50(r) / L, K_STEEP));
+      }
+
+      function xOf(L) {
+        return X0 + ((Math.log10(L) - LOG_MIN) / LOG_SPAN) * (X1 - X0);
+      }
+
+      function lOfX(x) {
+        var frac = Math.min(1, Math.max(0, (x - X0) / (X1 - X0)));
+        return Math.pow(10, LOG_MIN + frac * LOG_SPAN);
+      }
+
+      function yOf(p) {
+        return Y1 - p * (Y1 - Y0);
+      }
+
+      // Draw static log-scale grid once
+      (function buildGrid() {
+        [0, 0.5, 1].forEach(function (p) {
+          var y = yOf(p);
+          el('line', {
+            x1: X0, x2: X1, y1: y.toFixed(1), y2: y.toFixed(1),
+            stroke: 'var(--p-grid)', 'stroke-width': p === 0 ? '1.1' : '0.8',
+            'stroke-dasharray': p === 0.5 ? '3,3' : ''
+          }, gridG);
+          var lbl = el('text', {
+            x: X0 - 7, y: (y + 3.2).toFixed(1), 'text-anchor': 'end',
+            'font-size': '9', fill: 'var(--p-sub)'
+          }, gridG);
+          lbl.textContent = Math.round(p * 100) + '%';
+        });
+
+        var ticks = [
+          [50, '50'], [100, '100'], [150, '150'], [200, '200'],
+          [300, '300'], [500, '500'], [1000, '1k'], [2000, '2k']
+        ];
+        ticks.forEach(function (t) {
+          var x = xOf(t[0]);
+          el('line', {
+            x1: x.toFixed(1), x2: x.toFixed(1), y1: Y0, y2: Y1,
+            stroke: 'var(--p-grid)', 'stroke-width': '0.7'
+          }, gridG);
+          var lbl = el('text', {
+            x: x.toFixed(1), y: Y1 + 14, 'text-anchor': 'middle',
+            'font-size': '9', fill: 'var(--p-sub)'
+          }, gridG);
+          lbl.textContent = t[1];
+        });
+        var xCap = el('text', {
+          x: ((X0 + X1) / 2).toFixed(1), y: Y1 + 29, 'text-anchor': 'middle',
+          'font-size': '9', fill: 'var(--p-sub)', 'letter-spacing': '0.03em'
+        }, gridG);
+        xCap.textContent = 'dsDNA fragment length (bp, log scale)';
+
+        var badgeBg = el('rect', {
+          x: X1 - 63, y: 4, width: 63, height: 12.5, rx: 3,
+          fill: 'var(--p-bg)', stroke: 'var(--p-bd)', 'stroke-width': '0.8'
+        }, gridG);
+        badgeBg.setAttribute('opacity', '0.95');
+        var badge = el('text', {
+          x: X1 - 31.5, y: 12.7, 'text-anchor': 'middle',
+          'font-size': '7.2', 'font-weight': '700', 'letter-spacing': '0.09em',
+          fill: 'var(--p-sub)'
+        }, gridG);
+        badge.textContent = 'SCHEMATIC';
+      })();
+
+      function pathFor(pts, closeArea) {
+        var d = pts.map(function (pt, idx) {
+          return (idx === 0 ? 'M' : 'L') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1);
+        }).join(' ');
+        if (closeArea) {
+          d += ' L' + pts[pts.length - 1][0].toFixed(1) + ',' + Y1 + ' L' + pts[0][0].toFixed(1) + ',' + Y1 + ' Z';
+        }
+        return d;
+      }
+
+      function addPill(x, y, text, stroke, fill, textColor) {
+        var w = Math.max(46, text.length * 5.2 + 12);
+        var cx = Math.min(X1 - w / 2 - 2, Math.max(X0 + w / 2 + 2, x));
+        el('rect', {
+          x: (cx - w / 2).toFixed(1), y: (y - 7.5).toFixed(1), width: w.toFixed(1), height: 14,
+          rx: 3.5, fill: fill, stroke: stroke, 'stroke-width': '0.85'
+        }, markersG);
+        var t = el('text', {
+          x: cx.toFixed(1), y: (y + 2.4).toFixed(1), 'text-anchor': 'middle',
+          'font-size': '8.2', 'font-weight': '700', fill: textColor
+        }, markersG);
+        t.textContent = text;
+      }
+
+      function renderPresets() {
+        presetsEl.innerHTML = '';
+        PRESETS[mode].forEach(function (p) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sb-preset-btn';
+          b.textContent = p.label;
+          b.dataset.pr1 = p.r1;
+          if (p.r2 != null) b.dataset.pr2 = p.r2;
+          b.addEventListener('click', function () {
+            volEl.value = p.v;
+            r1El.value = p.r1;
+            if (mode === 'single') {
+              savedSingleR1 = p.r1;
+            } else {
+              savedDoubleR1 = p.r1;
+              savedDoubleR2 = p.r2;
+              r2El.value = p.r2;
+            }
+            update();
+          });
+          presetsEl.appendChild(b);
+        });
+      }
+
+      function setMode(next) {
+        mode = next;
+        modeBtns.forEach(function (b) {
+          var act = b.dataset.sbMode === mode;
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        if (mode === 'single') {
+          slidersWrap.classList.add('is-single');
+          r2Wrap.style.display = 'none';
+          r1Title.textContent = 'Bead ratio (r₁ · keep beads)';
+          r1El.min = '0.40';
+          r1El.max = '2.00';
+          r1El.step = '0.05';
+          r1El.classList.remove('amber');
+          r1Val.classList.remove('amber');
+          r1El.value = savedSingleR1;
+          r1Ticks.innerHTML = '<span>0.4×</span><span>0.8×</span><span>1.2×</span><span>1.6×</span><span>2.0×</span>';
+          legendEl.innerHTML =
+            '<span class="sb-legend-dot"><i style="background:var(--p-tgt,#0F766E);opacity:0.78"></i>Kept (beads)</span>' +
+            '<span class="sb-legend-dot"><i style="background:var(--p-sm,#7C3AED);opacity:0.55"></i>Discarded (sup.)</span>';
+        } else {
+          slidersWrap.classList.remove('is-single');
+          r2Wrap.style.display = '';
+          r1Title.textContent = '1st cut (r₁)';
+          r1El.min = '0.40';
+          r1El.max = '1.20';
+          r1El.step = '0.05';
+          r1El.classList.add('amber');
+          r1Val.classList.add('amber');
+          r1El.value = savedDoubleR1;
+          r2El.value = savedDoubleR2;
+          r1Ticks.innerHTML = '<span>0.4×</span><span>0.6×</span><span>0.8×</span><span>1.0×</span><span>1.2×</span>';
+          legendEl.innerHTML =
+            '<span class="sb-legend-dot"><i style="background:var(--p-tgt,#0F766E);opacity:0.8"></i>Kept (R2 pellet)</span>' +
+            '<span class="sb-legend-dot"><i style="background:var(--p-big,#B45309);opacity:0.65"></i>Discarded large (R1)</span>' +
+            '<span class="sb-legend-dot"><i style="background:var(--p-sm,#7C3AED);opacity:0.58"></i>Discarded short (R2)</span>';
+        }
+        renderPresets();
+        hoverG.style.display = 'none';
+        hoverOut.textContent = 'Hover curve to inspect fragment size';
+        update();
+      }
+
+      var lastState = { r1: 0.55, rc: 0.75 };
 
       function update() {
-        var v = Math.max(0, Number(volEl.value) || 0);
-        var r1 = Math.max(0, Number(r1El.value) || 0);
-        var r2 = Math.max(0, Number(r2El.value) || 0);
-        if (v <= 0 || r1 <= 0) {
-          outEl.textContent = '—';
-          mathEl.textContent = 'Enter positive sample volume and 1st ratio';
-          return;
+        var v = Math.max(1, Number(volEl.value) || 0);
+        var r1 = Number(r1El.value) || 0.55;
+        var r2 = mode === 'double' ? (Number(r2El.value) || 0.20) : 0;
+        if (mode === 'single') savedSingleR1 = r1;
+        else { savedDoubleR1 = r1; savedDoubleR2 = r2; }
+
+        var rc = Math.min(2.2, r1 + r2);
+        lastState = { r1: r1, rc: rc };
+
+        curvesG.innerHTML = '';
+        markersG.innerHTML = '';
+
+        var N = 220;
+        var ptsKept = [], ptsLarge = [], ptsShort = [];
+        var maxKept = 0, peakL = 200;
+        var sampleLs = [];
+
+        for (var i = 0; i <= N; i++) {
+          var L = Math.pow(10, LOG_MIN + (i / N) * LOG_SPAN);
+          var x = xOf(L);
+          sampleLs.push(L);
+          if (mode === 'single') {
+            var pb = pBind(L, r1);
+            ptsKept.push([x, yOf(pb)]);
+            ptsShort.push([x, yOf(1 - pb)]);
+          } else {
+            var p1 = pBind(L, r1);
+            var pc = pBind(L, rc);
+            var pKept = (1 - p1) * pc;
+            var pSh = (1 - p1) * (1 - pc);
+            ptsLarge.push([x, yOf(p1)]);
+            ptsShort.push([x, yOf(pSh)]);
+            ptsKept.push([x, yOf(pKept)]);
+            if (pKept > maxKept) { maxKept = pKept; peakL = L; }
+          }
         }
-        var b1 = v * r1;
-        var t1 = v + b1;
-        var f1 = (r1 / (1 + r1)) * 100;
-        if (r2 > 0) {
-          var b2 = v * r2;
-          var t2 = t1 + b2;
-          var rc = r1 + r2;
-          var f2 = (rc / (1 + rc)) * 100;
-          mathEl.innerHTML = 'R1: <strong>' + fmt(b1) + ' µL</strong> (total ' + fmt(t1) + ' µL · PEG <strong>' + fmt(f1) + '%</strong>) · R2: <strong>+' + fmt(b2) + ' µL</strong> (total ' + fmt(t2) + ' µL · PEG <strong>' + fmt(f2) + '%</strong>)';
-          outEl.textContent = 'Cumul. ' + rc.toFixed(2) + '×';
+
+        var b1 = v * r1, t1 = v + b1, f1 = (r1 / (1 + r1)) * 100;
+        var c1 = Math.round(l50(r1));
+
+        if (mode === 'single') {
+          r1Val.textContent = r1.toFixed(2) + '× (>' + fmtBp(c1) + ')';
+          el('path', { d: pathFor(ptsShort, true), fill: 'var(--p-sm-fill)' }, curvesG);
+          el('path', { d: pathFor(ptsShort, false), fill: 'none', stroke: 'var(--p-sm)', 'stroke-width': '1.2', 'stroke-dasharray': '3,2.5', opacity: '0.85' }, curvesG);
+          el('path', { d: pathFor(ptsKept, true), fill: 'var(--p-tgt-fill)' }, curvesG);
+          el('path', { d: pathFor(ptsKept, false), fill: 'none', stroke: 'var(--p-tgt)', 'stroke-width': '2.2', 'stroke-linecap': 'round' }, curvesG);
+
+          var xc = xOf(c1);
+          el('line', { x1: xc.toFixed(1), x2: xc.toFixed(1), y1: Y0, y2: Y1, stroke: 'var(--p-tgt)', 'stroke-width': '1.1', 'stroke-dasharray': '3,2.5' }, markersG);
+          el('circle', { cx: xc.toFixed(1), cy: yOf(0.5).toFixed(1), r: '3.4', fill: 'var(--p-tgt)', stroke: 'var(--p-bg)', 'stroke-width': '1.2' }, markersG);
+          addPill(xc, Y0 + 9, 'L50 ~' + fmtBp(c1), 'var(--p-tgt)', 'var(--p-bg)', 'var(--p-tgt)');
+
+          mathEl.innerHTML = 'Add <strong>' + fmt(b1) + ' µL</strong> beads (total ' + fmt(t1) + ' µL · PEG <strong>' + fmt(f1) + '%</strong>)';
+          outEl.textContent = r1.toFixed(2) + '× · > ~' + fmtBp(c1);
         } else {
-          mathEl.innerHTML = 'Single-sided: add <strong>' + fmt(b1) + ' µL</strong> beads (total ' + fmt(t1) + ' µL · PEG <strong>' + fmt(f1) + '%</strong>)';
-          outEl.textContent = r1.toFixed(2) + '× Left-Side';
+          var c2 = Math.round(l50(rc));
+          var b2 = v * r2, t2 = t1 + b2, f2 = (rc / (1 + rc)) * 100;
+          r1Val.textContent = r1.toFixed(2) + '× (~' + fmtBp(c1) + ')';
+          r2Val.textContent = '+' + r2.toFixed(2) + '× → ' + rc.toFixed(2) + '×';
+
+          el('path', { d: pathFor(ptsLarge, true), fill: 'var(--p-big-fill)' }, curvesG);
+          el('path', { d: pathFor(ptsLarge, false), fill: 'none', stroke: 'var(--p-big)', 'stroke-width': '1.3', 'stroke-dasharray': '3,2.2', opacity: '0.88' }, curvesG);
+          el('path', { d: pathFor(ptsShort, true), fill: 'var(--p-sm-fill)' }, curvesG);
+          el('path', { d: pathFor(ptsShort, false), fill: 'none', stroke: 'var(--p-sm)', 'stroke-width': '1.3', 'stroke-dasharray': '3,2.2', opacity: '0.85' }, curvesG);
+          el('path', { d: pathFor(ptsKept, true), fill: 'var(--p-tgt-fill)' }, curvesG);
+          el('path', { d: pathFor(ptsKept, false), fill: 'none', stroke: 'var(--p-tgt)', 'stroke-width': '2.3', 'stroke-linecap': 'round' }, curvesG);
+
+          var x1m = xOf(c1), x2m = xOf(c2);
+          el('line', { x1: x1m.toFixed(1), x2: x1m.toFixed(1), y1: Y0, y2: Y1, stroke: 'var(--p-big)', 'stroke-width': '0.95', 'stroke-dasharray': '2.5,2.5', opacity: '0.72' }, markersG);
+          el('line', { x1: x2m.toFixed(1), x2: x2m.toFixed(1), y1: Y0, y2: Y1, stroke: 'var(--p-sm)', 'stroke-width': '0.95', 'stroke-dasharray': '2.5,2.5', opacity: '0.72' }, markersG);
+
+          var xp = xOf(peakL), yp = yOf(maxKept);
+          var winLo = null, winHi = null;
+          for (var j = 0; j < sampleLs.length; j++) {
+            var yVal = (1 - pBind(sampleLs[j], r1)) * pBind(sampleLs[j], rc);
+            if (yVal >= maxKept * 0.5) {
+              if (winLo === null) winLo = sampleLs[j];
+              winHi = sampleLs[j];
+            }
+          }
+          el('circle', { cx: xp.toFixed(1), cy: yp.toFixed(1), r: '3.6', fill: 'var(--p-tgt)', stroke: 'var(--p-bg)', 'stroke-width': '1.3' }, markersG);
+          var pkPct = Math.round(maxKept * 100);
+          var pkText = 'peak ~' + fmtBp(peakL) + ' (' + pkPct + '%)';
+          var pillY = Math.max(Y0 + 10, yp - 14);
+          addPill(xp, pillY, pkText, maxKept < 0.4 ? 'var(--p-warn)' : 'var(--p-tgt)', 'var(--p-bg)', maxKept < 0.4 ? 'var(--p-warn)' : 'var(--p-tgt)');
+
+          // Place small non-overlapping R1 / R2 cutoff tags near top only when wide enough
+          if (Math.abs(x1m - x2m) > 54) {
+            var r2Lbl = el('text', { x: (x2m - 4).toFixed(1), y: Y1 - 5, 'text-anchor': 'end', 'font-size': '7.6', 'font-weight': '600', fill: 'var(--p-sm)' }, markersG);
+            r2Lbl.textContent = 'R2 ~' + fmtBp(c2);
+            var r1Lbl = el('text', { x: (x1m + 4).toFixed(1), y: Y1 - 5, 'text-anchor': 'start', 'font-size': '7.6', 'font-weight': '600', fill: 'var(--p-big)' }, markersG);
+            r1Lbl.textContent = 'R1 ~' + fmtBp(c1);
+          }
+
+          var winStr = (winLo && winHi) ? ('~' + Math.round(winLo / 5) * 5 + '–' + Math.round(winHi / 5) * 5 + ' bp') : '—';
+          var warnHtml = maxKept < 0.4 ? ' · <span style="color:#B31B1B;font-weight:700">narrow window (low yield)</span>' : '';
+          mathEl.innerHTML = 'R1: <strong>' + fmt(b1) + ' µL</strong> (PEG <strong>' + fmt(f1) + '%</strong>) · R2: <strong>+' + fmt(b2) + ' µL</strong> (total ' + fmt(t2) + ' µL · PEG <strong>' + fmt(f2) + '%</strong>)' + warnHtml;
+          outEl.textContent = 'Cumul. ' + rc.toFixed(2) + '× · ' + winStr;
         }
-        var sig = [Number(volEl.value), Number(r1El.value), Number(r2El.value)];
-        presets.forEach(function (btn) {
-          var p = btn.dataset.sbPreset.split(',').map(Number);
-          btn.classList.toggle('active', p[0] === sig[0] && Math.abs(p[1] - sig[1]) < 1e-4 && Math.abs(p[2] - sig[2]) < 1e-4);
+
+        // Highlight matching preset button
+        Array.from(presetsEl.children).forEach(function (btn) {
+          var mr1 = Math.abs(Number(btn.dataset.pr1) - r1) < 1e-4;
+          var mr2 = mode === 'single' ? true : Math.abs(Number(btn.dataset.pr2) - r2) < 1e-4;
+          btn.classList.toggle('active', mr1 && mr2);
         });
       }
 
-      [volEl, r1El, r2El].forEach(function (el) { el.addEventListener('input', update); });
-      presets.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var p = btn.dataset.sbPreset.split(',');
-          volEl.value = p[0];
-          r1El.value = p[1];
-          r2El.value = p[2];
-          update();
-        });
+      function handlePointer(evt) {
+        var rect = svgEl.getBoundingClientRect();
+        var sx = ((evt.clientX - rect.left) / rect.width) * 680;
+        if (sx < X0 || sx > X1) {
+          hoverG.style.display = 'none';
+          hoverOut.textContent = 'Hover curve to inspect fragment size';
+          return;
+        }
+        var L = lOfX(sx);
+        hoverG.style.display = '';
+        hoverLine.setAttribute('x1', sx.toFixed(1));
+        hoverLine.setAttribute('x2', sx.toFixed(1));
+        if (mode === 'single') {
+          var pk = pBind(L, lastState.r1);
+          hoverDot.setAttribute('cx', sx.toFixed(1));
+          hoverDot.setAttribute('cy', yOf(pk).toFixed(1));
+          hoverOut.textContent = fmtBp(L) + ': Kept ' + Math.round(pk * 100) + '% · Lost ' + Math.round((1 - pk) * 100) + '%';
+        } else {
+          var p1 = pBind(L, lastState.r1);
+          var pc = pBind(L, lastState.rc);
+          var pk2 = (1 - p1) * pc;
+          var psh = (1 - p1) * (1 - pc);
+          hoverDot.setAttribute('cx', sx.toFixed(1));
+          hoverDot.setAttribute('cy', yOf(pk2).toFixed(1));
+          hoverOut.textContent = fmtBp(L) + ': Kept ' + Math.round(pk2 * 100) + '% · Large ' + Math.round(p1 * 100) + '% · Short ' + Math.round(psh * 100) + '%';
+        }
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { setMode(btn.dataset.sbMode); });
       });
-      update();
+      [volEl, r1El, r2El].forEach(function (inp) { inp.addEventListener('input', update); });
+      hitRect.addEventListener('pointermove', handlePointer);
+      hitRect.addEventListener('pointerdown', handlePointer);
+      svgEl.addEventListener('pointerleave', function () {
+        hoverG.style.display = 'none';
+        hoverOut.textContent = 'Hover curve to inspect fragment size';
+      });
+
+      setMode('double');
     })();
   </script>
 </body>
