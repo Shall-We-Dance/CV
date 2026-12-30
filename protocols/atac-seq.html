@@ -21,15 +21,25 @@
       --a-div: #CFC7BA;
       --a-dna: #2563EB;
       --a-dna-soft: rgba(37, 99, 235, 0.12);
-      --a-nuc: #A08C76;
-      --a-nuc-fill: #E7DED1;
+      --a-nuc: #8C735B;
+      --a-nuc-top: #F2E8D8;
+      --a-nuc-fill: #DFCBB2;
+      --a-nuc-shade: #C7AD8E;
       --a-tn5: #0F766E;
       --a-tn5-soft: rgba(15, 118, 110, 0.14);
       --a-p5: #B31B1B;
+      --a-p5-soft: rgba(179, 27, 27, 0.12);
       --a-p7: #A21CAF;
+      --a-p7-soft: rgba(162, 28, 175, 0.11);
+      --a-idx: #B45309;
+      --a-idx-soft: rgba(180, 83, 9, 0.13);
+      --a-mag-n: #C0392B;
+      --a-mag-s: #334155;
+      --a-step-bg: rgba(255, 255, 255, 0.56);
       --a-cell: #78716C;
       --a-cell-soft: rgba(120, 113, 108, 0.08);
       --a-bead: #475569;
+      --a-liq: rgba(37, 99, 235, 0.08);
       margin: 0;
     }
     html[data-theme="dark"] .atac-fig {
@@ -40,16 +50,34 @@
       --a-div: #443E38;
       --a-dna: #60A5FA;
       --a-dna-soft: rgba(96, 165, 250, 0.16);
-      --a-nuc: #C4B19B;
-      --a-nuc-fill: #3A332C;
+      --a-nuc: #C9B296;
+      --a-nuc-top: #5C4B3B;
+      --a-nuc-fill: #45382B;
+      --a-nuc-shade: #2E251C;
       --a-tn5: #2DD4BF;
       --a-tn5-soft: rgba(45, 212, 191, 0.16);
       --a-p5: #F87171;
+      --a-p5-soft: rgba(248, 113, 113, 0.15);
       --a-p7: #E879F9;
+      --a-p7-soft: rgba(232, 121, 249, 0.14);
+      --a-idx: #FBBF24;
+      --a-idx-soft: rgba(251, 191, 36, 0.16);
+      --a-mag-n: #DC4C3E;
+      --a-mag-s: #64748B;
+      --a-step-bg: rgba(255, 255, 255, 0.035);
       --a-cell: #A8A29E;
       --a-cell-soft: rgba(168, 162, 158, 0.1);
       --a-bead: #94A3B8;
+      --a-liq: rgba(96, 165, 250, 0.1);
     }
+    .seq-s5 { color: #B31B1B; font-weight: 600; }
+    .seq-s7 { color: #A21CAF; font-weight: 600; }
+    .seq-me { color: #0F766E; font-weight: 600; }
+    .seq-idx { color: #B45309; font-weight: 600; }
+    html[data-theme="dark"] .seq-s5 { color: #F87171; }
+    html[data-theme="dark"] .seq-s7 { color: #E879F9; }
+    html[data-theme="dark"] .seq-me { color: #2DD4BF; }
+    html[data-theme="dark"] .seq-idx { color: #FBBF24; }
     .atac-svg-wrap {
       background: var(--a-bg);
       border: 1px solid var(--a-bd);
@@ -103,15 +131,69 @@
         --a-div: #CFC7BA !important;
         --a-dna: #1D4ED8 !important;
         --a-dna-soft: rgba(37, 99, 235, 0.12) !important;
-        --a-nuc: #8A7662 !important;
-        --a-nuc-fill: #E7DED1 !important;
+        --a-nuc: #7A634E !important;
+        --a-nuc-top: #F2E8D8 !important;
+        --a-nuc-fill: #DFCBB2 !important;
+        --a-nuc-shade: #C7AD8E !important;
         --a-tn5: #0F766E !important;
         --a-tn5-soft: rgba(15, 118, 110, 0.14) !important;
         --a-p5: #B31B1B !important;
+        --a-p5-soft: rgba(179, 27, 27, 0.12) !important;
         --a-p7: #A21CAF !important;
+        --a-p7-soft: rgba(162, 28, 175, 0.11) !important;
+        --a-idx: #B45309 !important;
+        --a-idx-soft: rgba(180, 83, 9, 0.13) !important;
+        --a-mag-n: #C0392B !important;
+        --a-mag-s: #334155 !important;
+        --a-step-bg: rgba(255, 255, 255, 0.72) !important;
         --a-cell: #57534E !important;
         --a-cell-soft: rgba(120, 113, 108, 0.08) !important;
         --a-bead: #475569 !important;
+        --a-liq: rgba(37, 99, 235, 0.08) !important;
+      }
+      .seq-s5 { color: #B31B1B !important; }
+      .seq-s7 { color: #A21CAF !important; }
+      .seq-me { color: #0F766E !important; }
+      .seq-idx { color: #B45309 !important; }
+      .atac-mech-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .atac-mech-card .atac-svg-wrap {
+        padding: 7px 8px 5px;
+      }
+      .atac-mech-card .oligo-table td {
+        padding: 4.5px 8px;
+      }
+      .atac-step-tight {
+        padding: 9px 14px !important;
+        margin-bottom: 8px !important;
+      }
+      .atac-step-tight .proto-section-heading {
+        margin-bottom: 5px;
+        padding-bottom: 3px;
+      }
+      .atac-step-tight .steps-list {
+        gap: 3px;
+      }
+      .atac-step-tight .steps-list li {
+        font-size: 8.6pt;
+        line-height: 1.38;
+      }
+      .atac-step-tight .premix-table th,
+      .atac-step-tight .premix-table td,
+      .atac-step-tight .cycler-table th,
+      .atac-step-tight .cycler-table td {
+        padding: 3.5px 7.5px;
+        font-size: 8pt;
+      }
+      .atac-step-tight .critical-box {
+        margin-top: 7px !important;
+        padding: 5px 9px;
+      }
+      .atac-step-tight .ref-list li {
+        font-size: 8pt;
+        line-height: 1.35;
       }
       .atac-svg-wrap {
         overflow: visible;
@@ -182,7 +264,7 @@
           <div>
             <p class="proto-eyebrow mono">Sequencing · Chromatin · Vazyme TD502</p>
             <h1 class="proto-title">Native ATAC-seq</h1>
-            <p class="proto-subtitle">The <span class="abbr-key">A</span>ssay for <span class="abbr-key">T</span>ransposase-<span class="abbr-key">A</span>ccessible <span class="abbr-key">C</span>hromatin with <span class="abbr-key">Seq</span>uencing (Vazyme)</p>
+            <p class="proto-subtitle">The <span class="abbr-key">A</span>ssay for <span class="abbr-key">T</span>ransposase-<span class="abbr-key">A</span>ccessible <span class="abbr-key">C</span>hromatin with <span class="abbr-key">Seq</span>uencing</p>
             <div class="proto-meta mono">
               <span class="proto-meta-pill accent">rev.1.6</span>
               <span class="proto-meta-pill">Updated Aug 3, 2025</span>
@@ -206,6 +288,7 @@
               <a href="#lysis-buffer">Lysis Buffer [−]</a>
               <a href="#spike-in-seq">Spike-in Sequence</a>
               <a href="#overview">Workflow Overview</a>
+              <a href="#nextera-mechanism">Nextera Adaptor Mechanism</a>
               <a href="#harvest-lysis">I. Harvest &amp; Lysis</a>
               <a href="#tagmentation">II. Tn5 Tagmentation</a>
               <a href="#pcr">III. PCR Amplification</a>
@@ -295,7 +378,7 @@
                 <div class="reagent-alt-body">
                   <span class="reagent-alt-tag">or</span>
                   <strong><em>E. coli</em> λDNA (5 ng/mL, 300 bp)<sub class="state">(aq)</sub></strong>
-                  <span class="cat-no mono">(Vazyme, NS101-01) · <span class="storage-tag">Store at −20 °C</span></span>
+                  <span class="cat-no mono"><span class="storage-tag">Store at −20 °C</span></span>
                   <p class="reagent-note">In Tris-HCl (10 mM, pH 8.0)<sub class="state">(aq)</sub> · see <a href="#spike-in-seq">300 bp sequence below</a>.</p>
                 </div>
               </div>
@@ -484,7 +567,7 @@
                 <td class="oligo-name-cell"><span class="oligo-name"><em>E. coli</em> λDNA</span><span class="oligo-sub">300 bp · 5 ng/mL</span></td>
                 <td>
                   <span class="seq-mono">ATAACTCAATGTTGGCCTGTATAGCTTCAGTGATTGCGATTCGCCTGTCTCTGCCTAATCCAAACTCTTTACCCGTCCTTGGGTCCCTGTAGCAGTAATATCCATTGTTTCTTATATAAAGGTTAGGGGGTAAATCCCGGCGCTCATGACTTCGCCTTCTTCCCATTTCTGATCCTCTTCAAAAGGCCACCTGTTACTGGTCGATTTAAGTCAACCTTTACCGCTGATTCGTGGAACAGATACTCTCTTCCATCCTTAACCGGAGGTGGGAATATCCTGCATTCCCGAACCCATCGACGA</span>
-                  <span class="oligo-note">Stored in Tris-HCl (10 mM, pH 8.0)<sub class="state">(aq)</sub> (Vazyme, NS101-01). Normalization reads constitute ~0.5% of total sequencing reads.</span>
+                  <span class="oligo-note">Stored in Tris-HCl (10 mM, pH 8.0)<sub class="state">(aq)</sub>. Normalization reads constitute ~0.5% of total sequencing reads.</span>
                 </td>
               </tr>
             </tbody>
@@ -507,116 +590,502 @@
         </div>
         <figure class="atac-fig">
           <div class="atac-svg-wrap">
-            <svg viewBox="0 0 760 162" width="760" height="162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-stage Native ATAC-seq workflow: Digitonin cell lysis, Tn5 tagmentation of open chromatin, SDS stop and cleanup, index PCR amplification, and SPRI size selection">
+            <svg viewBox="0 0 760 178" width="760" height="178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-stage Native ATAC-seq workflow: Digitonin cell lysis, Tn5 tagmentation of nucleosome-free open chromatin, SDS release of Tn5 and SPRI magnetic bead cleanup, index PCR amplification, and double-sided SPRI size selection">
               <defs>
                 <marker id="atac-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                   <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-sub)" />
                 </marker>
+                <marker id="atac-arr-sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-sub)" />
+                </marker>
+                <linearGradient id="atac-nuc-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="var(--a-nuc-shade)" />
+                  <stop offset="32%" stop-color="var(--a-nuc-top)" />
+                  <stop offset="72%" stop-color="var(--a-nuc-fill)" />
+                  <stop offset="100%" stop-color="var(--a-nuc-shade)" />
+                </linearGradient>
+                <clipPath id="atac-tube-clip">
+                  <path d="M367,79 L393,79 L393,103 C393,109 385,117 380,121 C375,117 367,109 367,103 Z" />
+                </clipPath>
               </defs>
 
               <!-- Broken vertical dividers around transition arrows -->
               <g stroke="var(--a-div)" stroke-width="1" stroke-dasharray="3 3">
-                <line x1="142" y1="16" x2="142" y2="68" /><line x1="142" y1="98" x2="142" y2="148" />
-                <line x1="312" y1="16" x2="312" y2="68" /><line x1="312" y1="98" x2="312" y2="148" />
-                <line x1="464" y1="16" x2="464" y2="68" /><line x1="464" y1="98" x2="464" y2="148" />
-                <line x1="612" y1="16" x2="612" y2="68" /><line x1="612" y1="98" x2="612" y2="148" />
+                <line x1="138" y1="16" x2="138" y2="74" /><line x1="138" y1="104" x2="138" y2="162" />
+                <line x1="316" y1="16" x2="316" y2="74" /><line x1="316" y1="104" x2="316" y2="162" />
+                <line x1="466" y1="16" x2="466" y2="74" /><line x1="466" y1="104" x2="466" y2="162" />
+                <line x1="612" y1="16" x2="612" y2="74" /><line x1="612" y1="104" x2="612" y2="162" />
               </g>
 
               <!-- Arrows between stages -->
               <g stroke="var(--a-sub)" stroke-width="1.2" marker-end="url(#atac-arr)">
-                <line x1="130" y1="83" x2="153" y2="83" />
-                <line x1="300" y1="83" x2="323" y2="83" />
-                <line x1="452" y1="83" x2="475" y2="83" />
-                <line x1="600" y1="83" x2="623" y2="83" />
+                <line x1="126" y1="89" x2="149" y2="89" />
+                <line x1="304" y1="89" x2="327" y2="89" />
+                <line x1="454" y1="89" x2="477" y2="89" />
+                <line x1="600" y1="89" x2="623" y2="89" />
               </g>
 
               <!-- Stage 1: Lysis -->
-              <text class="m" x="66" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">1 · LYSIS</text>
-              <circle cx="66" cy="80" r="34" fill="var(--a-cell-soft)" stroke="var(--a-cell)" stroke-width="1.5" stroke-dasharray="6 4" />
-              <circle cx="66" cy="80" r="19" fill="var(--a-dna-soft)" stroke="var(--a-dna)" stroke-width="1.2" />
-              <!-- Mini chromatin fiber inside nucleus -->
-              <path d="M53,82 Q58,72 64,80 T78,76" fill="none" stroke="var(--a-dna)" stroke-width="1.5" stroke-linecap="round" />
-              <circle cx="57" cy="79" r="3.2" fill="var(--a-nuc-fill)" stroke="var(--a-nuc)" stroke-width="0.9" />
-              <circle cx="71" cy="77" r="3.2" fill="var(--a-nuc-fill)" stroke="var(--a-nuc)" stroke-width="0.9" />
-              <!-- Digitonin pores on membrane -->
-              <circle cx="38" cy="61" r="2.2" fill="var(--a-tn5)" />
-              <circle cx="96" cy="66" r="2.2" fill="var(--a-tn5)" />
-              <circle cx="62" cy="114" r="2.2" fill="var(--a-tn5)" />
-              <text x="66" y="131" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">20–5,000 cells</text>
-              <text class="m" x="66" y="144" text-anchor="middle" font-size="7.4" fill="var(--a-sub)">0.05% Digitonin · 10 min</text>
+              <text class="m" x="65" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">1 · LYSIS</text>
+              <circle cx="65" cy="86" r="35" fill="var(--a-cell-soft)" stroke="var(--a-cell)" stroke-width="1.5" stroke-dasharray="6 4" />
+              <circle cx="65" cy="86" r="20" fill="var(--a-dna-soft)" stroke="var(--a-dna)" stroke-width="1.2" />
+              <!-- Mini chromatin fiber with two miniature histone cores inside nucleus -->
+              <path d="M51,89 C55,77 61,77 65,86 C69,95 75,93 79,82" fill="none" stroke="var(--a-dna)" stroke-width="1.55" stroke-linecap="round" />
+              <ellipse cx="57" cy="82" rx="4.2" ry="3.2" fill="url(#atac-nuc-grad)" stroke="var(--a-nuc)" stroke-width="0.9" />
+              <ellipse cx="73" cy="89" rx="4.2" ry="3.2" fill="url(#atac-nuc-grad)" stroke="var(--a-nuc)" stroke-width="0.9" />
+              <!-- Digitonin pores perforating plasma membrane -->
+              <circle cx="37" cy="65" r="2.4" fill="var(--a-tn5)" />
+              <circle cx="96" cy="72" r="2.4" fill="var(--a-tn5)" />
+              <circle cx="61" cy="121" r="2.4" fill="var(--a-tn5)" />
+              <text x="65" y="145" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">20–5,000 cells</text>
+              <text class="m" x="65" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">0.05% Digitonin · 10 min</text>
 
-              <!-- Stage 2: Tn5 Tagmentation -->
+              <!-- Stage 2: Tn5 Tagmentation (3D nucleosome barrels + dimeric Tn5 + dsDNA) -->
               <text class="m" x="227" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">2 · TAGMENTATION</text>
-              <!-- DNA strand passing around nucleosomes with open NFR -->
-              <line x1="160" y1="88" x2="294" y2="88" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <!-- Flanking nucleosomes -->
-              <ellipse cx="177" cy="83" rx="11" ry="8.5" fill="var(--a-nuc-fill)" stroke="var(--a-nuc)" stroke-width="1.3" />
-              <ellipse cx="277" cy="83" rx="11" ry="8.5" fill="var(--a-nuc-fill)" stroke="var(--a-nuc)" stroke-width="1.3" />
-              <!-- Wrap arc on nucleosomes -->
-              <path d="M167,85 C167,72 187,72 187,85" fill="none" stroke="var(--a-dna)" stroke-width="2" />
-              <path d="M267,85 C267,72 287,72 287,85" fill="none" stroke="var(--a-dna)" stroke-width="2" />
-              <!-- Dimeric Tn5 transposome inserting P5/P7 into open chromatin -->
-              <path d="M217,62.5 C210,62.5 206,65.8 206,70 C206,74.2 210,77.5 217,77.5 C221.2,77.5 224.6,76.3 227,74.8 C229.4,76.3 232.8,77.5 237,77.5 C244,77.5 248,74.2 248,70 C248,65.8 244,62.5 237,62.5 C232.8,62.5 229.4,63.7 227,65.2 C224.6,63.7 221.2,62.5 217,62.5 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.25" />
-              <text class="m" x="227" y="72.6" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
-              <!-- Adaptor tails -->
-              <path d="M214,77 L214,91 L204,96" fill="none" stroke="var(--a-p5)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M240,77 L240,91 L250,96" fill="none" stroke="var(--a-p7)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              <text class="m" x="200" y="106" text-anchor="end" font-size="7.2" font-weight="700" fill="var(--a-p5)">P5</text>
-              <text class="m" x="254" y="106" text-anchor="start" font-size="7.2" font-weight="700" fill="var(--a-p7)">P7</text>
-              <text class="m" x="227" y="54" text-anchor="middle" font-size="7" fill="var(--a-sub)">open chromatin (NFR)</text>
-              <text x="227" y="131" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">TTE V5 + 5× TTBL</text>
-              <text class="m" x="227" y="144" text-anchor="middle" font-size="7.4" fill="var(--a-sub)">37 °C · 30 min</text>
+              <text class="m" x="227" y="34" text-anchor="middle" font-size="6.9" fill="var(--a-sub)">open chromatin (NFR)</text>
 
-              <!-- Stage 3: Stop & Cleanup -->
-              <text class="m" x="388" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">3 · STOP &amp; CLEAN</text>
-              <!-- Released tagged fragment -->
-              <line x1="342" y1="73" x2="360" y2="73" stroke="var(--a-p5)" stroke-width="2.8" stroke-linecap="round" />
-              <line x1="361" y1="73" x2="415" y2="73" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="361" y1="81" x2="415" y2="81" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="416" y1="81" x2="434" y2="81" stroke="var(--a-p7)" stroke-width="2.8" stroke-linecap="round" />
-              <text class="m" x="351" y="65" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p5)">P5</text>
-              <text class="m" x="425" y="92" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p7)">P7</text>
-              <!-- Beads / PCI dot badge -->
-              <circle cx="378" cy="103" r="3.4" fill="var(--a-bead)" />
-              <circle cx="388" cy="107" r="3.4" fill="var(--a-bead)" opacity="0.72" />
-              <circle cx="398" cy="103" r="3.4" fill="var(--a-bead)" />
-              <text x="388" y="131" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">10% SDS · 55 °C</text>
-              <text class="m" x="388" y="144" text-anchor="middle" font-size="7.4" fill="var(--a-sub)">3× SPRI / PCI → 29 µL</text>
+              <!-- Incoming / outgoing linker dsDNA (behind nucleosomes) -->
+              <g fill="none" stroke="var(--a-dna)" stroke-width="2.1" stroke-linecap="round">
+                <path d="M153,104 C157,104 160,101 163,97" />
+                <path d="M153,109 C158,109 162,106 165,101" />
+                <path d="M291,97 C294,101 297,104 301,104" />
+                <path d="M289,101 C292,106 296,109 301,109" />
+              </g>
+
+              <!-- Left Nucleosome Barrel (histone octamer cylinder) -->
+              <g>
+                <path d="M161,85 L161,107 A14,5.2 0 0 0 189,107 L189,85 Z" fill="url(#atac-nuc-grad)" stroke="var(--a-nuc)" stroke-width="1.2" />
+                <ellipse cx="175" cy="85" rx="14" ry="5.2" fill="var(--a-nuc-top)" stroke="var(--a-nuc)" stroke-width="1.2" />
+                <path d="M168,85 C172,83.5 178,83.5 182,85" fill="none" stroke="var(--a-nuc)" stroke-width="0.7" opacity="0.55" />
+                <!-- DNA wrapping 1.7 turns around left barrel (halo then solid blue) -->
+                <path d="M159.5,95 C163,101 187,101 190.5,94.5" fill="none" stroke="var(--a-bg)" stroke-width="5.6" stroke-linecap="round" />
+                <path d="M159.5,95 C163,101 187,101 190.5,94.5" fill="none" stroke="var(--a-dna)" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M159.5,102.5 C163,108.5 187,108.5 190.5,102" fill="none" stroke="var(--a-bg)" stroke-width="5.4" stroke-linecap="round" />
+                <path d="M159.5,102.5 C163,108.5 187,108.5 190.5,102" fill="none" stroke="var(--a-dna)" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M159.5,88.5 C163,93.5 187,93.5 190.5,88.5" fill="none" stroke="var(--a-dna)" stroke-width="1.4" stroke-dasharray="2.5 2" opacity="0.7" />
+              </g>
+
+              <!-- Right Nucleosome Barrel -->
+              <g>
+                <path d="M265,85 L265,107 A14,5.2 0 0 0 293,107 L293,85 Z" fill="url(#atac-nuc-grad)" stroke="var(--a-nuc)" stroke-width="1.2" />
+                <ellipse cx="279" cy="85" rx="14" ry="5.2" fill="var(--a-nuc-top)" stroke="var(--a-nuc)" stroke-width="1.2" />
+                <path d="M272,85 C276,83.5 282,83.5 286,85" fill="none" stroke="var(--a-nuc)" stroke-width="0.7" opacity="0.55" />
+                <path d="M263.5,95 C267,101 291,101 294.5,94.5" fill="none" stroke="var(--a-bg)" stroke-width="5.6" stroke-linecap="round" />
+                <path d="M263.5,95 C267,101 291,101 294.5,94.5" fill="none" stroke="var(--a-dna)" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M263.5,102.5 C267,108.5 291,108.5 294.5,102" fill="none" stroke="var(--a-bg)" stroke-width="5.4" stroke-linecap="round" />
+                <path d="M263.5,102.5 C267,108.5 291,108.5 294.5,102" fill="none" stroke="var(--a-dna)" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M263.5,88.5 C267,93.5 291,93.5 294.5,88.5" fill="none" stroke="var(--a-dna)" stroke-width="1.4" stroke-dasharray="2.5 2" opacity="0.7" />
+              </g>
+
+              <!-- Open NFR double-stranded DNA arching up into Tn5 dimer cleft -->
+              <g fill="none" stroke="var(--a-dna)" stroke-width="2.1" stroke-linecap="round">
+                <path d="M190.5,94.5 C201,94 205,83 227,83 C249,83 253,94 263.5,94.5" />
+                <path d="M190.5,102 C204,101 208,90 227,90 C246,90 250,101 263.5,102" />
+              </g>
+              <!-- Base-pair rungs inside open NFR bridge -->
+              <g stroke="var(--a-dna)" stroke-width="0.9" opacity="0.55">
+                <line x1="210" y1="86.8" x2="211.5" y2="92.8" />
+                <line x1="216" y1="84.5" x2="216.8" y2="90.8" />
+                <line x1="222" y1="83.3" x2="222.2" y2="90" />
+                <line x1="232" y1="83.3" x2="231.8" y2="90" />
+                <line x1="238" y1="84.5" x2="237.2" y2="90.8" />
+                <line x1="244" y1="86.8" x2="242.5" y2="92.8" />
+              </g>
+
+              <!-- Symmetrical Dimeric Tn5 Transposome holding s5/ME (left) & s7/ME (right) -->
+              <path d="M214,44 C205,44 199,51 199,60 C199,69 205,76 215,76 C220.5,76 224.2,74 227,70.5 C229.8,74 233.5,76 239,76 C249,76 255,69 255,60 C255,51 249,44 240,44 C234,44 229.8,46.8 227,51 C224.2,46.8 220,44 214,44 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.4" />
+              <line x1="227" y1="53" x2="227" y2="68" stroke="var(--a-tn5)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.7" />
+              <text class="m" x="227" y="62.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+
+              <!-- Loaded ME (teal) + s5 (crimson) & s7 (magenta) adaptor arms inserting cleanly -->
+              <path d="M217,74.5 L217,86" fill="none" stroke="var(--a-tn5)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M217,86 L210,113 L199,113" fill="none" stroke="var(--a-p5)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M237,74.5 L237,86" fill="none" stroke="var(--a-tn5)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M237,86 L244,113 L255,113" fill="none" stroke="var(--a-p7)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <text class="m" x="196" y="116" text-anchor="end" font-size="7.2" font-weight="700" fill="var(--a-p5)">s5</text>
+              <text class="m" x="258" y="116" text-anchor="start" font-size="7.2" font-weight="700" fill="var(--a-p7)">s7</text>
+
+              <text x="227" y="145" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">TTE V5 + 5× TTBL</text>
+              <text class="m" x="227" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">37 °C · 30 min</text>
+
+              <!-- Stage 3: SDS strips Tn5 + Magnetic SPRI Tube (no mystery dots) -->
+              <text class="m" x="391" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">3 · STOP &amp; CLEAN</text>
+              <!-- Detached Tn5 floating off -->
+              <ellipse cx="391" cy="39" rx="20" ry="8" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1" stroke-dasharray="2.5 1.8" />
+              <text class="m" x="391" y="41.4" text-anchor="middle" font-size="6.4" font-weight="600" fill="var(--a-tn5)">Tn5 off</text>
+              <line x1="391" y1="56" x2="391" y2="48.5" stroke="var(--a-sub)" stroke-width="0.95" marker-end="url(#atac-arr-sm)" />
+              <text class="m" x="408" y="53" font-size="6" fill="var(--a-sub)">SDS</text>
+              <!-- Released tagged gapped dsDNA -->
+              <line x1="344" y1="61" x2="361" y2="61" stroke="var(--a-p5)" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="361" y1="61" x2="371" y2="61" stroke="var(--a-tn5)" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="371" y1="61" x2="417" y2="61" stroke="var(--a-dna)" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="365" y1="67" x2="411" y2="67" stroke="var(--a-dna)" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="411" y1="67" x2="421" y2="67" stroke="var(--a-tn5)" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="421" y1="67" x2="438" y2="67" stroke="var(--a-p7)" stroke-width="2.4" stroke-linecap="round" />
+
+              <!-- Tapered microtube on mini N/S bar magnet -->
+              <g>
+                <!-- Liquid inside tube -->
+                <rect x="366" y="88" width="28" height="34" fill="var(--a-liq)" clip-path="url(#atac-tube-clip)" />
+                <!-- SPRI paramagnetic bead pellet pulled to the right wall by magnet -->
+                <ellipse cx="390.5" cy="100" rx="3.4" ry="8.5" fill="var(--a-bead)" clip-path="url(#atac-tube-clip)" />
+                <!-- Tube outline + closed rim -->
+                <path d="M367,79 L393,79 L393,103 C393,109 385,117 380,121 C375,117 367,109 367,103 Z" fill="none" stroke="var(--a-cell)" stroke-width="1.3" stroke-linejoin="round" />
+                <line x1="364" y1="79" x2="396" y2="79" stroke="var(--a-cell)" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="367.5" y1="88" x2="392.5" y2="88" stroke="var(--a-dna)" stroke-width="0.8" opacity="0.45" />
+                <!-- Mini two-tone bar magnet (N red / S slate) -->
+                <rect x="398" y="90" width="11" height="20" rx="2" fill="var(--a-mag-n)" />
+                <rect x="409" y="90" width="11" height="20" rx="2" fill="var(--a-mag-s)" />
+                <text class="m" x="403.5" y="102.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="#FFFFFF">N</text>
+                <text class="m" x="414.5" y="102.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="#FFFFFF">S</text>
+                <text class="m" x="380" y="131" text-anchor="middle" font-size="6.4" fill="var(--a-sub)">SPRI beads</text>
+              </g>
+              <text x="391" y="145" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">10% SDS · 55 °C</text>
+              <text class="m" x="391" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">3× SPRI / PCI → 29 µL</text>
 
               <!-- Stage 4: Index PCR -->
-              <text class="m" x="538" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">4 · INDEX PCR</text>
-              <!-- Dual-indexed amplicon -->
-              <rect x="486" y="62" width="104" height="36" rx="7" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1" />
-              <line x1="494" y1="76" x2="514" y2="76" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="516" y1="76" x2="560" y2="76" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="562" y1="76" x2="582" y2="76" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
-              <line x1="494" y1="84" x2="514" y2="84" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="516" y1="84" x2="560" y2="84" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="562" y1="84" x2="582" y2="84" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
-              <text class="m" x="504" y="70" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--a-p5)">P5/i5</text>
-              <text class="m" x="572" y="70" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--a-p7)">i7/P7</text>
-              <text class="m" x="538" y="109" text-anchor="middle" font-size="7" fill="var(--a-sub)">72 °C gap-fill · 16 cycles</text>
-              <text x="538" y="131" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">5× TAB + TAE + N5/N7</text>
-              <text class="m" x="538" y="144" text-anchor="middle" font-size="7.4" fill="var(--a-sub)">50 µL rxn · ~70 min</text>
+              <text class="m" x="539" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">4 · INDEX PCR</text>
+              <rect x="485" y="66" width="108" height="40" rx="7" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1" />
+              <line x1="493" y1="82" x2="513" y2="82" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="514" y1="82" x2="522" y2="82" stroke="var(--a-tn5)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="523" y1="82" x2="555" y2="82" stroke="var(--a-dna)" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="556" y1="82" x2="564" y2="82" stroke="var(--a-tn5)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="565" y1="82" x2="585" y2="82" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
+              <line x1="493" y1="90" x2="513" y2="90" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="514" y1="90" x2="522" y2="90" stroke="var(--a-tn5)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="523" y1="90" x2="555" y2="90" stroke="var(--a-dna)" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="556" y1="90" x2="564" y2="90" stroke="var(--a-tn5)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="565" y1="90" x2="585" y2="90" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
+              <text class="m" x="503" y="75.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--a-p5)">P5/i5</text>
+              <text class="m" x="539" y="75.5" text-anchor="middle" font-size="6.1" fill="var(--a-dna)">insert</text>
+              <text class="m" x="575" y="75.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--a-p7)">i7/P7</text>
+              <text class="m" x="539" y="119" text-anchor="middle" font-size="6.9" fill="var(--a-sub)">72 °C gap-fill · 16 cycles</text>
+              <text x="539" y="145" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">5× TAB + TAE + N5/N7</text>
+              <text class="m" x="539" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">50 µL rxn · ~70 min</text>
 
               <!-- Stage 5: Size Selection -->
               <text class="m" x="689" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">5 · SIZE SELECT</text>
-              <!-- Mini fragment size distribution curve -->
-              <line x1="636" y1="102" x2="740" y2="102" stroke="var(--a-div)" stroke-width="1" marker-end="url(#atac-arr)" />
-              <!-- Nucleosomal peaks (NFR, mono, di) -->
-              <path d="M642,101 C647,101 651,54 657,54 C663,54 667,88 672,88 C677,88 680,68 686,68 C692,68 696,94 702,94 C706,94 710,80 715,80 C720,80 726,100 738,101" fill="var(--a-dna-soft)" stroke="var(--a-dna)" stroke-width="1.6" stroke-linejoin="round" />
-              <!-- Cut lines -->
-              <line x1="646" y1="48" x2="646" y2="103" stroke="var(--a-p5)" stroke-width="1" stroke-dasharray="2.5 2" />
-              <line x1="726" y1="48" x2="726" y2="103" stroke="var(--a-p5)" stroke-width="1" stroke-dasharray="2.5 2" />
-              <text class="m" x="646" y="44" text-anchor="middle" font-size="6.4" fill="var(--a-p5)">1.7×</text>
-              <text class="m" x="726" y="44" text-anchor="middle" font-size="6.4" fill="var(--a-p5)">0.4×</text>
-              <text class="m" x="686" y="112" text-anchor="middle" font-size="6.6" fill="var(--a-sub)">NFR · mono · di (schematic)</text>
-              <text x="689" y="131" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">AMPure Beads</text>
-              <text class="m" x="689" y="144" text-anchor="middle" font-size="7.4" fill="var(--a-sub)">elute 30 µL NF water</text>
+              <line x1="636" y1="112" x2="740" y2="112" stroke="var(--a-div)" stroke-width="1" marker-end="url(#atac-arr)" />
+              <path d="M642,111 C647,111 651,60 657,60 C663,60 667,97 672,97 C677,97 680,76 686,76 C692,76 696,104 702,104 C706,104 710,89 715,89 C720,89 726,110 738,111" fill="var(--a-dna-soft)" stroke="var(--a-dna)" stroke-width="1.6" stroke-linejoin="round" />
+              <line x1="646" y1="53" x2="646" y2="113" stroke="var(--a-p5)" stroke-width="1" stroke-dasharray="2.5 2" />
+              <line x1="726" y1="53" x2="726" y2="113" stroke="var(--a-p5)" stroke-width="1" stroke-dasharray="2.5 2" />
+              <text class="m" x="646" y="48" text-anchor="middle" font-size="6.4" fill="var(--a-p5)">1.7×</text>
+              <text class="m" x="726" y="48" text-anchor="middle" font-size="6.4" fill="var(--a-p5)">0.4×</text>
+              <text class="m" x="686" y="124" text-anchor="middle" font-size="6.6" fill="var(--a-sub)">NFR · mono · di (schematic)</text>
+              <text x="689" y="145" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">AMPure Beads</text>
+              <text class="m" x="689" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">elute 30 µL NF water</text>
             </svg>
           </div>
-          <figcaption class="atac-caption"><strong>Figure 1 | Native ATAC-seq workflow.</strong> Mild Digitonin lysis permeabilizes 20–5,000 cells on ice, allowing hyperactive Tn5 transposome (TTE V5) to simultaneously cleave and tag nucleosome-free open chromatin with P5/P7 adaptors before SDS quenching, optional spike-in/carrier addition, cleanup, 16-cycle dual-index PCR, and SPRI size selection (schematic).</figcaption>
+          <figcaption class="atac-caption"><strong>Figure 1 | Native ATAC-seq workflow.</strong> Mild Digitonin lysis permeabilizes 20–5,000 cells on ice, allowing dimeric Tn5 transposome (TTE V5) loaded with s5/s7 Mosaic End (ME) adaptors to cleave and tag nucleosome-free open chromatin. SDS releases Tn5 before paramagnetic SPRI bead cleanup (microtube on N/S magnet) or PCI extraction, 72 °C gap-fill + 16-cycle dual-index PCR, and double-sided SPRI size selection (schematic).</figcaption>
         </figure>
+      </section>
+
+      <!-- Figure 2: Nextera / Tn5 Adaptor Insertion Mechanism -->
+      <section class="recipe-card atac-mech-card" id="nextera-mechanism">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Nextera / Tn5 Adaptor Mechanism</h2>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="link-anchor-btn" data-copy-anchor="nextera-mechanism" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <figure class="atac-fig">
+          <div class="atac-svg-wrap">
+            <svg viewBox="0 0 760 548" width="760" height="548" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-step Nextera Tn5 tagmentation mechanism: pre-loaded transposome with s5/s7 ME adaptors, 9-bp staggered strand transfer, SDS stripping leaving 9-nt gaps, 72 °C gap-fill and strand displacement, and N5/N7 dual-index PCR producing a sequencing-ready P5-i5-s5-ME-insert-ME-s7-i7-P7 library">
+              <defs>
+                <marker id="nm-arr-p5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-p5)" />
+                </marker>
+                <marker id="nm-arr-p7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-p7)" />
+                </marker>
+                <marker id="nm-arr-dna" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-dna)" />
+                </marker>
+                <marker id="nm-arr-tn5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-tn5)" />
+                </marker>
+              </defs>
+
+              <!-- ===== STEP 1: Pre-loaded Tn5 Transposome ===== -->
+              <rect x="10" y="10" width="740" height="92" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <circle cx="30" cy="27" r="9.5" fill="var(--a-p5)" />
+              <text class="m" x="30" y="30.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">1</text>
+              <text x="47" y="30.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Pre-loaded Tn5 Transposome Dimer (ME-A / ME-B)</text>
+              <text class="m" x="734" y="30" text-anchor="end" font-size="7.6" fill="var(--a-sub)">19 bp dsDNA Mosaic End (ME)</text>
+
+              <!-- Transposome dimer body -->
+              <ellipse cx="348" cy="67" rx="34" ry="20" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" />
+              <ellipse cx="412" cy="67" rx="34" ry="20" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" />
+              <text class="m" x="348" y="69.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+              <text class="m" x="412" y="69.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+
+              <!-- Left adaptor ME-A (Read 1 / s5 + ME) -->
+              <text class="m" x="74" y="60.5" text-anchor="end" font-size="7.6" fill="var(--a-p5)">5′</text>
+              <line x1="79" y1="58" x2="188" y2="58" stroke="var(--a-p5)" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="189" y1="58" x2="312" y2="58" stroke="var(--a-tn5)" stroke-width="3.2" stroke-linecap="round" />
+              <text class="m" x="134" y="50" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-p5)">s5 / Read 1 (14 nt)</text>
+              <text class="m" x="239" y="50" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--a-tn5)">ME (19 nt, transferred)</text>
+              <text class="m" x="313" y="50" text-anchor="end" font-size="6.3" fill="var(--a-tn5)">3′-OH</text>
+              <!-- Non-transferred ME-rev bottom strand -->
+              <line x1="189" y1="74" x2="312" y2="74" stroke="var(--a-tn5)" stroke-width="2.4" stroke-dasharray="5 2.5" stroke-linecap="round" opacity="0.82" />
+              <g stroke="var(--a-div)" stroke-width="0.9">
+                <line x1="205" y1="60.5" x2="205" y2="71.5" /><line x1="227" y1="60.5" x2="227" y2="71.5" />
+                <line x1="250" y1="60.5" x2="250" y2="71.5" /><line x1="273" y1="60.5" x2="273" y2="71.5" />
+                <line x1="295" y1="60.5" x2="295" y2="71.5" />
+              </g>
+              <text class="m" x="184" y="76.5" text-anchor="end" font-size="6.8" fill="var(--a-sub)">3′</text>
+              <text class="m" x="239" y="86.5" text-anchor="middle" font-size="6.7" fill="var(--a-sub)">ME-rev (19 nt, unligated)</text>
+              <text class="m" x="314" y="86" text-anchor="end" font-size="6.3" fill="var(--a-sub)">5′-P</text>
+
+              <!-- Right adaptor ME-B (Read 2 / s7 + ME) -->
+              <line x1="448" y1="74" x2="571" y2="74" stroke="var(--a-tn5)" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="572" y1="74" x2="681" y2="74" stroke="var(--a-p7)" stroke-width="3.2" stroke-linecap="round" />
+              <text class="m" x="686" y="76.5" text-anchor="start" font-size="7.6" fill="var(--a-p7)">5′</text>
+              <text class="m" x="523" y="86.5" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--a-tn5)">ME (19 nt, transferred)</text>
+              <text class="m" x="626" y="86.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-p7)">s7 / Read 2 (15 nt)</text>
+              <text class="m" x="447" y="86" text-anchor="start" font-size="6.3" fill="var(--a-tn5)">3′-OH</text>
+              <!-- Non-transferred ME-rev top strand -->
+              <line x1="448" y1="58" x2="571" y2="58" stroke="var(--a-tn5)" stroke-width="2.4" stroke-dasharray="5 2.5" stroke-linecap="round" opacity="0.82" />
+              <g stroke="var(--a-div)" stroke-width="0.9">
+                <line x1="465" y1="60.5" x2="465" y2="71.5" /><line x1="487" y1="60.5" x2="487" y2="71.5" />
+                <line x1="510" y1="60.5" x2="510" y2="71.5" /><line x1="533" y1="60.5" x2="533" y2="71.5" />
+                <line x1="555" y1="60.5" x2="555" y2="71.5" />
+              </g>
+              <text class="m" x="576" y="60.5" text-anchor="start" font-size="6.8" fill="var(--a-sub)">3′</text>
+              <text class="m" x="523" y="50" text-anchor="middle" font-size="6.7" fill="var(--a-sub)">ME-rev (19 nt, unligated)</text>
+              <text class="m" x="447" y="50" text-anchor="start" font-size="6.3" fill="var(--a-sub)">5′-P</text>
+
+              <!-- ===== STEP 2: Concerted 9-bp Staggered Strand Transfer ===== -->
+              <rect x="10" y="112" width="740" height="92" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <circle cx="30" cy="129" r="9.5" fill="var(--a-p5)" />
+              <text class="m" x="30" y="132.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2</text>
+              <text x="47" y="132.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Concerted Strand Transfer (9-bp Staggered Nicking)</text>
+              <text class="m" x="734" y="132" text-anchor="end" font-size="7.6" fill="var(--a-sub)">37 °C · 30 min · 5× TTBL (Mg²⁺)</text>
+
+              <!-- Target open chromatin dsDNA with 9-bp box highlighted -->
+              <rect x="330" y="162" width="100" height="28" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1" stroke-dasharray="3 2" />
+              <text class="m" x="380" y="199" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--a-idx)">9-bp target site</text>
+
+              <text class="m" x="150" y="170.5" text-anchor="end" font-size="7.4" fill="var(--a-dna)">5′</text>
+              <line x1="156" y1="168" x2="604" y2="168" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="610" y="170.5" text-anchor="start" font-size="7.4" fill="var(--a-dna)">3′</text>
+
+              <text class="m" x="150" y="186.5" text-anchor="end" font-size="7.4" fill="var(--a-dna)">3′</text>
+              <line x1="156" y1="184" x2="604" y2="184" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="610" y="186.5" text-anchor="start" font-size="7.4" fill="var(--a-dna)">5′</text>
+
+              <!-- Incoming left s5-ME arm attacking TOP strand at x=330 -->
+              <line x1="210" y1="146" x2="265" y2="146" stroke="var(--a-p5)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="266" y1="146" x2="322" y2="146" stroke="var(--a-tn5)" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M323,146 C331,146 330,158 330,164" fill="none" stroke="var(--a-tn5)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#nm-arr-tn5)" />
+              <text class="m" x="206" y="149" text-anchor="end" font-size="7.2" font-weight="700" fill="var(--a-p5)">s5</text>
+              <text class="m" x="294" y="140" text-anchor="middle" font-size="6.6" fill="var(--a-tn5)">ME 3′-OH</text>
+              <!-- Scissors tick mark at top cut -->
+              <line x1="330" y1="163" x2="330" y2="173" stroke="var(--a-p5)" stroke-width="1.6" />
+              <text class="m" x="342" y="156" font-size="6.4" fill="var(--a-p5)">cut → 5′-P</text>
+
+              <!-- Incoming right s7-ME arm attacking BOTTOM strand at x=430 -->
+              <line x1="438" y1="146" x2="494" y2="146" stroke="var(--a-tn5)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="495" y1="146" x2="550" y2="146" stroke="var(--a-p7)" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M437,146 C429,146 430,175 430,180" fill="none" stroke="var(--a-tn5)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#nm-arr-tn5)" />
+              <text class="m" x="554" y="149" text-anchor="start" font-size="7.2" font-weight="700" fill="var(--a-p7)">s7</text>
+              <text class="m" x="466" y="140" text-anchor="middle" font-size="6.6" fill="var(--a-tn5)">ME 3′-OH</text>
+              <!-- Scissors tick mark at bottom cut -->
+              <line x1="430" y1="179" x2="430" y2="189" stroke="var(--a-p7)" stroke-width="1.6" />
+              <text class="m" x="440" y="199" text-anchor="start" font-size="6.4" fill="var(--a-p7)">cut → 5′-P</text>
+
+              <!-- ===== STEP 3: SDS Release & Gapped Intermediate ===== -->
+              <rect x="10" y="214" width="740" height="96" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <circle cx="30" cy="231" r="9.5" fill="var(--a-p5)" />
+              <text class="m" x="30" y="234.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">3</text>
+              <text x="47" y="234.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">SDS Releases Tn5 → Gapped Tagmented Fragment</text>
+              <text class="m" x="734" y="234" text-anchor="end" font-size="7.6" fill="var(--a-sub)">10% SDS · RT 5 min → 55 °C 10 min</text>
+
+              <!-- Top strand: 5'-s5-ME-[9bp][insert]-3'-OH ... (9-nt gap) ... [ME unligated] -->
+              <text class="m" x="56" y="262.5" text-anchor="end" font-size="7.4" fill="var(--a-p5)">5′</text>
+              <line x1="61" y1="260" x2="128" y2="260" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="129" y1="260" x2="205" y2="260" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="206" y1="260" x2="496" y2="260" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <text class="m" x="500" y="262.5" font-size="6.4" font-weight="700" fill="var(--a-dna)">3′-OH</text>
+              <line x1="554" y1="260" x2="631" y2="260" stroke="var(--a-tn5)" stroke-width="2.2" stroke-dasharray="4 2.5" opacity="0.72" />
+              <text class="m" x="592" y="252" text-anchor="middle" font-size="6.3" fill="var(--a-sub)">ME-rev (unligated)</text>
+              <text class="m" x="525" y="252" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-idx)">9-nt gap</text>
+
+              <!-- Bottom strand: [ME-rev unligated] ... (9-nt gap) ... 3'-OH-[insert][9bp]-ME-s7-5' -->
+              <line x1="129" y1="278" x2="205" y2="278" stroke="var(--a-tn5)" stroke-width="2.2" stroke-dasharray="4 2.5" opacity="0.72" />
+              <text class="m" x="167" y="289" text-anchor="middle" font-size="6.3" fill="var(--a-sub)">ME-rev (unligated)</text>
+              <text class="m" x="235" y="289" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-idx)">9-nt gap</text>
+              <text class="m" x="260" y="280.5" text-anchor="end" font-size="6.4" font-weight="700" fill="var(--a-dna)">HO-3′</text>
+              <line x1="264" y1="278" x2="554" y2="278" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="555" y1="278" x2="631" y2="278" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="632" y1="278" x2="699" y2="278" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
+              <text class="m" x="704" y="280.5" text-anchor="start" font-size="7.4" fill="var(--a-p7)">5′</text>
+
+              <!-- Region labels inside Step 3 -->
+              <text class="m" x="94" y="252" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p5)">s5</text>
+              <text class="m" x="167" y="252" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--a-tn5)">ME</text>
+              <text class="m" x="380" y="272" text-anchor="middle" font-size="7" fill="var(--a-dna)">accessible chromatin insert</text>
+              <text class="m" x="593" y="289" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--a-tn5)">ME</text>
+              <text class="m" x="665" y="289" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p7)">s7</text>
+
+              <text x="380" y="303" text-anchor="middle" font-size="7.7" fill="var(--a-sub)">Note: random loading gives ~50% productive s5–s7 fragments (paired-end ready) and ~50% identical-end s5–s5 / s7–s7 (suppressed in PCR).</text>
+
+              <!-- ===== STEP 4: 72 °C Gap-Fill & Strand Displacement ===== -->
+              <rect x="10" y="320" width="740" height="92" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <circle cx="30" cy="337" r="9.5" fill="var(--a-p5)" />
+              <text class="m" x="30" y="340.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">4</text>
+              <text x="47" y="340.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">72 °C Gap-Fill &amp; Strand Displacement (Pre-extension)</text>
+              <text class="m" x="734" y="340" text-anchor="end" font-size="7.6" fill="var(--a-sub)">72 °C · 3 min · 1 cycle (BEFORE 98 °C!)</text>
+
+              <!-- Filled top strand -->
+              <text class="m" x="56" y="370.5" text-anchor="end" font-size="7.4" fill="var(--a-p5)">5′</text>
+              <line x1="61" y1="368" x2="128" y2="368" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="129" y1="368" x2="205" y2="368" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="206" y1="368" x2="496" y2="368" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <!-- Newly synthesized right extension -->
+              <line x1="497" y1="368" x2="554" y2="368" stroke="var(--a-idx)" stroke-width="2.8" stroke-dasharray="3.5 2" />
+              <line x1="555" y1="368" x2="631" y2="368" stroke="var(--a-tn5)" stroke-width="2.8" stroke-dasharray="3.5 2" />
+              <line x1="632" y1="368" x2="696" y2="368" stroke="var(--a-p7)" stroke-width="2.8" stroke-dasharray="3.5 2" marker-end="url(#nm-arr-p7)" />
+              <text class="m" x="704" y="370.5" text-anchor="start" font-size="7.4" fill="var(--a-p7)">3′</text>
+              <text class="m" x="598" y="357.5" text-anchor="middle" font-size="6.8" fill="var(--a-idx)">pol extends → fills 9-nt, displaces ME-rev, copies s7</text>
+
+              <!-- Filled bottom strand -->
+              <text class="m" x="56" y="386.5" text-anchor="end" font-size="7.4" fill="var(--a-p5)">3′</text>
+              <line x1="263" y1="384" x2="206" y2="384" stroke="var(--a-idx)" stroke-width="2.8" stroke-dasharray="3.5 2" />
+              <line x1="205" y1="384" x2="129" y2="384" stroke="var(--a-tn5)" stroke-width="2.8" stroke-dasharray="3.5 2" />
+              <line x1="128" y1="384" x2="64" y2="384" stroke="var(--a-p5)" stroke-width="2.8" stroke-dasharray="3.5 2" marker-end="url(#nm-arr-p5)" />
+              <line x1="264" y1="384" x2="554" y2="384" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="555" y1="384" x2="631" y2="384" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="632" y1="384" x2="699" y2="384" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
+              <text class="m" x="704" y="386.5" text-anchor="start" font-size="7.4" fill="var(--a-p7)">5′</text>
+              <text class="m" x="166" y="400.5" text-anchor="middle" font-size="6.8" fill="var(--a-idx)">← pol extends, displaces ME-rev, copies s5</text>
+
+              <!-- ===== STEP 5: Dual-Index PCR → Sequencing-Ready Library ===== -->
+              <rect x="10" y="422" width="740" height="116" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <circle cx="30" cy="439" r="9.5" fill="var(--a-p5)" />
+              <text class="m" x="30" y="442.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">5</text>
+              <text x="47" y="442.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Dual-Index PCR (N5 / N7) → Flow-Cell-Ready Library</text>
+              <text class="m" x="734" y="442" text-anchor="end" font-size="7.6" fill="var(--a-sub)">16 cycles · 98 °C / 60 °C / 72 °C</text>
+
+              <!-- Primers binding arrows -->
+              <text class="m" x="150" y="463" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p5)">N5 primer: 5′–P5–i5–s5–3′ →</text>
+              <line x1="60" y1="468" x2="232" y2="468" stroke="var(--a-p5)" stroke-width="2" marker-end="url(#nm-arr-p5)" />
+              <text class="m" x="610" y="463" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p7)">← N7 primer: 3′–s7–i7–P7–5′</text>
+              <line x1="700" y1="468" x2="528" y2="468" stroke="var(--a-p7)" stroke-width="2" marker-end="url(#nm-arr-p7)" />
+
+              <!-- Final color-coded library block bar -->
+              <g>
+                <rect x="40" y="478" width="90" height="26" rx="4" fill="var(--a-p5-soft)" stroke="var(--a-p5)" stroke-width="1.2" />
+                <text class="m" x="85" y="490.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--a-p5)">P5</text>
+                <text class="m" x="85" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">29 nt</text>
+
+                <rect x="132" y="478" width="44" height="26" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1.2" />
+                <text class="m" x="154" y="490.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--a-idx)">i5</text>
+                <text class="m" x="154" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">8 nt</text>
+
+                <rect x="178" y="478" width="60" height="26" rx="4" fill="var(--a-p5-soft)" stroke="var(--a-p5)" stroke-width="1.2" />
+                <text class="m" x="208" y="490.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-p5)">s5 / R1</text>
+                <text class="m" x="208" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">14 nt</text>
+
+                <rect x="240" y="478" width="52" height="26" rx="4" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.2" />
+                <text class="m" x="266" y="490.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-tn5)">ME</text>
+                <text class="m" x="266" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">19 bp</text>
+
+                <rect x="294" y="478" width="172" height="26" rx="4" fill="var(--a-dna-soft)" stroke="var(--a-dna)" stroke-width="1.2" />
+                <text class="m" x="380" y="490.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--a-dna)">Open Chromatin Insert</text>
+                <text class="m" x="380" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">9-bp TSD at each end</text>
+
+                <rect x="468" y="478" width="52" height="26" rx="4" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.2" />
+                <text class="m" x="494" y="490.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-tn5)">ME-rev</text>
+                <text class="m" x="494" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">19 bp</text>
+
+                <rect x="522" y="478" width="60" height="26" rx="4" fill="var(--a-p7-soft)" stroke="var(--a-p7)" stroke-width="1.2" />
+                <text class="m" x="552" y="490.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-p7)">s7′ / R2</text>
+                <text class="m" x="552" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">15 nt</text>
+
+                <rect x="584" y="478" width="44" height="26" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1.2" />
+                <text class="m" x="606" y="490.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--a-idx)">i7′</text>
+                <text class="m" x="606" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">8 nt</text>
+
+                <rect x="630" y="478" width="90" height="26" rx="4" fill="var(--a-p7-soft)" stroke="var(--a-p7)" stroke-width="1.2" />
+                <text class="m" x="675" y="490.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--a-p7)">P7′</text>
+                <text class="m" x="675" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">24 nt</text>
+              </g>
+
+              <!-- Sequencing read arrows -->
+              <line x1="292" y1="517" x2="364" y2="517" stroke="var(--a-p5)" stroke-width="1.3" marker-end="url(#nm-arr-p5)" />
+              <text class="m" x="288" y="520" text-anchor="end" font-size="6.7" fill="var(--a-p5)">Read 1 (s5 + ME)</text>
+              <line x1="468" y1="517" x2="396" y2="517" stroke="var(--a-p7)" stroke-width="1.3" marker-end="url(#nm-arr-p7)" />
+              <text class="m" x="472" y="520" text-anchor="start" font-size="6.7" fill="var(--a-p7)">Read 2 (s7 + ME)</text>
+              <text class="m" x="380" y="531" text-anchor="middle" font-size="6.6" fill="var(--a-sub)">+136 bp total flanking adaptors (excl. insert) · top strand shown 5′ → 3′</text>
+            </svg>
+          </div>
+          <figcaption class="atac-caption"><strong>Figure 2 | Step-by-step Nextera / Tn5 adaptor insertion and PCR mechanism.</strong> Canonical Illumina Nextera transposase (ME-A / ME-B) and dual-index PCR chemistry (Document #1000000002694). Note that the 72 °C pre-extension step <em>must</em> occur before initial 98 °C denaturation to fill the 9-nt staggered gaps and copy the s5/s7 primer-binding tails. Trim target for read-through in ATAC-seq: <code>CTGTCTCTTATACACATCT</code> (ME-rev).</figcaption>
+        </figure>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="proto-table oligo-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th class="oligo-name-col">Oligo</th>
+                <th>Sequence (5′ → 3′) &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tn5 Mosaic End ME" /></td>
+                <td class="oligo-name-cell"><span class="oligo-name">ME</span><span class="oligo-sub">19 nt · transferred</span></td>
+                <td>
+                  <span class="seq-mono"><span class="seq-me">AGATGTGTATAAGAGACAG</span></span>
+                  <span class="oligo-note">Mosaic End recognized by Tn5; its 3′-OH is covalently ligated to the 5′-P of cleaved genomic DNA.</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ME-rev" /></td>
+                <td class="oligo-name-cell"><span class="oligo-name">ME-rev</span><span class="oligo-sub">19 nt · unligated</span></td>
+                <td>
+                  <span class="seq-mono"><span class="seq-me">CTGTCTCTTATACACATCT</span></span>
+                  <span class="oligo-note">5′-phosphorylated reverse complement of ME; displaced during 72 °C gap-fill. Standard Nextera adapter-trim sequence for short inserts.</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tn5-R1 ME-A" /></td>
+                <td class="oligo-name-cell"><span class="oligo-name">Tn5-R1 (ME-A)</span><span class="oligo-sub">33 nt · s5 + ME</span></td>
+                <td>
+                  <span class="seq-mono"><span class="seq-s5">TCGTCGGCAGCGTC</span><span class="seq-me">AGATGTGTATAAGAGACAG</span></span>
+                  <span class="oligo-note">Read 1 overhang (14 nt, <span class="seq-s5">s5</span>) + <span class="seq-me">ME</span> (19 nt). Annealed to ME-rev before loading onto Tn5.</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tn5-R2 ME-B" /></td>
+                <td class="oligo-name-cell"><span class="oligo-name">Tn5-R2 (ME-B)</span><span class="oligo-sub">34 nt · s7 + ME</span></td>
+                <td>
+                  <span class="seq-mono"><span class="seq-s7">GTCTCGTGGGCTCGG</span><span class="seq-me">AGATGTGTATAAGAGACAG</span></span>
+                  <span class="oligo-note">Read 2 overhang (15 nt, <span class="seq-s7">s7</span>) + <span class="seq-me">ME</span> (19 nt). Annealed to ME-rev before loading onto Tn5.</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="N5 index PCR primer" /></td>
+                <td class="oligo-name-cell"><span class="oligo-name">N5 Primer (i5)</span><span class="oligo-sub">51 nt · P5 + i5 + s5</span></td>
+                <td>
+                  <span class="seq-mono"><span class="seq-s5">AATGATACGGCGACCACCGAGATCTACAC</span><span class="seq-idx">[i5: 8 nt]</span><span class="seq-s5">TCGTCGGCAGCGTC</span></span>
+                  <span class="oligo-note">Adds <span class="seq-s5">P5</span> flow-cell anchor (29 nt) and sample barcode <span class="seq-idx">i5</span> (8 nt; varies by well in N5xx / S5xx kit).</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="N7 index PCR primer" /></td>
+                <td class="oligo-name-cell"><span class="oligo-name">N7 Primer (i7)</span><span class="oligo-sub">47 nt · P7 + i7 + s7</span></td>
+                <td>
+                  <span class="seq-mono"><span class="seq-s7">CAAGCAGAAGACGGCATACGAGAT</span><span class="seq-idx">[i7: 8 nt]</span><span class="seq-s7">GTCTCGTGGGCTCGG</span></span>
+                  <span class="oligo-note">Adds <span class="seq-s7">P7</span> flow-cell anchor (24 nt) and sample barcode <span class="seq-idx">i7</span> (8 nt; varies by well in N7xx kit).</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <div class="critical-box">
@@ -625,7 +1094,7 @@
       </div>
 
       <!-- I. Cell Harvesting and Lysis -->
-      <section class="recipe-card" id="harvest-lysis">
+      <section class="recipe-card atac-step-tight" id="harvest-lysis">
         <div class="proto-section-heading">
           <h2>I. Cell Harvesting and Lysis</h2>
           <span class="timing-label">TIMING ~15 min</span>
@@ -638,7 +1107,7 @@
       </section>
 
       <!-- II. Tn5 Tagmentation -->
-      <section class="recipe-card" id="tagmentation" data-rxn-group>
+      <section class="recipe-card atac-step-tight" id="tagmentation" data-rxn-group>
         <div class="proto-section-heading">
           <h2>II. Tn5 Tagmentation</h2>
           <span class="timing-label">TIMING ~1 h or ~3 h or 1 h + O/N + 1 h</span>
@@ -680,7 +1149,7 @@
       </section>
 
       <!-- III. PCR Amplification -->
-      <section class="recipe-card" id="pcr" data-rxn-group>
+      <section class="recipe-card atac-step-tight" id="pcr" data-rxn-group>
         <div class="proto-section-heading">
           <h2>III. PCR Amplification</h2>
           <span class="timing-label">TIMING ~1.5 h</span>
@@ -743,7 +1212,7 @@
       </section>
 
       <!-- IV. Purification -->
-      <section class="recipe-card" id="purification">
+      <section class="recipe-card atac-step-tight" id="purification">
         <div class="proto-section-heading">
           <h2>IV. Purification</h2>
           <span class="timing-label">TIMING ~1 h</span>
@@ -755,7 +1224,7 @@
       </section>
 
       <!-- References -->
-      <section class="recipe-card ref-card" id="references">
+      <section class="recipe-card ref-card atac-step-tight" id="references">
         <div class="recipe-head">
           <h2 class="recipe-title">References</h2>
         </div>
@@ -763,6 +1232,7 @@
           <li>Buenrostro, J. D., Giresi, P. G., Zaba, L. C., Chang, H. Y. &amp; Greenleaf, W. J. Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin, DNA-binding proteins and nucleosome position. <em>Nat Methods</em> <strong>10</strong>, 1213–1218 (2013).</li>
           <li>Corces, M. R. et al. An improved ATAC-seq protocol reduces background and enables interrogation of frozen tissues. <em>Nat Methods</em> <strong>14</strong>, 959–962 (2017).</li>
           <li>Vazyme TruePrep DNA Library Prep Kit V2 for Illumina (TD502) and TruePrep Index Kit V2 for Illumina (TD202) manuals.</li>
+          <li>Illumina Adapter Sequences (Document #1000000002694), Nextera transposase &amp; dual-index primer sequences.</li>
         </ol>
       </section>
 
