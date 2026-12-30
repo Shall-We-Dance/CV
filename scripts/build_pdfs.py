@@ -35,6 +35,8 @@ def local_site(root):
 def protocol_files(root):
     jobs = {}
     for source in sorted((root / "protocols").glob("*.html")):
+        if source.name == "index.html":
+            continue
         # Accept only one local filename, never a path supplied by page content.
         links = re.findall(r'''href=["']\.\./files/protocols/([\w.-]+\.pdf)["']''',
                            source.read_text(encoding="utf-8"))

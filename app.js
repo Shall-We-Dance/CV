@@ -176,74 +176,8 @@ const SOFTWARE = [
   }
 ];
 
-const PROTOCOLS = [
-  {
-    category: 'Solutions & Reagents',
-    title: 'Buffers & Recipes',
-    desc: 'Common stock solutions (10× PBS, PBSTx, 10× TBST, 1 M Tris-HCl, 1× TE, 50× TAE) and everyday lab reagents.',
-    available: [
-      { label: 'Buffers →', href: 'protocols/buffers.html' },
-      { label: '6× DNA Loading Buffer →', href: 'protocols/dna-loading-buffer.html' },
-      { label: 'TRIzol →', href: 'protocols/trizol.html' },
-      { label: 'Nucleic Acid Decontaminant →', href: 'protocols/nucleic-acid-decontaminant.html' },
-      { label: 'RT-Stable Proteinase K →', href: 'protocols/proteinase-k.html' }
-    ],
-    upcoming: ['Lysis & wash buffers', 'Media recipes']
-  },
-  {
-    category: 'Core Benchwork',
-    title: 'Nucleic Acid & Protein',
-    desc: 'Extraction, purification, preparation, and analytical detection protocols (incl. homemade phase-lock tubes).',
-    available: [
-      { label: 'Phenol-Chloroform →', href: 'protocols/phenol-chloroform.html' },
-      { label: 'SPRI / AMPure Beads →', href: 'protocols/spri-beads.html' },
-      { label: 'PEG Miniprep →', href: 'protocols/peg-miniprep.html' },
-      { label: 'Endo-Free Miniprep →', href: 'protocols/endo-free-miniprep.html' },
-      { label: 'Western Blot →', href: 'protocols/western-blot.html' },
-      { label: 'Rabbit pAb Production →', href: 'protocols/rabbit-pab.html' },
-      { label: 'Homemade Ni-IDA Resin →', href: 'protocols/ni-ida-resin.html' },
-      { label: 'Competent E. coli (Inoue) →', href: 'protocols/competent-cells.html' }
-    ],
-    upcoming: ['Flow Cytometry']
-  },
-  {
-    category: 'Molecular Engineering',
-    title: 'Cloning & Perturbation',
-    desc: 'Construct assembly, CRISPR genome engineering, and inducible protein degradation systems.',
-    available: [
-      { label: 'Gibson Assembly →', href: 'protocols/gibson-assembly.html' }
-    ],
-    upcoming: ['Golden Gate', 'Gateway', 'PCA', 'CRISPR', 'DD / AID / dTAG', 'Anchor-Away']
-  },
-  {
-    category: 'Sequencing · Chromatin',
-    title: 'Chromatin & 3D Genome',
-    desc: 'Chromatin profiling and 3D genome capture assays, paired with shallow nanopore QC (ONT-LibQC).',
-    available: [],
-    upcoming: ['CUT&RUN', 'ChIP-seq', 'ATAC-seq', 'PRO-cap', 'Micro-C', 'Hi-C']
-  },
-  {
-    category: 'Sequencing · RNA & SC',
-    title: 'RNA & Single-Cell Assays',
-    desc: 'Bulk, low-input, single-cell, cross-linking, and RNA modification sequencing workflows.',
-    available: [
-      { label: 'Smart-seq2 →', href: 'protocols/smart-seq2.html' }
-    ],
-    upcoming: ['CLIP-seq', 'GRIP-seq', 'sc(sn)RNA-seq']
-  },
-  {
-    category: 'Cells & Microscopy',
-    title: 'Cell Culture & Imaging',
-    desc: 'Mammalian and Drosophila cell maintenance, transfection, viral packaging, and FISH / confocal imaging.',
-    available: [
-      { label: 'Immunofluorescence →', href: 'protocols/immunofluorescence.html' },
-      { label: 'DNA-FISH →', href: 'protocols/dna-fish.html' },
-      { label: 'S2 Cell Culture →', href: 'protocols/s2-cell-culture.html' },
-      { label: 'Polytene Chromosome →', href: 'protocols/polytene-chromosome.html' }
-    ],
-    upcoming: ['Naïve mESC', 'Transfection', 'AAV production', 'HCR RNA-FISH', 'SABER-FISH', 'ATAC-see']
-  }
-];
+// Shared single source of truth loaded from protocols/catalog.js
+const PROTOCOLS = window.PROTOCOLS_CATALOG || [];
 
 const EDUCATION = [
   {
@@ -539,7 +473,7 @@ function renderProtocols() {
       : `<span class="protocol-status mono">On request</span>`;
 
     const availHtml = availCount > 0
-      ? `<div class="protocol-available">${p.available.map((l) => `<a class="pub-chip accent" href="${l.href}">${l.label}</a>`).join('')}</div>`
+      ? `<div class="protocol-available">${p.available.map((l) => `<a class="pub-chip accent" href="protocols/${l.file}">${l.label}</a>`).join('')}</div>`
       : '';
 
     const upcomingHtml = (p.upcoming || []).length > 0
@@ -550,12 +484,17 @@ function renderProtocols() {
 
     return `
       <article class="protocol-card">
-        <div class="protocol-head">
-          <span class="protocol-category mono">${p.category}</span>
-          ${statusHtml}
-        </div>
-        <h3 class="protocol-title">${p.title}</h3>
-        <p class="protocol-desc">${p.desc}</p>
+        <a class="protocol-card-head-link" href="protocols/index.html#${p.slug}">
+          <div class="protocol-head">
+            <span class="protocol-category mono">${p.category}</span>
+            ${statusHtml}
+          </div>
+          <div class="protocol-title-row">
+            <h3 class="protocol-title">${p.title}</h3>
+            <span class="protocol-card-arrow mono" aria-hidden="true">→</span>
+          </div>
+          <p class="protocol-desc">${p.desc}</p>
+        </a>
         ${availHtml}
         ${upcomingHtml}
       </article>
