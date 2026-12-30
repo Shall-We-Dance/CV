@@ -163,7 +163,7 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 
 ### Process
 1. Update `protocols/catalog.js` (`window.PROTOCOLS_CATALOG` for wet-lab protocols; keep writing/how-to guides in `window.HOWTO_GUIDES` and on homepage `#how-to`, **outside** `protocols/index.html`). Do not duplicate protocol entries inside `app.js` or `protocols/index.html`.
-2. Keep `protocols/index.html` minimal and scannable (**one protocol per row** in `.archive-list` / `.archive-row`, no 2-column card grid, concise labels with minimal prose, **no upcoming placeholders**). Keep homepage category cards non-clickable (only individual protocol chips and the primary red `All protocols →` button navigate). Verify each category retains a unique URL-safe `slug` matching archive section IDs (`<section id="<slug>">`).
+2. Keep `protocols/index.html` minimal and scannable (**one clean line per protocol** in `.archive-list` / `.archive-row`: title, `rev.X.Y`, updated date, `Open →`, `PDF` — omit verbose summaries and meta chips on the row, keeping search `tags` in `protocols/catalog.js` and showing a small `Tag:` hint only on search matches). Keep homepage category descriptions concise 1-liners and cards non-clickable (only individual protocol chips and the primary red `All protocols →` button navigate). Verify each category retains a unique URL-safe `slug` matching archive section IDs (`<section id="<slug>">`).
 3. Verify `protocols/index.html` search (title, summary, tags), category filter pills, empty-state reset, `#slug` deep links, light/dark themes, and `360px` mobile width (`scrollWidth <= innerWidth`).
 4. Bump `protocols/catalog.js?v=YYYYMMDD-N` across both `index.html` and `protocols/index.html`.
 

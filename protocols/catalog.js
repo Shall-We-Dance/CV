@@ -8,7 +8,7 @@ window.PROTOCOLS_CATALOG = [
     slug: 'buffers',
     category: 'Solutions & Reagents',
     title: 'Buffers & Recipes',
-    desc: 'Common stock solutions (10× PBS, PBSTx, 10× TBST, 1 M Tris-HCl, 1× TE, 50× TAE) and everyday lab reagents.',
+    desc: 'Stock buffers and everyday lab reagents.',
     available: [
       {
         label: 'Buffers →',
@@ -71,7 +71,7 @@ window.PROTOCOLS_CATALOG = [
     slug: 'core-benchwork',
     category: 'Core Benchwork',
     title: 'Nucleic Acid & Protein',
-    desc: 'Extraction, purification, preparation, and analytical detection protocols (incl. homemade phase-lock tubes).',
+    desc: 'Nucleic acid and protein extraction, purification, and prep.',
     available: [
       {
         label: 'Phenol-Chloroform →',
@@ -167,7 +167,7 @@ window.PROTOCOLS_CATALOG = [
     slug: 'molecular-engineering',
     category: 'Molecular Engineering',
     title: 'Cloning & Perturbation',
-    desc: 'Construct assembly, CRISPR genome engineering, and inducible protein degradation systems.',
+    desc: 'Cloning, genome editing, and protein degradation.',
     available: [
       {
         label: 'Gibson Assembly →',
@@ -186,14 +186,14 @@ window.PROTOCOLS_CATALOG = [
     slug: 'chromatin-3d-genome',
     category: 'Sequencing · Chromatin',
     title: 'Chromatin & 3D Genome',
-    desc: 'Chromatin profiling and 3D genome capture assays, paired with shallow nanopore QC (ONT-LibQC).',
+    desc: 'Chromatin profiling and 3D genome assays.',
     available: []
   },
   {
     slug: 'rna-single-cell',
     category: 'Sequencing · RNA & SC',
     title: 'RNA & Single-Cell Assays',
-    desc: 'Bulk, low-input, single-cell, cross-linking, and RNA modification sequencing workflows.',
+    desc: 'Bulk, low-input, and single-cell RNA sequencing.',
     available: [
       {
         label: 'Smart-seq2 →',
@@ -212,7 +212,7 @@ window.PROTOCOLS_CATALOG = [
     slug: 'cell-culture-imaging',
     category: 'Cells & Microscopy',
     title: 'Cell Culture & Imaging',
-    desc: 'Mammalian and Drosophila cell maintenance, transfection, viral packaging, and FISH / confocal imaging.',
+    desc: 'Cell maintenance, staining, and microscopy.',
     available: [
       {
         label: 'Immunofluorescence →',

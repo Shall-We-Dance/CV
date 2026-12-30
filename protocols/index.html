@@ -951,7 +951,7 @@
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="catalog.js?v=20261230-3"></script>
+  <script src="catalog.js?v=20261230-4"></script>
   <script>
     (function () {
       var catalog = window.PROTOCOLS_CATALOG || [];
@@ -1082,8 +1082,6 @@
       }
 
       function renderRow(item, tagHit) {
-        var summary = item.summary || item.desc || '';
-        var metaInline = item.meta ? '<span class="archive-meta-inline">' + esc(item.meta) + '</span>' : '';
         var tagHtml = tagHit ? '<span class="archive-tag-match">Tag: ' + esc(tagHit) + '</span>' : '';
         return (
           '<article class="archive-row">' +
@@ -1091,10 +1089,8 @@
               '<div class="archive-row-title-line">' +
                 '<h3 class="archive-row-title"><a href="' + esc(item.file) + '">' + esc(item.title) + '</a></h3>' +
                 '<span class="archive-rev-pill">' + esc(item.rev) + '</span>' +
-                metaInline +
+                tagHtml +
               '</div>' +
-              '<p class="archive-row-summary">' + esc(summary) + '</p>' +
-              tagHtml +
             '</div>' +
             '<div class="archive-row-side">' +
               '<span class="archive-row-date">' + esc(item.updated) + '</span>' +
