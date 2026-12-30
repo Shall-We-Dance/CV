@@ -711,33 +711,18 @@
                 <line x1="244" y1="86.8" x2="242.5" y2="92.8" />
               </g>
 
-              <!-- Detailed Structural Dimeric Tn5 Transposome (lobed core + trans-clasp + Mg²⁺ active sites) -->
+              <!-- Clean, intuitive dimeric Tn5 clamp (2 subunits gripping s5/ME & s7/ME) -->
               <g>
-                <!-- Left monomer (catalytic core + N-term DNA-grip shoulder + C-term clasp) -->
-                <path d="M227,48 C223,41 213,39 205,43 C198,46 195,55 197,64 C198.5,71 203,76 209,78 C214,79.5 219,77 222.5,73.5 C225.5,70.5 227,66 227,61 Z" fill="url(#atac-tn5-grad-l)" stroke="var(--a-tn5)" stroke-width="1.3" stroke-linejoin="round" />
-                <!-- Right monomer (mirror symmetry) -->
-                <path d="M227,48 C231,41 241,39 249,43 C256,46 259,55 257,64 C255.5,71 251,76 245,78 C240,79.5 235,77 231.5,73.5 C228.5,70.5 227,66 227,61 Z" fill="url(#atac-tn5-grad-r)" stroke="var(--a-tn5)" stroke-width="1.3" stroke-linejoin="round" />
-                <!-- Trans C-terminal dimerization clasp overlapping center -->
-                <path d="M219,49 C222,45 232,45 235,49 C232,52.5 222,52.5 219,49 Z" fill="var(--a-tn5-shade)" stroke="var(--a-tn5)" stroke-width="0.9" opacity="0.85" />
-                <!-- Secondary-structure domain cleft contours -->
-                <path d="M203,52 C205.5,47.5 211.5,46 216,48.5" fill="none" stroke="var(--a-tn5)" stroke-width="0.8" stroke-linecap="round" opacity="0.55" />
-                <path d="M251,52 C248.5,47.5 242.5,46 238,48.5" fill="none" stroke="var(--a-tn5)" stroke-width="0.8" stroke-linecap="round" opacity="0.55" />
-                <path d="M201.5,64 C205.5,69.5 211.5,72 217,71" fill="none" stroke="var(--a-tn5)" stroke-width="0.75" stroke-linecap="round" opacity="0.5" />
-                <path d="M252.5,64 C248.5,69.5 242.5,72 237,71" fill="none" stroke="var(--a-tn5)" stroke-width="0.75" stroke-linecap="round" opacity="0.5" />
-                <!-- Active-site cleft pockets & catalytic Mg²⁺ ion pairs -->
-                <circle cx="215.5" cy="75.2" r="1.4" fill="var(--a-mg)" stroke="var(--a-bg)" stroke-width="0.35" />
-                <circle cx="218.5" cy="76.0" r="1.4" fill="var(--a-mg)" stroke="var(--a-bg)" stroke-width="0.35" />
-                <circle cx="235.5" cy="76.0" r="1.4" fill="var(--a-mg)" stroke="var(--a-bg)" stroke-width="0.35" />
-                <circle cx="238.5" cy="75.2" r="1.4" fill="var(--a-mg)" stroke="var(--a-bg)" stroke-width="0.35" />
-                <!-- Crisp centered label -->
-                <rect x="216" y="54.2" width="22" height="10.2" rx="3" fill="var(--a-bg)" opacity="0.72" />
-                <text class="m" x="227" y="62.0" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+                <path d="M227,48 C222,42 206,42 202,52 C199,59 201,68 208,72 L214,66 L220,73 C224,71 226,67 227,63 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
+                <path d="M227,48 C232,42 248,42 252,52 C255,59 253,68 246,72 L240,66 L234,73 C230,71 228,67 227,63 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
+                <rect x="215.5" y="51.8" width="23" height="10.2" rx="3" fill="var(--a-bg)" opacity="0.92" />
+                <text class="m" x="227" y="59.6" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
               </g>
 
               <!-- Loaded ME (teal) + s5 (crimson) & s7 (magenta) adaptor arms inserting cleanly -->
-              <path d="M217,74.5 L217,86" fill="none" stroke="var(--a-tn5)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M214,66 L217,86" fill="none" stroke="var(--a-tn5)" stroke-width="2.2" stroke-linecap="round" />
               <path d="M217,86 L210,113 L199,113" fill="none" stroke="var(--a-p5)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M237,74.5 L237,86" fill="none" stroke="var(--a-tn5)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M240,66 L237,86" fill="none" stroke="var(--a-tn5)" stroke-width="2.2" stroke-linecap="round" />
               <path d="M237,86 L244,113 L255,113" fill="none" stroke="var(--a-p7)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
               <text class="m" x="196" y="116" text-anchor="end" font-size="7.2" font-weight="700" fill="var(--a-p5)">s5</text>
               <text class="m" x="258" y="116" text-anchor="start" font-size="7.2" font-weight="700" fill="var(--a-p7)">s7</text>
@@ -747,9 +732,9 @@
 
               <!-- Stage 3: SDS strips Tn5 + Magnetic SPRI Tube (no mystery dots) -->
               <text class="m" x="391" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">3 · STOP &amp; CLEAN</text>
-              <!-- Detached dimeric Tn5 ghost silhouette floating off -->
-              <path d="M391,33.5 C388.5,29.5 381.5,29 376.5,31.5 C372.5,33.5 371.5,38 373.5,41.5 C375.5,45 381,46.5 385.5,45 C388,44 390,42.5 391,41 C392,42.5 394,44 396.5,45 C401,46.5 406.5,45 408.5,41.5 C410.5,38 409.5,33.5 405.5,31.5 C400.5,29 393.5,29.5 391,33.5 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1" stroke-dasharray="2.5 1.8" />
-              <text class="m" x="391" y="40.0" text-anchor="middle" font-size="6.1" font-weight="600" fill="var(--a-tn5)">Tn5 off</text>
+              <!-- Detached two-subunit Tn5 floating off -->
+              <rect x="372" y="30.5" width="38" height="15.5" rx="7.75" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1" stroke-dasharray="2.5 1.8" />
+              <text class="m" x="391" y="40.6" text-anchor="middle" font-size="6.1" font-weight="600" fill="var(--a-tn5)">Tn5 off</text>
               <line x1="391" y1="56" x2="391" y2="48.5" stroke="var(--a-sub)" stroke-width="0.95" marker-end="url(#atac-arr-sm)" />
               <text class="m" x="408" y="53" font-size="6" fill="var(--a-sub)">SDS</text>
               <!-- Released tagged gapped dsDNA -->
@@ -813,7 +798,7 @@
               <text class="m" x="689" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">elute 30 µL NF water</text>
             </svg>
           </div>
-          <figcaption class="atac-caption"><strong>Figure 1 | Native ATAC-seq workflow.</strong> Mild Digitonin lysis permeabilizes 20–5,000 cells on ice, allowing dimeric Tn5 transposome (TTE V5; catalytic Mg²⁺ ions shown in amber) loaded with s5/s7 Mosaic End (ME) adaptors to cleave and tag nucleosome-free open chromatin. SDS releases Tn5 before paramagnetic SPRI bead cleanup (microtube on N/S magnet) or PCI extraction, 72 °C gap-fill + 16-cycle dual-index PCR, and double-sided SPRI size selection (schematic).</figcaption>
+          <figcaption class="atac-caption"><strong>Figure 1 | Native ATAC-seq workflow.</strong> Mild Digitonin lysis permeabilizes 20–5,000 cells on ice, allowing dimeric Tn5 transposome (TTE V5) loaded with s5/s7 Mosaic End (ME) adaptors to cleave and tag nucleosome-free open chromatin. SDS releases Tn5 before paramagnetic SPRI bead cleanup (microtube on N/S magnet) or PCI extraction, 72 °C gap-fill + 16-cycle dual-index PCR, and double-sided SPRI size selection (schematic).</figcaption>
         </figure>
       </section>
 
@@ -864,36 +849,12 @@
               <text x="47" y="30.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Pre-loaded Tn5 Transposome Dimer (ME-A / ME-B)</text>
               <text class="m" x="734" y="30" text-anchor="end" font-size="7.4" fill="var(--a-sub)">19 bp dsDNA Mosaic End (ME)</text>
 
-              <!-- Detailed Tn5 Synaptic Complex Dimer (1MUS-inspired multi-domain cores + trans-clasp + Mg²⁺ DDE sites) -->
+              <!-- Clean, intuitive Tn5 dimer: two rounded subunits clamping left & right ME ends -->
               <g>
-                <!-- C-terminal trans dimerization arms wrapping behind/across interface -->
-                <path d="M366,51 C372,41 388,41 394,51 C388,56.5 372,56.5 366,51 Z" fill="var(--a-tn5-shade)" stroke="var(--a-tn5)" stroke-width="0.95" opacity="0.82" />
-                <path d="M366,89 C372,99 388,99 394,89 C388,83.5 372,83.5 366,89 Z" fill="var(--a-tn5-shade)" stroke="var(--a-tn5)" stroke-width="0.95" opacity="0.82" />
-                <!-- Left monomer: N-term DNA-grip lobe + RNase H-like catalytic core -->
-                <path d="M380,53 C374,44 358,40 342,45 C329,49 318,57 318,70 C318,83 329,92 343,95 C358,99 374,95 380,86 Z" fill="url(#nm-tn5-l)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
-                <!-- Right monomer: exact mirror symmetry -->
-                <path d="M380,53 C386,44 402,40 418,45 C431,49 442,57 442,70 C442,83 431,92 417,95 C402,99 386,95 380,86 Z" fill="url(#nm-tn5-r)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
-                <!-- Trans crossover dimer-interface seam -->
-                <path d="M377,55 C382,63 382,77 377,85" fill="none" stroke="var(--a-tn5)" stroke-width="0.85" stroke-dasharray="2.5 2" opacity="0.65" />
-                <!-- Secondary-structure domain clefts & alpha-helix arcs -->
-                <path d="M331,56 C337,49 351,46 364,50.5" fill="none" stroke="var(--a-tn5)" stroke-width="0.85" stroke-linecap="round" opacity="0.58" />
-                <path d="M331,84 C337,91 351,93.5 364,89" fill="none" stroke="var(--a-tn5)" stroke-width="0.85" stroke-linecap="round" opacity="0.52" />
-                <path d="M429,56 C423,49 409,46 396,50.5" fill="none" stroke="var(--a-tn5)" stroke-width="0.85" stroke-linecap="round" opacity="0.58" />
-                <path d="M429,84 C423,91 409,93.5 396,89" fill="none" stroke="var(--a-tn5)" stroke-width="0.85" stroke-linecap="round" opacity="0.52" />
-                <!-- DNA-binding clamp shoulders framing incoming ME ends -->
-                <path d="M320,57 C324,57.5 327,60.5 327,64 C327,67.5 324,70.5 320,71" fill="none" stroke="var(--a-tn5)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
-                <path d="M440,69 C436,69.5 433,72.5 433,76 C433,79.5 436,82.5 440,83" fill="none" stroke="var(--a-tn5)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
-                <!-- DDE catalytic pockets & paired Mg²⁺ ions -->
-                <circle cx="323.0" cy="61.5" r="2.0" fill="var(--a-mg)" stroke="var(--a-bg)" stroke-width="0.5" />
-                <circle cx="323.0" cy="66.2" r="2.0" fill="var(--a-mg)" stroke="var(--a-bg)" stroke-width="0.5" />
-                <circle cx="437.0" cy="73.8" r="2.0" fill="var(--a-mg)" stroke="var(--a-bg)" stroke-width="0.5" />
-                <circle cx="437.0" cy="78.5" r="2.0" fill="var(--a-mg)" stroke="var(--a-bg)" stroke-width="0.5" />
-                <!-- Subunit labels + tiny Mg²⁺ / DDE callout -->
-                <text class="m" x="351" y="71.2" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--a-tn5)">Tn5</text>
-                <text class="m" x="351" y="79.5" text-anchor="middle" font-size="4.8" fill="var(--a-sub)">DDE core</text>
-                <text class="m" x="409" y="71.2" text-anchor="middle" font-size="8.0" font-weight="700" fill="var(--a-tn5)">Tn5</text>
-                <text class="m" x="409" y="79.5" text-anchor="middle" font-size="4.8" fill="var(--a-sub)">DDE core</text>
-                <text class="m" x="380" y="106.5" text-anchor="middle" font-size="5.3" font-weight="600" fill="var(--a-mg)">● Mg²⁺ active sites · trans dimer</text>
+                <path d="M380,55 C375,47 355,44 338,49 C327,52 321,58 320,62 L336,69 L320,76 C321,82 327,88 338,91 C355,96 375,93 380,85 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M380,55 C385,47 405,44 422,49 C433,52 439,58 440,62 L424,69 L440,76 C439,82 433,88 422,91 C405,96 385,93 380,85 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.4" stroke-linejoin="round" />
+                <text class="m" x="357" y="72.6" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+                <text class="m" x="403" y="72.6" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--a-tn5)">Tn5</text>
               </g>
 
               <!-- Left ME-A arm labels -->
