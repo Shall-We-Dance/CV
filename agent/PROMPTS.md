@@ -37,7 +37,7 @@ Follow all repository protocol conventions strictly:
    - Promote the protocol under the matching category's `available` list in `app.js` and bump `app.js?v=YYYYMMDD-N` in `index.html`.
    - Never overwrite `files/Hongjiang_Liu_CV.pdf`.
 8. QA & PR:
-   - Generate the print PDF via headless Chrome (`--headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=...`) and inspect every page visually for blank cover pages, orphan headings, dark-mode bleed, or clipped tables.
+   - Generate the print PDF with `bash scripts/build_pdfs.sh` and inspect every page visually for blank cover pages, orphan headings, dark-mode bleed, or clipped tables.
    - Inspect desktop (`1280px`) and mobile (`360px`/`390px`) screenshots verifying `scrollWidth === innerWidth`.
    - Open or update a feature-branch PR (do not push directly to `master` and do not merge until asked).
 ```

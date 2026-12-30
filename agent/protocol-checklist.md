@@ -29,6 +29,8 @@
 - [ ] All wet-lab protocol entries live solely in `protocols/catalog.js` (**no upcoming placeholder entries**); homepage `#protocols` uses a red primary `All protocols →` button to `protocols/index.html` with non-clickable category cards; `protocols/index.html` uses a compact **single-row-per-protocol list** with minimal copy, **excludes writing/how-to guides** (kept on homepage `#how-to`), and works at `360px` and `1440px`.
 - [ ] Whole-site consistency audit passed: every standalone protocol page has `<footer class="site-footer">` linking `liuhj.org`, breadcrumbs/footers link to `index.html`, SI temperature spacing (`4 °C`, `25 °C`, `−20 °C` — zero `[0-9]°C`), zero `R.T.` / `cat. no.`, valid `assets/` refs, zero duplicate IDs, and `README.md` page/protocol counts match `protocols/catalog.js`.
 - [ ] `scripts/build_pdfs.py` and `scripts/test_site.py` skip `protocols/index.html` cleanly.
+- [ ] Run `python3 scripts/sync_protocol_nav.py` after catalog changes. Verify that article breadcrumbs link to the matching archive category and previous/next links follow catalog order.
+- [ ] Check the expanded Export menu on mobile and run the download, timer and PDF link tests in `scripts/test_site.py`.
 - [ ] Print PDF `@bottom-left` footer includes `liuhj.org` export/latest-version note.
 - [ ] All affected PDFs regenerated and visually inspected (no blank page 1, no dark-mode bleed, no hidden-text overflow); GitHub Actions `chromium` check (`scripts/test_site.py`) green before merge.
 - [ ] `files/Hongjiang_Liu_CV.pdf` untouched.

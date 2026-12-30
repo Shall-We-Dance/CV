@@ -47,10 +47,10 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 - Each card includes a concise description, 1–2 action chips, tag, and language indicator.
 
 ### Wet Lab & Protocols (19 Interactive Protocols + 1 Writing Guide)
-- Homepage index organized into a **6-category 2×3 grid** backed by the shared `protocols/catalog.js` catalog (no upcoming placeholder items; `Chromatin & 3D Genome` kept as an empty placeholder category for future additions):
+- The homepage displays a **6-category 2×3 grid** from `protocols/catalog.js`. Categories without published entries show “On request”.
   - Clicking the red **`All protocols →`** button opens the dedicated searchable single-row archive at **[`protocols/index.html`](https://liuhj.org/protocols/)** (instant search, category filter, `#slug` deep links, and PDF links).
   - Each category card displays published protocol buttons only (non-clickable card surface to avoid misclicks).
-  - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Organize & Write Protocols`** (`protocols/guideline.html`).
+  - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Write Protocols`** (`protocols/guideline.html`).
   - Compact reach-out card with direct `mailto:` and one-click **`Copy email`**.
 - **Dedicated archive page (`protocols/index.html`) + 20 standalone pages** under `protocols/`, sharing `catalog.js`, `protocol.css`, and `protocol.js`:
   | Page | Version | Highlights |
@@ -78,7 +78,9 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 - **Shared interactive & print capabilities**:
   - Simplified `Hongjiang Liu Protocols` header (`← Home` + theme toggle) and sticky left-side **`ON THIS PAGE`** TOC sidebar (scroll-spy; collapsible dropdown at `≤ 1024 px`; hidden in print) on all 20 protocol & guide pages.
   - Separated **`Reagents`** and **`Protocol`** sections, compact `(s)/(l)/(aq)` state subscripts, independent `or ☐` substitute checkboxes, purple `Store at RT / 4 °C / −20 °C` badges, symbol-coded `Pause Point` (purple `■`), `QC` (green `●`), and `Critical` (red `▲`) callouts, and **`Reset checks`** on all 19 protocol pages.
-  - **`PDF`** pill opens the matching vector PDF in a new tab (20 PDFs under `files/protocols/`; Print button removed).
+  - Each archive row links its title to the article and its PDF button to the printable file. The 19 articles offer a shared Export menu, countdown and stopwatch. The writing guide has separate navigation.
+  - Markdown includes links to figures. Downloaded HTML embeds diagrams and photographs as PNGs. Both formats include the contents of collapsed sections.
+  - The PDF button opens the corresponding file under `files/protocols/` in a new tab. Cross-page links use `https://liuhj.org` and same-page links stay inside the PDF.
   - `@media print` overrides `html[data-theme="dark"]` explicitly so exported PDFs always render crisp dark ink on white paper even from dark mode, with a bottom-left footer linking back to `https://liuhj.org` for the latest web version.
 
 ### Academic Background, Recognition, Skills & Links
@@ -164,7 +166,8 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 └── scripts/
     ├── build_pdfs.sh        # Protocol PDF export entry point
     ├── build_pdfs.py        # Local HTTP preview and Chromium export
-    ├── requirements.txt     # Playwright dependency
+    ├── requirements.txt     # Playwright and pypdf
+    ├── sync_protocol_nav.py # Static breadcrumbs and previous/next links
     └── test_site.py         # Browser and export regression tests
 ```
 
@@ -172,16 +175,21 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 
 ## Updating Content
 
-- **Profile, bio, social buttons, metadata**: Edit `index.html`.
-- **Publications, software, protocol cards, education, experience, awards, teaching, conferences, skills, links**: Edit the structured arrays at the top of `app.js`.
-- **Protocol pages & PDFs**:
-  - Edit the HTML under `protocols/` (and shared behavior in `protocols/protocol.js` / `protocols/protocol.css`).
-  - Run `bash scripts/build_pdfs.sh` to regenerate the PDFs linked by `protocols/*.html` (excluding `protocols/index.html`). Each protocol page needs one unique `../files/protocols/<name>.pdf` link. The script stages the complete set before replacing any exports. It leaves `files/Hongjiang_Liu_CV.pdf` alone.
-- **Cache busting**: Whenever modifying `styles.css`, `app.js`, `section-nav.js`, `protocols/catalog.js`, `protocols/protocol.css`, or `protocols/protocol.js`, bump the `?v=YYYYMMDD-N` query string in the corresponding HTML files so Cloudflare and browsers immediately serve the new version.
+- Edit `index.html` for the profile, bio, social buttons and homepage metadata.
+- Edit the arrays in `app.js` for publications, software, education, experience, awards, teaching, conferences, skills and links.
+- Edit `protocols/catalog.js` for the homepage protocol cards, archive and reading order. Use `title` for the full page heading and `label` for the shorter homepage and navigation text. Keep the guide in `HOWTO_GUIDES` and the homepage’s How-To section.
+- When changing a shared stylesheet or script, bump its `?v=YYYYMMDD-N` value consistently in every HTML file that imports it.
+
+### Updating a protocol
+
+1. Edit the page under `protocols/` and match its title, revision, date and PDF filename to the catalog. Use the `timing` class for duration pills and reserve `storage` for storage notes. Shared layout and behavior live in `protocols/protocol.css` and `protocols/protocol.js`.
+2. Run `python3 scripts/sync_protocol_nav.py` after adding, renaming or reordering entries. It updates the static breadcrumb and previous/next navigation blocks. The first and last entries link back to the archive.
+3. Run `bash scripts/build_pdfs.sh` to regenerate the PDFs. Each standalone page needs one unique `../files/protocols/<name>.pdf` link. The script stages the complete set before replacing any exports. It skips the archive and leaves `files/Hongjiang_Liu_CV.pdf` alone.
+4. Run `python3 scripts/test_site.py` and inspect the affected PDFs for pagination and font changes.
 
 ## Regression tests and PDF tooling
 
-Only the tests and PDF exporter need Python 3.11+ and Playwright. The website still runs as static files.
+The maintenance scripts use Python 3.11+, Playwright and Chromium. PDF link tests use pypdf. The website runs as static files.
 
 ```bash
 python3 -m pip install -r scripts/requirements.txt
@@ -189,7 +197,7 @@ python3 -m playwright install chromium
 python3 scripts/test_site.py
 ```
 
-If Chromium is already installed, set `CHROMIUM_PATH` to its executable path and skip the browser install. The tests start a temporary local server, block external page requests and render PDFs in a temporary copy. GitHub Actions runs them on pull requests and pushes to `master`.
+If Chromium is already installed, set `CHROMIUM_PATH` to its executable path and skip the browser install. The tests start a temporary local server, block external page requests and render PDFs in a temporary copy. They check catalog consistency, navigation, mobile menus, timer state, downloaded HTML and Markdown, and links in both committed and newly generated PDFs. GitHub Actions runs them on pull requests and pushes to `master`.
 
 ## Local Preview
 

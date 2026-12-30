@@ -141,10 +141,6 @@ html[data-theme="dark"] .proto-meta-pill.storage {
   min-width: 0;
 }
 
-.recipe-card[id] {
-  scroll-margin-top: calc(var(--header-h) + 18px);
-}
-
 .proto-breadcrumb {
   display: flex;
   flex-wrap: wrap;
@@ -275,9 +271,28 @@ html[data-theme="dark"] .proto-meta-pill.storage {
   }
 
   .proto-header-actions {
-    flex-wrap: wrap;
-    align-self: flex-start;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    width: 100%;
+    gap: 6px;
     padding-bottom: 0;
+  }
+
+  .proto-header-actions .btn-secondary,
+  .proto-header-actions .btn-primary {
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 9px;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 11px;
+    border-radius: 8px;
+  }
+
+  .proto-header-actions .proto-export {
+    position: static;
+    display: grid;
   }
 }
 
@@ -317,7 +332,6 @@ html[data-theme="dark"] .proto-meta-pill.storage {
   border: 1px solid var(--border);
   background: var(--surface);
   margin-bottom: 20px;
-  scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
 .recipe-head {
@@ -1515,7 +1529,6 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
   border: 1px solid var(--border);
   background: var(--surface);
   margin-bottom: 22px;
-  scroll-margin-top: calc(var(--header-h) + 18px);
 }
 
 .epigraph-heading h2 {
@@ -1605,6 +1618,11 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
 
 .proto-footer-nav a:hover {
   color: var(--accent);
+}
+
+.proto-footer-nav a[rel="next"] {
+  margin-left: auto;
+  text-align: right;
 }
 
 /* Two-column mini layout & transfer sandwich diagram */
@@ -1729,8 +1747,13 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
 }
 
 @media (max-width: 720px) {
+  /* The root scroll-padding in styles.css already includes the sticky header. */
+  :root {
+    --header-h: 54px;
+  }
+
   .proto-site-header {
-    height: 54px;
+    height: var(--header-h);
     padding: 0;
   }
 
@@ -2812,10 +2835,30 @@ html[data-theme="dark"] .proto-export-menu {
   background: var(--border);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .proto-export-menu {
-    right: auto;
     left: 0;
+    min-width: 0;
+  }
+
+  .proto-export-apps {
+    flex-wrap: wrap;
+  }
+
+  .proto-export-item {
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 359px) {
+  .proto-header-actions .btn-secondary,
+  .proto-header-actions .btn-primary {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+
+  .proto-export-btn > svg:first-child {
+    display: none;
   }
 }
 

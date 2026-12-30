@@ -23,7 +23,7 @@ window.PROTOCOLS_CATALOG = [
       },
       {
         label: '6× DNA Loading Buffer →',
-        title: '6× DNA Loading Buffer',
+        title: '6× DNA Loading Buffer (Glycerol-Based)',
         file: 'dna-loading-buffer.html',
         pdf: '6x_DNA_Loading_Buffer.pdf',
         rev: 'rev.1.3',
@@ -97,7 +97,7 @@ window.PROTOCOLS_CATALOG = [
       },
       {
         label: 'PEG Miniprep →',
-        title: 'PEG Precipitation Plasmid Miniprep',
+        title: 'PEG Precipitation Miniprep',
         file: 'peg-miniprep.html',
         pdf: 'PEG_Precipitation_Miniprep.pdf',
         rev: 'rev.1.0',
@@ -141,7 +141,7 @@ window.PROTOCOLS_CATALOG = [
       },
       {
         label: 'Homemade Ni-IDA Resin →',
-        title: 'Homemade Ni-IDA Affinity Resin',
+        title: 'Homemade Ni-IDA Resin',
         file: 'ni-ida-resin.html',
         pdf: 'Homemade_Ni_IDA_Resin.pdf',
         rev: 'rev.1.0',
@@ -160,7 +160,7 @@ window.PROTOCOLS_CATALOG = [
     available: [
       {
         label: 'Competent DH5α (Inoue) →',
-        title: 'Competent E. coli DH5α (Inoue SEM)',
+        title: 'Competent E. coli DH5α (Inoue Method)',
         file: 'competent-cells.html',
         pdf: 'Competent_E_coli_Inoue.pdf',
         rev: 'rev.1.1',
@@ -265,7 +265,7 @@ window.PROTOCOLS_CATALOG = [
 window.HOWTO_GUIDES = [
   {
     slug: 'guideline',
-    title: 'How I Organize & Write Protocols',
+    title: 'How I Write Protocols',
     file: 'guideline.html',
     pdf: 'Protocol_Writing_Guideline.pdf',
     rev: 'rev.1.0',

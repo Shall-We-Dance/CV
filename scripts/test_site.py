@@ -2,11 +2,14 @@
 
 from pathlib import Path
 import os
+import re
 import shutil
 from tempfile import TemporaryDirectory
 import unittest
+from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
+from pypdf import PdfReader
 
 from build_pdfs import ROOT, build, local_site, protocol_files
 
@@ -168,12 +171,14 @@ class SiteTests(unittest.TestCase):
         archive_btn = p.locator('a.btn-primary.protocols-archive-link[href="protocols/index.html"]')
         self.assertEqual(archive_btn.count(), 1)
         self.assertEqual(p.locator(".protocol-card-head-link").count(), 0)
-        self.assertEqual(p.locator(".protocol-card").count(), 6)
+        groups, count = p.evaluate("""[PROTOCOLS_CATALOG.length,
+            PROTOCOLS_CATALOG.flatMap(g => g.available).length]""")
+        self.assertEqual(p.locator(".protocol-card").count(), groups)
         self.assertEqual(p.locator(".assay-chip").count(), 0)
         archive_btn.click()
         p.wait_for_url(f"{self.origin}/protocols/index.html")
-        self.assertEqual(p.locator("#archive-sections .archive-section").count(), 6)
-        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 19)
+        self.assertEqual(p.locator("#archive-sections .archive-section").count(), groups)
+        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), count)
         self.assertEqual(p.locator("section#how-to").count(), 0)
         self.assertEqual(p.locator("[data-status-filter]").count(), 0)
         self.assertEqual(p.locator(".archive-upcoming-chip").count(), 0)
@@ -183,7 +188,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 1)
         self.assertIn("SPRI / AMPure XP", p.locator("#archive-sections .archive-row-title").inner_text())
         p.locator("#archive-search-clear").click()
-        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 19)
+        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), count)
         # Category pill filtering.
         p.locator('.archive-cat-pill[data-cat="buffers"]').click()
         self.assertEqual(p.locator("#archive-sections .archive-section").count(), 1)
@@ -197,11 +202,243 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(p.locator("footer.site-footer").count(), 1)
         self.assertEqual(p.locator('.proto-breadcrumb a[href="index.html"]').count(), 1)
         self.visit("protocols/buffers.html")
-        self.assertEqual(p.locator(".proto-breadcrumb > span:not(:has-text('/'))").count(), 2)
+        self.assertEqual(p.locator(".proto-breadcrumb a").count(), 2)
         self.assertEqual(p.locator('.brand a.brand-name[href="../index.html"]').count(), 1)
         self.assertEqual(p.locator('.brand a.brand-sub[href="index.html"]').count(), 1)
         self.visit("protocols/guideline.html")
         self.assertEqual(p.locator('.proto-breadcrumb a[href="../index.html#how-to"]').count(), 1)
+
+    def test_catalog_consistency(self):
+        p = self.page
+        self.visit()
+        groups = p.evaluate("window.PROTOCOLS_CATALOG")
+        guide, = p.evaluate("window.HOWTO_GUIDES")
+        self.assertEqual(p.locator(".howto-title").inner_text(), guide["title"])
+        entries = [(c, item) for c in groups for item in c["available"]]
+        files = [item["file"] for _, item in entries]
+        self.assertCountEqual(files + [guide["file"]], [
+            f.name for f in (ROOT / "protocols").glob("*.html") if f.name != "index.html"])
+        self.assertEqual(len(files), len(set(files)))
+        self.assertCountEqual([i["pdf"] for _, i in entries] + [guide["pdf"]],
+                              [f.name for f in (ROOT / "files/protocols").glob("*.pdf")])
+        self.visit("protocols/index.html")
+        self.assertEqual(p.locator(".archive-row-title a").evaluate_all(
+            "links => links.map(a => a.getAttribute('href'))"), files)
+        self.assertEqual(p.locator("article.archive-row a").count(), 2 * len(files))
+        self.assertEqual(p.locator(".archive-pdf-btn").evaluate_all(
+            "links => links.map(a => a.pathname.split('/').pop())"), [i["pdf"] for _, i in entries])
+
+        order = ["index.html", *files, "index.html"]
+        for k, (group, item) in enumerate(entries + [(None, guide)]):
+            with self.subTest(file=item["file"]):
+                self.visit("protocols/" + item["file"])
+                self.assertEqual(p.locator("h1").inner_text(), item["title"])
+                self.assertEqual(p.locator(".proto-meta-pill").all_inner_texts()[:2],
+                                 [item["rev"], "Updated " + item["updated"]])
+                self.assertEqual(p.locator('a[href^="../files/protocols/"]').get_attribute("href"),
+                                 "../files/protocols/" + item["pdf"])
+                self.assertEqual(p.locator('.proto-breadcrumb [aria-current="page"]').inner_text(),
+                                 item["title"])
+                if not group:
+                    continue
+                category = p.locator('.proto-breadcrumb a[href^="index.html#"]')
+                self.assertEqual(category.get_attribute("href"), "index.html#" + group["slug"])
+                self.assertEqual(category.inner_text(), group["title"])
+                self.assertEqual(p.locator(".proto-footer-nav a").evaluate_all(
+                    "links => links.map(a => a.getAttribute('href'))"), [order[k], order[k+2]])
+                for pill in p.locator(".proto-meta-pill").all():
+                    if "TIMING" in pill.inner_text().upper():
+                        self.assertIn("timing", pill.get_attribute("class").split())
+                        self.assertRegex(pill.inner_text(), r"^(OVERALL|SYNTHESIS) TIMING ")
+                        self.assertNotRegex(pill.inner_text(), r"\d(?:min|h|d|wk)\b")
+
+    def test_archive_empty_category_and_focus(self):
+        p = self.page
+        self.visit("protocols/index.html")
+        category = p.locator('[data-cat="chromatin-3d-genome"]')
+        category.press("Enter")
+        self.assertTrue(category.evaluate("btn => document.activeElement === btn"))
+        self.assertEqual(category.get_attribute("aria-pressed"), "true")
+        self.assertTrue(p.get_by_text("Available on request.").is_visible())
+        self.assertTrue(p.locator("#archive-empty").is_hidden())
+        p.locator("#archive-search").fill("no-such-entry")
+        self.assertTrue(p.locator("#archive-empty").is_visible())
+        self.assertEqual(p.locator(".archive-section").count(), 0)
+        p.locator("#archive-reset-btn").click()
+        self.assertTrue(p.locator("#archive-empty").is_hidden())
+        self.assertEqual(p.locator('[data-cat="all"]').get_attribute("aria-pressed"), "true")
+
+    def test_mobile_export_and_anchor(self):
+        p = self.page
+        self.visit("protocols/spri-beads.html")
+        toggle = p.locator(".proto-export-btn")
+        menu = p.locator(".proto-export-menu")
+        for width in (320, 360, 390, 720, 721):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": 844})
+                toggle.click()
+                self.assertTrue(menu.is_visible())
+                self.assertTrue(menu.evaluate("""m => {
+                    const r = m.getBoundingClientRect();
+                    return r.left >= 0 && r.right <= innerWidth && m.scrollWidth <= m.clientWidth
+                        && document.documentElement.scrollWidth <= innerWidth;
+                }"""))
+                buttons = p.locator(".proto-header-actions :is(button.btn-secondary, a.btn-primary)")
+                self.assertEqual(buttons.count(), 3)
+                self.assertTrue(buttons.evaluate_all("""buttons => buttons.every(b =>
+                    b.getBoundingClientRect().top === buttons[0].getBoundingClientRect().top &&
+                    b.scrollWidth <= b.clientWidth)"""))
+                p.keyboard.press("Escape")
+                self.assertTrue(menu.is_hidden())
+        p.set_viewport_size({"width": 390, "height": 844})
+        toggle.press("ArrowDown")
+        self.assertEqual(p.locator(":focus").get_attribute("data-export"), "html-copy")
+        p.keyboard.press("ArrowUp")
+        self.assertEqual(p.locator(":focus").get_attribute("data-export"), "md-download")
+        p.keyboard.press("Tab")
+        self.assertTrue(menu.is_hidden())
+        self.assertTrue(p.locator(".proto-header-actions a:focus").is_visible())
+        p.locator(".proto-toc-summary").click()
+        p.locator('.proto-toc a[href="#single-sided"]').click()
+        p.wait_for_selector('.proto-toc a.active[href="#single-sided"]', state="attached")
+        gap = p.evaluate("""() => document.querySelector(location.hash).getBoundingClientRect().top -
+            document.querySelector('.site-header').getBoundingClientRect().bottom""")
+        self.assertTrue(0 <= gap <= 24, gap)
+
+    def test_timer_restore_and_pause(self):
+        p = self.page
+        p.clock.install(time="2026-01-01T00:00:00Z")
+        p.clock.pause_at("2026-01-01T00:01:00Z")
+        self.visit("protocols/buffers.html")
+        toggle = p.locator("[data-timer-toggle]")
+        display = p.locator("[data-timer-display]")
+        stopwatch = p.locator('[data-timer-mode="stopwatch"]')
+        countdown = p.locator('[data-timer-mode="countdown"]')
+        p.locator('[data-timer-preset="300"]').click()
+        stopwatch.click()
+        p.reload()
+        countdown.click()
+        self.assertEqual(p.locator("[data-timer-min]").input_value(), "5")
+        self.assertEqual(display.inner_text(), "05:00")
+        toggle.click()
+        p.clock.fast_forward(2000)
+        toggle.click()
+        p.locator("[data-timer-sec]").press("Tab")
+        self.assertEqual(display.inner_text(), "04:58")
+        self.assertEqual(toggle.inner_text(), "Resume")
+        stopwatch.click()
+        toggle.click()
+        p.clock.fast_forward(3000)
+        p.reload()
+        self.assertEqual(display.inner_text(), "00:03")
+        countdown.click()
+        self.assertEqual(display.inner_text(), "04:58")
+        toggle.click()
+        p.clock.fast_forward(1000)
+        p.reload()
+        self.assertEqual(display.inner_text(), "04:57")
+        p.clock.fast_forward(297000)
+        self.assertEqual(toggle.inner_text(), "Restart")
+        stopwatch.click()
+        self.assertEqual(display.inner_text(), "00:03")
+        countdown.click()
+        self.assertEqual(toggle.inner_text(), "Restart")
+        p.locator("[data-timer-min]").fill("2")
+        p.locator("[data-timer-min]").press("Tab")
+        self.assertEqual(display.inner_text(), "02:00")
+
+    def test_protocol_downloads(self):
+        p = self.page
+        self.visit()
+        files = p.evaluate("PROTOCOLS_CATALOG.flatMap(g => g.available.map(item => item.file))")
+
+        def normalize(text):
+            return re.sub(r"[\W_]", "", text).casefold()
+
+        for name in files:
+            self.visit("protocols/" + name)
+            # Closed disclosures must export their body, too.
+            p.locator(".proto-content details").evaluate_all("nodes => nodes.forEach(n => n.open = false)")
+            headings = p.locator(".proto-content :is(h2,h3,summary)").evaluate_all("""nodes =>
+                nodes.filter(n => !n.closest('.cc-calc,.sb-calc,.s2-calc')).map(n => {
+                    const clone = n.cloneNode(true);
+                    clone.querySelectorAll('button,svg').forEach(c => c.remove());
+                    return clone.textContent;
+                })""")
+            photos = p.locator(".proto-content figure img").evaluate_all("imgs => imgs.map(i => i.alt)")
+            figures = p.locator(".proto-content figure").count()
+            for ext in ("md", "html"):
+                with self.subTest(file=name, format=ext):
+                    p.locator(".proto-export-btn").click()
+                    with p.expect_download(timeout=15000) as event:
+                        p.locator(f'[data-export="{ext}-download"]').click()
+                    download = event.value
+                    self.assertTrue(download.suggested_filename.endswith("." + ext))
+                    data = download.path().read_text(encoding="utf-8")
+                    self.assertNotIn("127.0.0.1", data)
+                    if ext == "html":
+                        text, images = p.evaluate("""data => {
+                            const doc = new DOMParser().parseFromString(data, 'text/html');
+                            return [doc.body.textContent, [...doc.images].map(img => [
+                                img.alt, img.src.startsWith('data:image/png;base64,')])];
+                        }""", data)
+                        self.assertGreaterEqual(len(images), figures)
+                        self.assertTrue(all(embedded for _, embedded in images))
+                        self.assertTrue(set(photos) <= {alt for alt, _ in images})
+                    else:
+                        text = data
+                    cleaned = normalize(text)
+                    missing = [title for title in headings if normalize(title) not in cleaned]
+                    self.assertEqual(missing, [])
+                    if name == "phenol-chloroform.html":
+                        # A heading-only export would still lose the disclosure's list.
+                        sample = p.locator("#phase-lock ol li").first.evaluate(
+                            "li => [...li.childNodes].map(n => n.textContent.trim()).sort((a,b) => b.length-a.length)[0]")
+                        self.assertGreater(len(sample), 20)
+                        self.assertTrue(normalize(sample) in cleaned)
+
+    def check_pdf_links(self, pdf, expected, ids):
+        reader = PdfReader(pdf)
+        actual = set()
+        for page in reader.pages:
+            for ref in page.get("/Annots", []):
+                link = ref.get_object()
+                if link.get("/Subtype") != "/Link":
+                    continue
+                action = link.get("/A", {})
+                dest = link.get("/Dest") or action.get("/D")
+                if dest:
+                    self.assertIn(dest, reader.named_destinations)
+                    self.assertGreaterEqual(reader.get_destination_page_number(
+                        reader.named_destinations[dest]), 0)
+                    actual.add("#" + str(dest).lstrip("/"))
+                    continue
+                uri = action["/URI"]
+                target = urlsplit(uri)
+                self.assertIn(target.scheme, ("http", "https", "mailto"), uri)
+                self.assertNotIn(target.hostname, ("127.0.0.1", "localhost", "::1"), uri)
+                if target.hostname == "liuhj.org":
+                    self.assertTrue(uri.startswith("https://liuhj.org/"), uri)
+                    actual.add(uri.removeprefix("https://liuhj.org"))
+                    self.assertIn(target.path, ids, uri)
+                    if target.fragment:
+                        self.assertIn(unquote(target.fragment), ids[target.path], uri)
+        # Comparing with printable HTML also catches links silently disappearing.
+        self.assertEqual(actual, expected, pdf.name)
+
+    def printable_targets(self):
+        p = self.page
+        p.emulate_media(media="print", color_scheme="light")
+        expected, ids = {}, {}
+        for filename, source in protocol_files(ROOT).items():
+            path = "/protocols/" + source.name
+            self.visit(path[1:])
+            ids[path] = set(p.locator("[id]").evaluate_all("nodes => nodes.map(n => n.id)"))
+            expected[filename] = set(p.evaluate("""() => Array.from(document.links)
+                .filter(a => a.getClientRects().length && a.origin === location.origin)
+                .map(a => a.pathname === location.pathname && a.hash
+                    ? a.hash : a.pathname + a.search + a.hash)"""))
+        return expected, ids
 
     def test_protocol_exports_leave_cv_untouched(self):
         with TemporaryDirectory() as folder:
@@ -215,12 +452,13 @@ class SiteTests(unittest.TestCase):
             cv.write_bytes(b"preserve this CV")
             build(root, self.page)
             self.assertEqual(cv.read_bytes(), b"preserve this CV")
-            generated = list((root / "files/protocols").glob("*.pdf"))
-            expected = [f for f in (root / "protocols").glob("*.html") if f.name != "index.html"]
-            self.assertEqual(len(generated), len(expected))
-            for pdf in generated:
-                self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
-                self.assertTrue((ROOT / "files/protocols" / pdf.name).exists())
+            targets, ids = self.printable_targets()
+            for base in (root, ROOT):
+                folder = base / "files/protocols"
+                self.assertCountEqual([f.name for f in folder.glob("*.pdf")], targets)
+                for name, links in targets.items():
+                    with self.subTest(pdf=name, committed=base == ROOT):
+                        self.check_pdf_links(folder / name, links, ids)
             (root / "protocols/bad.html").write_text(
                 '<a href="../files/protocols/../Hongjiang_Liu_CV.pdf">PDF</a>')
             with self.assertRaises(ValueError):
