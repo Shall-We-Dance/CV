@@ -196,6 +196,8 @@ class SiteTests(unittest.TestCase):
         self.visit("protocols/dna-fish.html")
         self.assertEqual(p.locator("footer.site-footer").count(), 1)
         self.assertEqual(p.locator('.proto-breadcrumb a[href="index.html"]').count(), 1)
+        self.assertEqual(p.locator('.brand a.brand-name[href="../index.html"]').count(), 1)
+        self.assertEqual(p.locator('.brand a.brand-sub[href="index.html"]').count(), 1)
         self.visit("protocols/buffers.html")
         self.assertEqual(p.locator(".proto-breadcrumb > span:not(:has-text('/'))").count(), 2)
         self.visit("protocols/guideline.html")

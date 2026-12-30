@@ -2,7 +2,7 @@
 
 - [ ] HTML tag balance verified (`div`, `aside`, `details`, `nav`, `section`, `main`).
 - [ ] Left TOC sidebar (`.proto-layout`) sits **inside** `.proto-container.has-sidebar`, **after** `<header class="proto-header">`.
-- [ ] Protocol header keeps `Hongjiang Liu` + `Protocols` subtitle + `← Home` + theme toggle on one row at `360px` and `1280px`.
+- [ ] Protocol header keeps split links (`Hongjiang Liu` → `../index.html`, `Protocols` → `index.html`) + `← Home` + theme toggle on one row at `360px` and `1280px`.
 - [ ] Standalone `Reagents` sections use `<ul class="reagent-list">` (not a 3-column table; reserve `.proto-table` for stoichiometric recipes, oligo lists, and comparison/compatibility tables); every reagent has its own row and checkbox (no merged reagent lines), with per-reagent role/tips directly underneath (`<p class="reagent-note">`).
 - [ ] Hazardous reagents carry SDS-verified `.opt-badge.warn` text tags and matching GHS diamonds (`protocols/assets/ghs/ghs0*.svg`); small molecules include RDKit/PubChem-verified 2D structures (`protocols/assets/chem/*.svg`) inside `.chem-struct` (white background chip in dark mode, transparent in light/print). `.licenses/` kept in scratch (never committed); PubChem CIDs & citations noted in PR summary or caption.
 - [ ] Reagent names follow canonical order `<Name> (<Conc.>, pH <X>)<sub class="state">(s|l|aq)</sub>` in `Reagents` lists and inline text (e.g., `Tris-HCl (1 M, pH 7.8)(aq)`, `EDTA (0.5 M, pH 8.0)(aq)`); redundant stock conc. omitted inside recipe table rows when a `Stock` column is present (keep `(pH <X>)` where relevant).

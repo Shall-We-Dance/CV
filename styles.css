@@ -138,18 +138,29 @@ html[data-theme="dark"] .site-header {
   flex-shrink: 0;
 }
 
+.brand a {
+  text-decoration: none;
+}
+
 .brand-name {
   font-family: var(--font-display);
   font-size: 16.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
+  transition: color 0.15s ease;
 }
 
 .brand-sub {
   font-size: 11.5px;
   color: var(--ink-muted);
   letter-spacing: 0.02em;
+  transition: color 0.15s ease;
+}
+
+.brand-name:hover,
+.brand-sub:hover {
+  color: var(--accent);
 }
 
 .header-right {
