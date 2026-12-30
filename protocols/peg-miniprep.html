@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261230-4" />
+  <link rel="stylesheet" href="../styles.css?v=20261230-5" />
   <link rel="stylesheet" href="protocol.css?v=20261230-3" />
   <script>
     (function () {
@@ -132,10 +132,10 @@
 <body>
   <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="../index.html">
-        <span class="brand-name">Hongjiang Liu</span>
-        <span class="brand-sub mono">Protocols</span>
-      </a>
+      <div class="brand">
+        <a class="brand-name" href="../index.html">Hongjiang Liu</a>
+        <a class="brand-sub mono" href="index.html">Protocols</a>
+      </div>
       <div class="header-right">
         <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
@@ -495,9 +495,9 @@
         </div>
         <figure class="pm-fig" role="img" aria-labelledby="pm-fig-title pm-fig-desc">
           <div class="pm-fig-wrap">
-            <svg class="pm-svg" viewBox="0 0 760 218" xmlns="http://www.w3.org/2000/svg">
+            <svg class="pm-svg" viewBox="0 0 760 198" xmlns="http://www.w3.org/2000/svg">
               <title id="pm-fig-title">PEG Precipitation Plasmid Miniprep Workflow</title>
-              <desc id="pm-fig-desc">Five-stage diagram: (1) Resuspend 1–3 mL E. coli pellet in 400 µL Buffer TS; (2) Lyse with 600 µL Lysis Mix, thermal shock, centrifuge 13,000 g 15 min, and keep supernatant containing plasmids and RNA while discarding debris and gDNA; (3) Precipitate plasmid DNA with 550 µL Buffer BP (20% PEG 8000, 1 M NaCl) at RT for at least 1 h or overnight, spin 13,000 g 10 min, and keep the translucent DNA pellet; (4) Resuspend in 100 µL 1× TE (4 µL optional digest screen); (5) RNase A digestion (37 °C, 30 min) and NH4OAc/ethanol cleanup into 50 µL sequencing-ready plasmid DNA.</desc>
+              <desc id="pm-fig-desc">Simplified five-stage diagram: (1) Lysis in TS, BL, and lysozyme at 70 °C for 15 min; (2) Spin 13,000 g 15 min and keep cleared supernatant containing plasmid DNA and RNA while discarding debris and gDNA; (3) Precipitate plasmid DNA with 550 µL Buffer BP at RT for at least 1 h and keep translucent pDNA pellet; (4) Resuspend in 100 µL 1× TE (4 °C crude prep); (5) RNase A and ethanol cleanup into 50 µL sequencing-ready plasmid DNA (~100 ng/µL).</desc>
               <defs>
                 <marker id="pm-arr" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
                   <path d="M0.8,1 L7,4 L0.8,7 Z" fill="var(--pm-sub)" />
@@ -505,175 +505,122 @@
                 <marker id="pm-arr-teal" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
                   <path d="M0.8,1 L7,4 L0.8,7 Z" fill="var(--pm-dna)" />
                 </marker>
-                <clipPath id="pm-c1"><path d="M44,68 L44,102 L60.5,147 Q64,154.5 67.5,147 L84,102 L84,68 Z" /></clipPath>
-                <clipPath id="pm-c2"><path d="M192,68 L192,102 L208.5,147 Q212,154.5 215.5,147 L232,102 L232,68 Z" /></clipPath>
-                <clipPath id="pm-c3"><path d="M350,68 L350,102 L366.5,147 Q370,154.5 373.5,147 L390,102 L390,68 Z" /></clipPath>
-                <clipPath id="pm-c4"><path d="M508,68 L508,102 L524.5,147 Q528,154.5 531.5,147 L548,102 L548,68 Z" /></clipPath>
-                <clipPath id="pm-c5"><path d="M672,68 L672,102 L688.5,147 Q692,154.5 695.5,147 L712,102 L712,68 Z" /></clipPath>
+                <!-- Conical tube geometry: rim y=52, shoulder y=96 (±21), cone end y=138 (±4.5), rounded tip y=145 -->
+                <clipPath id="pm-c1"><path d="M51,52 L51,96 L67.5,138 Q72,145 76.5,138 L93,96 L93,52 Z" /></clipPath>
+                <clipPath id="pm-c2"><path d="M199,52 L199,96 L215.5,138 Q220,145 224.5,138 L241,96 L241,52 Z" /></clipPath>
+                <clipPath id="pm-c3"><path d="M361,52 L361,96 L377.5,138 Q382,145 386.5,138 L403,96 L403,52 Z" /></clipPath>
+                <clipPath id="pm-c4"><path d="M521,52 L521,96 L537.5,138 Q542,145 546.5,138 L563,96 L563,52 Z" /></clipPath>
+                <clipPath id="pm-c5"><path d="M667,52 L667,96 L683.5,138 Q688,145 692.5,138 L709,96 L709,52 Z" /></clipPath>
               </defs>
 
-              <!-- Panel background frame -->
-              <rect x="4" y="4" width="752" height="188" rx="8" fill="var(--pm-bg)" stroke="var(--pm-div)" stroke-width="1" />
+              <!-- Outer card frame -->
+              <rect x="4" y="4" width="752" height="170" rx="8" fill="var(--pm-bg)" stroke="var(--pm-div)" stroke-width="1" />
 
-              <!-- Broken vertical stage dividers (skip middle around arrows) -->
-              <line x1="138" y1="12" x2="138" y2="76" stroke="var(--pm-div)" stroke-width="0.9" stroke-dasharray="3,3" />
-              <line x1="138" y1="124" x2="138" y2="184" stroke="var(--pm-div)" stroke-width="0.9" stroke-dasharray="3,3" />
-              <line x1="291" y1="12" x2="291" y2="62" stroke="var(--pm-div)" stroke-width="0.9" stroke-dasharray="3,3" />
-              <line x1="291" y1="124" x2="291" y2="184" stroke="var(--pm-div)" stroke-width="0.9" stroke-dasharray="3,3" />
-              <line x1="449" y1="12" x2="449" y2="76" stroke="var(--pm-div)" stroke-width="0.9" stroke-dasharray="3,3" />
-              <line x1="449" y1="124" x2="449" y2="184" stroke="var(--pm-div)" stroke-width="0.9" stroke-dasharray="3,3" />
-              <line x1="610" y1="12" x2="610" y2="76" stroke="var(--pm-div)" stroke-width="0.9" stroke-dasharray="3,3" />
-              <line x1="610" y1="124" x2="610" y2="184" stroke="var(--pm-div)" stroke-width="0.9" stroke-dasharray="3,3" />
-
-              <!-- ==================== TUBE 1: RESUSPEND (cx=64) ==================== -->
-              <text class="m" x="64" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--pm-ts-stroke)">1 · RESUSPEND</text>
-              <rect x="28" y="27" width="72" height="13" rx="3" fill="var(--pm-ts)" stroke="var(--pm-ts-stroke)" stroke-width="0.75" />
-              <text class="m" x="64" y="36" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--pm-ts-stroke)">400 µL Buffer TS</text>
-              <text class="m" x="64" y="54" text-anchor="middle" font-size="5.1" fill="var(--pm-sub)">1–3 mL O/N E. coli</text>
-
-              <rect x="41" y="63" width="46" height="5" rx="1.4" fill="var(--pm-div)" />
+              <!-- ==================== TUBE 1: LYSIS (cx=72) ==================== -->
+              <text class="m" x="72" y="23" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--pm-ts-stroke)">1 · LYSIS</text>
+              <text class="m" x="72" y="38" text-anchor="middle" font-size="5.6" fill="var(--pm-warn)" font-weight="600">70 °C · 15′</text>
+              <rect x="48" y="47" width="48" height="5" rx="1.4" fill="var(--pm-div)" />
               <g clip-path="url(#pm-c1)">
-                <rect x="42" y="96" width="44" height="59" fill="var(--pm-ts)" />
-                <line x1="42" y1="96" x2="86" y2="96" stroke="var(--pm-ts-stroke)" stroke-width="0.85" opacity="0.75" />
-                <!-- Bacterial cell pellet & suspended cells -->
-                <path d="M55,140 Q64,135 73,140 L67.5,152 L60.5,152 Z" fill="var(--pm-pellet-cell)" />
-                <ellipse cx="57" cy="116" rx="2.4" ry="1.3" fill="var(--pm-pellet-cell)" opacity="0.75" />
-                <ellipse cx="70" cy="111" rx="2.2" ry="1.2" fill="var(--pm-pellet-cell)" opacity="0.75" />
-                <ellipse cx="64" cy="126" rx="2.3" ry="1.2" fill="var(--pm-pellet-cell)" opacity="0.75" />
+                <rect x="51" y="72" width="42" height="74" fill="var(--pm-ts)" />
+                <line x1="51" y1="72" x2="93" y2="72" stroke="var(--pm-ts-stroke)" stroke-width="0.9" opacity="0.75" />
+                <ellipse cx="64" cy="94" rx="2.6" ry="1.4" fill="var(--pm-pellet-cell)" opacity="0.82" />
+                <ellipse cx="80" cy="102" rx="2.4" ry="1.3" fill="var(--pm-pellet-cell)" opacity="0.82" />
+                <ellipse cx="72" cy="116" rx="2.5" ry="1.3" fill="var(--pm-pellet-cell)" opacity="0.82" />
               </g>
-              <path d="M44,68 L44,102 L60.5,147 Q64,154.5 67.5,147 L84,102 L84,68 Z" fill="none" stroke="var(--pm-sub)" stroke-width="1.35" />
-              <rect x="27" y="162" width="74" height="16" rx="4" fill="var(--pm-ts)" stroke="var(--pm-ts-stroke)" stroke-width="0.8" />
-              <text class="m" x="64" y="172.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--pm-ts-stroke)">25% sucrose · Tris</text>
+              <path d="M51,52 L51,96 L67.5,138 Q72,145 76.5,138 L93,96 L93,52 Z" fill="none" stroke="var(--pm-sub)" stroke-width="1.35" />
+              <text class="m" x="72" y="160" text-anchor="middle" font-size="5.8" font-weight="600" fill="var(--pm-sub)">TS + BL + lysozyme</text>
 
               <!-- Arrow 1 -> 2 -->
-              <line x1="92" y1="103" x2="184" y2="103" stroke="var(--pm-sub)" stroke-width="1.2" marker-end="url(#pm-arr)" />
-              <text class="m" x="138" y="88" text-anchor="middle" font-size="5.7" font-weight="700" fill="var(--pm-ink)">+600 µL Lysis</text>
-              <text class="m" x="138" y="97.5" text-anchor="middle" font-size="5.0" fill="var(--pm-sub)">BL · lysozyme · EDTA</text>
-              <text class="m" x="138" y="114" text-anchor="middle" font-size="5.0" fill="var(--pm-sub)">13,000 g · 15′</text>
+              <line x1="104" y1="95" x2="188" y2="95" stroke="var(--pm-sub)" stroke-width="1.25" marker-end="url(#pm-arr)" />
+              <text class="m" x="146" y="88" text-anchor="middle" font-size="5.7" font-weight="700" fill="var(--pm-ink)">13,000 g · 15′</text>
 
-              <!-- ==================== TUBE 2: LYSE & CLEAR (cx=212) ==================== -->
-              <text class="m" x="212" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--pm-ink)">2 · LYSE &amp; CLEAR</text>
-              <rect x="166" y="27" width="92" height="13" rx="3" fill="var(--pm-warn-soft)" stroke="var(--pm-warn)" stroke-width="0.75" />
-              <text class="m" x="212" y="36" text-anchor="middle" font-size="5.0" font-weight="700" fill="var(--pm-warn)">0 °C 10′ → 70 °C 15′ → 0 °C 5′</text>
-              <text class="m" x="212" y="54" text-anchor="middle" font-size="5.1" fill="var(--pm-sub)">total ~1.0 mL</text>
-
-              <rect x="189" y="63" width="46" height="5" rx="1.4" fill="var(--pm-div)" />
+              <!-- ==================== TUBE 2: CLEAR (cx=220) ==================== -->
+              <text class="m" x="220" y="23" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--pm-ink)">2 · CLEAR</text>
+              <rect x="196" y="47" width="48" height="5" rx="1.4" fill="var(--pm-div)" />
               <g clip-path="url(#pm-c2)">
-                <rect x="190" y="80" width="44" height="58" fill="var(--pm-dna-soft)" />
-                <line x1="190" y1="80" x2="234" y2="80" stroke="var(--pm-dna)" stroke-width="0.85" opacity="0.75" />
-                <!-- Supercoiled plasmid rings & RNA dots in cleared SN -->
-                <circle cx="204" cy="94" r="3.4" fill="none" stroke="var(--pm-dna)" stroke-width="1.35" />
-                <circle cx="220" cy="100" r="3.2" fill="none" stroke="var(--pm-dna)" stroke-width="1.35" />
-                <circle cx="211" cy="113" r="3.3" fill="none" stroke="var(--pm-dna)" stroke-width="1.35" />
-                <circle cx="214" cy="90" r="1.4" fill="var(--pm-rna)" />
-                <circle cx="203" cy="106" r="1.35" fill="var(--pm-rna)" />
-                <circle cx="221" cy="114" r="1.35" fill="var(--pm-rna)" />
-                <!-- Debris / denatured protein / gDNA pellet -->
-                <path d="M196,133 Q212,126 228,133 L216,154 L208,154 Z" fill="var(--pm-debris)" opacity="0.92" />
+                <rect x="199" y="72" width="42" height="53" fill="var(--pm-dna-soft)" />
+                <line x1="199" y1="72" x2="241" y2="72" stroke="var(--pm-dna)" stroke-width="0.9" opacity="0.75" />
+                <circle cx="212" cy="86" r="3.6" fill="none" stroke="var(--pm-dna)" stroke-width="1.5" />
+                <circle cx="227" cy="94" r="3.4" fill="none" stroke="var(--pm-dna)" stroke-width="1.5" />
+                <circle cx="220" cy="107" r="1.9" fill="var(--pm-rna)" />
+                <!-- Exact cone-aligned debris/gDNA pellet (y=124..145) -->
+                <path d="M210,124 Q220,121.5 230,124 L224.5,138 Q220,145 215.5,138 Z" fill="var(--pm-debris)" opacity="0.92" />
               </g>
-              <path d="M192,68 L192,102 L208.5,147 Q212,154.5 215.5,147 L232,102 L232,68 Z" fill="none" stroke="var(--pm-sub)" stroke-width="1.35" />
-              <rect x="174" y="162" width="76" height="16" rx="4" fill="var(--pm-dna-soft)" stroke="var(--pm-dna)" stroke-width="1.0" />
-              <text class="m" x="212" y="172.5" text-anchor="middle" font-size="5.7" font-weight="700" fill="var(--pm-dna)">✓ KEEP SN</text>
-              <text class="m" x="212" y="186" text-anchor="middle" font-size="4.9" font-weight="600" fill="var(--pm-debris)">✕ discard debris / gDNA</text>
+              <path d="M199,52 L199,96 L215.5,138 Q220,145 224.5,138 L241,96 L241,52 Z" fill="none" stroke="var(--pm-sub)" stroke-width="1.35" />
+              <rect x="186" y="150" width="68" height="15" rx="4" fill="var(--pm-dna-soft)" stroke="var(--pm-dna)" stroke-width="1.0" />
+              <text class="m" x="220" y="159.8" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--pm-dna)">✓ KEEP SN</text>
 
               <!-- Transfer arc 2 -> 3 -->
-              <path d="M235,84 C272,62 311,62 346,84" fill="none" stroke="var(--pm-dna)" stroke-width="1.25" stroke-dasharray="3,2" marker-end="url(#pm-arr-teal)" />
-              <text class="m" x="291" y="61" text-anchor="middle" font-size="5.3" font-weight="700" fill="var(--pm-dna)">transfer SN</text>
-              <text class="m" x="291" y="96" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--pm-peg)">+550 µL BP</text>
-              <text class="m" x="291" y="105.5" text-anchor="middle" font-size="4.9" fill="var(--pm-sub)">RT ≥1 h (or O/N)</text>
-              <text class="m" x="291" y="114.5" text-anchor="middle" font-size="4.9" fill="var(--pm-sub)">13,000 g · 10′</text>
+              <path d="M245,74 C282,48 320,48 356,74" fill="none" stroke="var(--pm-dna)" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#pm-arr-teal)" />
+              <text class="m" x="301" y="47" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--pm-dna)">transfer SN</text>
+              <text class="m" x="301" y="88" text-anchor="middle" font-size="5.9" font-weight="700" fill="var(--pm-peg)">+550 µL BP</text>
+              <text class="m" x="301" y="99" text-anchor="middle" font-size="5.3" fill="var(--pm-sub)">RT ≥1 h · spin 10′</text>
 
-              <!-- ==================== TUBE 3: PEG PPT (cx=370) ==================== -->
-              <text class="m" x="370" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--pm-peg)">3 · PEG PPT.</text>
-              <rect x="326" y="27" width="88" height="13" rx="3" fill="var(--pm-peg-soft)" stroke="var(--pm-peg)" stroke-width="0.75" />
-              <text class="m" x="370" y="36" text-anchor="middle" font-size="5.1" font-weight="700" fill="var(--pm-peg)">20% PEG 8000 · 1 M NaCl</text>
-              <text class="m" x="370" y="54" text-anchor="middle" font-size="5.1" fill="var(--pm-sub)">pDNA precipitates</text>
-
-              <rect x="347" y="63" width="46" height="5" rx="1.4" fill="var(--pm-div)" />
+              <!-- ==================== TUBE 3: PEG PPT (cx=382) ==================== -->
+              <text class="m" x="382" y="23" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--pm-peg)">3 · PEG PPT.</text>
+              <text class="m" x="382" y="38" text-anchor="middle" font-size="5.3" fill="var(--pm-peg)">20% PEG · 1 M NaCl</text>
+              <rect x="358" y="47" width="48" height="5" rx="1.4" fill="var(--pm-div)" />
               <g clip-path="url(#pm-c3)">
-                <rect x="348" y="76" width="44" height="79" fill="var(--pm-peg-soft)" />
-                <line x1="348" y1="76" x2="392" y2="76" stroke="var(--pm-peg)" stroke-width="0.85" opacity="0.8" />
-                <!-- Residual RNA / salts in PEG supernatant -->
-                <circle cx="362" cy="92" r="1.45" fill="var(--pm-rna)" />
-                <circle cx="378" cy="98" r="1.45" fill="var(--pm-rna)" />
-                <circle cx="369" cy="112" r="1.4" fill="var(--pm-rna)" />
-                <circle cx="376" cy="123" r="1.35" fill="var(--pm-rna)" />
-                <!-- Translucent / glassy plasmid DNA pellet -->
-                <path d="M362,140 Q370,136 378,140 L373.5,152 L366.5,152 Z" fill="var(--pm-glass)" stroke="var(--pm-glass-stroke)" stroke-width="0.9" />
+                <rect x="361" y="66" width="42" height="80" fill="var(--pm-peg-soft)" />
+                <line x1="361" y1="66" x2="403" y2="66" stroke="var(--pm-peg)" stroke-width="0.9" opacity="0.8" />
+                <circle cx="382" cy="92" r="2.0" fill="var(--pm-rna)" />
+                <!-- Exact cone-aligned translucent glassy pDNA pellet (y=128..145) -->
+                <path d="M373.5,128 Q382,126 390.5,128 L386.5,138 Q382,145 377.5,138 Z" fill="var(--pm-glass)" stroke="var(--pm-glass-stroke)" stroke-width="0.85" />
               </g>
-              <path d="M350,68 L350,102 L366.5,147 Q370,154.5 373.5,147 L390,102 L390,68 Z" fill="none" stroke="var(--pm-sub)" stroke-width="1.35" />
-              <rect x="330" y="162" width="80" height="16" rx="4" fill="var(--pm-dna-soft)" stroke="var(--pm-dna)" stroke-width="1.0" />
-              <text class="m" x="370" y="172.5" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--pm-dna)">✓ KEEP PELLET</text>
-              <text class="m" x="370" y="186" text-anchor="middle" font-size="4.9" font-weight="600" fill="var(--pm-peg)">✕ discard sup. (glassy pellet)</text>
+              <path d="M361,52 L361,96 L377.5,138 Q382,145 386.5,138 L403,96 L403,52 Z" fill="none" stroke="var(--pm-sub)" stroke-width="1.35" />
+              <rect x="344" y="150" width="76" height="15" rx="4" fill="var(--pm-dna-soft)" stroke="var(--pm-dna)" stroke-width="1.0" />
+              <text class="m" x="382" y="159.8" text-anchor="middle" font-size="5.7" font-weight="700" fill="var(--pm-dna)">✓ KEEP PELLET</text>
 
               <!-- Arrow 3 -> 4 -->
-              <line x1="398" y1="103" x2="500" y2="103" stroke="var(--pm-sub)" stroke-width="1.2" marker-end="url(#pm-arr)" />
-              <text class="m" x="449" y="88" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--pm-ink)">resuspend</text>
-              <text class="m" x="449" y="97.5" text-anchor="middle" font-size="5.1" fill="var(--pm-sub)">100 µL 1× TE</text>
-              <text class="m" x="449" y="114" text-anchor="middle" font-size="4.9" fill="var(--pm-sub)">pH 8.0</text>
+              <line x1="414" y1="95" x2="510" y2="95" stroke="var(--pm-sub)" stroke-width="1.25" marker-end="url(#pm-arr)" />
+              <text class="m" x="462" y="88" text-anchor="middle" font-size="5.7" font-weight="700" fill="var(--pm-ink)">+100 µL TE</text>
 
-              <!-- ==================== TUBE 4: CRUDE PREP (cx=528) ==================== -->
-              <text class="m" x="528" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--pm-ink)">4 · CRUDE PREP</text>
-              <rect x="492" y="27" width="72" height="13" rx="3" fill="var(--pm-ts)" stroke="var(--pm-ts-stroke)" stroke-width="0.75" />
-              <text class="m" x="528" y="36" text-anchor="middle" font-size="5.2" font-weight="700" fill="var(--pm-ts-stroke)">100 µL 1× TE</text>
-              <text class="m" x="528" y="54" text-anchor="middle" font-size="5.0" fill="var(--pm-sub)">4 µL → II. Digest QC</text>
-
-              <rect x="505" y="63" width="46" height="5" rx="1.4" fill="var(--pm-div)" />
+              <!-- ==================== TUBE 4: CRUDE PREP (cx=542) ==================== -->
+              <text class="m" x="542" y="23" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--pm-ink)">4 · CRUDE</text>
+              <rect x="518" y="47" width="48" height="5" rx="1.4" fill="var(--pm-div)" />
               <g clip-path="url(#pm-c4)">
-                <rect x="506" y="110" width="44" height="45" fill="var(--pm-dna-soft)" />
-                <line x1="506" y1="110" x2="550" y2="110" stroke="var(--pm-dna)" stroke-width="0.85" opacity="0.8" />
-                <circle cx="521" cy="123" r="3.4" fill="none" stroke="var(--pm-dna)" stroke-width="1.4" />
-                <circle cx="534" cy="129" r="3.2" fill="none" stroke="var(--pm-dna)" stroke-width="1.4" />
-                <circle cx="527" cy="139" r="3.1" fill="none" stroke="var(--pm-dna)" stroke-width="1.4" />
-                <!-- Co-precipitated RNA traces -->
-                <circle cx="531" cy="119" r="1.35" fill="var(--pm-rna)" />
-                <circle cx="520" cy="134" r="1.3" fill="var(--pm-rna)" />
+                <rect x="521" y="96" width="42" height="50" fill="var(--pm-dna-soft)" />
+                <line x1="521" y1="96" x2="563" y2="96" stroke="var(--pm-dna)" stroke-width="0.9" opacity="0.82" />
+                <circle cx="534.5" cy="109" r="3.1" fill="none" stroke="var(--pm-dna)" stroke-width="1.45" />
+                <circle cx="549.5" cy="109" r="3.1" fill="none" stroke="var(--pm-dna)" stroke-width="1.45" />
+                <circle cx="542" cy="121" r="1.8" fill="var(--pm-rna)" />
               </g>
-              <path d="M508,68 L508,102 L524.5,147 Q528,154.5 531.5,147 L548,102 L548,68 Z" fill="none" stroke="var(--pm-sub)" stroke-width="1.35" />
-              <rect x="490" y="162" width="76" height="16" rx="4" fill="var(--pm-panel)" stroke="var(--pm-div)" stroke-width="0.95" />
-              <text class="m" x="528" y="172.5" text-anchor="middle" font-size="5.3" font-weight="700" fill="var(--pm-peg)">■ PAUSE · 4 °C</text>
+              <path d="M521,52 L521,96 L537.5,138 Q542,145 546.5,138 L563,96 L563,52 Z" fill="none" stroke="var(--pm-sub)" stroke-width="1.35" />
+              <text class="m" x="542" y="160" text-anchor="middle" font-size="5.8" font-weight="600" fill="var(--pm-sub)">4 °C · digest OK</text>
 
               <!-- Arrow 4 -> 5 -->
-              <line x1="556" y1="103" x2="664" y2="103" stroke="var(--pm-sub)" stroke-width="1.2" marker-end="url(#pm-arr)" />
-              <text class="m" x="610" y="88" text-anchor="middle" font-size="5.3" font-weight="700" fill="var(--pm-ink)">RNase A · 37 °C</text>
-              <text class="m" x="610" y="97.5" text-anchor="middle" font-size="4.9" fill="var(--pm-sub)">NH₄OAc + 2× EtOH</text>
-              <text class="m" x="610" y="114" text-anchor="middle" font-size="4.9" fill="var(--pm-sub)">−80 °C ≥30′ · 70% wash</text>
+              <line x1="574" y1="95" x2="656" y2="95" stroke="var(--pm-sub)" stroke-width="1.25" marker-end="url(#pm-arr)" />
+              <text class="m" x="615" y="88" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--pm-ink)">RNase A · EtOH</text>
 
-              <!-- ==================== TUBE 5: CLEAN PLASMID (cx=692) ==================== -->
-              <text class="m" x="692" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--pm-dna)">5 · SEQ-READY</text>
-              <rect x="652" y="27" width="80" height="13" rx="3" fill="var(--pm-dna-soft)" stroke="var(--pm-dna)" stroke-width="0.8" />
-              <text class="m" x="692" y="36" text-anchor="middle" font-size="5.2" font-weight="700" fill="var(--pm-dna)">50 µL TE / ddH₂O</text>
-              <text class="m" x="692" y="54" text-anchor="middle" font-size="5.0" fill="var(--pm-sub)">RNA-free plasmid</text>
-
-              <rect x="669" y="63" width="46" height="5" rx="1.4" fill="var(--pm-div)" />
+              <!-- ==================== TUBE 5: CLEAN (cx=688) ==================== -->
+              <text class="m" x="688" y="23" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--pm-dna)">5 · CLEAN</text>
+              <rect x="664" y="47" width="48" height="5" rx="1.4" fill="var(--pm-div)" />
               <g clip-path="url(#pm-c5)">
-                <rect x="670" y="121" width="44" height="34" fill="var(--pm-dna-soft)" />
-                <line x1="670" y1="121" x2="714" y2="121" stroke="var(--pm-dna)" stroke-width="0.9" opacity="0.85" />
-                <circle cx="686" cy="131" r="3.4" fill="none" stroke="var(--pm-dna)" stroke-width="1.45" />
-                <circle cx="699" cy="133" r="3.2" fill="none" stroke="var(--pm-dna)" stroke-width="1.45" />
-                <circle cx="692" cy="142" r="3.1" fill="none" stroke="var(--pm-dna)" stroke-width="1.45" />
+                <rect x="667" y="102" width="42" height="44" fill="var(--pm-dna-soft)" />
+                <line x1="667" y1="102" x2="709" y2="102" stroke="var(--pm-dna)" stroke-width="0.95" opacity="0.85" />
+                <circle cx="681.5" cy="114" r="3.0" fill="none" stroke="var(--pm-dna)" stroke-width="1.5" />
+                <circle cx="694.5" cy="114" r="3.0" fill="none" stroke="var(--pm-dna)" stroke-width="1.5" />
               </g>
-              <path d="M672,68 L672,102 L688.5,147 Q692,154.5 695.5,147 L712,102 L712,68 Z" fill="none" stroke="var(--pm-dna)" stroke-width="1.45" />
-              <rect x="647" y="162" width="90" height="16" rx="4" fill="var(--pm-dna-soft)" stroke="var(--pm-dna)" stroke-width="1.05" />
-              <text class="m" x="692" y="172.5" text-anchor="middle" font-size="5.4" font-weight="700" fill="var(--pm-dna)">~100 ng/µL (~5 µg)</text>
-              <text class="m" x="692" y="186" text-anchor="middle" font-size="4.9" font-weight="600" fill="var(--pm-sub)">store at −20 °C</text>
+              <path d="M667,52 L667,96 L683.5,138 Q688,145 692.5,138 L709,96 L709,52 Z" fill="none" stroke="var(--pm-dna)" stroke-width="1.45" />
+              <rect x="646" y="150" width="84" height="15" rx="4" fill="var(--pm-dna-soft)" stroke="var(--pm-dna)" stroke-width="1.0" />
+              <text class="m" x="688" y="159.8" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--pm-dna)">50 µL · ~100 ng/µL</text>
 
-              <!-- ==================== BOTTOM LEGEND ==================== -->
-              <g class="m" font-size="5.6" font-weight="600" fill="var(--pm-sub)">
-                <circle cx="110" cy="206" r="3.4" fill="none" stroke="var(--pm-dna)" stroke-width="1.4" />
-                <text x="118" y="208">plasmid DNA</text>
-                <circle cx="195" cy="206" r="2.2" fill="var(--pm-rna)" />
-                <text x="202" y="208">co-ppt. RNA</text>
-                <rect x="278" y="202" width="9" height="7" rx="2" fill="var(--pm-debris)" />
-                <text x="292" y="208">debris / protein / gDNA</text>
-                <rect x="422" y="202" width="9" height="7" rx="2" fill="var(--pm-glass)" stroke="var(--pm-glass-stroke)" stroke-width="0.9" />
-                <text x="436" y="208">translucent pDNA pellet</text>
-                <line x1="560" y1="206" x2="584" y2="206" stroke="var(--pm-dna)" stroke-width="1.25" stroke-dasharray="3,2" marker-end="url(#pm-arr-teal)" />
-                <text x="590" y="208">SN transfer</text>
+              <!-- ==================== LEGEND ==================== -->
+              <g class="m" font-size="5.8" font-weight="600" fill="var(--pm-sub)">
+                <circle cx="132" cy="186" r="3.3" fill="none" stroke="var(--pm-dna)" stroke-width="1.4" />
+                <text x="140" y="188.2">plasmid DNA</text>
+                <circle cx="222" cy="186" r="2.1" fill="var(--pm-rna)" />
+                <text x="229" y="188.2">RNA</text>
+                <rect x="278" y="182.5" width="9" height="7" rx="1.8" fill="var(--pm-debris)" />
+                <text x="292" y="188.2">debris / gDNA</text>
+                <rect x="382" y="182.5" width="9" height="7" rx="1.8" fill="var(--pm-glass)" stroke="var(--pm-glass-stroke)" stroke-width="0.9" />
+                <text x="396" y="188.2">glassy pDNA pellet</text>
+                <line x1="504" y1="186" x2="528" y2="186" stroke="var(--pm-dna)" stroke-width="1.25" stroke-dasharray="3,2" marker-end="url(#pm-arr-teal)" />
+                <text x="534" y="188.2">SN transfer</text>
               </g>
             </svg>
           </div>
-          <figcaption><strong>Figure 1 | Column-free PEG 8000 plasmid miniprep workflow.</strong> Lysozyme/Triton lysis with thermal shock (70 °C) clears bacterial debris, denatured proteins, and genomic DNA into the pellet while keeping plasmid DNA and RNA in the supernatant (SN). Adding Buffer BP (20% PEG 8000, 1 M NaCl) selectively precipitates plasmid DNA into a translucent pellet. Resuspending in 100 µL TE yields crude DNA suitable for digest screening (4 µL); RNase A digestion and NH₄OAc/ethanol precipitation remove residual RNA for Sanger/NGS sequencing (~100 ng/µL from 3 mL culture).</figcaption>
+          <figcaption><strong>Figure 1 | PEG 8000 plasmid miniprep workflow.</strong> Thermal-shock lysis clears debris and gDNA into the pellet while keeping plasmid DNA and RNA in the supernatant (SN). Buffer BP precipitates plasmid DNA into a translucent pellet; RNase A and ethanol cleanup yield sequencing-ready DNA.</figcaption>
         </figure>
       </section>
 

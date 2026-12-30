@@ -198,6 +198,8 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(p.locator('.proto-breadcrumb a[href="index.html"]').count(), 1)
         self.visit("protocols/buffers.html")
         self.assertEqual(p.locator(".proto-breadcrumb > span:not(:has-text('/'))").count(), 2)
+        self.assertEqual(p.locator('.brand a.brand-name[href="../index.html"]').count(), 1)
+        self.assertEqual(p.locator('.brand a.brand-sub[href="index.html"]').count(), 1)
         self.visit("protocols/guideline.html")
         self.assertEqual(p.locator('.proto-breadcrumb a[href="../index.html#how-to"]').count(), 1)
 
