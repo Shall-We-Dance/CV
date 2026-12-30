@@ -145,6 +145,7 @@ html[data-theme="dark"] .site-header {
   letter-spacing: -0.02em;
   color: var(--ink);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .brand-sub {
@@ -154,9 +155,25 @@ html[data-theme="dark"] .site-header {
   text-decoration: none;
 }
 
+a.brand-sub {
+  padding: 2px 6px;
+  margin-left: -4px;
+  border-radius: 5px;
+  transition: background-color 0.15s ease, color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
 a.brand-name:hover,
-a.brand-sub:hover {
+a.brand-name:focus-visible {
   color: var(--accent);
+}
+
+a.brand-sub:hover,
+a.brand-sub:focus-visible {
+  color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--accent);
 }
 
 .header-right {
