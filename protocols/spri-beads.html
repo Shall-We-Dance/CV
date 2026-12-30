@@ -379,9 +379,9 @@
               <a href="#mechanism">Principle &amp; Mechanism</a>
               <a href="#ratios">Size-Selection Ratios</a>
               <a href="#double-fig">Double-Selection Diagram</a>
-              <a href="#single-sided">I. Single-Sided Cleanup</a>
-              <a href="#double-sided">II. Double-Sided Example</a>
-              <a href="#comparison">Beads vs. Columns / RNA</a>
+              <a href="#single-sided">A. Single-Sided Cleanup</a>
+              <a href="#double-sided">B. Double-Sided Example</a>
+              <a href="#comparison">Methods Comparison &amp; RNA</a>
               <a href="#notes">Notes &amp; Pitfalls</a>
               <a href="#references">References</a>
             </nav>
@@ -472,166 +472,196 @@
               </div>
             </div>
 
-            <figure class="sb-fig" id="fig-mechanism" aria-label="Three-layer SPRI bead architecture and chemical salt-bridge mechanism for bind, wash, and elution">
+            <figure class="sb-fig" id="fig-mechanism" aria-label="Three-layer SPRI bead architecture and chemical mechanism for bind, wash, and elution">
               <div class="sb-svg-wrap">
-                <svg viewBox="0 0 780 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sb-m-title sb-m-desc">
+                <svg viewBox="0 0 780 184" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sb-m-title sb-m-desc">
                   <title id="sb-m-title">SPRI Bead Structure and Chemical Binding Mechanism</title>
-                  <desc id="sb-m-desc">Left panel shows a three-layer core-shell bead (polystyrene core, Fe3O4 magnetite layer, carboxylated polymer shell with skeletal -C(=O)O- surface groups). Right panels show the three chemical states: 1. Bind (PEG lowers water activity; Na+ bridges bead carboxylate -COO- and DNA phosphodiester -O-P(=O)-), 2. Wash (80% EtOH rinses Na+, Cl-, and PEG while condensed DNA remains on the bead), and 3. Elute (water or Tris-HCl removes PEG/Na+ and restores DNA hydration shells so negative charges repel).</desc>
+                  <desc id="sb-m-desc">Left panel shows a three-layer core-shell bead (polystyrene core, Fe3O4 magnetite layer, polymer shell with skeletal -C(=O)O- surface groups). Panel 1 (Bind): PEG dehydrates DNA and Na+ forms an electrostatic salt bridge between bead -C(=O)O- and the dsDNA phosphodiester backbone. Panel 2 (Wash, 80% EtOH): ethanol lowers DNA solubility so the dsDNA double helix precipitates as a solid aggregate nucleated directly on the bead surface while Na+, Cl-, and PEG rinse away. Panel 3 (Elute, H2O/Tris): with PEG and Na+ gone, water restores hydration shells around the negatively charged phosphate backbone (-PO4-), and electrostatic repulsion releases the intact dsDNA double helix into solution.</desc>
                   <defs>
-                    <marker id="sb-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <marker id="sb-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
                       <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--b-sub)" />
+                    </marker>
+                    <marker id="sb-arr-big" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--b-big)" />
                     </marker>
                   </defs>
 
                   <!-- Left Panel: 3-Layer Bead with skeletal -COO- groups -->
-                  <rect x="8" y="8" width="206" height="160" rx="8" fill="var(--b-bead-soft)" stroke="var(--b-bead)" stroke-width="1" opacity="0.52" />
-                  <text class="m" x="111" y="25" text-anchor="middle" font-size="6.9" font-weight="700" letter-spacing="0.06em" fill="var(--b-bead)">SPRI BEAD · CORE–SHELL</text>
+                  <rect x="8" y="8" width="196" height="168" rx="8" fill="var(--b-bead-soft)" stroke="var(--b-bead)" stroke-width="1" opacity="0.52" />
+                  <text class="m" x="106" y="25" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="0.05em" fill="var(--b-bead)">SPRI BEAD · CORE–SHELL</text>
 
                   <!-- Skeletal carboxylate groups at top, left, and bottom -->
                   <g stroke="var(--b-bead)" stroke-width="1.25" stroke-linecap="round" fill="none">
                     <!-- Top: -C(=O)O- -->
-                    <line x1="80" y1="53" x2="80" y2="43" />
-                    <line x1="78.8" y1="43" x2="72" y2="37" />
-                    <line x1="81.2" y1="41.4" x2="74.4" y2="35.4" />
-                    <line x1="80" y1="43" x2="88" y2="38" />
+                    <line x1="76" y1="55" x2="76" y2="45" />
+                    <line x1="74.8" y1="45" x2="68" y2="39" />
+                    <line x1="77.2" y1="43.4" x2="70.4" y2="37.4" />
+                    <line x1="76" y1="45" x2="84" y2="40" />
                     <!-- Left: -C(=O)O- -->
-                    <line x1="39" y1="94" x2="29" y2="94" />
-                    <line x1="29" y1="92.8" x2="23" y2="85" />
-                    <line x1="27.2" y1="94.5" x2="21.2" y2="86.7" />
-                    <line x1="29" y1="94" x2="23" y2="103" />
+                    <line x1="35" y1="96" x2="25" y2="96" />
+                    <line x1="25" y1="94.8" x2="19" y2="87" />
+                    <line x1="23.2" y1="96.5" x2="17.2" y2="88.7" />
+                    <line x1="25" y1="96" x2="19" y2="105" />
                     <!-- Bottom: -C(=O)O- -->
-                    <line x1="80" y1="135" x2="80" y2="145" />
-                    <line x1="78.8" y1="145" x2="72" y2="151" />
-                    <line x1="81.2" y1="146.6" x2="74.4" y2="152.6" />
-                    <line x1="80" y1="145" x2="88" y2="150" />
+                    <line x1="76" y1="137" x2="76" y2="147" />
+                    <line x1="74.8" y1="147" x2="68" y2="153" />
+                    <line x1="77.2" y1="148.6" x2="70.4" y2="154.6" />
+                    <line x1="76" y1="147" x2="84" y2="152" />
                   </g>
-                  <g class="m" font-size="5.8" font-weight="700" fill="var(--b-bead)">
-                    <text x="68" y="36" text-anchor="end">O</text>
-                    <text x="90" y="39">O⁻</text>
-                    <text x="19" y="84" text-anchor="end">O</text>
-                    <text x="20" y="108" text-anchor="end">O⁻</text>
-                    <text x="68" y="155" text-anchor="end">O</text>
-                    <text x="90" y="153">O⁻</text>
+                  <g class="m" font-size="5.7" font-weight="700" fill="var(--b-bead)">
+                    <text x="64" y="38" text-anchor="end">O</text>
+                    <text x="86" y="41">O⁻</text>
+                    <text x="15" y="86" text-anchor="end">O</text>
+                    <text x="16" y="110" text-anchor="end">O⁻</text>
+                    <text x="64" y="158" text-anchor="end">O</text>
+                    <text x="86" y="156">O⁻</text>
                   </g>
 
                   <!-- Concentric bead layers -->
-                  <circle cx="80" cy="94" r="41" fill="var(--b-bg)" stroke="var(--b-bead)" stroke-width="2.6" />
-                  <circle cx="80" cy="94" r="29" fill="var(--b-fe)" opacity="0.26" stroke="var(--b-fe)" stroke-width="3.6" />
-                  <circle cx="80" cy="94" r="16.5" fill="var(--b-core)" opacity="0.44" stroke="var(--b-core)" stroke-width="1" />
+                  <circle cx="76" cy="96" r="41" fill="var(--b-bg)" stroke="var(--b-bead)" stroke-width="2.5" />
+                  <circle cx="76" cy="96" r="29" fill="var(--b-fe)" opacity="0.26" stroke="var(--b-fe)" stroke-width="3.6" />
+                  <circle cx="76" cy="96" r="16.5" fill="var(--b-core)" opacity="0.44" stroke="var(--b-core)" stroke-width="1" />
 
                   <!-- Minimal leader labels -->
-                  <g font-size="6.7" fill="var(--b-ink)">
-                    <line x1="94" y1="90" x2="132" y2="72" stroke="var(--b-sub)" stroke-width="0.85" />
-                    <text x="135" y="74" font-weight="600">PS core</text>
+                  <g font-size="6.6" fill="var(--b-ink)">
+                    <line x1="90" y1="92" x2="126" y2="74" stroke="var(--b-sub)" stroke-width="0.85" />
+                    <text x="129" y="76" font-weight="600">PS core</text>
 
-                    <line x1="109" y1="96" x2="132" y2="96" stroke="var(--b-sub)" stroke-width="0.85" />
-                    <text x="135" y="98" font-weight="600">Fe₃O₄</text>
-                    <text class="m" x="135" y="106.5" font-size="5.5" fill="var(--b-sub)">magnetic</text>
+                    <line x1="105" y1="98" x2="126" y2="98" stroke="var(--b-sub)" stroke-width="0.85" />
+                    <text x="129" y="100" font-weight="600">Fe₃O₄</text>
+                    <text class="m" x="129" y="108.5" font-size="5.4" fill="var(--b-sub)">magnetic</text>
 
-                    <line x1="115" y1="116" x2="132" y2="127" stroke="var(--b-sub)" stroke-width="0.85" />
-                    <text x="135" y="129" font-weight="600">Polymer</text>
-                    <text class="m" x="135" y="137.5" font-size="5.5" fill="var(--b-bead)">−COO⁻ shell</text>
+                    <line x1="111" y1="118" x2="126" y2="129" stroke="var(--b-sub)" stroke-width="0.85" />
+                    <text x="129" y="131" font-weight="600">Polymer</text>
+                    <text class="m" x="129" y="139.5" font-size="5.4" fill="var(--b-bead)">−COO⁻ shell</text>
                   </g>
 
-                  <!-- Panel 1: BIND (chemical salt bridge) -->
-                  <rect x="228" y="8" width="198" height="160" rx="8" fill="var(--b-bg)" stroke="var(--b-bd)" stroke-width="1" />
-                  <text class="m" x="327" y="25" text-anchor="middle" font-size="6.9" font-weight="700" letter-spacing="0.06em" fill="var(--b-peg)">1 · BIND  (PEG + NaCl)</text>
-                  <text class="m" x="327" y="42" text-anchor="middle" font-size="5.7" fill="var(--b-peg)">−H₂O  (PEG crowding)</text>
+                  <!-- Panel 1: BIND (salt bridge to dsDNA double helix) -->
+                  <rect x="218" y="8" width="196" height="168" rx="8" fill="var(--b-bg)" stroke="var(--b-bd)" stroke-width="1" />
+                  <text class="m" x="316" y="25" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="0.05em" fill="var(--b-peg)">1 · BIND  (PEG + NaCl)</text>
+                  <text class="m" x="316" y="40" text-anchor="middle" font-size="5.5" fill="var(--b-peg)">−H₂O  (PEG crowding)</text>
 
                   <!-- Bead surface arc -->
-                  <path d="M238,52 Q256,90 238,128 L230,128 L230,52 Z" fill="var(--b-bead-soft)" />
-                  <path d="M238,52 Q256,90 238,128" fill="none" stroke="var(--b-bead)" stroke-width="1.8" />
+                  <path d="M228,54 Q246,94 228,134 L220,134 L220,54 Z" fill="var(--b-bead-soft)" />
+                  <path d="M228,54 Q246,94 228,134" fill="none" stroke="var(--b-bead)" stroke-width="1.8" />
                   <!-- Skeletal carboxylate: bead-C(=O)-O- -->
-                  <g stroke="var(--b-bead)" stroke-width="1.3" stroke-linecap="round">
-                    <line x1="247" y1="90" x2="262" y2="90" />
-                    <line x1="260.7" y1="89.5" x2="260.7" y2="73" />
-                    <line x1="263.3" y1="89.5" x2="263.3" y2="73" />
-                    <line x1="262" y1="90" x2="277" y2="90" />
+                  <g stroke="var(--b-bead)" stroke-width="1.25" stroke-linecap="round">
+                    <line x1="237" y1="94" x2="251" y2="94" />
+                    <line x1="249.7" y1="93.5" x2="249.7" y2="77" />
+                    <line x1="252.3" y1="93.5" x2="252.3" y2="77" />
+                    <line x1="251" y1="94" x2="265" y2="94" />
                   </g>
-                  <text class="m" x="262" y="69" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-bead)">O</text>
-                  <text class="m" x="285" y="92.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-bead)">O⁻</text>
+                  <text class="m" x="251" y="72.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--b-bead)">O</text>
+                  <text class="m" x="273" y="96.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--b-bead)">O⁻</text>
 
                   <!-- Electrostatic salt bridge -->
-                  <line x1="295" y1="90" x2="310" y2="90" stroke="var(--b-peg)" stroke-width="1.2" stroke-dasharray="2.1,1.8" />
-                  <circle cx="322" cy="90" r="10.5" fill="var(--b-peg-soft)" stroke="var(--b-peg)" stroke-width="1.3" />
-                  <text class="m" x="322" y="92.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-peg)">Na⁺</text>
-                  <line x1="334" y1="90" x2="348" y2="90" stroke="var(--b-peg)" stroke-width="1.2" stroke-dasharray="2.1,1.8" />
+                  <line x1="282" y1="94" x2="296" y2="94" stroke="var(--b-peg)" stroke-width="1.2" stroke-dasharray="2.1,1.8" />
+                  <circle cx="308" cy="94" r="10.2" fill="var(--b-peg-soft)" stroke="var(--b-peg)" stroke-width="1.3" />
+                  <text class="m" x="308" y="96.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--b-peg)">Na⁺</text>
+                  <line x1="319" y1="94" x2="333" y2="94" stroke="var(--b-peg)" stroke-width="1.2" stroke-dasharray="2.1,1.8" />
 
-                  <!-- Skeletal DNA phosphodiester backbone -->
-                  <text class="m" x="357" y="92.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-tgt)">⁻O</text>
-                  <g stroke="var(--b-tgt)" stroke-width="1.3" stroke-linecap="round">
-                    <line x1="366" y1="90" x2="376" y2="90" />
-                    <line x1="382" y1="81" x2="382" y2="67" />
-                    <line x1="382" y1="99" x2="382" y2="113" />
-                    <line x1="387" y1="88.7" x2="397" y2="88.7" />
-                    <line x1="387" y1="91.3" x2="397" y2="91.3" />
+                  <!-- Phosphate node linking directly into dsDNA double helix -->
+                  <text class="m" x="342" y="96.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--b-tgt)">⁻O</text>
+                  <g stroke="var(--b-tgt)" stroke-width="1.25" stroke-linecap="round">
+                    <line x1="350" y1="94" x2="358" y2="94" />
+                    <line x1="362.7" y1="86" x2="362.7" y2="75" />
+                    <line x1="365.3" y1="86" x2="365.3" y2="75" />
+                    <line x1="370" y1="94" x2="380" y2="94" />
                   </g>
-                  <text class="m" x="382" y="92.5" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--b-tgt)">P</text>
-                  <text class="m" x="403" y="92.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-tgt)">O</text>
-                  <text class="m" x="382" y="63" text-anchor="middle" font-size="5.5" fill="var(--b-sub)">5′ O</text>
-                  <text class="m" x="382" y="121" text-anchor="middle" font-size="5.5" fill="var(--b-sub)">3′ O</text>
-                  <!-- Subtle right-hand brace to label phosphodiester as part of dsDNA -->
-                  <path d="M408,61 Q413,61 413,70 L413,110 Q413,119 408,119" fill="none" stroke="var(--b-tgt)" stroke-width="0.85" opacity="0.6" />
-                  <text class="m" x="394" y="131" text-anchor="middle" font-size="5.3" font-weight="700" fill="var(--b-tgt)">dsDNA backbone</text>
+                  <text class="m" x="364" y="71" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--b-tgt)">O</text>
+                  <text class="m" x="364" y="96.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-tgt)">P</text>
 
-                  <line x1="242" y1="138" x2="412" y2="138" stroke="var(--b-bd)" stroke-width="0.8" />
-                  <text class="m" x="327" y="152" text-anchor="middle" font-size="5.9" font-weight="600" fill="var(--b-ink)">[PEG] ↑ → shorter dsDNA binds</text>
-
-                  <!-- Arrow 1->2 -->
-                  <line x1="429" y1="88" x2="442" y2="88" stroke="var(--b-sub)" stroke-width="1.2" marker-end="url(#sb-arr)" />
-
-                  <!-- Panel 2: WASH -->
-                  <rect x="445" y="8" width="154" height="160" rx="8" fill="var(--b-bg)" stroke="var(--b-bd)" stroke-width="1" />
-                  <text class="m" x="522" y="25" text-anchor="middle" font-size="6.9" font-weight="700" letter-spacing="0.06em" fill="var(--b-big)">2 · WASH  (80% EtOH)</text>
-
-                  <path d="M457,52 Q475,90 457,128 L449,128 L449,52 Z" fill="var(--b-bead-soft)" />
-                  <path d="M457,52 Q475,90 457,128" fill="none" stroke="var(--b-bead)" stroke-width="1.8" />
-                  <!-- Condensed dsDNA clinging to bead -->
-                  <path d="M472,62 Q482,76 474,90 Q482,104 472,118" fill="none" stroke="var(--b-tgt)" stroke-width="2.4" stroke-linecap="round" />
-                  <text class="m" x="492" y="109" font-size="5.5" font-weight="600" fill="var(--b-tgt)">DNA(s)</text>
-
-                  <!-- Rinsing arrows & removed species -->
-                  <g stroke="var(--b-big)" stroke-width="1" stroke-dasharray="2.4,2" fill="none" opacity="0.85">
-                    <path d="M510,66 Q532,62 554,68" marker-end="url(#sb-arr)" />
-                    <path d="M510,84 Q534,82 556,86" marker-end="url(#sb-arr)" />
-                    <path d="M510,102 Q532,105 554,100" marker-end="url(#sb-arr)" />
+                  <!-- Teal dsDNA double helix (front strand solid, back strand soft teal, base-pair rungs) -->
+                  <text class="m" x="392" y="54" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-tgt)">dsDNA</text>
+                  <g stroke="var(--b-tgt)" stroke-width="0.9" opacity="0.52">
+                    <line x1="386.5" y1="67" x2="397.5" y2="67" />
+                    <line x1="386.5" y1="74" x2="397.5" y2="74" />
+                    <line x1="386.5" y1="91" x2="397.5" y2="91" />
+                    <line x1="386.5" y1="98" x2="397.5" y2="98" />
+                    <line x1="386.5" y1="115" x2="397.5" y2="115" />
+                    <line x1="386.5" y1="122" x2="397.5" y2="122" />
                   </g>
-                  <g class="m" font-size="6.1" font-weight="600" fill="var(--b-big)">
-                    <text x="560" y="70">Na⁺</text>
-                    <text x="560" y="88">Cl⁻</text>
-                    <text x="560" y="104">PEG</text>
+                  <path d="M392,59 C382,65 382,76 392,82 C402,88 402,99 392,105 C382,111 382,122 392,128" fill="none" stroke="var(--b-tgt)" stroke-width="1.6" stroke-linecap="round" opacity="0.42" />
+                  <path d="M392,59 C402,65 402,76 392,82 C382,88 382,99 392,105 C402,111 402,122 392,128" fill="none" stroke="var(--b-tgt)" stroke-width="2.1" stroke-linecap="round" />
+
+                  <line x1="232" y1="146" x2="400" y2="146" stroke="var(--b-bd)" stroke-width="0.8" />
+                  <text class="m" x="316" y="161" text-anchor="middle" font-size="5.8" font-weight="600" fill="var(--b-ink)">[PEG] ↑ → shorter dsDNA binds</text>
+
+                  <!-- Arrow 1->2 (clean whitespace gap) -->
+                  <line x1="416" y1="94" x2="429" y2="94" stroke="var(--b-sub)" stroke-width="1.2" marker-end="url(#sb-arr)" />
+
+                  <!-- Panel 2: WASH (EtOH-insoluble DNA stays nucleated on bead; short non-overlapping rinse arrows) -->
+                  <rect x="432" y="8" width="166" height="168" rx="8" fill="var(--b-bg)" stroke="var(--b-bd)" stroke-width="1" />
+                  <text class="m" x="515" y="25" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="0.05em" fill="var(--b-big)">2 · WASH  (80% EtOH)</text>
+                  <text class="m" x="515" y="40" text-anchor="middle" font-size="5.4" fill="var(--b-big)">DNA precipitates (low solubility)</text>
+
+                  <!-- Bead surface arc -->
+                  <path d="M444,54 Q462,94 444,134 L436,134 L436,54 Z" fill="var(--b-bead-soft)" />
+                  <path d="M444,54 Q462,94 444,134" fill="none" stroke="var(--b-bead)" stroke-width="1.8" />
+
+                  <!-- Precipitated/solid dsDNA helix aggregate clinging tightly to bead surface -->
+                  <rect x="454" y="61" width="23" height="63" rx="10" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="0.9" stroke-dasharray="2.2,1.8" />
+                  <g stroke="var(--b-tgt)" stroke-width="0.85" opacity="0.52">
+                    <line x1="461" y1="73" x2="470" y2="73" />
+                    <line x1="461" y1="80" x2="470" y2="80" />
+                    <line x1="461" y1="92" x2="470" y2="92" />
+                    <line x1="461" y1="100" x2="470" y2="100" />
+                    <line x1="461" y1="112" x2="470" y2="112" />
+                  </g>
+                  <path d="M465.5,66 C457,72 457,80 465.5,86 C474,92 474,100 465.5,106 C457,112 457,118 465.5,120" fill="none" stroke="var(--b-tgt)" stroke-width="1.4" stroke-linecap="round" opacity="0.42" />
+                  <path d="M465.5,66 C474,72 474,80 465.5,86 C457,92 457,100 465.5,106 C474,112 474,118 465.5,120" fill="none" stroke="var(--b-tgt)" stroke-width="1.9" stroke-linecap="round" />
+                  <text class="m" x="466" y="136" text-anchor="middle" font-size="5.2" font-weight="700" fill="var(--b-tgt)">dsDNA(s)</text>
+
+                  <!-- Short, clean, non-overlapping rinse arrows in open space -->
+                  <line x1="496" y1="78" x2="536" y2="78" stroke="var(--b-big)" stroke-width="1.15" stroke-dasharray="2.4,2" marker-end="url(#sb-arr-big)" />
+                  <line x1="496" y1="106" x2="536" y2="106" stroke="var(--b-big)" stroke-width="1.15" stroke-dasharray="2.4,2" marker-end="url(#sb-arr-big)" />
+                  <text class="m" x="516" y="71" text-anchor="middle" font-size="5.0" fill="var(--b-big)">rinsed</text>
+                  <g class="m" font-size="6.0" font-weight="700" fill="var(--b-big)">
+                    <text x="544" y="80">Na⁺, Cl⁻</text>
+                    <text x="544" y="108">PEG</text>
                   </g>
 
-                  <line x1="459" y1="138" x2="585" y2="138" stroke="var(--b-bd)" stroke-width="0.8" />
-                  <text class="m" x="522" y="152" text-anchor="middle" font-size="5.8" font-weight="600" fill="var(--b-ink)">EtOH-insoluble · dry to matte</text>
+                  <line x1="446" y1="146" x2="584" y2="146" stroke="var(--b-bd)" stroke-width="0.8" />
+                  <text class="m" x="515" y="161" text-anchor="middle" font-size="5.6" font-weight="600" fill="var(--b-ink)">Solid on bead · dry to matte</text>
 
-                  <!-- Arrow 2->3 -->
-                  <line x1="602" y1="88" x2="615" y2="88" stroke="var(--b-sub)" stroke-width="1.2" marker-end="url(#sb-arr)" />
+                  <!-- Arrow 2->3 (clean whitespace gap) -->
+                  <line x1="600" y1="94" x2="613" y2="94" stroke="var(--b-sub)" stroke-width="1.2" marker-end="url(#sb-arr)" />
 
-                  <!-- Panel 3: ELUTE -->
-                  <rect x="618" y="8" width="154" height="160" rx="8" fill="var(--b-bg)" stroke="var(--b-bd)" stroke-width="1" />
-                  <text class="m" x="695" y="25" text-anchor="middle" font-size="6.9" font-weight="700" letter-spacing="0.06em" fill="var(--b-tgt)">3 · ELUTE  (H₂O / Tris)</text>
+                  <!-- Panel 3: ELUTE (teal dsDNA rehydrated with H2O shell, repels -COO-) -->
+                  <rect x="616" y="8" width="156" height="168" rx="8" fill="var(--b-bg)" stroke="var(--b-bd)" stroke-width="1" />
+                  <text class="m" x="694" y="25" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="0.05em" fill="var(--b-tgt)">3 · ELUTE  (H₂O / Tris)</text>
+                  <text class="m" x="694" y="40" text-anchor="middle" font-size="5.4" fill="var(--b-peg)">H₂O re-dissolves dsDNA</text>
 
-                  <path d="M630,52 Q648,90 630,128 L622,128 L622,52 Z" fill="var(--b-bead-soft)" />
-                  <path d="M630,52 Q648,90 630,128" fill="none" stroke="var(--b-bead)" stroke-width="1.8" />
-                  <text class="m" x="652" y="92" font-size="6.5" font-weight="700" fill="var(--b-bead)">−COO⁻</text>
+                  <!-- Bead surface arc -->
+                  <path d="M628,54 Q646,94 628,134 L620,134 L620,54 Z" fill="var(--b-bead-soft)" />
+                  <path d="M628,54 Q646,94 628,134" fill="none" stroke="var(--b-bead)" stroke-width="1.8" />
+                  <text class="m" x="642" y="96.5" font-size="6.1" font-weight="700" fill="var(--b-bead)">COO⁻</text>
 
-                  <!-- Electrostatic repulsion -->
-                  <text class="m" x="692" y="83" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--b-warn)">← × →</text>
-                  <text class="m" x="692" y="95" text-anchor="middle" font-size="5.2" fill="var(--b-warn)">repel</text>
+                  <!-- Electrostatic repulsion in clean center gap -->
+                  <text class="m" x="690" y="90" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--b-warn)">← × →</text>
+                  <text class="m" x="690" y="102" text-anchor="middle" font-size="5.0" fill="var(--b-warn)">(−) repels (−)</text>
 
-                  <!-- Rehydrated dsDNA duplex -->
-                  <ellipse cx="734" cy="90" rx="22" ry="33" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="0.9" stroke-dasharray="2.4,2" opacity="0.85" />
-                  <path d="M729,68 Q738,79 730,90 Q738,101 729,112" fill="none" stroke="var(--b-tgt)" stroke-width="2.1" stroke-linecap="round" />
-                  <path d="M737,68 Q728,79 736,90 Q728,101 737,112" fill="none" stroke="var(--b-peg)" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
-                  <text class="m" x="734" y="53" text-anchor="middle" font-size="5.6" fill="var(--b-peg)">H₂O shell</text>
-                  <text class="m" x="734" y="131" text-anchor="middle" font-size="5.6" fill="var(--b-tgt)">−PO₄⁻</text>
+                  <!-- Rehydrated teal dsDNA double helix inside dashed H2O shell -->
+                  <ellipse cx="737" cy="94" rx="22" ry="33" fill="var(--b-peg-soft)" stroke="var(--b-peg)" stroke-width="0.9" stroke-dasharray="2.4,2" opacity="0.88" />
+                  <text class="m" x="737" y="56" text-anchor="middle" font-size="5.3" font-weight="700" fill="var(--b-peg)">H₂O</text>
+                  <text class="m" x="719" y="83" text-anchor="middle" font-size="5.9" font-weight="700" fill="var(--b-tgt)">−</text>
+                  <text class="m" x="719" y="107" text-anchor="middle" font-size="5.9" font-weight="700" fill="var(--b-tgt)">−</text>
+                  <g stroke="var(--b-tgt)" stroke-width="0.85" opacity="0.52">
+                    <line x1="732" y1="73" x2="742" y2="73" />
+                    <line x1="732" y1="80" x2="742" y2="80" />
+                    <line x1="732" y1="92" x2="742" y2="92" />
+                    <line x1="732" y1="99" x2="742" y2="99" />
+                    <line x1="732" y1="111" x2="742" y2="111" />
+                  </g>
+                  <path d="M737,67 C728,73 728,82 737,88 C746,94 746,103 737,109 C728,115 728,119 737,121" fill="none" stroke="var(--b-tgt)" stroke-width="1.45" stroke-linecap="round" opacity="0.42" />
+                  <path d="M737,67 C746,73 746,82 737,88 C728,94 728,103 737,109 C746,115 746,119 737,121" fill="none" stroke="var(--b-tgt)" stroke-width="1.95" stroke-linecap="round" />
+                  <text class="m" x="737" y="137" text-anchor="middle" font-size="5.2" font-weight="700" fill="var(--b-tgt)">−PO₄⁻ (aq)</text>
 
-                  <line x1="632" y1="138" x2="758" y2="138" stroke="var(--b-bd)" stroke-width="0.8" />
-                  <text class="m" x="695" y="152" text-anchor="middle" font-size="5.8" font-weight="600" fill="var(--b-ink)">No PEG / Na⁺ → DNA(aq)</text>
+                  <line x1="630" y1="146" x2="758" y2="146" stroke="var(--b-bd)" stroke-width="0.8" />
+                  <text class="m" x="694" y="161" text-anchor="middle" font-size="5.6" font-weight="600" fill="var(--b-ink)">No PEG / Na⁺ → dsDNA(aq)</text>
                 </svg>
               </div>
-              <figcaption class="sb-caption"><strong>Figure 1 | SPRI bead architecture and chemical binding mechanism.</strong> Core–shell carboxylated beads supply the solid capture surface while PEG and NaCl govern DNA dehydration and electrostatic <code>−COO⁻ ··· Na⁺ ··· ⁻O−P(=O)−</code> salt-bridge formation (one leading model; Lis &amp; Schleif, 1975; Lerman, 1971). Because linear dsDNA exposes <code>−PO₄⁻</code> in proportion to length, higher <code>[PEG]</code> captures progressively shorter fragments.</figcaption>
+              <figcaption class="sb-caption"><strong>Figure 1 | SPRI bead architecture and chemical binding mechanism.</strong> Core–shell carboxylated beads provide the solid capture surface while PEG and NaCl drive DNA dehydration and electrostatic <code>−COO⁻ ··· Na⁺ ··· ⁻O−P(=O)−</code> salt-bridge binding (one leading model; Lis &amp; Schleif, 1975; Lerman, 1971). In <strong>80% EtOH</strong>, DNA is practically insoluble and remains precipitated on the bead surface even as <code>Na⁺</code>, <code>Cl⁻</code>, and PEG are rinsed away. Adding <strong>H₂O / Tris</strong> removes PEG/Na⁺, restores the water hydration shell around negatively charged backbone phosphates (<code>−PO₄⁻</code>), and releases intact dsDNA by electrostatic repulsion against bead <code>−COO⁻</code>.</figcaption>
             </figure>
           </section>
 
@@ -678,7 +708,7 @@
                 </thead>
                 <tbody>
                   <tr><td class="mono">0.50×</td><td class="mono">+0.20×</td><td class="mono">0.70×</td><td class="col-num">33.3% → 41.2%</td><td>~400–1000 bp (broad genomic inserts)</td></tr>
-                  <tr class="sb-highlight-row"><td class="mono">0.55×</td><td class="mono">+0.20×</td><td class="mono">0.75×</td><td class="col-num">35.5% → 42.9%</td><td><strong>Di-nucleosomal DNA</strong> (Protocol II below)</td></tr>
+                  <tr class="sb-highlight-row"><td class="mono">0.55×</td><td class="mono">+0.20×</td><td class="mono">0.75×</td><td class="col-num">35.5% → 42.9%</td><td><strong>Di-nucleosomal DNA</strong> (Option B below)</td></tr>
                   <tr><td class="mono">0.60×</td><td class="mono">+0.20×</td><td class="mono">0.80×</td><td class="col-num">37.5% → 44.4%</td><td>~200–600 bp (targeted / scRNA-seq libraries)</td></tr>
                   <tr><td class="mono">0.60×</td><td class="mono">+0.30×</td><td class="mono">0.90×</td><td class="col-num">37.5% → 47.4%</td><td>~200–500 bp (tighter mid-size cut)</td></tr>
                   <tr><td class="mono">0.70×</td><td class="mono">+0.20×</td><td class="mono">0.90×</td><td class="col-num">41.2% → 47.4%</td><td>~150–400 bp (short-insert NGS libraries)</td></tr>
@@ -867,7 +897,7 @@
 
           <section class="recipe-card" id="single-sided">
             <div class="proto-section-heading">
-              <h2>I. Single-Sided Cleanup (Left-Side Selection)</h2>
+              <h2>Option A. Single-Sided Cleanup (Left-Side Selection)</h2>
               <span class="timing-label">TIMING ~25–30 min</span>
             </div>
             <ol class="steps-list">
@@ -883,14 +913,14 @@
 
           <section class="recipe-card" id="double-sided">
             <div class="proto-section-heading">
-              <h2>II. Double-Sided Size Selection (Di-nucleosomal DNA Example)</h2>
+              <h2>Option B. Double-Sided Size Selection (Di-nucleosomal DNA Example)</h2>
               <span class="timing-label">TIMING ~40 min</span>
             </div>
             <div class="critical-box">
               <strong>Watch Out for Hidden PEG in Upstream Buffers</strong>
               Ratios in commercial NGS kits (e.g., <code>0.3×</code> + <code>0.2×</code> after <em>adapter ligation</em>) assume the ligation buffer already contains high-concentration <strong>PEG</strong>. Never apply ligation-stage ratios blindly to plain PCR products or aqueous DNA — total PEG will fall too low and yield zero recovery.
             </div>
-            <ol class="steps-list" start="7">
+            <ol class="steps-list">
               <li>Bring <strong>AMPure XP / SPRI beads</strong> to <strong>RT for 30 min</strong> and vortex thoroughly. Prepare <strong>fresh 80% (v/v) EtOH</strong>.</li>
               <li>Adjust the volume of PCR products to <strong>100 µL</strong> with <strong>nuclease-free water</strong>.
                 <ul class="sb-subnote"><li>Leaving streptavidin beads in the reaction tube during SPRI sizing is fine (optional upstream carryover).</li></ul>
@@ -907,26 +937,28 @@
           <!-- Page 4: Comparison Tables, Notes & References -->
           <section class="recipe-card page-break-print" id="comparison">
             <div class="proto-section-heading">
-              <h2>Beads vs. Silica Columns &amp; Nucleic Acid Scope</h2>
+              <h2>Purification Methods &amp; Nucleic Acid Scope</h2>
               <span class="timing-label">Quick reference</span>
             </div>
 
-            <p class="sb-table-head">SPRI Paramagnetic Beads vs. Silica Spin Columns</p>
+            <p class="sb-table-head">SPRI Beads vs. Silica Spin Columns vs. Phenol-Chloroform Extraction</p>
             <div class="table-wrap">
               <table class="proto-table">
                 <thead>
                   <tr>
                     <th>Feature</th>
-                    <th>SPRI Beads (AMPure XP / SPRIselect)</th>
+                    <th>SPRI Beads<br /><span style="font-weight:400; color:var(--ink-muted);">AMPure XP / SPRIselect</span></th>
                     <th>Silica Spin Columns</th>
+                    <th><a href="phenol-chloroform.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Phenol-Chloroform (PCI) →</a></th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>Surface chemistry</strong></td><td>Polymer-coated Fe₃O₄ with carboxyl (<code>−COOH</code>) groups</td><td>Glass-fiber membrane with silanol (<code>Si−OH</code>) groups</td></tr>
-                  <tr><td><strong>Binding driver</strong></td><td>PEG crowding + NaCl salt bridges (gentle, non-denaturing)</td><td>High chaotropic salt (e.g., guanidine) + salt bridges</td></tr>
-                  <tr><td><strong>Size selection</strong></td><td><strong>Tunable</strong> (left, right, or double-sided via PEG ratio)</td><td>Coarse cutoff only (typically &gt; ~100 bp)</td></tr>
-                  <tr><td><strong>Elution volume</strong></td><td>Low (<code>10–25 µL</code>, high concentration)</td><td>Usually higher (<code>30–50 µL</code> minimum)</td></tr>
-                  <tr><td><strong>Throughput</strong></td><td>96-/384-well plates &amp; automation-friendly</td><td>Centrifuge-limited (manual batching)</td></tr>
+                  <tr><td><strong>Surface / phase</strong></td><td>Polymer-coated Fe₃O₄ (<code>−COOH</code>)</td><td>Glass-fiber membrane (<code>Si−OH</code>)</td><td>Aqueous / organic biphasic (no solid phase)</td></tr>
+                  <tr><td><strong>Separation driver</strong></td><td>PEG crowding + NaCl salt bridges (gentle, non-denaturing)</td><td>High chaotropic salt (e.g., guanidine) + salt bridges</td><td>Polarity partitioning (proteins/lipids → organic) + EtOH/salt ppt.</td></tr>
+                  <tr><td><strong>Size selection</strong></td><td><strong>Tunable</strong> (left, right, or double-sided via PEG ratio)</td><td>Coarse cutoff only (typically &gt; ~100 bp)</td><td><strong>None</strong> (broad recovery incl. short DNA; depends on ppt.)</td></tr>
+                  <tr><td><strong>Elution volume</strong></td><td>Low (<code>10–25 µL</code>, concentrated)</td><td>Higher (<code>30–50 µL</code> minimum)</td><td>Flexible (resuspend pellet in any volume)</td></tr>
+                  <tr><td><strong>Carryover / hazard</strong></td><td>No organic solvent; low carryover</td><td>Trace chaotropic salt / EtOH risk</td><td>Strongest deproteinization; toxic phenol/CHCl₃ (fume hood)</td></tr>
+                  <tr><td><strong>Throughput</strong></td><td>96-/384-well &amp; automation-ready</td><td>Centrifuge-limited (manual batching)</td><td>Low (manual phase transfer; phase-lock tubes help)</td></tr>
                 </tbody>
               </table>
             </div>
