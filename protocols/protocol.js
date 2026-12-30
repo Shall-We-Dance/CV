@@ -280,8 +280,8 @@
     const contentEl = document.querySelector('.proto-content');
     if (!actionsEl || !contentEl) return;
 
-    const SKIP_INLINE_SEL = 'svg, button, input, select, textarea, .reagent-visuals, .chem-struct, .ghs-strip, .copy-anchor, .calc-bar, .s2-calc, .cc-calc, .recipe-controls';
-    const SKIP_BLOCK_SEL = '.calc-bar, .s2-calc, .cc-calc, .recipe-controls, .proto-footer-nav, .proto-toc, .copy-anchor';
+    const SKIP_INLINE_SEL = 'svg, button, input, select, textarea, .reagent-visuals, .chem-struct, .ghs-strip, .copy-anchor, .calc-bar, .s2-calc, .cc-calc, .sb-calc, .recipe-controls';
+    const SKIP_BLOCK_SEL = '.calc-bar, .s2-calc, .cc-calc, .sb-calc, .recipe-controls, .proto-footer-nav, .proto-toc, .copy-anchor';
 
     function getPublicPageUrl() {
       const host = window.location.hostname;

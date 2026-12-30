@@ -846,6 +846,11 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 /* Wet Lab & Protocols */
+.protocols-archive-link {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 .protocols-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -901,11 +906,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
   flex-wrap: wrap;
   gap: 6px;
   padding-top: 6px;
-}
-
-.protocol-upcoming {
-  padding-top: 12px;
-  border-top: 1px dashed var(--border);
 }
 
 .protocol-title {
@@ -981,6 +981,10 @@ html[data-theme="dark"] .icon-moon { display: none; }
   background: var(--surface);
   text-decoration: none;
   transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.howto-card:only-child {
+  grid-column: 1 / -1;
 }
 
 .howto-card:hover {
@@ -1698,6 +1702,7 @@ html[data-theme="dark"] .logo-box .logo-dark {
   .site-header,
   .home-side-rail,
   .filter-group,
+  .protocols-archive-link,
   .btn-primary,
   .pub-toggle-row,
   .reachout-actions,

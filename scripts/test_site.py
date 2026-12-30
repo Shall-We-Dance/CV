@@ -91,6 +91,8 @@ class SiteTests(unittest.TestCase):
 
     def test_protocol_navigation(self):
         for source in sorted((ROOT / "protocols").glob("*.html")):
+            if source.name == "index.html":
+                continue
             with self.subTest(page=source.name):
                 self.visit(f"protocols/{source.name}")
                 last = self.page.locator(".proto-toc a").last
@@ -160,6 +162,45 @@ class SiteTests(unittest.TestCase):
             self.page.locator("#copy-email-btn").click()
             self.assertIn(message, self.page.locator("#toast").inner_text())
 
+    def test_protocols_archive(self):
+        p = self.page
+        self.visit()
+        archive_btn = p.locator('a.btn-primary.protocols-archive-link[href="protocols/index.html"]')
+        self.assertEqual(archive_btn.count(), 1)
+        self.assertEqual(p.locator(".protocol-card-head-link").count(), 0)
+        self.assertEqual(p.locator(".protocol-card").count(), 6)
+        self.assertEqual(p.locator(".assay-chip").count(), 0)
+        archive_btn.click()
+        p.wait_for_url(f"{self.origin}/protocols/index.html")
+        self.assertEqual(p.locator("#archive-sections .archive-section").count(), 6)
+        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 19)
+        self.assertEqual(p.locator("section#how-to").count(), 0)
+        self.assertEqual(p.locator("[data-status-filter]").count(), 0)
+        self.assertEqual(p.locator(".archive-upcoming-chip").count(), 0)
+        # Search filters to matching protocols and restores when cleared.
+        search = p.locator("#archive-search")
+        search.fill("SPRI")
+        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 1)
+        self.assertIn("SPRI / AMPure XP", p.locator("#archive-sections .archive-row-title").inner_text())
+        p.locator("#archive-search-clear").click()
+        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 19)
+        # Category pill filtering.
+        p.locator('.archive-cat-pill[data-cat="buffers"]').click()
+        self.assertEqual(p.locator("#archive-sections .archive-section").count(), 1)
+        self.assertTrue(p.locator("section#buffers").is_visible())
+        p.locator('.archive-cat-pill[data-cat="all"]').click()
+        # Mobile horizontal overflow check on archive.
+        p.set_viewport_size({"width": 360, "height": 800})
+        self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        # Spot-check protocol footer parity, guide separation, and 3-level breadcrumbs.
+        self.visit("protocols/dna-fish.html")
+        self.assertEqual(p.locator("footer.site-footer").count(), 1)
+        self.assertEqual(p.locator('.proto-breadcrumb a[href="index.html"]').count(), 1)
+        self.visit("protocols/buffers.html")
+        self.assertEqual(p.locator(".proto-breadcrumb > span:not(:has-text('/'))").count(), 2)
+        self.visit("protocols/guideline.html")
+        self.assertEqual(p.locator('.proto-breadcrumb a[href="../index.html#how-to"]').count(), 1)
+
     def test_protocol_exports_leave_cv_untouched(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
@@ -173,7 +214,8 @@ class SiteTests(unittest.TestCase):
             build(root, self.page)
             self.assertEqual(cv.read_bytes(), b"preserve this CV")
             generated = list((root / "files/protocols").glob("*.pdf"))
-            self.assertEqual(len(generated), len(list((root / "protocols").glob("*.html"))))
+            expected = [f for f in (root / "protocols").glob("*.html") if f.name != "index.html"]
+            self.assertEqual(len(generated), len(expected))
             for pdf in generated:
                 self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
                 self.assertTrue((ROOT / "files/protocols" / pdf.name).exists())

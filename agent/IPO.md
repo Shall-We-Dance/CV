@@ -33,9 +33,10 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
    - Put each buffer in its own standalone `<section class="recipe-card">` with optional `data-scale-group` / `data-rxn-group` live calculators; standalone 5-col and 6-col buffer recipe tables share fixed column widths (`protocol.css`) so `Reagent`, `Final Conc.`, `Stock`, and `for <vol>` align vertically across every buffer card.
    - Format steps with crimson colon-terminated lead-ins (`.step-key`), callout boxes **without** colored left borders using CSS geometric `::before` markers (`.pause-box` purple square `■`, `.qc-box` green dot `●`, `.critical-box` red triangle `▲` — never duplicate manual symbols inside `<strong>`), single flush solid-framed inline mini buffer tables (`.inline-recipe-fit` / `.mini-table-wrap`), `.premix-table` pooled mixes with soft steel-blue bands, and 4-column continuous solid-grid PCR tables (`.cycler-wrap` / `.cycler-table`, `td[rowspan]` vertically centered, left-aligned steel-blue `Purpose`). Hide interactive web calculators (`display: none !important`) in `@media print`.
    - End with `References & Acknowledgment` (rednote notes keep post date and omit IP province/location; never commit watermarked third-party photos) and footer nav links.
-3. **Promote on homepage (`app.js`)**:
-   - Move the protocol link into the matching category's `available` array (`{ label: '<Name> →', href: 'protocols/<slug>.html' }`) and update `upcoming` chips (`availCount` updates automatically).
-   - Bump `app.js?v=YYYYMMDD-N` in `index.html`.
+3. **Register in shared catalog (`protocols/catalog.js`)**:
+   - Add or update the entry in the matching category's `available` array (`{ label, title, file, pdf, rev, updated, meta, summary, tags }`). Do **not** list upcoming/placeholder protocols. Both the homepage (`app.js`) and the searchable archive (`protocols/index.html`) read automatically from `protocols/catalog.js`.
+   - Bump `protocols/catalog.js?v=YYYYMMDD-N` in `index.html` and `protocols/index.html`, and update `README.md` protocol table/counts when adding a page.
+   - Set protocol breadcrumb (`← Back to Protocols`) and footer back-links (`Back to Protocols →` / `All Protocols →`) to `index.html`, and include the standard `<footer class="site-footer">` with `liuhj.org`.
 4. **Export printable PDF**:
    - Locally (macOS Chrome): render `files/protocols/<Name>.pdf` via headless Chrome (`--headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=...`) against a local HTTP server. In CI (Playwright): `scripts/build_pdfs.py` renders all unique `../files/protocols/*.pdf` links using `prefer_css_page_size=True, print_background=True`, and `scripts/test_site.py` validates regressions (`chromium` check).
    - Ensure `.proto-sidebar` and interactive web calculators are hidden in print and `html[data-theme="dark"]` is overridden inside `@media print`.
@@ -46,7 +47,7 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 ### Output
 - `protocols/<slug>.html`
 - `files/protocols/<Name>.pdf`
-- Updated `app.js` (+ bumped `?v=` in `index.html`)
+- Updated `protocols/catalog.js` (+ bumped `?v=` in `index.html` and `protocols/index.html`; `README.md` counts updated if new page)
 - Updated feature-branch PR on GitHub with concise summary (do not merge without user approval).
 
 ---
@@ -122,7 +123,7 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 2. **Theme & print parity**: Provide light-mode defaults, `html[data-theme="dark"]` overrides, and explicit `@media print` light-on-white resets (with `overflow: visible` and `min-width: 0`). Use `max-height` in `@media print` if needed so the figure preserves a clean target PDF page count without orphan trailing pages.
 3. **Drawing hygiene & scientific accuracy**:
    - Use 3–4 clear horizontal stages with `mono-svg` headers and broken vertical dashed dividers (gapped cleanly around transition arrows and labels) for workflows; for **multi-step chemical syntheses**, prefer **stacked balanced chemical reaction equations** (`⟶` / `⇄`, atom-balanced byproducts) over cramped horizontal cartoons.
-   - Draw closed microcentrifuge tubes (no stray floating diagonal cap lines), evenly dispersed emulsion droplets (not wall-bouncing arcs), pellets/liquid layers strictly inside `<clipPath>`, **epoxide `O` at the top apex** (never colliding with incoming bonds), and **`-OH` on independent vertical stems**. Always leave visible gaps between circles, bonds, boxes, and text labels. Label qualitative trend curves explicitly as `"schematic"` — never invent quantitative data.
+   - Draw closed microcentrifuge tubes (no stray floating diagonal cap lines), evenly dispersed emulsion droplets (not wall-bouncing arcs), pellets/liquid layers strictly inside `<clipPath>`, unified exact Bézier-clipped dsDNA double helices (no protruding base-pair rungs), clean two-tone red/slate **`N` / `S` bar magnets** (no curved wave arcs or `"MAG"` text), **epoxide `O` at the top apex** (never colliding with incoming bonds), and **`-OH` on independent vertical stems**. Always leave visible gaps between circles, bonds, boxes, and text labels. Label qualitative curves explicitly as `"schematic"` (and extended regimes as `"extrapolated schematic"`) — never invent quantitative data.
    - Add compact inline mini SVGs beside dense procedure steps (wrapping `.table-wrap` in the same flush solid outer border) or volume/QC flow strips where they replace walls of text.
    - Include a standalone comparison table as its own `<section class="recipe-card" id="comparison">` (and TOC entry) when benchmarking against commercial reagents.
 4. **Visual QA & page-count parity**:
@@ -149,7 +150,25 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
    - Keep `.reagent-row { align-items: flex-start; }` and `.reagent-visuals { align-self: center; }` so checkboxes stay flush with the bold reagent title, while `.chem-struct` uses a white rounded backing in dark mode and transparent backing in light/print mode.
 3. **Verify & ship**:
    - Confirm zero missing `assets/` references, regenerate affected `files/protocols/*.pdf`, verify page counts stay balanced, and visually check checkbox alignment and SVG legibility at `medium`/`high` resolution.
-   - Clean up temporary PubChem/RDKit scratch folders (keep `.licenses/` outside the repo; cite PubChem CIDs and PUG REST/citation URLs in the PR summary or caption) and bump `protocol.css?v=YYYYMMDD-N` whenever shared CSS changes.
+      - Clean up temporary PubChem/RDKit scratch folders (keep `.licenses/` outside the repo; cite PubChem CIDs and PUG REST/citation URLs in the PR summary or caption) and bump `protocol.css?v=YYYYMMDD-N` whenever shared CSS changes.
+   - `scripts/build_pdfs.py` and `scripts/test_site.py` must skip `protocols/index.html` when enumerating standalone protocol pages for PDF export and `.proto-toc` navigation tests.
+- Run a whole-site consistency audit before opening/updating a PR: uniform `?v=` query strings across all HTML files, `<footer class="site-footer">` on every protocol page, `°C` spacing (`4 °C`, `25 °C`, `−20 °C`), zero `R.T.` / `cat. no.` / `/agent/` public links, valid `assets/` paths, and matching `README.md` counts.
+
+---
+
+## Workflow 8: Protocols Archive (`/protocols/`) & Catalog Sync
+
+### Input
+- New/updated protocol entry, revised version date, summary, tags, or category change.
+
+### Process
+1. Update `protocols/catalog.js` (`window.PROTOCOLS_CATALOG` for wet-lab protocols; keep writing/how-to guides in `window.HOWTO_GUIDES` and on homepage `#how-to`, **outside** `protocols/index.html`). Do not duplicate protocol entries inside `app.js` or `protocols/index.html`.
+2. Keep `protocols/index.html` minimal and scannable (**one clean line per protocol** in `.archive-list` / `.archive-row`: title, `rev.X.Y`, updated date, `Open →`, `PDF` — omit verbose summaries and meta chips on the row, keeping search `tags` in `protocols/catalog.js` and showing a small `Tag:` hint only on search matches). Keep homepage category descriptions concise 1-liners and cards non-clickable (only individual protocol chips and the primary red `All protocols →` button navigate). Verify each category retains a unique URL-safe `slug` matching archive section IDs (`<section id="<slug>">`).
+3. Verify `protocols/index.html` search (title, summary, tags), category filter pills, empty-state reset, `#slug` deep links, light/dark themes, and `360px` mobile width (`scrollWidth <= innerWidth`).
+4. Bump `protocols/catalog.js?v=YYYYMMDD-N` across both `index.html` and `protocols/index.html`.
+
+### Output
+- Synced homepage `#protocols` grid + `/protocols/` searchable archive backed by `protocols/catalog.js`.
 
 ### Output
 - `protocols/assets/ghs/*.svg`, `protocols/assets/chem/*.svg`, updated `protocols/*.html` & `files/protocols/*.pdf`, and PR commit.

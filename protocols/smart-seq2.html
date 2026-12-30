@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261227-2" />
+  <link rel="stylesheet" href="../styles.css?v=20261230-4" />
   <link rel="stylesheet" href="protocol.css?v=20261230-3" />
   <style>
     /* Scoped palette for Smart-seq2 inline vector schematics */
@@ -177,7 +177,7 @@
   <main class="proto-main">
     <div class="proto-container has-sidebar">
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
-        <a href="../index.html#protocols">← Back to Protocols</a>
+        <a href="index.html">← Back to Protocols</a>
         <span>/</span>
         <span>RNA &amp; Single-Cell Assays</span>
         <span>/</span>
@@ -1116,7 +1116,7 @@
           <span class="timing-label">TIMING ~40 min</span>
         </div>
         <ol class="steps-list" start="16">
-          <li>Purify cDNA with <strong>1:1 (1×) AMPure XP Beads</strong>:
+          <li>Purify cDNA with <strong>1:1 (1×) AMPure XP Beads</strong> (for mechanism, ratio guide, and double-sided size selection, see <a href="spri-beads.html">SPRI / AMPure XP Beads Purification →</a>):
             <ul class="proto-notes" style="margin-top:6px;">
               <li><strong>16.1</strong> · Add <strong>25 µL beads</strong> to each <strong>25 µL sample</strong>, mix gently, incubate at <strong>RT for 5 min</strong>.</li>
               <li><strong>16.2</strong> · Spin down, place on magnetic stand until clear, and remove supernatant.</li>
@@ -1291,8 +1291,8 @@
           <span class="timing-label">TIMING ~40 min</span>
         </div>
         <ol class="steps-list" start="25">
-          <li>Purify the amplified library using <strong>1:1 (1×) AMPure XP Beads</strong> (same procedure as <a href="#purification">Part IV</a>). The library is ready for NGS after pooling.
-            <div class="ss2-fig ss2-mini-wrap">
+          <li>Purify the amplified library using <strong>1:1 (1×) AMPure XP Beads</strong> (same procedure as <a href="#purification">Part IV</a>; see <a href="spri-beads.html">SPRI / AMPure XP Beads Purification →</a> for size-selection details). The library is ready for NGS after pooling.
+            <div class="ss2-fig ss2-mini-wrap" style="display:block; width:fit-content;">
               <svg viewBox="0 0 264 58" width="264" height="58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 7: Enrichment-ready dual-indexed NGS library">
                 <text class="m" x="132" y="11" text-anchor="middle" font-size="6.8" font-weight="600" letter-spacing="0.06em" fill="var(--s-sub)">7 · NGS-READY LIBRARY</text>
                 <rect x="18" y="18" width="228" height="32" rx="7" fill="var(--s-adp-soft)" stroke="var(--s-adp)" stroke-width="1.1" />
@@ -1347,7 +1347,7 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261230-3"></script>
+  <script src="protocol.js?v=20261230-4"></script>
   <script src="../section-nav.js?v=20261227-1"></script>
 </body>
 </html>
