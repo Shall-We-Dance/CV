@@ -780,6 +780,11 @@
         </figure>
       </section>
 
+      <div class="critical-box">
+        <strong>Bench Setup</strong>
+        Prepare an ice box. Clean the safety cabinet using DNA AWAY (see <a href="nucleic-acid-decontaminant.html">Nucleic Acid Decontaminant</a>). Use filter tips throughout.
+      </div>
+
       <!-- Figure 2: Nextera / Tn5 Adaptor Insertion Mechanism -->
       <section class="recipe-card atac-mech-card" id="nextera-mechanism">
         <div class="recipe-head">
@@ -792,7 +797,7 @@
         </div>
         <figure class="atac-fig">
           <div class="atac-svg-wrap">
-            <svg viewBox="0 0 760 548" width="760" height="548" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-step Nextera Tn5 tagmentation mechanism: pre-loaded transposome with s5/s7 ME adaptors, 9-bp staggered strand transfer, SDS stripping leaving 9-nt gaps, 72 °C gap-fill and strand displacement, and N5/N7 dual-index PCR producing a sequencing-ready P5-i5-s5-ME-insert-ME-s7-i7-P7 library">
+            <svg viewBox="0 0 760 618" width="760" height="618" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-step Nextera Tn5 tagmentation mechanism with full nucleotide sequences: pre-loaded transposome with s5/s7 ME adaptors, 9-bp staggered strand transfer, SDS stripping leaving 9-nt gaps, 72 °C gap-fill and strand displacement, and N5/N7 dual-index PCR">
               <defs>
                 <marker id="nm-arr-p5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
                   <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-p5)" />
@@ -800,226 +805,720 @@
                 <marker id="nm-arr-p7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
                   <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-p7)" />
                 </marker>
-                <marker id="nm-arr-dna" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
-                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-dna)" />
-                </marker>
                 <marker id="nm-arr-tn5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto">
                   <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-tn5)" />
                 </marker>
               </defs>
 
               <!-- ===== STEP 1: Pre-loaded Tn5 Transposome ===== -->
-              <rect x="10" y="10" width="740" height="92" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <rect x="10" y="10" width="740" height="104" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
               <circle cx="30" cy="27" r="9.5" fill="var(--a-p5)" />
               <text class="m" x="30" y="30.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">1</text>
               <text x="47" y="30.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Pre-loaded Tn5 Transposome Dimer (ME-A / ME-B)</text>
-              <text class="m" x="734" y="30" text-anchor="end" font-size="7.6" fill="var(--a-sub)">19 bp dsDNA Mosaic End (ME)</text>
+              <text class="m" x="734" y="30" text-anchor="end" font-size="7.4" fill="var(--a-sub)">19 bp dsDNA Mosaic End (ME)</text>
 
-              <!-- Transposome dimer body -->
-              <ellipse cx="348" cy="67" rx="34" ry="20" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" />
-              <ellipse cx="412" cy="67" rx="34" ry="20" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" />
-              <text class="m" x="348" y="69.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
-              <text class="m" x="412" y="69.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+              <ellipse cx="348" cy="70" rx="33" ry="20" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" />
+              <ellipse cx="412" cy="70" rx="33" ry="20" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" />
+              <text class="m" x="348" y="72.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+              <text class="m" x="412" y="72.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
 
-              <!-- Left adaptor ME-A (Read 1 / s5 + ME) -->
-              <text class="m" x="74" y="60.5" text-anchor="end" font-size="7.6" fill="var(--a-p5)">5′</text>
-              <line x1="79" y1="58" x2="188" y2="58" stroke="var(--a-p5)" stroke-width="3.2" stroke-linecap="round" />
-              <line x1="189" y1="58" x2="312" y2="58" stroke="var(--a-tn5)" stroke-width="3.2" stroke-linecap="round" />
-              <text class="m" x="134" y="50" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-p5)">s5 / Read 1 (14 nt)</text>
-              <text class="m" x="239" y="50" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--a-tn5)">ME (19 nt, transferred)</text>
-              <text class="m" x="313" y="50" text-anchor="end" font-size="6.3" fill="var(--a-tn5)">3′-OH</text>
-              <!-- Non-transferred ME-rev bottom strand -->
-              <line x1="189" y1="74" x2="312" y2="74" stroke="var(--a-tn5)" stroke-width="2.4" stroke-dasharray="5 2.5" stroke-linecap="round" opacity="0.82" />
-              <g stroke="var(--a-div)" stroke-width="0.9">
-                <line x1="205" y1="60.5" x2="205" y2="71.5" /><line x1="227" y1="60.5" x2="227" y2="71.5" />
-                <line x1="250" y1="60.5" x2="250" y2="71.5" /><line x1="273" y1="60.5" x2="273" y2="71.5" />
-                <line x1="295" y1="60.5" x2="295" y2="71.5" />
-              </g>
-              <text class="m" x="184" y="76.5" text-anchor="end" font-size="6.8" fill="var(--a-sub)">3′</text>
-              <text class="m" x="239" y="86.5" text-anchor="middle" font-size="6.7" fill="var(--a-sub)">ME-rev (19 nt, unligated)</text>
-              <text class="m" x="314" y="86" text-anchor="end" font-size="6.3" fill="var(--a-sub)">5′-P</text>
+              <!-- Left ME-A arm labels -->
+              <text class="m" x="133" y="48" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--a-p5)">s5 / Read 1 (14 nt)</text>
+              <text class="m" x="226" y="48" text-anchor="middle" font-size="7.0" font-weight="600" fill="var(--a-tn5)">ME (19 nt)</text>
+              <text class="m" x="313" y="61" text-anchor="end" font-size="6.0" font-weight="600" fill="var(--a-tn5)">3′-OH</text>
+              <text class="m" x="88" y="61" text-anchor="end" font-size="6.9" fill="var(--a-p5)">5′</text>
+              <g class="m" font-size="6.4" font-weight="700" fill="var(--a-p5)" text-anchor="middle">
+<text x="95.0" y="61.0">T</text>
+<text x="100.9" y="61.0">C</text>
+<text x="106.8" y="61.0">G</text>
+<text x="112.7" y="61.0">T</text>
+<text x="118.6" y="61.0">C</text>
+<text x="124.5" y="61.0">G</text>
+<text x="130.4" y="61.0">G</text>
+<text x="136.3" y="61.0">C</text>
+<text x="142.2" y="61.0">A</text>
+<text x="148.1" y="61.0">G</text>
+<text x="154.0" y="61.0">C</text>
+<text x="159.9" y="61.0">G</text>
+<text x="165.8" y="61.0">T</text>
+<text x="171.7" y="61.0">C</text>
+</g>
+              <g class="m" font-size="6.4" font-weight="700" fill="var(--a-tn5)" text-anchor="middle">
+<text x="177.6" y="61.0">A</text>
+<text x="183.5" y="61.0">G</text>
+<text x="189.4" y="61.0">A</text>
+<text x="195.3" y="61.0">T</text>
+<text x="201.2" y="61.0">G</text>
+<text x="207.1" y="61.0">T</text>
+<text x="213.0" y="61.0">G</text>
+<text x="218.9" y="61.0">T</text>
+<text x="224.8" y="61.0">A</text>
+<text x="230.7" y="61.0">T</text>
+<text x="236.6" y="61.0">A</text>
+<text x="242.5" y="61.0">A</text>
+<text x="248.4" y="61.0">G</text>
+<text x="254.3" y="61.0">A</text>
+<text x="260.2" y="61.0">G</text>
+<text x="266.1" y="61.0">A</text>
+<text x="272.0" y="61.0">C</text>
+<text x="277.9" y="61.0">A</text>
+<text x="283.8" y="61.0">G</text>
+</g>
+              <g stroke="var(--a-div)" stroke-width="0.7" opacity="0.75"><line x1="177.6" y1="63.5" x2="177.6" y2="74.5"/><line x1="183.5" y1="63.5" x2="183.5" y2="74.5"/><line x1="189.4" y1="63.5" x2="189.4" y2="74.5"/><line x1="195.3" y1="63.5" x2="195.3" y2="74.5"/><line x1="201.2" y1="63.5" x2="201.2" y2="74.5"/><line x1="207.1" y1="63.5" x2="207.1" y2="74.5"/><line x1="213.0" y1="63.5" x2="213.0" y2="74.5"/><line x1="218.9" y1="63.5" x2="218.9" y2="74.5"/><line x1="224.8" y1="63.5" x2="224.8" y2="74.5"/><line x1="230.7" y1="63.5" x2="230.7" y2="74.5"/><line x1="236.6" y1="63.5" x2="236.6" y2="74.5"/><line x1="242.5" y1="63.5" x2="242.5" y2="74.5"/><line x1="248.4" y1="63.5" x2="248.4" y2="74.5"/><line x1="254.3" y1="63.5" x2="254.3" y2="74.5"/><line x1="260.2" y1="63.5" x2="260.2" y2="74.5"/><line x1="266.1" y1="63.5" x2="266.1" y2="74.5"/><line x1="272.0" y1="63.5" x2="272.0" y2="74.5"/><line x1="277.9" y1="63.5" x2="277.9" y2="74.5"/><line x1="283.8" y1="63.5" x2="283.8" y2="74.5"/></g>
+              
+              <text class="m" x="172.6" y="82.5" text-anchor="end" font-size="6.6" fill="var(--a-sub)">3′</text>
+              <g class="m" font-size="6.2" font-weight="500" fill="var(--a-tn5)" text-anchor="middle" opacity="0.82">
+<text x="177.6" y="82.5">T</text>
+<text x="183.5" y="82.5">C</text>
+<text x="189.4" y="82.5">T</text>
+<text x="195.3" y="82.5">A</text>
+<text x="201.2" y="82.5">C</text>
+<text x="207.1" y="82.5">A</text>
+<text x="213.0" y="82.5">C</text>
+<text x="218.9" y="82.5">A</text>
+<text x="224.8" y="82.5">T</text>
+<text x="230.7" y="82.5">A</text>
+<text x="236.6" y="82.5">T</text>
+<text x="242.5" y="82.5">T</text>
+<text x="248.4" y="82.5">C</text>
+<text x="254.3" y="82.5">T</text>
+<text x="260.2" y="82.5">C</text>
+<text x="266.1" y="82.5">T</text>
+<text x="272.0" y="82.5">G</text>
+<text x="277.9" y="82.5">T</text>
+<text x="283.8" y="82.5">C</text>
+</g>
+              <text class="m" x="314" y="82.5" text-anchor="end" font-size="6.0" fill="var(--a-sub)">5′-P</text>
+              <text class="m" x="226" y="95" text-anchor="middle" font-size="6.6" fill="var(--a-sub)">ME-rev (unligated, 19 nt)</text>
 
-              <!-- Right adaptor ME-B (Read 2 / s7 + ME) -->
-              <line x1="448" y1="74" x2="571" y2="74" stroke="var(--a-tn5)" stroke-width="3.2" stroke-linecap="round" />
-              <line x1="572" y1="74" x2="681" y2="74" stroke="var(--a-p7)" stroke-width="3.2" stroke-linecap="round" />
-              <text class="m" x="686" y="76.5" text-anchor="start" font-size="7.6" fill="var(--a-p7)">5′</text>
-              <text class="m" x="523" y="86.5" text-anchor="middle" font-size="7.2" font-weight="600" fill="var(--a-tn5)">ME (19 nt, transferred)</text>
-              <text class="m" x="626" y="86.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-p7)">s7 / Read 2 (15 nt)</text>
-              <text class="m" x="447" y="86" text-anchor="start" font-size="6.3" fill="var(--a-tn5)">3′-OH</text>
-              <!-- Non-transferred ME-rev top strand -->
-              <line x1="448" y1="58" x2="571" y2="58" stroke="var(--a-tn5)" stroke-width="2.4" stroke-dasharray="5 2.5" stroke-linecap="round" opacity="0.82" />
-              <g stroke="var(--a-div)" stroke-width="0.9">
-                <line x1="465" y1="60.5" x2="465" y2="71.5" /><line x1="487" y1="60.5" x2="487" y2="71.5" />
-                <line x1="510" y1="60.5" x2="510" y2="71.5" /><line x1="533" y1="60.5" x2="533" y2="71.5" />
-                <line x1="555" y1="60.5" x2="555" y2="71.5" />
-              </g>
-              <text class="m" x="576" y="60.5" text-anchor="start" font-size="6.8" fill="var(--a-sub)">3′</text>
-              <text class="m" x="523" y="50" text-anchor="middle" font-size="6.7" fill="var(--a-sub)">ME-rev (19 nt, unligated)</text>
-              <text class="m" x="447" y="50" text-anchor="start" font-size="6.3" fill="var(--a-sub)">5′-P</text>
+              <!-- Right ME-B arm labels -->
+              <text class="m" x="528" y="48" text-anchor="middle" font-size="6.6" fill="var(--a-sub)">ME-rev (unligated, 19 nt)</text>
+              <text class="m" x="447" y="61" text-anchor="start" font-size="6.0" fill="var(--a-sub)">5′-P</text>
+              <g class="m" font-size="6.2" font-weight="500" fill="var(--a-tn5)" text-anchor="middle" opacity="0.82">
+<text x="472.0" y="61.0">C</text>
+<text x="477.9" y="61.0">T</text>
+<text x="483.8" y="61.0">G</text>
+<text x="489.7" y="61.0">T</text>
+<text x="495.6" y="61.0">C</text>
+<text x="501.5" y="61.0">T</text>
+<text x="507.4" y="61.0">C</text>
+<text x="513.3" y="61.0">T</text>
+<text x="519.2" y="61.0">T</text>
+<text x="525.1" y="61.0">A</text>
+<text x="531.0" y="61.0">T</text>
+<text x="536.9" y="61.0">A</text>
+<text x="542.8" y="61.0">C</text>
+<text x="548.7" y="61.0">A</text>
+<text x="554.6" y="61.0">C</text>
+<text x="560.5" y="61.0">A</text>
+<text x="566.4" y="61.0">T</text>
+<text x="572.3" y="61.0">C</text>
+<text x="578.2" y="61.0">T</text>
+</g>
+              
+              <text class="m" x="586.1" y="61" text-anchor="start" font-size="6.6" fill="var(--a-sub)">3′</text>
+              <g stroke="var(--a-div)" stroke-width="0.7" opacity="0.75"><line x1="472.0" y1="63.5" x2="472.0" y2="74.5"/><line x1="477.9" y1="63.5" x2="477.9" y2="74.5"/><line x1="483.8" y1="63.5" x2="483.8" y2="74.5"/><line x1="489.7" y1="63.5" x2="489.7" y2="74.5"/><line x1="495.6" y1="63.5" x2="495.6" y2="74.5"/><line x1="501.5" y1="63.5" x2="501.5" y2="74.5"/><line x1="507.4" y1="63.5" x2="507.4" y2="74.5"/><line x1="513.3" y1="63.5" x2="513.3" y2="74.5"/><line x1="519.2" y1="63.5" x2="519.2" y2="74.5"/><line x1="525.1" y1="63.5" x2="525.1" y2="74.5"/><line x1="531.0" y1="63.5" x2="531.0" y2="74.5"/><line x1="536.9" y1="63.5" x2="536.9" y2="74.5"/><line x1="542.8" y1="63.5" x2="542.8" y2="74.5"/><line x1="548.7" y1="63.5" x2="548.7" y2="74.5"/><line x1="554.6" y1="63.5" x2="554.6" y2="74.5"/><line x1="560.5" y1="63.5" x2="560.5" y2="74.5"/><line x1="566.4" y1="63.5" x2="566.4" y2="74.5"/><line x1="572.3" y1="63.5" x2="572.3" y2="74.5"/><line x1="578.2" y1="63.5" x2="578.2" y2="74.5"/></g>
+              <text class="m" x="447" y="82.5" text-anchor="start" font-size="6.0" font-weight="600" fill="var(--a-tn5)">3′-OH</text>
+              <g class="m" font-size="6.4" font-weight="700" fill="var(--a-tn5)" text-anchor="middle">
+<text x="472.0" y="82.5">G</text>
+<text x="477.9" y="82.5">A</text>
+<text x="483.8" y="82.5">C</text>
+<text x="489.7" y="82.5">A</text>
+<text x="495.6" y="82.5">G</text>
+<text x="501.5" y="82.5">A</text>
+<text x="507.4" y="82.5">G</text>
+<text x="513.3" y="82.5">A</text>
+<text x="519.2" y="82.5">A</text>
+<text x="525.1" y="82.5">T</text>
+<text x="531.0" y="82.5">A</text>
+<text x="536.9" y="82.5">T</text>
+<text x="542.8" y="82.5">G</text>
+<text x="548.7" y="82.5">T</text>
+<text x="554.6" y="82.5">G</text>
+<text x="560.5" y="82.5">T</text>
+<text x="566.4" y="82.5">A</text>
+<text x="572.3" y="82.5">G</text>
+<text x="578.2" y="82.5">A</text>
+</g>
+              <g class="m" font-size="6.4" font-weight="700" fill="var(--a-p7)" text-anchor="middle">
+<text x="584.1" y="82.5">G</text>
+<text x="590.0" y="82.5">G</text>
+<text x="595.9" y="82.5">C</text>
+<text x="601.8" y="82.5">T</text>
+<text x="607.7" y="82.5">C</text>
+<text x="613.6" y="82.5">G</text>
+<text x="619.5" y="82.5">G</text>
+<text x="625.4" y="82.5">G</text>
+<text x="631.3" y="82.5">T</text>
+<text x="637.2" y="82.5">G</text>
+<text x="643.1" y="82.5">C</text>
+<text x="649.0" y="82.5">T</text>
+<text x="654.9" y="82.5">C</text>
+<text x="660.8" y="82.5">T</text>
+<text x="666.7" y="82.5">G</text>
+</g>
+              <text class="m" x="675.6" y="82.5" text-anchor="start" font-size="6.9" fill="var(--a-p7)">5′</text>
+              <text class="m" x="528" y="95" text-anchor="middle" font-size="7.0" font-weight="600" fill="var(--a-tn5)">ME (19 nt)</text>
+              <text class="m" x="626" y="95" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--a-p7)">s7 / Read 2 (15 nt)</text>
 
               <!-- ===== STEP 2: Concerted 9-bp Staggered Strand Transfer ===== -->
-              <rect x="10" y="112" width="740" height="92" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
-              <circle cx="30" cy="129" r="9.5" fill="var(--a-p5)" />
-              <text class="m" x="30" y="132.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2</text>
-              <text x="47" y="132.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Concerted Strand Transfer (9-bp Staggered Nicking)</text>
-              <text class="m" x="734" y="132" text-anchor="end" font-size="7.6" fill="var(--a-sub)">37 °C · 30 min · 5× TTBL (Mg²⁺)</text>
+              <rect x="10" y="124" width="740" height="106" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <circle cx="30" cy="141" r="9.5" fill="var(--a-p5)" />
+              <text class="m" x="30" y="144.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2</text>
+              <text x="47" y="144.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Concerted Strand Transfer (9-bp Staggered Nicking, example site)</text>
+              <text class="m" x="734" y="144" text-anchor="end" font-size="7.4" fill="var(--a-sub)">37 °C · 30 min · 5× TTBL (Mg²⁺)</text>
 
-              <!-- Target open chromatin dsDNA with 9-bp box highlighted -->
-              <rect x="330" y="162" width="100" height="28" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1" stroke-dasharray="3 2" />
-              <text class="m" x="380" y="199" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--a-idx)">9-bp target site</text>
+              <!-- 9-bp target highlight box -->
+              <rect x="322.0" y="177" width="113.8" height="34" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1" stroke-dasharray="3 2" />
+              <text class="m" x="378.8" y="221.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-idx)">9-bp target site (TSD)</text>
 
-              <text class="m" x="150" y="170.5" text-anchor="end" font-size="7.4" fill="var(--a-dna)">5′</text>
-              <line x1="156" y1="168" x2="604" y2="168" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <text class="m" x="610" y="170.5" text-anchor="start" font-size="7.4" fill="var(--a-dna)">3′</text>
+              <!-- Target open chromatin dsDNA with flanking bases -->
+              <text class="m" x="218" y="189" text-anchor="end" font-size="7.2" fill="var(--a-dna)">5′ ···</text>
+              <line x1="223" y1="186.5" x2="262" y2="186.5" stroke="var(--a-dna)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+              <g class="m" font-size="7.4" font-weight="600" fill="var(--a-dna)" text-anchor="middle" opacity="0.72">
+<text x="267.0" y="189.0">C</text>
+<text x="279.2" y="189.0">T</text>
+<text x="291.4" y="189.0">A</text>
+<text x="303.6" y="189.0">G</text>
+<text x="315.8" y="189.0">C</text>
+</g>
+              <g class="m" font-size="7.8" font-weight="700" fill="var(--a-idx)" text-anchor="middle">
+<text x="330.0" y="189.0">G</text>
+<text x="342.2" y="189.0">A</text>
+<text x="354.4" y="189.0">C</text>
+<text x="366.6" y="189.0">T</text>
+<text x="378.8" y="189.0">G</text>
+<text x="391.0" y="189.0">C</text>
+<text x="403.2" y="189.0">T</text>
+<text x="415.4" y="189.0">A</text>
+<text x="427.6" y="189.0">G</text>
+</g>
+              <g class="m" font-size="7.4" font-weight="600" fill="var(--a-dna)" text-anchor="middle" opacity="0.72">
+<text x="441.8" y="189.0">G</text>
+<text x="454.0" y="189.0">C</text>
+<text x="466.2" y="189.0">T</text>
+<text x="478.4" y="189.0">A</text>
+<text x="490.6" y="189.0">T</text>
+</g>
+              <line x1="500" y1="186.5" x2="539" y2="186.5" stroke="var(--a-dna)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+              <text class="m" x="544" y="189" text-anchor="start" font-size="7.2" fill="var(--a-dna)">··· 3′</text>
 
-              <text class="m" x="150" y="186.5" text-anchor="end" font-size="7.4" fill="var(--a-dna)">3′</text>
-              <line x1="156" y1="184" x2="604" y2="184" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <text class="m" x="610" y="186.5" text-anchor="start" font-size="7.4" fill="var(--a-dna)">5′</text>
+              <g stroke="var(--a-dna)" stroke-width="0.7" opacity="0.45"><line x1="267.0" y1="191.5" x2="267.0" y2="197.5"/><line x1="279.2" y1="191.5" x2="279.2" y2="197.5"/><line x1="291.4" y1="191.5" x2="291.4" y2="197.5"/><line x1="303.6" y1="191.5" x2="303.6" y2="197.5"/><line x1="315.8" y1="191.5" x2="315.8" y2="197.5"/></g>
+              <g stroke="var(--a-idx)" stroke-width="0.7" opacity="0.65"><line x1="330.0" y1="191.5" x2="330.0" y2="197.5"/><line x1="342.2" y1="191.5" x2="342.2" y2="197.5"/><line x1="354.4" y1="191.5" x2="354.4" y2="197.5"/><line x1="366.6" y1="191.5" x2="366.6" y2="197.5"/><line x1="378.8" y1="191.5" x2="378.8" y2="197.5"/><line x1="391.0" y1="191.5" x2="391.0" y2="197.5"/><line x1="403.2" y1="191.5" x2="403.2" y2="197.5"/><line x1="415.4" y1="191.5" x2="415.4" y2="197.5"/><line x1="427.6" y1="191.5" x2="427.6" y2="197.5"/></g>
+              <g stroke="var(--a-dna)" stroke-width="0.7" opacity="0.45"><line x1="441.8" y1="191.5" x2="441.8" y2="197.5"/><line x1="454.0" y1="191.5" x2="454.0" y2="197.5"/><line x1="466.2" y1="191.5" x2="466.2" y2="197.5"/><line x1="478.4" y1="191.5" x2="478.4" y2="197.5"/><line x1="490.6" y1="191.5" x2="490.6" y2="197.5"/></g>
 
-              <!-- Incoming left s5-ME arm attacking TOP strand at x=330 -->
-              <line x1="210" y1="146" x2="265" y2="146" stroke="var(--a-p5)" stroke-width="2.8" stroke-linecap="round" />
-              <line x1="266" y1="146" x2="322" y2="146" stroke="var(--a-tn5)" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M323,146 C331,146 330,158 330,164" fill="none" stroke="var(--a-tn5)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#nm-arr-tn5)" />
-              <text class="m" x="206" y="149" text-anchor="end" font-size="7.2" font-weight="700" fill="var(--a-p5)">s5</text>
-              <text class="m" x="294" y="140" text-anchor="middle" font-size="6.6" fill="var(--a-tn5)">ME 3′-OH</text>
-              <!-- Scissors tick mark at top cut -->
-              <line x1="330" y1="163" x2="330" y2="173" stroke="var(--a-p5)" stroke-width="1.6" />
-              <text class="m" x="342" y="156" font-size="6.4" fill="var(--a-p5)">cut → 5′-P</text>
+              <text class="m" x="218" y="205.5" text-anchor="end" font-size="7.2" fill="var(--a-dna)">3′ ···</text>
+              <line x1="223" y1="203" x2="262" y2="203" stroke="var(--a-dna)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+              <g class="m" font-size="7.4" font-weight="600" fill="var(--a-dna)" text-anchor="middle" opacity="0.72">
+<text x="267.0" y="205.5">G</text>
+<text x="279.2" y="205.5">A</text>
+<text x="291.4" y="205.5">T</text>
+<text x="303.6" y="205.5">C</text>
+<text x="315.8" y="205.5">G</text>
+</g>
+              <g class="m" font-size="7.8" font-weight="700" fill="var(--a-idx)" text-anchor="middle">
+<text x="330.0" y="205.5">C</text>
+<text x="342.2" y="205.5">T</text>
+<text x="354.4" y="205.5">G</text>
+<text x="366.6" y="205.5">A</text>
+<text x="378.8" y="205.5">C</text>
+<text x="391.0" y="205.5">G</text>
+<text x="403.2" y="205.5">A</text>
+<text x="415.4" y="205.5">T</text>
+<text x="427.6" y="205.5">C</text>
+</g>
+              <g class="m" font-size="7.4" font-weight="600" fill="var(--a-dna)" text-anchor="middle" opacity="0.72">
+<text x="441.8" y="205.5">C</text>
+<text x="454.0" y="205.5">G</text>
+<text x="466.2" y="205.5">A</text>
+<text x="478.4" y="205.5">T</text>
+<text x="490.6" y="205.5">A</text>
+</g>
+              <line x1="500" y1="203" x2="539" y2="203" stroke="var(--a-dna)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+              <text class="m" x="544" y="205.5" text-anchor="start" font-size="7.2" fill="var(--a-dna)">··· 5′</text>
 
-              <!-- Incoming right s7-ME arm attacking BOTTOM strand at x=430 -->
-              <line x1="438" y1="146" x2="494" y2="146" stroke="var(--a-tn5)" stroke-width="2.8" stroke-linecap="round" />
-              <line x1="495" y1="146" x2="550" y2="146" stroke="var(--a-p7)" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M437,146 C429,146 430,175 430,180" fill="none" stroke="var(--a-tn5)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#nm-arr-tn5)" />
-              <text class="m" x="554" y="149" text-anchor="start" font-size="7.2" font-weight="700" fill="var(--a-p7)">s7</text>
-              <text class="m" x="466" y="140" text-anchor="middle" font-size="6.6" fill="var(--a-tn5)">ME 3′-OH</text>
-              <!-- Scissors tick mark at bottom cut -->
-              <line x1="430" y1="179" x2="430" y2="189" stroke="var(--a-p7)" stroke-width="1.6" />
-              <text class="m" x="440" y="199" text-anchor="start" font-size="6.4" fill="var(--a-p7)">cut → 5′-P</text>
+              <!-- Incoming left s5-ME arm attacking TOP strand before G (col 0) -->
+              <text class="m" x="155" y="162" text-anchor="end" font-size="6.9" font-weight="700" fill="var(--a-p5)">5′-s5 ···</text>
+              <line x1="160" y1="159.5" x2="225" y2="159.5" stroke="var(--a-p5)" stroke-width="2.4" stroke-linecap="round" />
+              <text class="m" x="230" y="162" text-anchor="start" font-size="6.8" font-weight="700" fill="var(--a-tn5)">···ATAAGAGACAG-3′-OH</text>
+              <path d="M312,163 C322,166 322,172 322,179" fill="none" stroke="var(--a-tn5)" stroke-width="1.3" stroke-dasharray="2.5 2" marker-end="url(#nm-arr-tn5)" />
+              <line x1="322" y1="179" x2="322" y2="191.5" stroke="var(--a-p5)" stroke-width="1.6" />
+              <text class="m" x="329" y="172" font-size="6.2" fill="var(--a-p5)">nick → 5′-P</text>
 
-              <!-- ===== STEP 3: SDS Release & Gapped Intermediate ===== -->
-              <rect x="10" y="214" width="740" height="96" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
-              <circle cx="30" cy="231" r="9.5" fill="var(--a-p5)" />
-              <text class="m" x="30" y="234.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">3</text>
-              <text x="47" y="234.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">SDS Releases Tn5 → Gapped Tagmented Fragment</text>
-              <text class="m" x="734" y="234" text-anchor="end" font-size="7.6" fill="var(--a-sub)">10% SDS · RT 5 min → 55 °C 10 min</text>
+              <!-- Incoming right s7-ME arm attacking BOTTOM strand after C (col 8) -->
+              <text class="m" x="520" y="162" text-anchor="end" font-size="6.8" font-weight="700" fill="var(--a-tn5)">HO-3′-GACAGAGAA···</text>
+              <line x1="525" y1="159.5" x2="590" y2="159.5" stroke="var(--a-p7)" stroke-width="2.4" stroke-linecap="round" />
+              <text class="m" x="595" y="162" text-anchor="start" font-size="6.9" font-weight="700" fill="var(--a-p7)">···s7-5′</text>
+              <path d="M442,163 C434,167 434,185 434,195" fill="none" stroke="var(--a-tn5)" stroke-width="1.3" stroke-dasharray="2.5 2" marker-end="url(#nm-arr-tn5)" />
+              <line x1="434" y1="195" x2="434" y2="208" stroke="var(--a-p7)" stroke-width="1.6" />
+              <text class="m" x="441" y="221.5" text-anchor="start" font-size="6.2" fill="var(--a-p7)">nick → 5′-P</text>
 
-              <!-- Top strand: 5'-s5-ME-[9bp][insert]-3'-OH ... (9-nt gap) ... [ME unligated] -->
-              <text class="m" x="56" y="262.5" text-anchor="end" font-size="7.4" fill="var(--a-p5)">5′</text>
-              <line x1="61" y1="260" x2="128" y2="260" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="129" y1="260" x2="205" y2="260" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="206" y1="260" x2="496" y2="260" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <text class="m" x="500" y="262.5" font-size="6.4" font-weight="700" fill="var(--a-dna)">3′-OH</text>
-              <line x1="554" y1="260" x2="631" y2="260" stroke="var(--a-tn5)" stroke-width="2.2" stroke-dasharray="4 2.5" opacity="0.72" />
-              <text class="m" x="592" y="252" text-anchor="middle" font-size="6.3" fill="var(--a-sub)">ME-rev (unligated)</text>
-              <text class="m" x="525" y="252" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-idx)">9-nt gap</text>
+              <!-- ===== STEP 3: SDS Releases Tn5 -> Full-Sequence Gapped Fragment ===== -->
+              <rect x="10" y="240" width="740" height="110" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <circle cx="30" cy="257" r="9.5" fill="var(--a-p5)" />
+              <text class="m" x="30" y="260.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">3</text>
+              <text x="47" y="260.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">SDS Releases Tn5 → Gapped Tagmented Fragment</text>
+              <text class="m" x="734" y="260" text-anchor="end" font-size="7.4" fill="var(--a-sub)">10% SDS · RT 5 min → 55 °C 10 min</text>
 
-              <!-- Bottom strand: [ME-rev unligated] ... (9-nt gap) ... 3'-OH-[insert][9bp]-ME-s7-5' -->
-              <line x1="129" y1="278" x2="205" y2="278" stroke="var(--a-tn5)" stroke-width="2.2" stroke-dasharray="4 2.5" opacity="0.72" />
-              <text class="m" x="167" y="289" text-anchor="middle" font-size="6.3" fill="var(--a-sub)">ME-rev (unligated)</text>
-              <text class="m" x="235" y="289" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-idx)">9-nt gap</text>
-              <text class="m" x="260" y="280.5" text-anchor="end" font-size="6.4" font-weight="700" fill="var(--a-dna)">HO-3′</text>
-              <line x1="264" y1="278" x2="554" y2="278" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="555" y1="278" x2="631" y2="278" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="632" y1="278" x2="699" y2="278" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
-              <text class="m" x="704" y="280.5" text-anchor="start" font-size="7.4" fill="var(--a-p7)">5′</text>
+              <!-- Region bracket labels above top strand -->
+              <text class="m" x="122.0" y="276" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-p5)">s5 (14)</text>
+              <text class="m" x="221.0" y="276" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-tn5)">ME (19)</text>
+              <text class="m" x="305.0" y="276" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-idx)">9-bp L</text>
+              <text class="m" x="443.0" y="276" text-anchor="middle" font-size="6.1" font-weight="700" fill="var(--a-idx)">9-nt gap</text>
+              <text class="m" x="527.0" y="276" text-anchor="middle" font-size="6.1" fill="var(--a-sub)">ME-rev (unlig.)</text>
 
-              <!-- Region labels inside Step 3 -->
-              <text class="m" x="94" y="252" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p5)">s5</text>
-              <text class="m" x="167" y="252" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--a-tn5)">ME</text>
-              <text class="m" x="380" y="272" text-anchor="middle" font-size="7" fill="var(--a-dna)">accessible chromatin insert</text>
-              <text class="m" x="593" y="289" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--a-tn5)">ME</text>
-              <text class="m" x="665" y="289" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p7)">s7</text>
+              <!-- Top strand: s5 + ME + TSD_L + insert-3'-OH  [gap]  ME-rev -->
+              <text class="m" x="76.0" y="287.5" text-anchor="end" font-size="6.9" fill="var(--a-p5)">5′</text>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-p5)" text-anchor="middle">
+<text x="83.0" y="287.5">T</text>
+<text x="89.0" y="287.5">C</text>
+<text x="95.0" y="287.5">G</text>
+<text x="101.0" y="287.5">T</text>
+<text x="107.0" y="287.5">C</text>
+<text x="113.0" y="287.5">G</text>
+<text x="119.0" y="287.5">G</text>
+<text x="125.0" y="287.5">C</text>
+<text x="131.0" y="287.5">A</text>
+<text x="137.0" y="287.5">G</text>
+<text x="143.0" y="287.5">C</text>
+<text x="149.0" y="287.5">G</text>
+<text x="155.0" y="287.5">T</text>
+<text x="161.0" y="287.5">C</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-tn5)" text-anchor="middle">
+<text x="167.0" y="287.5">A</text>
+<text x="173.0" y="287.5">G</text>
+<text x="179.0" y="287.5">A</text>
+<text x="185.0" y="287.5">T</text>
+<text x="191.0" y="287.5">G</text>
+<text x="197.0" y="287.5">T</text>
+<text x="203.0" y="287.5">G</text>
+<text x="209.0" y="287.5">T</text>
+<text x="215.0" y="287.5">A</text>
+<text x="221.0" y="287.5">T</text>
+<text x="227.0" y="287.5">A</text>
+<text x="233.0" y="287.5">A</text>
+<text x="239.0" y="287.5">G</text>
+<text x="245.0" y="287.5">A</text>
+<text x="251.0" y="287.5">G</text>
+<text x="257.0" y="287.5">A</text>
+<text x="263.0" y="287.5">C</text>
+<text x="269.0" y="287.5">A</text>
+<text x="275.0" y="287.5">G</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-idx)" text-anchor="middle">
+<text x="281.0" y="287.5">G</text>
+<text x="287.0" y="287.5">A</text>
+<text x="293.0" y="287.5">C</text>
+<text x="299.0" y="287.5">T</text>
+<text x="305.0" y="287.5">G</text>
+<text x="311.0" y="287.5">C</text>
+<text x="317.0" y="287.5">T</text>
+<text x="323.0" y="287.5">A</text>
+<text x="329.0" y="287.5">G</text>
+</g>
+              <line x1="336.2" y1="285.2" x2="396.2" y2="285.2" stroke="var(--a-dna)" stroke-width="2.1" stroke-linecap="round" /><text class="m" x="366.2" y="280.7" text-anchor="middle" font-size="5.6" fill="var(--a-dna)">insert</text>
+              <text class="m" x="399.8" y="287.5" text-anchor="start" font-size="5.0" font-weight="700" fill="var(--a-dna)">3′-OH</text>
+              <line x1="417.0" y1="285.2" x2="469.0" y2="285.2" stroke="var(--a-idx)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.7" />
+              <g class="m" font-size="5.7" font-weight="500" fill="var(--a-tn5)" text-anchor="middle" opacity="0.72">
+<text x="473.0" y="287.5">C</text>
+<text x="479.0" y="287.5">T</text>
+<text x="485.0" y="287.5">G</text>
+<text x="491.0" y="287.5">T</text>
+<text x="497.0" y="287.5">C</text>
+<text x="503.0" y="287.5">T</text>
+<text x="509.0" y="287.5">C</text>
+<text x="515.0" y="287.5">T</text>
+<text x="521.0" y="287.5">T</text>
+<text x="527.0" y="287.5">A</text>
+<text x="533.0" y="287.5">T</text>
+<text x="539.0" y="287.5">A</text>
+<text x="545.0" y="287.5">C</text>
+<text x="551.0" y="287.5">A</text>
+<text x="557.0" y="287.5">C</text>
+<text x="563.0" y="287.5">A</text>
+<text x="569.0" y="287.5">T</text>
+<text x="575.0" y="287.5">C</text>
+<text x="581.0" y="287.5">T</text>
+</g>
+              <text class="m" x="589.0" y="287.5" text-anchor="start" font-size="6.4" fill="var(--a-sub)">3′</text>
 
-              <text x="380" y="303" text-anchor="middle" font-size="7.7" fill="var(--a-sub)">Note: random loading gives ~50% productive s5–s7 fragments (paired-end ready) and ~50% identical-end s5–s5 / s7–s7 (suppressed in PCR).</text>
+              <!-- Paired ticks only where BOTH strands exist (left ME, insert, right ME) -->
+              <g stroke="var(--a-div)" stroke-width="0.7" opacity="0.75"><line x1="167.0" y1="290.0" x2="167.0" y2="298.5"/><line x1="173.0" y1="290.0" x2="173.0" y2="298.5"/><line x1="179.0" y1="290.0" x2="179.0" y2="298.5"/><line x1="185.0" y1="290.0" x2="185.0" y2="298.5"/><line x1="191.0" y1="290.0" x2="191.0" y2="298.5"/><line x1="197.0" y1="290.0" x2="197.0" y2="298.5"/><line x1="203.0" y1="290.0" x2="203.0" y2="298.5"/><line x1="209.0" y1="290.0" x2="209.0" y2="298.5"/><line x1="215.0" y1="290.0" x2="215.0" y2="298.5"/><line x1="221.0" y1="290.0" x2="221.0" y2="298.5"/><line x1="227.0" y1="290.0" x2="227.0" y2="298.5"/><line x1="233.0" y1="290.0" x2="233.0" y2="298.5"/><line x1="239.0" y1="290.0" x2="239.0" y2="298.5"/><line x1="245.0" y1="290.0" x2="245.0" y2="298.5"/><line x1="251.0" y1="290.0" x2="251.0" y2="298.5"/><line x1="257.0" y1="290.0" x2="257.0" y2="298.5"/><line x1="263.0" y1="290.0" x2="263.0" y2="298.5"/><line x1="269.0" y1="290.0" x2="269.0" y2="298.5"/><line x1="275.0" y1="290.0" x2="275.0" y2="298.5"/></g>
+              <g stroke="var(--a-div)" stroke-width="0.7" opacity="0.75"><line x1="473.0" y1="290.0" x2="473.0" y2="298.5"/><line x1="479.0" y1="290.0" x2="479.0" y2="298.5"/><line x1="485.0" y1="290.0" x2="485.0" y2="298.5"/><line x1="491.0" y1="290.0" x2="491.0" y2="298.5"/><line x1="497.0" y1="290.0" x2="497.0" y2="298.5"/><line x1="503.0" y1="290.0" x2="503.0" y2="298.5"/><line x1="509.0" y1="290.0" x2="509.0" y2="298.5"/><line x1="515.0" y1="290.0" x2="515.0" y2="298.5"/><line x1="521.0" y1="290.0" x2="521.0" y2="298.5"/><line x1="527.0" y1="290.0" x2="527.0" y2="298.5"/><line x1="533.0" y1="290.0" x2="533.0" y2="298.5"/><line x1="539.0" y1="290.0" x2="539.0" y2="298.5"/><line x1="545.0" y1="290.0" x2="545.0" y2="298.5"/><line x1="551.0" y1="290.0" x2="551.0" y2="298.5"/><line x1="557.0" y1="290.0" x2="557.0" y2="298.5"/><line x1="563.0" y1="290.0" x2="563.0" y2="298.5"/><line x1="569.0" y1="290.0" x2="569.0" y2="298.5"/><line x1="575.0" y1="290.0" x2="575.0" y2="298.5"/><line x1="581.0" y1="290.0" x2="581.0" y2="298.5"/></g>
+
+              <!-- Bottom strand: ME-rev  [gap]  HO-3'-insert + comp(TSD_R) + rev(ME) + rev(s7) -->
+              <text class="m" x="162.0" y="306.5" text-anchor="end" font-size="6.4" fill="var(--a-sub)">3′</text>
+              <g class="m" font-size="5.7" font-weight="500" fill="var(--a-tn5)" text-anchor="middle" opacity="0.72">
+<text x="167.0" y="306.5">T</text>
+<text x="173.0" y="306.5">C</text>
+<text x="179.0" y="306.5">T</text>
+<text x="185.0" y="306.5">A</text>
+<text x="191.0" y="306.5">C</text>
+<text x="197.0" y="306.5">A</text>
+<text x="203.0" y="306.5">C</text>
+<text x="209.0" y="306.5">A</text>
+<text x="215.0" y="306.5">T</text>
+<text x="221.0" y="306.5">A</text>
+<text x="227.0" y="306.5">T</text>
+<text x="233.0" y="306.5">T</text>
+<text x="239.0" y="306.5">C</text>
+<text x="245.0" y="306.5">T</text>
+<text x="251.0" y="306.5">C</text>
+<text x="257.0" y="306.5">T</text>
+<text x="263.0" y="306.5">G</text>
+<text x="269.0" y="306.5">T</text>
+<text x="275.0" y="306.5">C</text>
+</g>
+              <line x1="279.0" y1="304.2" x2="331.0" y2="304.2" stroke="var(--a-idx)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.7" />
+              <text class="m" x="350.6" y="306.5" text-anchor="end" font-size="5.0" font-weight="700" fill="var(--a-dna)">HO-3′</text>
+              <line x1="354.2" y1="304.2" x2="414.2" y2="304.2" stroke="var(--a-dna)" stroke-width="2.1" stroke-linecap="round" />
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-idx)" text-anchor="middle">
+<text x="419.0" y="306.5">A</text>
+<text x="425.0" y="306.5">T</text>
+<text x="431.0" y="306.5">G</text>
+<text x="437.0" y="306.5">C</text>
+<text x="443.0" y="306.5">T</text>
+<text x="449.0" y="306.5">A</text>
+<text x="455.0" y="306.5">G</text>
+<text x="461.0" y="306.5">G</text>
+<text x="467.0" y="306.5">T</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-tn5)" text-anchor="middle">
+<text x="473.0" y="306.5">G</text>
+<text x="479.0" y="306.5">A</text>
+<text x="485.0" y="306.5">C</text>
+<text x="491.0" y="306.5">A</text>
+<text x="497.0" y="306.5">G</text>
+<text x="503.0" y="306.5">A</text>
+<text x="509.0" y="306.5">G</text>
+<text x="515.0" y="306.5">A</text>
+<text x="521.0" y="306.5">A</text>
+<text x="527.0" y="306.5">T</text>
+<text x="533.0" y="306.5">A</text>
+<text x="539.0" y="306.5">T</text>
+<text x="545.0" y="306.5">G</text>
+<text x="551.0" y="306.5">T</text>
+<text x="557.0" y="306.5">G</text>
+<text x="563.0" y="306.5">T</text>
+<text x="569.0" y="306.5">A</text>
+<text x="575.0" y="306.5">G</text>
+<text x="581.0" y="306.5">A</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-p7)" text-anchor="middle">
+<text x="587.0" y="306.5">G</text>
+<text x="593.0" y="306.5">G</text>
+<text x="599.0" y="306.5">C</text>
+<text x="605.0" y="306.5">T</text>
+<text x="611.0" y="306.5">C</text>
+<text x="617.0" y="306.5">G</text>
+<text x="623.0" y="306.5">G</text>
+<text x="629.0" y="306.5">G</text>
+<text x="635.0" y="306.5">T</text>
+<text x="641.0" y="306.5">G</text>
+<text x="647.0" y="306.5">C</text>
+<text x="653.0" y="306.5">T</text>
+<text x="659.0" y="306.5">C</text>
+<text x="665.0" y="306.5">T</text>
+<text x="671.0" y="306.5">G</text>
+</g>
+              <text class="m" x="679.0" y="306.5" text-anchor="start" font-size="6.9" fill="var(--a-p7)">5′</text>
+
+              <!-- Labels below bottom strand -->
+              <text class="m" x="221.0" y="319" text-anchor="middle" font-size="6.1" fill="var(--a-sub)">ME-rev (unlig.)</text>
+              <text class="m" x="305.0" y="319" text-anchor="middle" font-size="6.1" font-weight="700" fill="var(--a-idx)">9-nt gap</text>
+              <text class="m" x="443.0" y="319" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-idx)">9-bp R</text>
+              <text class="m" x="527.0" y="319" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-tn5)">ME (19)</text>
+              <text class="m" x="629.0" y="319" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-p7)">s7 (15)</text>
+
+              <text x="380" y="338" text-anchor="middle" font-size="7.5" fill="var(--a-sub)">Random Tn5 loading yields ~50% productive s5–s7 fragments (paired-end ready) and ~50% identical-end s5–s5 / s7–s7 (suppressed in PCR).</text>
 
               <!-- ===== STEP 4: 72 °C Gap-Fill & Strand Displacement ===== -->
-              <rect x="10" y="320" width="740" height="92" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
-              <circle cx="30" cy="337" r="9.5" fill="var(--a-p5)" />
-              <text class="m" x="30" y="340.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">4</text>
-              <text x="47" y="340.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">72 °C Gap-Fill &amp; Strand Displacement (Pre-extension)</text>
-              <text class="m" x="734" y="340" text-anchor="end" font-size="7.6" fill="var(--a-sub)">72 °C · 3 min · 1 cycle (BEFORE 98 °C!)</text>
+              <rect x="10" y="360" width="740" height="106" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <circle cx="30" cy="377" r="9.5" fill="var(--a-p5)" />
+              <text class="m" x="30" y="380.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">4</text>
+              <text x="47" y="380.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">72 °C Gap-Fill &amp; Strand Displacement (Pre-extension)</text>
+              <text class="m" x="734" y="380" text-anchor="end" font-size="7.4" fill="var(--a-sub)">72 °C · 3 min · 1 cycle (BEFORE 98 °C!)</text>
 
-              <!-- Filled top strand -->
-              <text class="m" x="56" y="370.5" text-anchor="end" font-size="7.4" fill="var(--a-p5)">5′</text>
-              <line x1="61" y1="368" x2="128" y2="368" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="129" y1="368" x2="205" y2="368" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="206" y1="368" x2="496" y2="368" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <!-- Newly synthesized right extension -->
-              <line x1="497" y1="368" x2="554" y2="368" stroke="var(--a-idx)" stroke-width="2.8" stroke-dasharray="3.5 2" />
-              <line x1="555" y1="368" x2="631" y2="368" stroke="var(--a-tn5)" stroke-width="2.8" stroke-dasharray="3.5 2" />
-              <line x1="632" y1="368" x2="696" y2="368" stroke="var(--a-p7)" stroke-width="2.8" stroke-dasharray="3.5 2" marker-end="url(#nm-arr-p7)" />
-              <text class="m" x="704" y="370.5" text-anchor="start" font-size="7.4" fill="var(--a-p7)">3′</text>
-              <text class="m" x="598" y="357.5" text-anchor="middle" font-size="6.8" fill="var(--a-idx)">pol extends → fills 9-nt, displaces ME-rev, copies s7</text>
+              <text class="m" x="539.0" y="395.5" text-anchor="middle" font-size="6.1" font-weight="600" fill="var(--a-idx)">new strand: fills 9-bp, displaces ME-rev, copies s7 →</text>
+              <line x1="417.0" y1="399" x2="674.0" y2="399" stroke="var(--a-p7)" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#nm-arr-p7)" />
 
-              <!-- Filled bottom strand -->
-              <text class="m" x="56" y="386.5" text-anchor="end" font-size="7.4" fill="var(--a-p5)">3′</text>
-              <line x1="263" y1="384" x2="206" y2="384" stroke="var(--a-idx)" stroke-width="2.8" stroke-dasharray="3.5 2" />
-              <line x1="205" y1="384" x2="129" y2="384" stroke="var(--a-tn5)" stroke-width="2.8" stroke-dasharray="3.5 2" />
-              <line x1="128" y1="384" x2="64" y2="384" stroke="var(--a-p5)" stroke-width="2.8" stroke-dasharray="3.5 2" marker-end="url(#nm-arr-p5)" />
-              <line x1="264" y1="384" x2="554" y2="384" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="555" y1="384" x2="631" y2="384" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="632" y1="384" x2="699" y2="384" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
-              <text class="m" x="704" y="386.5" text-anchor="start" font-size="7.4" fill="var(--a-p7)">5′</text>
-              <text class="m" x="166" y="400.5" text-anchor="middle" font-size="6.8" fill="var(--a-idx)">← pol extends, displaces ME-rev, copies s5</text>
+              <!-- Filled top strand (original solid + new dashed box tint) -->
+              <rect x="416.6" y="403" width="262.4" height="11" rx="2.5" fill="var(--a-p7-soft)" />
+              <text class="m" x="76.0" y="411" text-anchor="end" font-size="6.9" fill="var(--a-p5)">5′</text>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-p5)" text-anchor="middle">
+<text x="83.0" y="411.0">T</text>
+<text x="89.0" y="411.0">C</text>
+<text x="95.0" y="411.0">G</text>
+<text x="101.0" y="411.0">T</text>
+<text x="107.0" y="411.0">C</text>
+<text x="113.0" y="411.0">G</text>
+<text x="119.0" y="411.0">G</text>
+<text x="125.0" y="411.0">C</text>
+<text x="131.0" y="411.0">A</text>
+<text x="137.0" y="411.0">G</text>
+<text x="143.0" y="411.0">C</text>
+<text x="149.0" y="411.0">G</text>
+<text x="155.0" y="411.0">T</text>
+<text x="161.0" y="411.0">C</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-tn5)" text-anchor="middle">
+<text x="167.0" y="411.0">A</text>
+<text x="173.0" y="411.0">G</text>
+<text x="179.0" y="411.0">A</text>
+<text x="185.0" y="411.0">T</text>
+<text x="191.0" y="411.0">G</text>
+<text x="197.0" y="411.0">T</text>
+<text x="203.0" y="411.0">G</text>
+<text x="209.0" y="411.0">T</text>
+<text x="215.0" y="411.0">A</text>
+<text x="221.0" y="411.0">T</text>
+<text x="227.0" y="411.0">A</text>
+<text x="233.0" y="411.0">A</text>
+<text x="239.0" y="411.0">G</text>
+<text x="245.0" y="411.0">A</text>
+<text x="251.0" y="411.0">G</text>
+<text x="257.0" y="411.0">A</text>
+<text x="263.0" y="411.0">C</text>
+<text x="269.0" y="411.0">A</text>
+<text x="275.0" y="411.0">G</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-idx)" text-anchor="middle">
+<text x="281.0" y="411.0">G</text>
+<text x="287.0" y="411.0">A</text>
+<text x="293.0" y="411.0">C</text>
+<text x="299.0" y="411.0">T</text>
+<text x="305.0" y="411.0">G</text>
+<text x="311.0" y="411.0">C</text>
+<text x="317.0" y="411.0">T</text>
+<text x="323.0" y="411.0">A</text>
+<text x="329.0" y="411.0">G</text>
+</g>
+              <line x1="335.0" y1="408.7" x2="413.0" y2="408.7" stroke="var(--a-dna)" stroke-width="2.1" stroke-linecap="round" /><text class="m" x="374.0" y="404.2" text-anchor="middle" font-size="5.6" fill="var(--a-dna)">insert</text>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-idx)" text-anchor="middle">
+<text x="419.0" y="411.0">T</text>
+<text x="425.0" y="411.0">A</text>
+<text x="431.0" y="411.0">C</text>
+<text x="437.0" y="411.0">G</text>
+<text x="443.0" y="411.0">A</text>
+<text x="449.0" y="411.0">T</text>
+<text x="455.0" y="411.0">C</text>
+<text x="461.0" y="411.0">C</text>
+<text x="467.0" y="411.0">A</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-tn5)" text-anchor="middle">
+<text x="473.0" y="411.0">C</text>
+<text x="479.0" y="411.0">T</text>
+<text x="485.0" y="411.0">G</text>
+<text x="491.0" y="411.0">T</text>
+<text x="497.0" y="411.0">C</text>
+<text x="503.0" y="411.0">T</text>
+<text x="509.0" y="411.0">C</text>
+<text x="515.0" y="411.0">T</text>
+<text x="521.0" y="411.0">T</text>
+<text x="527.0" y="411.0">A</text>
+<text x="533.0" y="411.0">T</text>
+<text x="539.0" y="411.0">A</text>
+<text x="545.0" y="411.0">C</text>
+<text x="551.0" y="411.0">A</text>
+<text x="557.0" y="411.0">C</text>
+<text x="563.0" y="411.0">A</text>
+<text x="569.0" y="411.0">T</text>
+<text x="575.0" y="411.0">C</text>
+<text x="581.0" y="411.0">T</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-p7)" text-anchor="middle">
+<text x="587.0" y="411.0">C</text>
+<text x="593.0" y="411.0">C</text>
+<text x="599.0" y="411.0">G</text>
+<text x="605.0" y="411.0">A</text>
+<text x="611.0" y="411.0">G</text>
+<text x="617.0" y="411.0">C</text>
+<text x="623.0" y="411.0">C</text>
+<text x="629.0" y="411.0">C</text>
+<text x="635.0" y="411.0">A</text>
+<text x="641.0" y="411.0">C</text>
+<text x="647.0" y="411.0">G</text>
+<text x="653.0" y="411.0">A</text>
+<text x="659.0" y="411.0">G</text>
+<text x="665.0" y="411.0">A</text>
+<text x="671.0" y="411.0">C</text>
+</g>
+              <text class="m" x="679.0" y="411" text-anchor="start" font-size="6.9" fill="var(--a-p7)">3′</text>
 
-              <!-- ===== STEP 5: Dual-Index PCR → Sequencing-Ready Library ===== -->
-              <rect x="10" y="422" width="740" height="116" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
-              <circle cx="30" cy="439" r="9.5" fill="var(--a-p5)" />
-              <text class="m" x="30" y="442.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">5</text>
-              <text x="47" y="442.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Dual-Index PCR (N5 / N7) → Flow-Cell-Ready Library</text>
-              <text class="m" x="734" y="442" text-anchor="end" font-size="7.6" fill="var(--a-sub)">16 cycles · 98 °C / 60 °C / 72 °C</text>
+              <!-- Full base-pair ticks across left & right ends -->
+              <g stroke="var(--a-div)" stroke-width="0.7" opacity="0.75"><line x1="83.0" y1="413.5" x2="83.0" y2="421.5"/><line x1="89.0" y1="413.5" x2="89.0" y2="421.5"/><line x1="95.0" y1="413.5" x2="95.0" y2="421.5"/><line x1="101.0" y1="413.5" x2="101.0" y2="421.5"/><line x1="107.0" y1="413.5" x2="107.0" y2="421.5"/><line x1="113.0" y1="413.5" x2="113.0" y2="421.5"/><line x1="119.0" y1="413.5" x2="119.0" y2="421.5"/><line x1="125.0" y1="413.5" x2="125.0" y2="421.5"/><line x1="131.0" y1="413.5" x2="131.0" y2="421.5"/><line x1="137.0" y1="413.5" x2="137.0" y2="421.5"/><line x1="143.0" y1="413.5" x2="143.0" y2="421.5"/><line x1="149.0" y1="413.5" x2="149.0" y2="421.5"/><line x1="155.0" y1="413.5" x2="155.0" y2="421.5"/><line x1="161.0" y1="413.5" x2="161.0" y2="421.5"/><line x1="167.0" y1="413.5" x2="167.0" y2="421.5"/><line x1="173.0" y1="413.5" x2="173.0" y2="421.5"/><line x1="179.0" y1="413.5" x2="179.0" y2="421.5"/><line x1="185.0" y1="413.5" x2="185.0" y2="421.5"/><line x1="191.0" y1="413.5" x2="191.0" y2="421.5"/><line x1="197.0" y1="413.5" x2="197.0" y2="421.5"/><line x1="203.0" y1="413.5" x2="203.0" y2="421.5"/><line x1="209.0" y1="413.5" x2="209.0" y2="421.5"/><line x1="215.0" y1="413.5" x2="215.0" y2="421.5"/><line x1="221.0" y1="413.5" x2="221.0" y2="421.5"/><line x1="227.0" y1="413.5" x2="227.0" y2="421.5"/><line x1="233.0" y1="413.5" x2="233.0" y2="421.5"/><line x1="239.0" y1="413.5" x2="239.0" y2="421.5"/><line x1="245.0" y1="413.5" x2="245.0" y2="421.5"/><line x1="251.0" y1="413.5" x2="251.0" y2="421.5"/><line x1="257.0" y1="413.5" x2="257.0" y2="421.5"/><line x1="263.0" y1="413.5" x2="263.0" y2="421.5"/><line x1="269.0" y1="413.5" x2="269.0" y2="421.5"/><line x1="275.0" y1="413.5" x2="275.0" y2="421.5"/><line x1="281.0" y1="413.5" x2="281.0" y2="421.5"/><line x1="287.0" y1="413.5" x2="287.0" y2="421.5"/><line x1="293.0" y1="413.5" x2="293.0" y2="421.5"/><line x1="299.0" y1="413.5" x2="299.0" y2="421.5"/><line x1="305.0" y1="413.5" x2="305.0" y2="421.5"/><line x1="311.0" y1="413.5" x2="311.0" y2="421.5"/><line x1="317.0" y1="413.5" x2="317.0" y2="421.5"/><line x1="323.0" y1="413.5" x2="323.0" y2="421.5"/><line x1="329.0" y1="413.5" x2="329.0" y2="421.5"/></g>
+              <g stroke="var(--a-div)" stroke-width="0.7" opacity="0.75"><line x1="419.0" y1="413.5" x2="419.0" y2="421.5"/><line x1="425.0" y1="413.5" x2="425.0" y2="421.5"/><line x1="431.0" y1="413.5" x2="431.0" y2="421.5"/><line x1="437.0" y1="413.5" x2="437.0" y2="421.5"/><line x1="443.0" y1="413.5" x2="443.0" y2="421.5"/><line x1="449.0" y1="413.5" x2="449.0" y2="421.5"/><line x1="455.0" y1="413.5" x2="455.0" y2="421.5"/><line x1="461.0" y1="413.5" x2="461.0" y2="421.5"/><line x1="467.0" y1="413.5" x2="467.0" y2="421.5"/><line x1="473.0" y1="413.5" x2="473.0" y2="421.5"/><line x1="479.0" y1="413.5" x2="479.0" y2="421.5"/><line x1="485.0" y1="413.5" x2="485.0" y2="421.5"/><line x1="491.0" y1="413.5" x2="491.0" y2="421.5"/><line x1="497.0" y1="413.5" x2="497.0" y2="421.5"/><line x1="503.0" y1="413.5" x2="503.0" y2="421.5"/><line x1="509.0" y1="413.5" x2="509.0" y2="421.5"/><line x1="515.0" y1="413.5" x2="515.0" y2="421.5"/><line x1="521.0" y1="413.5" x2="521.0" y2="421.5"/><line x1="527.0" y1="413.5" x2="527.0" y2="421.5"/><line x1="533.0" y1="413.5" x2="533.0" y2="421.5"/><line x1="539.0" y1="413.5" x2="539.0" y2="421.5"/><line x1="545.0" y1="413.5" x2="545.0" y2="421.5"/><line x1="551.0" y1="413.5" x2="551.0" y2="421.5"/><line x1="557.0" y1="413.5" x2="557.0" y2="421.5"/><line x1="563.0" y1="413.5" x2="563.0" y2="421.5"/><line x1="569.0" y1="413.5" x2="569.0" y2="421.5"/><line x1="575.0" y1="413.5" x2="575.0" y2="421.5"/><line x1="581.0" y1="413.5" x2="581.0" y2="421.5"/><line x1="587.0" y1="413.5" x2="587.0" y2="421.5"/><line x1="593.0" y1="413.5" x2="593.0" y2="421.5"/><line x1="599.0" y1="413.5" x2="599.0" y2="421.5"/><line x1="605.0" y1="413.5" x2="605.0" y2="421.5"/><line x1="611.0" y1="413.5" x2="611.0" y2="421.5"/><line x1="617.0" y1="413.5" x2="617.0" y2="421.5"/><line x1="623.0" y1="413.5" x2="623.0" y2="421.5"/><line x1="629.0" y1="413.5" x2="629.0" y2="421.5"/><line x1="635.0" y1="413.5" x2="635.0" y2="421.5"/><line x1="641.0" y1="413.5" x2="641.0" y2="421.5"/><line x1="647.0" y1="413.5" x2="647.0" y2="421.5"/><line x1="653.0" y1="413.5" x2="653.0" y2="421.5"/><line x1="659.0" y1="413.5" x2="659.0" y2="421.5"/><line x1="665.0" y1="413.5" x2="665.0" y2="421.5"/><line x1="671.0" y1="413.5" x2="671.0" y2="421.5"/></g>
 
-              <!-- Primers binding arrows -->
-              <text class="m" x="150" y="463" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p5)">N5 primer: 5′–P5–i5–s5–3′ →</text>
-              <line x1="60" y1="468" x2="232" y2="468" stroke="var(--a-p5)" stroke-width="2" marker-end="url(#nm-arr-p5)" />
-              <text class="m" x="610" y="463" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p7)">← N7 primer: 3′–s7–i7–P7–5′</text>
-              <line x1="700" y1="468" x2="528" y2="468" stroke="var(--a-p7)" stroke-width="2" marker-end="url(#nm-arr-p7)" />
+              <!-- Filled bottom strand (new dashed box tint + original solid) -->
+              <rect x="80.0" y="422" width="256.4" height="11" rx="2.5" fill="var(--a-p5-soft)" />
+              <text class="m" x="76.0" y="430" text-anchor="end" font-size="6.9" fill="var(--a-p5)">3′</text>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-p5)" text-anchor="middle">
+<text x="83.0" y="430.0">A</text>
+<text x="89.0" y="430.0">G</text>
+<text x="95.0" y="430.0">C</text>
+<text x="101.0" y="430.0">A</text>
+<text x="107.0" y="430.0">G</text>
+<text x="113.0" y="430.0">C</text>
+<text x="119.0" y="430.0">C</text>
+<text x="125.0" y="430.0">G</text>
+<text x="131.0" y="430.0">T</text>
+<text x="137.0" y="430.0">C</text>
+<text x="143.0" y="430.0">G</text>
+<text x="149.0" y="430.0">C</text>
+<text x="155.0" y="430.0">A</text>
+<text x="161.0" y="430.0">G</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-tn5)" text-anchor="middle">
+<text x="167.0" y="430.0">T</text>
+<text x="173.0" y="430.0">C</text>
+<text x="179.0" y="430.0">T</text>
+<text x="185.0" y="430.0">A</text>
+<text x="191.0" y="430.0">C</text>
+<text x="197.0" y="430.0">A</text>
+<text x="203.0" y="430.0">C</text>
+<text x="209.0" y="430.0">A</text>
+<text x="215.0" y="430.0">T</text>
+<text x="221.0" y="430.0">A</text>
+<text x="227.0" y="430.0">T</text>
+<text x="233.0" y="430.0">T</text>
+<text x="239.0" y="430.0">C</text>
+<text x="245.0" y="430.0">T</text>
+<text x="251.0" y="430.0">C</text>
+<text x="257.0" y="430.0">T</text>
+<text x="263.0" y="430.0">G</text>
+<text x="269.0" y="430.0">T</text>
+<text x="275.0" y="430.0">C</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-idx)" text-anchor="middle">
+<text x="281.0" y="430.0">C</text>
+<text x="287.0" y="430.0">T</text>
+<text x="293.0" y="430.0">G</text>
+<text x="299.0" y="430.0">A</text>
+<text x="305.0" y="430.0">C</text>
+<text x="311.0" y="430.0">G</text>
+<text x="317.0" y="430.0">A</text>
+<text x="323.0" y="430.0">T</text>
+<text x="329.0" y="430.0">C</text>
+</g>
+              <line x1="335.0" y1="427.7" x2="413.0" y2="427.7" stroke="var(--a-dna)" stroke-width="2.1" stroke-linecap="round" />
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-idx)" text-anchor="middle">
+<text x="419.0" y="430.0">A</text>
+<text x="425.0" y="430.0">T</text>
+<text x="431.0" y="430.0">G</text>
+<text x="437.0" y="430.0">C</text>
+<text x="443.0" y="430.0">T</text>
+<text x="449.0" y="430.0">A</text>
+<text x="455.0" y="430.0">G</text>
+<text x="461.0" y="430.0">G</text>
+<text x="467.0" y="430.0">T</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-tn5)" text-anchor="middle">
+<text x="473.0" y="430.0">G</text>
+<text x="479.0" y="430.0">A</text>
+<text x="485.0" y="430.0">C</text>
+<text x="491.0" y="430.0">A</text>
+<text x="497.0" y="430.0">G</text>
+<text x="503.0" y="430.0">A</text>
+<text x="509.0" y="430.0">G</text>
+<text x="515.0" y="430.0">A</text>
+<text x="521.0" y="430.0">A</text>
+<text x="527.0" y="430.0">T</text>
+<text x="533.0" y="430.0">A</text>
+<text x="539.0" y="430.0">T</text>
+<text x="545.0" y="430.0">G</text>
+<text x="551.0" y="430.0">T</text>
+<text x="557.0" y="430.0">G</text>
+<text x="563.0" y="430.0">T</text>
+<text x="569.0" y="430.0">A</text>
+<text x="575.0" y="430.0">G</text>
+<text x="581.0" y="430.0">A</text>
+</g>
+              <g class="m" font-size="5.8" font-weight="700" fill="var(--a-p7)" text-anchor="middle">
+<text x="587.0" y="430.0">G</text>
+<text x="593.0" y="430.0">G</text>
+<text x="599.0" y="430.0">C</text>
+<text x="605.0" y="430.0">T</text>
+<text x="611.0" y="430.0">C</text>
+<text x="617.0" y="430.0">G</text>
+<text x="623.0" y="430.0">G</text>
+<text x="629.0" y="430.0">G</text>
+<text x="635.0" y="430.0">T</text>
+<text x="641.0" y="430.0">G</text>
+<text x="647.0" y="430.0">C</text>
+<text x="653.0" y="430.0">T</text>
+<text x="659.0" y="430.0">C</text>
+<text x="665.0" y="430.0">T</text>
+<text x="671.0" y="430.0">G</text>
+</g>
+              <text class="m" x="679.0" y="430" text-anchor="start" font-size="6.9" fill="var(--a-p7)">5′</text>
 
-              <!-- Final color-coded library block bar -->
+              <line x1="332.0" y1="437" x2="80.0" y2="437" stroke="var(--a-p5)" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#nm-arr-p5)" />
+              <text class="m" x="209.0" y="447.5" text-anchor="middle" font-size="6.1" font-weight="600" fill="var(--a-idx)">← new strand: fills 9-bp, displaces ME-rev, copies s5</text>
+              <text class="m" x="622" y="455" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">shaded = newly synthesized at 72 °C</text>
+
+              <!-- ===== STEP 5: Dual-Index PCR -> Flow-Cell-Ready Library ===== -->
+              <rect x="10" y="476" width="740" height="132" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <circle cx="30" cy="493" r="9.5" fill="var(--a-p5)" />
+              <text class="m" x="30" y="496.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">5</text>
+              <text x="47" y="496.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Dual-Index PCR (N5 / N7) → Flow-Cell-Ready Library</text>
+              <text class="m" x="734" y="496" text-anchor="end" font-size="7.4" fill="var(--a-sub)">16 cycles · 98 °C / 60 °C / 72 °C</text>
+
+              <!-- Primer binding lines with exact sequences -->
+              <text class="m" x="32" y="513" font-size="5.8" font-weight="700" fill="var(--a-p5)">N5 (5′→3′): AATGATACGGCGACCACCGAGATCTACAC<tspan fill="var(--a-idx)">[i5:NNNNNNNN]</tspan>TCGTCGGCAGCGTC</text>
+              <line x1="32" y1="517.5" x2="296" y2="517.5" stroke="var(--a-p5)" stroke-width="1.6" marker-end="url(#nm-arr-p5)" />
+
+              <text class="m" x="728" y="513" text-anchor="end" font-size="5.8" font-weight="700" fill="var(--a-p7)">N7 (3′←5′): GGCTCGGGTGCTCTG<tspan fill="var(--a-idx)">[NNNNNNNN:i7]</tspan>TAGAGCATACGGCAGAAGACGAAC</text>
+              <line x1="728" y1="517.5" x2="472" y2="517.5" stroke="var(--a-p7)" stroke-width="1.6" marker-end="url(#nm-arr-p7)" />
+
+              <!-- Color-coded final dsDNA block bar (top strand 5'->3' exact sequences printed inside!) -->
               <g>
-                <rect x="40" y="478" width="90" height="26" rx="4" fill="var(--a-p5-soft)" stroke="var(--a-p5)" stroke-width="1.2" />
-                <text class="m" x="85" y="490.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--a-p5)">P5</text>
-                <text class="m" x="85" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">29 nt</text>
+                <rect x="28" y="527" width="128" height="30" rx="4" fill="var(--a-p5-soft)" stroke="var(--a-p5)" stroke-width="1.15" />
+                <text class="m" x="92" y="538.5" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--a-p5)">P5 (29 nt)</text>
+                <text class="m" x="92" y="550" text-anchor="middle" font-size="4.4" font-weight="600" fill="var(--a-p5)">AATGATACGGCGACCACCGAGATCTACAC</text>
 
-                <rect x="132" y="478" width="44" height="26" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1.2" />
-                <text class="m" x="154" y="490.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--a-idx)">i5</text>
-                <text class="m" x="154" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">8 nt</text>
+                <rect x="158" y="527" width="44" height="30" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1.15" />
+                <text class="m" x="180" y="538.5" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--a-idx)">i5 (8)</text>
+                <text class="m" x="180" y="550" text-anchor="middle" font-size="4.5" font-weight="600" fill="var(--a-idx)">NNNNNNNN</text>
 
-                <rect x="178" y="478" width="60" height="26" rx="4" fill="var(--a-p5-soft)" stroke="var(--a-p5)" stroke-width="1.2" />
-                <text class="m" x="208" y="490.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-p5)">s5 / R1</text>
-                <text class="m" x="208" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">14 nt</text>
+                <rect x="204" y="527" width="70" height="30" rx="4" fill="var(--a-p5-soft)" stroke="var(--a-p5)" stroke-width="1.15" />
+                <text class="m" x="239" y="538.5" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--a-p5)">s5 / R1 (14)</text>
+                <text class="m" x="239" y="550" text-anchor="middle" font-size="4.5" font-weight="600" fill="var(--a-p5)">TCGTCGGCAGCGTC</text>
 
-                <rect x="240" y="478" width="52" height="26" rx="4" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.2" />
-                <text class="m" x="266" y="490.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-tn5)">ME</text>
-                <text class="m" x="266" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">19 bp</text>
+                <rect x="276" y="527" width="84" height="30" rx="4" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.15" />
+                <text class="m" x="318" y="538.5" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--a-tn5)">ME (19 bp)</text>
+                <text class="m" x="318" y="550" text-anchor="middle" font-size="4.3" font-weight="600" fill="var(--a-tn5)">AGATGTGTATAAGAGACAG</text>
 
-                <rect x="294" y="478" width="172" height="26" rx="4" fill="var(--a-dna-soft)" stroke="var(--a-dna)" stroke-width="1.2" />
-                <text class="m" x="380" y="490.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--a-dna)">Open Chromatin Insert</text>
-                <text class="m" x="380" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">9-bp TSD at each end</text>
+                <rect x="362" y="527" width="60" height="30" rx="4" fill="var(--a-dna-soft)" stroke="var(--a-dna)" stroke-width="1.15" />
+                <text class="m" x="392" y="538.5" text-anchor="middle" font-size="6.7" font-weight="700" fill="var(--a-dna)">Insert</text>
+                <text class="m" x="392" y="550" text-anchor="middle" font-size="4.4" fill="var(--a-sub)">(open chr.)</text>
 
-                <rect x="468" y="478" width="52" height="26" rx="4" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.2" />
-                <text class="m" x="494" y="490.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-tn5)">ME-rev</text>
-                <text class="m" x="494" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">19 bp</text>
+                <rect x="424" y="527" width="84" height="30" rx="4" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.15" />
+                <text class="m" x="466" y="538.5" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--a-tn5)">ME-rev (19 bp)</text>
+                <text class="m" x="466" y="550" text-anchor="middle" font-size="4.3" font-weight="600" fill="var(--a-tn5)">CTGTCTCTTATACACATCT</text>
 
-                <rect x="522" y="478" width="60" height="26" rx="4" fill="var(--a-p7-soft)" stroke="var(--a-p7)" stroke-width="1.2" />
-                <text class="m" x="552" y="490.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--a-p7)">s7′ / R2</text>
-                <text class="m" x="552" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">15 nt</text>
+                <rect x="510" y="527" width="72" height="30" rx="4" fill="var(--a-p7-soft)" stroke="var(--a-p7)" stroke-width="1.15" />
+                <text class="m" x="546" y="538.5" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--a-p7)">s7′ / R2 (15)</text>
+                <text class="m" x="546" y="550" text-anchor="middle" font-size="4.4" font-weight="600" fill="var(--a-p7)">CCGAGCCCACGAGAC</text>
 
-                <rect x="584" y="478" width="44" height="26" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1.2" />
-                <text class="m" x="606" y="490.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--a-idx)">i7′</text>
-                <text class="m" x="606" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">8 nt</text>
+                <rect x="584" y="527" width="44" height="30" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1.15" />
+                <text class="m" x="606" y="538.5" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--a-idx)">i7′ (8)</text>
+                <text class="m" x="606" y="550" text-anchor="middle" font-size="4.5" font-weight="600" fill="var(--a-idx)">NNNNNNNN</text>
 
-                <rect x="630" y="478" width="90" height="26" rx="4" fill="var(--a-p7-soft)" stroke="var(--a-p7)" stroke-width="1.2" />
-                <text class="m" x="675" y="490.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--a-p7)">P7′</text>
-                <text class="m" x="675" y="500" text-anchor="middle" font-size="6.2" fill="var(--a-sub)">24 nt</text>
+                <rect x="630" y="527" width="102" height="30" rx="4" fill="var(--a-p7-soft)" stroke="var(--a-p7)" stroke-width="1.15" />
+                <text class="m" x="681" y="538.5" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--a-p7)">P7′ (24 nt)</text>
+                <text class="m" x="681" y="550" text-anchor="middle" font-size="4.3" font-weight="600" fill="var(--a-p7)">ATCTCGTATGCCGTCTTCTGCTTG</text>
               </g>
 
-              <!-- Sequencing read arrows -->
-              <line x1="292" y1="517" x2="364" y2="517" stroke="var(--a-p5)" stroke-width="1.3" marker-end="url(#nm-arr-p5)" />
-              <text class="m" x="288" y="520" text-anchor="end" font-size="6.7" fill="var(--a-p5)">Read 1 (s5 + ME)</text>
-              <line x1="468" y1="517" x2="396" y2="517" stroke="var(--a-p7)" stroke-width="1.3" marker-end="url(#nm-arr-p7)" />
-              <text class="m" x="472" y="520" text-anchor="start" font-size="6.7" fill="var(--a-p7)">Read 2 (s7 + ME)</text>
-              <text class="m" x="380" y="531" text-anchor="middle" font-size="6.6" fill="var(--a-sub)">+136 bp total flanking adaptors (excl. insert) · top strand shown 5′ → 3′</text>
+              <!-- Double-strand polarity reminder + Read 1 / Read 2 sequencing arrows -->
+              <text class="m" x="24" y="544" text-anchor="end" font-size="6.2" fill="var(--a-p5)">5′</text>
+              <text class="m" x="736" y="544" text-anchor="start" font-size="6.2" fill="var(--a-p7)">3′</text>
+
+              <line x1="358" y1="572" x2="386" y2="572" stroke="var(--a-p5)" stroke-width="1.3" marker-end="url(#nm-arr-p5)" />
+              <text class="m" x="352" y="575" text-anchor="end" font-size="6.6" fill="var(--a-p5)">Read 1 primer (s5 + ME)</text>
+              <line x1="426" y1="572" x2="398" y2="572" stroke="var(--a-p7)" stroke-width="1.3" marker-end="url(#nm-arr-p7)" />
+              <text class="m" x="432" y="575" text-anchor="start" font-size="6.6" fill="var(--a-p7)">Read 2 primer (s7 + ME)</text>
+              <text class="m" x="380" y="593" text-anchor="middle" font-size="6.6" fill="var(--a-sub)">Top strand shown 5′ → 3′ · +136 bp flanking adaptors (excl. insert) · read-through trim target: CTGTCTCTTATACACATCT</text>
             </svg>
           </div>
           <figcaption class="atac-caption"><strong>Figure 2 | Step-by-step Nextera / Tn5 adaptor insertion and PCR mechanism.</strong> Canonical Illumina Nextera transposase (ME-A / ME-B) and dual-index PCR chemistry (Document #1000000002694). Note that the 72 °C pre-extension step <em>must</em> occur before initial 98 °C denaturation to fill the 9-nt staggered gaps and copy the s5/s7 primer-binding tails. Trim target for read-through in ATAC-seq: <code>CTGTCTCTTATACACATCT</code> (ME-rev).</figcaption>
@@ -1087,11 +1586,6 @@
           </table>
         </div>
       </section>
-
-      <div class="critical-box">
-        <strong>Bench Setup</strong>
-        Prepare an ice box. Clean the safety cabinet using DNA AWAY (see <a href="nucleic-acid-decontaminant.html">Nucleic Acid Decontaminant</a>). Use filter tips throughout.
-      </div>
 
       <!-- I. Cell Harvesting and Lysis -->
       <section class="recipe-card atac-step-tight" id="harvest-lysis">
