@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261230-6" />
-  <link rel="stylesheet" href="protocol.css?v=20261230-4" />
+  <link rel="stylesheet" href="../styles.css?v=20261230-7" />
+  <link rel="stylesheet" href="protocol.css?v=20261230-7" />
   <style>
     .df-fig {
       margin: 0;
@@ -164,9 +164,9 @@
       <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
         <a href="index.html">← Back to Protocols</a>
         <span>/</span>
-        <span>Cell Culture &amp; Imaging</span>
+        <a href="index.html#cell-culture-imaging">Cell Culture &amp; Imaging</a>
         <span>/</span>
-        <span>DNA-FISH</span>
+        <span aria-current="page">DNA-FISH</span>
       </nav>
 
       <header class="proto-header">
@@ -178,8 +178,8 @@
             <div class="proto-meta mono">
               <span class="proto-meta-pill accent">rev.1.2</span>
               <span class="proto-meta-pill">Updated Nov 3, 2026</span>
-              <span class="proto-meta-pill">OVERALL TIMING ~2 d</span>
-                          <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+              <span class="proto-meta-pill timing">OVERALL TIMING ~2 d</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
             </div>
           </div>
           <div class="proto-header-actions">
@@ -865,9 +865,9 @@
           </section>
 
           <nav class="proto-footer-nav" aria-label="Protocol navigation">
-            <a href="immunofluorescence.html">← Immunofluorescence</a>
-            <a href="index.html">All Protocols →</a>
-          </nav>
+        <a rel="prev" href="immunofluorescence.html">← Immunofluorescence</a>
+        <a rel="next" href="s2-cell-culture.html">S2 Cell Culture →</a>
+      </nav>
 
         </div>
       </div>
@@ -889,7 +889,7 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261230-4"></script>
+  <script src="protocol.js?v=20261230-7"></script>
   <script src="../section-nav.js?v=20261227-1"></script>
 </body>
 </html>

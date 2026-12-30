@@ -36,9 +36,9 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 3. **Register in shared catalog (`protocols/catalog.js`)**:
    - Add or update the entry in the matching category's `available` array (`{ label, title, file, pdf, rev, updated, meta, summary, tags }`). Do **not** list upcoming/placeholder protocols. Both the homepage (`app.js`) and the searchable archive (`protocols/index.html`) read automatically from `protocols/catalog.js`.
    - Bump `protocols/catalog.js?v=YYYYMMDD-N` in `index.html` and `protocols/index.html`, and update `README.md` protocol table/counts when adding a page.
-   - Set protocol breadcrumb (`← Back to Protocols`) and footer back-links (`Back to Protocols →` / `All Protocols →`) to `index.html`, and include the standard `<footer class="site-footer">` with `liuhj.org`.
+   - Run `python3 scripts/sync_protocol_nav.py` to refresh category breadcrumbs and previous/next links from the archive order. Keep the standard site footer linking to `liuhj.org`.
 4. **Export printable PDF**:
-   - Locally (macOS Chrome): render `files/protocols/<Name>.pdf` via headless Chrome (`--headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=...`) against a local HTTP server. In CI (Playwright): `scripts/build_pdfs.py` renders all unique `../files/protocols/*.pdf` links using `prefer_css_page_size=True, print_background=True`, and `scripts/test_site.py` validates regressions (`chromium` check).
+   - Generate PDFs with `bash scripts/build_pdfs.sh` so cross-page links point to `https://liuhj.org`. Run `python3 scripts/test_site.py` to check PDF destinations and browser behavior.
    - Ensure `.proto-sidebar` and interactive web calculators are hidden in print and `html[data-theme="dark"]` is overridden inside `@media print`.
 5. **Visual QA**:
    - Inspect every PDF page image for orphan headings, split reagent cards, blank cover pages, dark-mode bleed, or clipped tables.
@@ -163,7 +163,7 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 
 ### Process
 1. Update `protocols/catalog.js` (`window.PROTOCOLS_CATALOG` for wet-lab protocols; keep writing/how-to guides in `window.HOWTO_GUIDES` and on homepage `#how-to`, **outside** `protocols/index.html`). Do not duplicate protocol entries inside `app.js` or `protocols/index.html`.
-2. Keep `protocols/index.html` minimal and scannable (**one clean line per protocol** in `.archive-list` / `.archive-row`: title, `rev.X.Y`, updated date, `Open →`, `PDF` — omit verbose summaries and meta chips on the row, keeping search `tags` in `protocols/catalog.js` and showing a small `Tag:` hint only on search matches). Keep homepage category descriptions concise 1-liners and cards non-clickable (only individual protocol chips and the primary red `All protocols →` button navigate). Verify each category retains a unique URL-safe `slug` matching archive section IDs (`<section id="<slug>">`).
+2. Each archive row contains a linked title, revision, update date and PDF link. Show a matching tag only during search. Keep the homepage category cards non-clickable and keep the individual links. Each category needs a unique URL-safe slug matching its archive section ID.
 3. Verify `protocols/index.html` search (title, summary, tags), category filter pills, empty-state reset, `#slug` deep links, light/dark themes, and `360px` mobile width (`scrollWidth <= innerWidth`).
 4. Bump `protocols/catalog.js?v=YYYYMMDD-N` across both `index.html` and `protocols/index.html`.
 

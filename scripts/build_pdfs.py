@@ -64,6 +64,17 @@ def build(root, page):
             page.evaluate("document.fonts.ready")
             if page.locator("img").evaluate_all("images => images.some(img => !img.naturalWidth)"):
                 raise RuntimeError(f"Missing image in {source.name}")
+            # Keep same-document fragments as PDF destinations. Chromium otherwise
+            # resolves cross-page links against the temporary loopback server.
+            page.evaluate("""() => {
+                for (const a of document.querySelectorAll('a[href]')) {
+                    const url = new URL(a.getAttribute('href'), document.baseURI);
+                    if (url.origin !== location.origin) continue;
+                    if (url.pathname === location.pathname && url.search === location.search
+                            && url.hash) continue;
+                    a.href = 'https://liuhj.org' + url.pathname + url.search + url.hash;
+                }
+            }""")
             page.pdf(path=Path(tmp) / name, prefer_css_page_size=True, print_background=True)
         for name in jobs:
             (Path(tmp) / name).replace(output / name)

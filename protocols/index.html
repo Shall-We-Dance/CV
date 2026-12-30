@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../styles.css?v=20261230-6" />
+  <link rel="stylesheet" href="../styles.css?v=20261230-7" />
 
   <!-- Prevent flash of wrong theme before CSS paints -->
   <script>
@@ -520,7 +520,7 @@
       color: inherit;
     }
 
-    .archive-row:hover .archive-row-title a,
+    .archive-row-title a:focus-visible,
     .archive-row-title a:hover {
       color: var(--accent);
     }
@@ -580,39 +580,6 @@
       font-variant-numeric: tabular-nums;
       min-width: 82px;
       text-align: right;
-    }
-
-    .archive-row-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .archive-open-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(179, 27, 27, 0.35);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    html[data-theme="dark"] .archive-open-btn {
-      border-color: rgba(224, 90, 90, 0.42);
-    }
-
-    .archive-open-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
     }
 
     .archive-pdf-btn {
@@ -736,6 +703,15 @@
         white-space: normal;
       }
 
+      .archive-row-title a {
+        display: inline-block;
+        padding: 6px 0;
+      }
+
+      .archive-pdf-btn {
+        min-height: 34px;
+      }
+
       .archive-row-side {
         justify-content: space-between;
         padding-top: 6px;
@@ -802,7 +778,6 @@
     @media print {
       .archive-toolbar,
       .archive-anchor-btn,
-      .archive-open-btn,
       .archive-pdf-btn,
       .reachout-actions,
       .proto-home-btn,
@@ -828,10 +803,6 @@
       .archive-section {
         padding-bottom: 14px;
         margin-bottom: 0;
-      }
-
-      .archive-row-actions {
-        display: none;
       }
     }
   </style>
@@ -951,7 +922,7 @@
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="catalog.js?v=20261230-5"></script>
+  <script src="catalog.js?v=20261230-7"></script>
   <script>
     (function () {
       var catalog = window.PROTOCOLS_CATALOG || [];
@@ -1041,25 +1012,33 @@
         statsEl.insertBefore(frag, statsEl.firstChild);
       }
 
-      function renderCatPills() {
-        var html = '<button type="button" class="archive-cat-pill' + (state.category === 'all' ? ' active' : '') + '" data-cat="all" aria-pressed="' + (state.category === 'all') + '">All</button>';
-        catalog.forEach(function (c) {
-          var active = state.category === c.slug;
-          html += '<button type="button" class="archive-cat-pill' + (active ? ' active' : '') + '" data-cat="' + esc(c.slug) + '" aria-pressed="' + active + '">' + esc(c.title) + '</button>';
-        });
-        catPillsEl.innerHTML = html;
-
-        catPillsEl.querySelectorAll('[data-cat]').forEach(function (btn) {
+      function initCatPills() {
+        var categories = [{slug: 'all', title: 'All'}].concat(catalog);
+        categories.forEach(function (cat) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'archive-cat-pill';
+          btn.dataset.cat = cat.slug;
+          btn.textContent = cat.title;
           btn.addEventListener('click', function () {
-            state.category = btn.dataset.cat;
-            renderCatPills();
-            render();
-            if (state.category !== 'all') {
-              var sec = document.getElementById(state.category);
+            selectCategory(cat.slug);
+            if (cat.slug !== 'all') {
+              var sec = document.getElementById(cat.slug);
               if (sec) scrollToSection(sec, 'smooth');
             }
           });
+          catPillsEl.appendChild(btn);
         });
+      }
+
+      function selectCategory(slug) {
+        state.category = slug;
+        catPillsEl.querySelectorAll('[data-cat]').forEach(function (btn) {
+          var active = btn.dataset.cat === slug;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        render();
       }
 
       function matchesItem(item, cat, tokens) {
@@ -1094,10 +1073,7 @@
             '</div>' +
             '<div class="archive-row-side">' +
               '<span class="archive-row-date">' + esc(item.updated) + '</span>' +
-              '<div class="archive-row-actions">' +
-                '<a class="archive-open-btn" href="' + esc(item.file) + '">Open →</a>' +
-                '<a class="archive-pdf-btn" href="../files/protocols/' + esc(item.pdf) + '" target="_blank" rel="noopener">' + PDF_ICON + '<span>PDF</span></a>' +
-              '</div>' +
+              '<a class="archive-pdf-btn" href="../files/protocols/' + esc(item.pdf) + '" target="_blank" rel="noopener" aria-label="PDF · ' + esc(item.title) + '">' + PDF_ICON + '<span>PDF</span></a>' +
             '</div>' +
           '</article>'
         );
@@ -1164,9 +1140,9 @@
           });
         });
 
-        var hasResults = shownAvail > 0;
-        emptyEl.hidden = hasResults;
-        if (!hasResults) {
+        // An on-request category has a section even with zero published entries.
+        emptyEl.hidden = sectionsEl.childElementCount > 0;
+        if (!emptyEl.hidden) {
           emptyTitleEl.textContent = state.query.trim()
             ? 'No protocols match “' + state.query.trim() + '”.'
             : 'No entries match the active filters.';
@@ -1234,10 +1210,9 @@
 
       resetBtn.addEventListener('click', function () {
         state.query = '';
-        state.category = 'all';
         searchInput.value = '';
-        renderCatPills();
-        render();
+        selectCategory('all');
+        searchInput.focus();
       });
 
       document.addEventListener('keydown', function (e) {
@@ -1277,8 +1252,8 @@
 
       // Boot
       initStats();
-      renderCatPills();
-      render();
+      initCatPills();
+      selectCategory(state.category);
       highlightHashTarget();
     })();
   </script>

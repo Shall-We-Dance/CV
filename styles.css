@@ -1439,8 +1439,7 @@ html[data-theme="dark"] .logo-box .logo-dark {
     font-size: 11.5px;
     font-weight: 500;
     letter-spacing: 0.01em;
-    opacity: 0.62;
-    transition: opacity 0.18s ease, color 0.18s ease;
+    transition: color 0.18s ease;
   }
 
   .side-rail-tick {
@@ -1457,7 +1456,6 @@ html[data-theme="dark"] .logo-box .logo-dark {
   }
 
   .side-rail-link:hover {
-    opacity: 1;
     color: var(--ink);
   }
 
@@ -1467,7 +1465,6 @@ html[data-theme="dark"] .logo-box .logo-dark {
   }
 
   .side-rail-link.active {
-    opacity: 1;
     color: var(--accent);
   }
 

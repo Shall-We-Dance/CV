@@ -281,7 +281,8 @@
     if (!actionsEl || !contentEl) return;
 
     const SKIP_INLINE_SEL = 'svg, button, input, select, textarea, .reagent-visuals, .chem-struct, .ghs-strip, .copy-anchor, .calc-bar, .s2-calc, .cc-calc, .sb-calc, .recipe-controls';
-    const SKIP_BLOCK_SEL = '.calc-bar, .s2-calc, .cc-calc, .sb-calc, .recipe-controls, .proto-footer-nav, .proto-toc, .copy-anchor';
+    const SKIP_BLOCK_SEL = SKIP_INLINE_SEL + ', .proto-footer-nav, .proto-toc, script, style, template';
+    const HEADING_SEL = 'summary, h2, h3, h4, h5, h6, .proto-section-heading, .s2-opt-label, .s2-mini-head';
 
     function getPublicPageUrl() {
       const host = window.location.hostname;
@@ -565,12 +566,26 @@
       });
     }
 
-    async function buildSvgImageMap() {
+    async function buildImageMap() {
       const map = new Map();
       const svgs = Array.from(contentEl.querySelectorAll('svg')).filter((s) => !s.closest('.reagent-visuals, .chem-struct, .ghs-strip, .copy-anchor, .proto-footer-nav'));
       await Promise.all(svgs.map(async (svg) => {
         const res = await svgToPngDataUrl(svg);
         if (res) map.set(svg, res);
+      }));
+      // Local photos should travel with the downloaded file, just like SVGs.
+      const photos = contentEl.querySelectorAll('figure img');
+      await Promise.all(Array.from(photos, async (img) => {
+        try {
+          await img.decode();
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          canvas.getContext('2d').drawImage(img, 0, 0);
+          map.set(img, { dataUrl: canvas.toDataURL('image/png') });
+        } catch (e) {
+          // A failed or cross-origin image retains its online figure link.
+        }
       }));
       return map;
     }
@@ -868,16 +883,22 @@
       return `> ${capTxt}\n> [View diagram online](${anchor})`;
     }
 
-    function figureToHtml(fig, svgMap) {
-      const svg = fig.querySelector('svg');
+    function figureToHtml(fig, imageMap) {
+      const images = Array.from(fig.querySelectorAll('svg, img'));
       const cap = fig.querySelector('figcaption');
       const anchorId = fig.id || fig.closest('section[id]')?.id || '';
       const anchor = anchorId ? resolveUrl('#' + anchorId) : getPublicPageUrl();
       const capHtml = cap ? `<p style="margin:4px 0 0;font-size:12px;color:#57534E;line-height:1.4;">${inlineToHtml(cap).trim()}</p>` : '';
-      const imgInfo = svg && svgMap ? svgMap.get(svg) : null;
-      if (imgInfo) {
-        const alt = cleanText(svg.getAttribute('aria-label') || svg.querySelector('title')?.textContent || 'Protocol diagram');
-        return `<div style="margin:8px 0 10px;padding:8px;border:1px solid #D9D4CB;background:#FAF8F4;"><img src="${imgInfo.dataUrl}" alt="${escHtml(alt)}" style="max-width:100%;height:auto;display:block;margin:0 auto;"/>${capHtml}</div>`;
+      if (images.length && images.every(image => imageMap?.has(image))) {
+        const embedded = images.map((image, i) => {
+          const alt = cleanText(image.getAttribute('alt') || image.getAttribute('aria-label') ||
+            image.querySelector('title')?.textContent || 'Protocol diagram');
+          const style = i && image.tagName === 'IMG' && images[0].tagName === 'svg'
+            ? 'max-height:80px;max-width:20%;vertical-align:middle;'
+            : 'max-width:100%;height:auto;display:block;margin:0 auto;';
+          return `<img src="${imageMap.get(image).dataUrl}" alt="${escHtml(alt)}" style="${style}"/>`;
+        }).join('');
+        return `<div style="margin:8px 0 10px;padding:8px;border:1px solid #D9D4CB;background:#FAF8F4;">${embedded}${capHtml}</div>`;
       }
       return `<p style="margin:6px 0;font-size:12.5px;color:#57534E;background:#FAF8F4;border:1px solid #D9D4CB;padding:6px 10px;">${cap ? inlineToHtml(cap).trim() + ' — ' : ''}<a href="${escHtml(anchor)}" style="color:#1D4ED8;text-decoration:underline;">View diagram online</a></p>`;
     }
@@ -885,7 +906,7 @@
     function isNestedLiBlock(node) {
       if (!node || node.nodeType !== Node.ELEMENT_NODE) return false;
       const tag = node.tagName;
-      if (tag === 'TABLE' || tag === 'FIGURE' || tag === 'UL' || tag === 'OL') return true;
+      if (node.matches('table, figure, ul, ol, details, ' + HEADING_SEL)) return true;
       if (tag === 'P' && node.classList.contains('step-note')) return true;
       if (tag === 'DIV' && (
         node.classList.contains('table-wrap') ||
@@ -919,7 +940,7 @@
       return { lead, extras };
     }
 
-    function listItemPartsToHtml(li, svgMap) {
+    function listItemPartsToHtml(li, imageMap) {
       const inlineNodes = [];
       const blockNodes = [];
       Array.from(li.childNodes).forEach((n) => {
@@ -927,8 +948,30 @@
         else inlineNodes.push(n);
       });
       const lead = inlineNodes.map(inlineToHtml).join('').trim();
-      const extras = blockNodes.map((b) => nodeToHtml(b, svgMap)).filter(Boolean).join('');
+      const extras = blockNodes.map((b) => nodeToHtml(b, imageMap)).filter(Boolean).join('');
       return { lead, extras };
+    }
+
+    // Walk both open and collapsed disclosures. Keep direct text interleaved
+    // with nested blocks, including headings that have page-specific classes.
+    function containerParts(el, block, inline) {
+      const parts = [];
+      let text = '';
+      function flush() {
+        if (text.trim()) parts.push(text.trim());
+        text = '';
+      }
+      for (const child of el.childNodes) {
+        if (child.nodeType === Node.ELEMENT_NODE &&
+            child.matches('div, section, details, p, ul, ol, table, figure, ' + HEADING_SEL)) {
+          flush();
+          parts.push(block(child));
+        } else if (!child.matches?.(SKIP_BLOCK_SEL)) {
+          text += inline(child);
+        }
+      }
+      flush();
+      return parts.filter(Boolean);
     }
 
     function nodeToMd(el) {
@@ -936,10 +979,6 @@
       if (el.matches(SKIP_BLOCK_SEL)) return '';
       if (el.classList.contains('proto-part-divider')) return `\n---\n\n## ${cleanText(el.textContent)}\n`;
       if (el.tagName === 'SECTION') return sectionToMd(el);
-      if (el.classList.contains('proto-section-heading')) return '';
-      if (el.classList.contains('s2-two-col') || el.classList.contains('two-col-mini')) {
-        return Array.from(el.children).map(nodeToMd).filter(Boolean).join('\n\n');
-      }
       if (el.tagName === 'DIV' && el.classList.contains('table-wrap')) {
         const t = el.querySelector('table');
         return t ? tableToMd(t) : '';
@@ -978,18 +1017,15 @@
         });
         return chunks.join('\n\n');
       }
-      if (el.classList.contains('s2-opt-label') || el.classList.contains('s2-mini-head')) {
+      if (el.matches(HEADING_SEL)) {
         return `#### ${normalizeInlineMd(inlineToMd(el))}`;
       }
       if (el.tagName === 'P') {
         const t = normalizeInlineMd(inlineToMd(el));
         return t || '';
       }
-      if (el.tagName === 'DIV') {
-        if (el.classList.contains('ss2-mini-wrap') || el.classList.contains('ni-mini-wrap')) return '';
-        return Array.from(el.children).map(nodeToMd).filter(Boolean).join('\n\n');
-      }
-      return '';
+      if (el.matches('.ss2-mini-wrap, .ni-mini-wrap')) return '';
+      return containerParts(el, nodeToMd, inlineToMd).join('\n\n');
     }
 
     function sectionToMd(sec) {
@@ -1015,23 +1051,19 @@
       return blocks.join('\n\n');
     }
 
-    function nodeToHtml(el, svgMap) {
+    function nodeToHtml(el, imageMap) {
       if (!el || el.nodeType !== Node.ELEMENT_NODE) return '';
       if (el.matches(SKIP_BLOCK_SEL)) return '';
       if (el.classList.contains('proto-part-divider')) {
         return `<h2 style="margin:20px 0 8px;padding-bottom:4px;border-bottom:1.5px solid #B31B1B;color:#B31B1B;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;">${escHtml(cleanText(el.textContent))}</h2>`;
       }
-      if (el.tagName === 'SECTION') return sectionToHtml(el, svgMap);
-      if (el.classList.contains('proto-section-heading')) return '';
-      if (el.classList.contains('s2-two-col') || el.classList.contains('two-col-mini')) {
-        return Array.from(el.children).map((c) => nodeToHtml(c, svgMap)).join('');
-      }
+      if (el.tagName === 'SECTION') return sectionToHtml(el, imageMap);
       if (el.tagName === 'DIV' && el.classList.contains('table-wrap')) {
         const t = el.querySelector('table');
         return t ? tableToHtml(t) : '';
       }
       if (el.tagName === 'TABLE') return tableToHtml(el);
-      if (el.tagName === 'FIGURE') return figureToHtml(el, svgMap);
+      if (el.tagName === 'FIGURE') return figureToHtml(el, imageMap);
       if (el.classList.contains('critical-box') || el.classList.contains('qc-box') || el.classList.contains('pause-box')) {
         const m = getCalloutMeta(el);
         const titleEl = el.querySelector(':scope > strong');
@@ -1042,7 +1074,7 @@
       if (el.tagName === 'UL' && el.classList.contains('reagent-list')) return reagentListToHtml(el);
       if (el.tagName === 'UL') {
         const items = Array.from(el.children).filter((li) => li.tagName === 'LI').map((li) => {
-          const { lead, extras } = listItemPartsToHtml(li, svgMap);
+          const { lead, extras } = listItemPartsToHtml(li, imageMap);
           return `<li style="margin:0 0 4px;line-height:1.48;">${lead}${extras}</li>`;
         }).join('');
         return `<ul style="margin:6px 0 8px;padding-left:20px;font-size:13.5px;">${items}</ul>`;
@@ -1052,12 +1084,12 @@
         const start = el.getAttribute('start');
         const attrs = [isAlpha ? 'type="a"' : '', start ? `start="${escHtml(start)}"` : ''].filter(Boolean).join(' ');
         const items = Array.from(el.children).filter((li) => li.tagName === 'LI').map((li) => {
-          const { lead, extras } = listItemPartsToHtml(li, svgMap);
+          const { lead, extras } = listItemPartsToHtml(li, imageMap);
           return `<li style="margin:0 0 7px;line-height:1.5;">${lead}${extras}</li>`;
         }).join('');
         return `<ol ${attrs} style="margin:6px 0 10px;padding-left:22px;font-size:13.5px;">${items}</ol>`;
       }
-      if (el.classList.contains('s2-opt-label') || el.classList.contains('s2-mini-head')) {
+      if (el.matches(HEADING_SEL)) {
         return `<h4 style="margin:11px 0 4px;font-size:13.5px;font-weight:700;color:#1F1D1A;">${inlineToHtml(el).trim()}</h4>`;
       }
       if (el.tagName === 'P') {
@@ -1067,18 +1099,17 @@
       if (el.tagName === 'DIV') {
         if (el.classList.contains('ss2-mini-wrap') || el.classList.contains('ni-mini-wrap')) {
           const svg = el.querySelector('svg');
-          if (svg && svgMap && svgMap.get(svg)) {
-            const info = svgMap.get(svg);
+          if (svg && imageMap && imageMap.get(svg)) {
+            const info = imageMap.get(svg);
             return `<div style="margin:6px 0;padding:6px;border:1px solid #D9D4CB;background:#FAF8F4;"><img src="${info.dataUrl}" alt="Diagram" style="max-width:100%;height:auto;display:block;"/></div>`;
           }
           return '';
         }
-        return Array.from(el.children).map((c) => nodeToHtml(c, svgMap)).join('');
       }
-      return '';
+      return containerParts(el, (c) => nodeToHtml(c, imageMap), inlineToHtml).join('\n');
     }
 
-    function sectionToHtml(sec, svgMap) {
+    function sectionToHtml(sec, imageMap) {
       const parts = [];
       const h = sec.querySelector(':scope > .recipe-head .recipe-title, :scope > .proto-section-heading h2');
       const timing = sec.querySelector(':scope > .proto-section-heading .timing-label');
@@ -1093,7 +1124,7 @@
       }
       Array.from(sec.children).forEach((child) => {
         if (child.classList.contains('recipe-head') || child.classList.contains('proto-section-heading')) return;
-        const b = nodeToHtml(child, svgMap);
+        const b = nodeToHtml(child, imageMap);
         if (b) parts.push(b);
       });
       return parts.join('\n');
@@ -1113,7 +1144,7 @@
       return out.join('\n\n') + '\n';
     }
 
-    function buildBodyHtml(svgMap) {
+    function buildBodyHtml(imageMap) {
       const meta = getHeaderMeta();
       const out = [
         '<div style="font-family:Inter,-apple-system,BlinkMacSystemFont,\'Segoe UI\',Arial,sans-serif;color:#1F1D1A;background:#FFFFFF;max-width:860px;line-height:1.5;">',
@@ -1128,7 +1159,7 @@
       }
       out.push(`<p style="margin:0 0 14px;font-size:12px;color:#57534E;">Source: <a href="${escHtml(meta.url)}" style="color:#1D4ED8;text-decoration:underline;">${escHtml(meta.url)}</a></p>`);
       Array.from(contentEl.children).forEach((child) => {
-        const h = nodeToHtml(child, svgMap);
+        const h = nodeToHtml(child, imageMap);
         if (h) out.push(h);
       });
       out.push(`<hr style="border:none;border-top:1px solid #D9D4CB;margin:20px 0 8px;"/><p style="font-size:11.5px;color:#57534E;">Exported from <a href="${escHtml(meta.url)}" style="color:#1D4ED8;">${escHtml(meta.url)}</a></p>`);
@@ -1177,7 +1208,7 @@ ${bodyHtml}
         <span>Export</span>
         <svg class="proto-export-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
-      <div id="proto-export-menu" class="proto-export-menu" role="menu" hidden>
+      <div id="proto-export-menu" class="proto-export-menu" role="menu" aria-label="Export" hidden>
         <div class="proto-export-group">
           <span>Rich HTML <span class="proto-export-ext">(.html)</span></span>
           <span class="proto-export-apps">
@@ -1235,25 +1266,47 @@ ${bodyHtml}
       if (focusToggle) toggle.focus();
     }
 
+    const items = Array.from(menu.querySelectorAll('[data-export]'));
+    function openMenu() {
+      menu.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+
     toggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const willOpen = menu.hidden;
-      menu.hidden = !willOpen;
-      toggle.setAttribute('aria-expanded', String(willOpen));
+      if (!menu.hidden) return closeMenu(false);
+      openMenu();
+      if (e.detail === 0) items[0].focus();
+    });
+
+    wrap.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        e.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+      if (menu.hidden && (e.key === 'Home' || e.key === 'End')) return;
+      e.preventDefault();
+      openMenu();
+      const i = items.indexOf(document.activeElement);
+      if (e.key === 'Home') items[0].focus();
+      if (e.key === 'End') items[items.length - 1].focus();
+      if (e.key === 'ArrowDown') items[(i + 1) % items.length].focus();
+      if (e.key === 'ArrowUp') items[i <= 0 ? items.length - 1 : i - 1].focus();
+    });
+
+    wrap.addEventListener('focusout', (e) => {
+      if (!wrap.contains(e.relatedTarget)) closeMenu(false);
     });
 
     document.addEventListener('click', (e) => {
       if (!wrap.contains(e.target)) closeMenu(false);
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !menu.hidden) closeMenu(true);
-    });
-
-    menu.querySelectorAll('[data-export]').forEach((item) => {
+    items.forEach((item) => {
       item.addEventListener('click', async () => {
         const mode = item.dataset.export;
-        closeMenu(false);
+        closeMenu(true);
         const base = getBaseFilename();
         const meta = getHeaderMeta();
 
@@ -1270,8 +1323,8 @@ ${bodyHtml}
           await copyRichHtml(bodyHtml, md, 'Copied Rich HTML — paste into OneNote, Word, or Apple Notes');
         } else if (mode === 'html-download') {
           showToast('Rendering diagrams…');
-          const svgMap = await buildSvgImageMap();
-          const bodyHtml = buildBodyHtml(svgMap);
+          const imageMap = await buildImageMap();
+          const bodyHtml = buildBodyHtml(imageMap);
           const fullHtml = wrapStandaloneHtml(meta.title, bodyHtml);
           downloadFile(`${base}.html`, fullHtml, 'text/html;charset=utf-8');
           showToast(`Downloaded ${base}.html`);
@@ -1383,39 +1436,19 @@ ${bodyHtml}
         state.muted = typeof saved.muted === 'boolean' ? saved.muted : true;
         if (typeof saved.totalMs === 'number') state.totalMs = Math.max(0, saved.totalMs);
 
-        if (state.mode === 'stopwatch') {
-          state.elapsedMs = Math.max(0, saved.elapsedMs || 0);
-          if (saved.running && typeof saved.startTime === 'number') {
-            state.startTime = saved.startTime;
-            state.running = true;
-          } else {
-            state.startTime = null;
-            state.running = false;
-          }
-          state.done = false;
-          state.endTime = null;
-        } else {
-          state.startTime = null;
-          state.elapsedMs = Math.max(0, saved.elapsedMs || 0);
-          if (saved.running && typeof saved.endTime === 'number') {
-            const left = saved.endTime - Date.now();
-            if (left > 0) {
-              state.endTime = saved.endTime;
-              state.remainingMs = left;
-              state.running = true;
-              state.done = false;
-            } else {
-              state.remainingMs = 0;
-              state.endTime = null;
-              state.running = false;
-              state.done = true;
-            }
-          } else {
-            state.remainingMs = Math.max(0, saved.remainingMs ?? state.totalMs);
-            state.running = false;
-            state.endTime = null;
-            state.done = !!saved.done;
-          }
+        // Both modes can have a paused value. Only the active one has a live clock.
+        state.elapsedMs = Math.max(0, saved.elapsedMs || 0);
+        state.remainingMs = Math.min(state.totalMs, Math.max(0, saved.remainingMs ?? state.totalMs));
+        state.done = !!saved.done;
+        if (!saved.running) return;
+        if (state.mode === 'stopwatch' && typeof saved.startTime === 'number') {
+          state.startTime = saved.startTime;
+          state.running = true;
+        } else if (state.mode === 'countdown' && typeof saved.endTime === 'number') {
+          state.remainingMs = Math.max(0, saved.endTime - Date.now());
+          state.running = state.remainingMs > 0;
+          state.endTime = state.running ? saved.endTime : null;
+          state.done = !state.running;
         }
       } catch (e) {}
     }
@@ -1625,7 +1658,9 @@ ${bodyHtml}
     [hrInput, minInput, secInput].forEach((inp) => {
       const applyNormalized = () => {
         if (state.running || state.mode === 'stopwatch') return;
-        setDuration(readInputsMs());
+        const ms = readInputsMs();
+        if (ms !== state.totalMs) setDuration(ms);
+        else syncInputsToTotal();
       };
       inp.addEventListener('change', applyNormalized);
       inp.addEventListener('blur', applyNormalized);
@@ -1633,7 +1668,7 @@ ${bodyHtml}
         if (e.key === 'Enter' && !state.running && state.mode === 'countdown') {
           const ms = readInputsMs();
           if (ms > 0) {
-            setDuration(ms);
+            applyNormalized();
             toggleBtn.click();
           }
         }
