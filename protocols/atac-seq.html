@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native ATAC-seq — Hongjiang Liu</title>
+  <meta name="description" content="Low-input Native ATAC-seq protocol (20–5,000 cells, Vazyme TD502/TD202) with Digitonin Lysis Buffer scaler, spike-in λDNA sequence, reaction scalers, thermal cycler table, and SPRI size selection." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261230-7" />
+  <link rel="stylesheet" href="protocol.css?v=20261230-7" />
+  <style>
+    /* Scoped palette for Native ATAC-seq workflow schematic */
+    .atac-fig {
+      --a-bg: #FAF8F4;
+      --a-bd: #E5DFD5;
+      --a-ink: #1F1D1A;
+      --a-sub: #57534E;
+      --a-div: #CFC7BA;
+      --a-dna: #2563EB;
+      --a-dna-soft: rgba(37, 99, 235, 0.12);
+      --a-nuc: #A08C76;
+      --a-nuc-fill: #E7DED1;
+      --a-tn5: #0F766E;
+      --a-tn5-soft: rgba(15, 118, 110, 0.14);
+      --a-p5: #B31B1B;
+      --a-p7: #A21CAF;
+      --a-cell: #78716C;
+      --a-cell-soft: rgba(120, 113, 108, 0.08);
+      --a-bead: #475569;
+      margin: 0;
+    }
+    html[data-theme="dark"] .atac-fig {
+      --a-bg: #1B1917;
+      --a-bd: #332F2B;
+      --a-ink: #F5F2EC;
+      --a-sub: #B8B0A4;
+      --a-div: #443E38;
+      --a-dna: #60A5FA;
+      --a-dna-soft: rgba(96, 165, 250, 0.16);
+      --a-nuc: #C4B19B;
+      --a-nuc-fill: #3A332C;
+      --a-tn5: #2DD4BF;
+      --a-tn5-soft: rgba(45, 212, 191, 0.16);
+      --a-p5: #F87171;
+      --a-p7: #E879F9;
+      --a-cell: #A8A29E;
+      --a-cell-soft: rgba(168, 162, 158, 0.1);
+      --a-bead: #94A3B8;
+    }
+    .atac-svg-wrap {
+      background: var(--a-bg);
+      border: 1px solid var(--a-bd);
+      border-radius: 10px;
+      padding: 12px 14px 10px;
+      overflow-x: auto;
+    }
+    .atac-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 660px;
+      height: auto;
+    }
+    .atac-caption {
+      margin: 8px 0 0;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .atac-fig svg text { font-family: 'Inter', -apple-system, sans-serif; }
+    .atac-fig svg .m { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    .atac-pcr-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 12px 12px;
+      margin-top: 10px;
+    }
+    .atac-pcr-grid > .premix-wrap,
+    .atac-pcr-grid > .cycler-wrap {
+      margin-top: 0;
+    }
+    .atac-pcr-grid .proto-table {
+      font-size: 12.2px;
+    }
+    .atac-pcr-grid .premix-table th,
+    .atac-pcr-grid .premix-table td,
+    .atac-pcr-grid .cycler-table th,
+    .atac-pcr-grid .cycler-table td {
+      padding: 6.5px 9px;
+      white-space: nowrap;
+    }
+
+    @media print {
+      .atac-fig {
+        --a-bg: #FAF8F4 !important;
+        --a-bd: #D9D4CB !important;
+        --a-ink: #1F1D1A !important;
+        --a-sub: #57534E !important;
+        --a-div: #CFC7BA !important;
+        --a-dna: #1D4ED8 !important;
+        --a-dna-soft: rgba(37, 99, 235, 0.12) !important;
+        --a-nuc: #8A7662 !important;
+        --a-nuc-fill: #E7DED1 !important;
+        --a-tn5: #0F766E !important;
+        --a-tn5-soft: rgba(15, 118, 110, 0.14) !important;
+        --a-p5: #B31B1B !important;
+        --a-p7: #A21CAF !important;
+        --a-cell: #57534E !important;
+        --a-cell-soft: rgba(120, 113, 108, 0.08) !important;
+        --a-bead: #475569 !important;
+      }
+      .atac-svg-wrap {
+        overflow: visible;
+        padding: 8px 10px 6px;
+        break-inside: avoid;
+      }
+      .atac-svg-wrap svg {
+        min-width: 0;
+      }
+      .atac-caption {
+        font-size: 7.4pt;
+        margin-top: 5px;
+      }
+      .atac-pcr-grid {
+        flex-wrap: nowrap;
+        gap: 10px;
+        break-inside: avoid;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="brand-name" href="../index.html">Hongjiang Liu</a>
+        <a class="brand-sub mono" href="index.html">Protocols</a>
+      </div>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="index.html">← Back to Protocols</a>
+        <span>/</span>
+        <a href="index.html#chromatin-3d-genome">Chromatin &amp; 3D Genome</a>
+        <span>/</span>
+        <span aria-current="page">Native ATAC-seq</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Sequencing · Chromatin · Vazyme TD502</p>
+            <h1 class="proto-title">Native ATAC-seq</h1>
+            <p class="proto-subtitle">The <span class="abbr-key">A</span>ssay for <span class="abbr-key">T</span>ransposase-<span class="abbr-key">A</span>ccessible <span class="abbr-key">C</span>hromatin with <span class="abbr-key">Seq</span>uencing (Vazyme)</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.6</span>
+              <span class="proto-meta-pill">Updated Aug 3, 2025</span>
+              <span class="proto-meta-pill timing">OVERALL TIMING 6 h / 8 h / 2 d</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/Native_ATAC_seq.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#lysis-buffer">Lysis Buffer [−]</a>
+              <a href="#spike-in-seq">Spike-in Sequence</a>
+              <a href="#overview">Workflow Overview</a>
+              <a href="#harvest-lysis">I. Harvest &amp; Lysis</a>
+              <a href="#tagmentation">II. Tn5 Tagmentation</a>
+              <a href="#pcr">III. PCR Amplification</a>
+              <a href="#purification">IV. Purification</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+
+        <div class="proto-content">
+      <!-- ==================== PART 1: REAGENTS ==================== -->
+      <div class="proto-part-divider">Reagents</div>
+
+      <section class="recipe-card" id="reagents">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Reagents &amp; Consumables</h2>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="link-anchor-btn" data-copy-anchor="reagents" title="Copy direct link">#</button>
+          </div>
+        </div>
+
+        <ul class="reagent-list">
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="5% Digitonin" />
+            <div class="reagent-text">
+              <strong>Digitonin (5%)<sub class="state">(aq)</sub></strong>
+              <span class="opt-badge warn">toxic · irritant</span>
+              <span class="ghs-strip">
+                <img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Acute Toxicity" title="GHS06: Toxic if swallowed, in contact with skin, or inhaled (digitonin, CAS 11024-24-1)" />
+                <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye/respiratory irritation" />
+              </span>
+              <span class="cat-no mono">(Invitrogen, BN2006) · <span class="storage-tag">Store at 4 °C</span> · <span class="storage-tag">Long-term at −20 °C</span></span>
+              <p class="reagent-note">If a precipitate forms in the 5% Digitonin solution, heat at <strong>95 °C for 5 min</strong> and vortex slowly to dissolve the precipitate. Cool to <strong>RT</strong> before use.</p>
+            </div>
+          </li>
+
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="AMPure DNA Beads" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <strong>AMPure DNA Beads</strong>
+                <span class="cat-no mono">(Beckman Coulter, A63880) · <a href="spri-beads.html">SPRI guide</a></span>
+              </div>
+              <div class="reagent-alt">
+                <input class="proto-check" type="checkbox" aria-label="VAHTS DNA Clean Beads" />
+                <div class="reagent-alt-body">
+                  <span class="reagent-alt-tag">or</span>
+                  <strong>VAHTS DNA Clean Beads</strong>
+                  <span class="cat-no mono">(Vazyme, N411)</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Ethanol" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>EtOH (Ethanol, &gt;99.5% v/v)<sub class="state">(l)</sub></strong>
+                  <span class="opt-badge warn">flammable · irritant</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Highly flammable liquid and vapor" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Causes serious eye irritation" />
+                  </span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ethanol.svg" alt="Ethanol structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="reagent-item has-alt">
+            <input class="proto-check" type="checkbox" aria-label="Yeast DNA spike-in" />
+            <div class="reagent-text">
+              <div class="reagent-main">
+                <span class="opt-badge">optional · spike-in</span>
+                <strong>Yeast DNA (10 ng/mL)<sub class="state">(aq)</sub></strong>
+                <span class="cat-no mono">(CST, 40366S) · <span class="storage-tag">Store at −20 °C</span></span>
+                <p class="reagent-note">Choose one spike-in DNA. Normalization reads constitute about <strong>0.5%</strong> of total sequencing reads.</p>
+              </div>
+              <div class="reagent-alt">
+                <input class="proto-check" type="checkbox" aria-label="E. coli lambda DNA spike-in" />
+                <div class="reagent-alt-body">
+                  <span class="reagent-alt-tag">or</span>
+                  <strong><em>E. coli</em> λDNA (5 ng/mL, 300 bp)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Vazyme, NS101-01) · <span class="storage-tag">Store at −20 °C</span></span>
+                  <p class="reagent-note">In Tris-HCl (10 mM, pH 8.0)<sub class="state">(aq)</sub> · see <a href="#spike-in-seq">300 bp sequence below</a>.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Yeast tRNA carrier" />
+            <div class="reagent-text">
+              <span class="opt-badge">optional · carrier RNA</span>
+              <strong>Yeast tRNA (10 ng/µL)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Thermo Fisher, AM7119)</span>
+              <p class="reagent-note">Enhances recovery and stability of low-input samples.</p>
+            </div>
+          </li>
+
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Nuclease-free water" />
+            <div class="reagent-text">
+              <strong>Nuclease-free (NF) water<sub class="state">(l)</sub></strong>
+            </div>
+          </li>
+        </ul>
+
+        <h3 class="proto-subheading mono" style="margin:18px 0 8px;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);">For Vazyme (TD502 / TD202)</h3>
+        <ul class="reagent-list">
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Tn5 TTE V5" />
+            <div class="reagent-text">
+              <strong>Tn5: TTE V5</strong>
+              <span class="cat-no mono">(Vazyme, TD502)</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="5x TTBL" />
+            <div class="reagent-text">
+              <strong>Tn5 Buffer: 5× TTBL</strong>
+              <span class="cat-no mono">(Vazyme, TD502)</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="TAE" />
+            <div class="reagent-text">
+              <strong>TAE</strong>
+              <span class="cat-no mono">(Vazyme, TD502)</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="5x TAB" />
+            <div class="reagent-text">
+              <strong>5× TAB</strong>
+              <span class="cat-no mono">(Vazyme, TD502)</span>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="SDS solid" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>SDS (Sodium Dodecyl Sulfate)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">flammable solid · irritant</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Flammable solid" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Harmful if swallowed/inhaled; skin/eye/respiratory irritation" />
+                  </span>
+                  <span class="cat-no mono">(Invitrogen, 15525017) · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Make 10% (w/v) SDS before use. SDS<sub class="state">(aq)</sub> is not stable; <span class="storage-tag">store at 4 °C</span>.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/sds.svg" alt="SDS structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="N5/N7 index primers" />
+            <div class="reagent-text">
+              <strong>N5/N7 index primers</strong>
+              <span class="cat-no mono">(Vazyme, TD202)</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="critical-box">
+          <strong>Safety</strong>
+          Digitonin is toxic. Use appropriate PPE (gloves, eye protection, and lab coat) when handling 5% Digitonin stock and preparing Lysis Buffer [+].
+        </div>
+      </section>
+
+      <!-- Lysis Buffer [-] -->
+      <section class="recipe-card" id="lysis-buffer" data-scale-group data-base-vol="50">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Lysis Buffer [−] <span class="recipe-sub">Add Digitonin fresh → [+]</span></h2>
+            <div class="recipe-tags mono">
+              <span>pH 7.4</span>
+              <span>·</span>
+              <span>Digitonin added fresh</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn" data-target-vol="10">10 mL</button>
+            <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+            <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="lysis-buffer" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Reagent</th>
+                <th>Final Conc.</th>
+                <th>Stock Conc.</th>
+                <th class="col-num">for <span data-vol-label>50 mL</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl pH 7.4" /></td>
+                <td>Tris-HCl (pH 7.4)<sub class="state">(aq)</sub></td>
+                <td class="mono">10 mM</td>
+                <td class="mono">1 M (100×)</td>
+                <td class="col-num" data-amt="500" data-unit="µL">500 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td>
+                <td>NaCl<sub class="state">(aq)</sub></td>
+                <td class="mono">10 mM</td>
+                <td class="mono">5 M (500×)</td>
+                <td class="col-num" data-amt="100" data-unit="µL">100 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MgCl2" /></td>
+                <td>MgCl₂<sub class="state">(aq)</sub></td>
+                <td class="mono">3 mM</td>
+                <td class="mono">1 M (333×)</td>
+                <td class="col-num" data-amt="150" data-unit="µL">150 µL</td>
+              </tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                <td>ddH₂O</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</td>
+              </tr>
+              <tr class="premix-stage"><td colspan="5">Add fresh right before use → Lysis Buffer [+]</td></tr>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Digitonin fresh" /></td>
+                <td>Digitonin<sub class="state">(aq)</sub></td>
+                <td class="mono">0.05%</td>
+                <td class="mono">5% (100×)</td>
+                <td class="col-num" data-amt="500" data-unit="µL">500 µL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="proto-notes">
+          <li><strong>Fresh prep (small batch):</strong> Mix <strong>99 µL Lysis Buffer [−]</strong> + <strong>1 µL 5% Digitonin</strong> right before cell lysis to prepare <strong>100 µL Lysis Buffer [+]</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- Spike-in Sequence -->
+      <section class="recipe-card" id="spike-in-seq">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Spike-in DNA Sequence</h2>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="link-anchor-btn" data-copy-anchor="spike-in-seq" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="proto-table oligo-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th class="oligo-name-col">Oligo</th>
+                <th>Sequence (5′ → 3′) &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input class="proto-check" type="checkbox" aria-label="E. coli lambda DNA 300 bp" /></td>
+                <td class="oligo-name-cell"><span class="oligo-name"><em>E. coli</em> λDNA</span><span class="oligo-sub">300 bp · 5 ng/mL</span></td>
+                <td>
+                  <span class="seq-mono">ATAACTCAATGTTGGCCTGTATAGCTTCAGTGATTGCGATTCGCCTGTCTCTGCCTAATCCAAACTCTTTACCCGTCCTTGGGTCCCTGTAGCAGTAATATCCATTGTTTCTTATATAAAGGTTAGGGGGTAAATCCCGGCGCTCATGACTTCGCCTTCTTCCCATTTCTGATCCTCTTCAAAAGGCCACCTGTTACTGGTCGATTTAAGTCAACCTTTACCGCTGATTCGTGGAACAGATACTCTCTTCCATCCTTAACCGGAGGTGGGAATATCCTGCATTCCCGAACCCATCGACGA</span>
+                  <span class="oligo-note">Stored in Tris-HCl (10 mM, pH 8.0)<sub class="state">(aq)</sub> (Vazyme, NS101-01). Normalization reads constitute ~0.5% of total sequencing reads.</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== PART 2: PROTOCOL ==================== -->
+      <div class="proto-part-divider page-break-print">Protocol</div>
+
+      <!-- Figure 1: Overview Schematic -->
+      <section class="recipe-card" id="overview">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Workflow Overview</h2>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="link-anchor-btn" data-copy-anchor="overview" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <figure class="atac-fig">
+          <div class="atac-svg-wrap">
+            <svg viewBox="0 0 760 162" width="760" height="162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-stage Native ATAC-seq workflow: Digitonin cell lysis, Tn5 tagmentation of open chromatin, SDS stop and cleanup, index PCR amplification, and SPRI size selection">
+              <defs>
+                <marker id="atac-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-sub)" />
+                </marker>
+              </defs>
+
+              <!-- Broken vertical dividers around transition arrows -->
+              <g stroke="var(--a-div)" stroke-width="1" stroke-dasharray="3 3">
+                <line x1="142" y1="16" x2="142" y2="68" /><line x1="142" y1="98" x2="142" y2="148" />
+                <line x1="312" y1="16" x2="312" y2="68" /><line x1="312" y1="98" x2="312" y2="148" />
+                <line x1="464" y1="16" x2="464" y2="68" /><line x1="464" y1="98" x2="464" y2="148" />
+                <line x1="612" y1="16" x2="612" y2="68" /><line x1="612" y1="98" x2="612" y2="148" />
+              </g>
+
+              <!-- Arrows between stages -->
+              <g stroke="var(--a-sub)" stroke-width="1.2" marker-end="url(#atac-arr)">
+                <line x1="130" y1="83" x2="153" y2="83" />
+                <line x1="300" y1="83" x2="323" y2="83" />
+                <line x1="452" y1="83" x2="475" y2="83" />
+                <line x1="600" y1="83" x2="623" y2="83" />
+              </g>
+
+              <!-- Stage 1: Lysis -->
+              <text class="m" x="66" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">1 · LYSIS</text>
+              <circle cx="66" cy="80" r="34" fill="var(--a-cell-soft)" stroke="var(--a-cell)" stroke-width="1.5" stroke-dasharray="6 4" />
+              <circle cx="66" cy="80" r="19" fill="var(--a-dna-soft)" stroke="var(--a-dna)" stroke-width="1.2" />
+              <!-- Mini chromatin fiber inside nucleus -->
+              <path d="M53,82 Q58,72 64,80 T78,76" fill="none" stroke="var(--a-dna)" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="57" cy="79" r="3.2" fill="var(--a-nuc-fill)" stroke="var(--a-nuc)" stroke-width="0.9" />
+              <circle cx="71" cy="77" r="3.2" fill="var(--a-nuc-fill)" stroke="var(--a-nuc)" stroke-width="0.9" />
+              <!-- Digitonin pores on membrane -->
+              <circle cx="38" cy="61" r="2.2" fill="var(--a-tn5)" />
+              <circle cx="96" cy="66" r="2.2" fill="var(--a-tn5)" />
+              <circle cx="62" cy="114" r="2.2" fill="var(--a-tn5)" />
+              <text x="66" y="131" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">20–5,000 cells</text>
+              <text class="m" x="66" y="144" text-anchor="middle" font-size="7.4" fill="var(--a-sub)">0.05% Digitonin · 10 min</text>
+
+              <!-- Stage 2: Tn5 Tagmentation -->
+              <text class="m" x="227" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">2 · TAGMENTATION</text>
+              <!-- DNA strand passing around nucleosomes with open NFR -->
+              <line x1="160" y1="88" x2="294" y2="88" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <!-- Flanking nucleosomes -->
+              <ellipse cx="177" cy="83" rx="11" ry="8.5" fill="var(--a-nuc-fill)" stroke="var(--a-nuc)" stroke-width="1.3" />
+              <ellipse cx="277" cy="83" rx="11" ry="8.5" fill="var(--a-nuc-fill)" stroke="var(--a-nuc)" stroke-width="1.3" />
+              <!-- Wrap arc on nucleosomes -->
+              <path d="M167,85 C167,72 187,72 187,85" fill="none" stroke="var(--a-dna)" stroke-width="2" />
+              <path d="M267,85 C267,72 287,72 287,85" fill="none" stroke="var(--a-dna)" stroke-width="2" />
+              <!-- Dimeric Tn5 transposome inserting P5/P7 into open chromatin -->
+              <path d="M217,62.5 C210,62.5 206,65.8 206,70 C206,74.2 210,77.5 217,77.5 C221.2,77.5 224.6,76.3 227,74.8 C229.4,76.3 232.8,77.5 237,77.5 C244,77.5 248,74.2 248,70 C248,65.8 244,62.5 237,62.5 C232.8,62.5 229.4,63.7 227,65.2 C224.6,63.7 221.2,62.5 217,62.5 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.25" />
+              <text class="m" x="227" y="72.6" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+              <!-- Adaptor tails -->
+              <path d="M214,77 L214,91 L204,96" fill="none" stroke="var(--a-p5)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M240,77 L240,91 L250,96" fill="none" stroke="var(--a-p7)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <text class="m" x="200" y="106" text-anchor="end" font-size="7.2" font-weight="700" fill="var(--a-p5)">P5</text>
+              <text class="m" x="254" y="106" text-anchor="start" font-size="7.2" font-weight="700" fill="var(--a-p7)">P7</text>
+              <text class="m" x="227" y="54" text-anchor="middle" font-size="7" fill="var(--a-sub)">open chromatin (NFR)</text>
+              <text x="227" y="131" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">TTE V5 + 5× TTBL</text>
+              <text class="m" x="227" y="144" text-anchor="middle" font-size="7.4" fill="var(--a-sub)">37 °C · 30 min</text>
+
+              <!-- Stage 3: Stop & Cleanup -->
+              <text class="m" x="388" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">3 · STOP &amp; CLEAN</text>
+              <!-- Released tagged fragment -->
+              <line x1="342" y1="73" x2="360" y2="73" stroke="var(--a-p5)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="361" y1="73" x2="415" y2="73" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="361" y1="81" x2="415" y2="81" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="416" y1="81" x2="434" y2="81" stroke="var(--a-p7)" stroke-width="2.8" stroke-linecap="round" />
+              <text class="m" x="351" y="65" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p5)">P5</text>
+              <text class="m" x="425" y="92" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p7)">P7</text>
+              <!-- Beads / PCI dot badge -->
+              <circle cx="378" cy="103" r="3.4" fill="var(--a-bead)" />
+              <circle cx="388" cy="107" r="3.4" fill="var(--a-bead)" opacity="0.72" />
+              <circle cx="398" cy="103" r="3.4" fill="var(--a-bead)" />
+              <text x="388" y="131" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">10% SDS · 55 °C</text>
+              <text class="m" x="388" y="144" text-anchor="middle" font-size="7.4" fill="var(--a-sub)">3× SPRI / PCI → 29 µL</text>
+
+              <!-- Stage 4: Index PCR -->
+              <text class="m" x="538" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">4 · INDEX PCR</text>
+              <!-- Dual-indexed amplicon -->
+              <rect x="486" y="62" width="104" height="36" rx="7" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1" />
+              <line x1="494" y1="76" x2="514" y2="76" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="516" y1="76" x2="560" y2="76" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="562" y1="76" x2="582" y2="76" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
+              <line x1="494" y1="84" x2="514" y2="84" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="516" y1="84" x2="560" y2="84" stroke="var(--a-dna)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="562" y1="84" x2="582" y2="84" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
+              <text class="m" x="504" y="70" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--a-p5)">P5/i5</text>
+              <text class="m" x="572" y="70" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--a-p7)">i7/P7</text>
+              <text class="m" x="538" y="109" text-anchor="middle" font-size="7" fill="var(--a-sub)">72 °C gap-fill · 16 cycles</text>
+              <text x="538" y="131" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">5× TAB + TAE + N5/N7</text>
+              <text class="m" x="538" y="144" text-anchor="middle" font-size="7.4" fill="var(--a-sub)">50 µL rxn · ~70 min</text>
+
+              <!-- Stage 5: Size Selection -->
+              <text class="m" x="689" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">5 · SIZE SELECT</text>
+              <!-- Mini fragment size distribution curve -->
+              <line x1="636" y1="102" x2="740" y2="102" stroke="var(--a-div)" stroke-width="1" marker-end="url(#atac-arr)" />
+              <!-- Nucleosomal peaks (NFR, mono, di) -->
+              <path d="M642,101 C647,101 651,54 657,54 C663,54 667,88 672,88 C677,88 680,68 686,68 C692,68 696,94 702,94 C706,94 710,80 715,80 C720,80 726,100 738,101" fill="var(--a-dna-soft)" stroke="var(--a-dna)" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- Cut lines -->
+              <line x1="646" y1="48" x2="646" y2="103" stroke="var(--a-p5)" stroke-width="1" stroke-dasharray="2.5 2" />
+              <line x1="726" y1="48" x2="726" y2="103" stroke="var(--a-p5)" stroke-width="1" stroke-dasharray="2.5 2" />
+              <text class="m" x="646" y="44" text-anchor="middle" font-size="6.4" fill="var(--a-p5)">1.7×</text>
+              <text class="m" x="726" y="44" text-anchor="middle" font-size="6.4" fill="var(--a-p5)">0.4×</text>
+              <text class="m" x="686" y="112" text-anchor="middle" font-size="6.6" fill="var(--a-sub)">NFR · mono · di (schematic)</text>
+              <text x="689" y="131" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">AMPure Beads</text>
+              <text class="m" x="689" y="144" text-anchor="middle" font-size="7.4" fill="var(--a-sub)">elute 30 µL NF water</text>
+            </svg>
+          </div>
+          <figcaption class="atac-caption"><strong>Figure 1 | Native ATAC-seq workflow.</strong> Mild Digitonin lysis permeabilizes 20–5,000 cells on ice, allowing hyperactive Tn5 transposome (TTE V5) to simultaneously cleave and tag nucleosome-free open chromatin with P5/P7 adaptors before SDS quenching, optional spike-in/carrier addition, cleanup, 16-cycle dual-index PCR, and SPRI size selection (schematic).</figcaption>
+        </figure>
+      </section>
+
+      <div class="critical-box">
+        <strong>Bench Setup</strong>
+        Prepare an ice box. Clean the safety cabinet using DNA AWAY (see <a href="nucleic-acid-decontaminant.html">Nucleic Acid Decontaminant</a>). Use filter tips throughout.
+      </div>
+
+      <!-- I. Cell Harvesting and Lysis -->
+      <section class="recipe-card" id="harvest-lysis">
+        <div class="proto-section-heading">
+          <h2>I. Cell Harvesting and Lysis</h2>
+          <span class="timing-label">TIMING ~15 min</span>
+        </div>
+        <ol class="steps-list">
+          <li>Harvest <strong>20–5,000 cells</strong> into a <strong>0.2 mL PCR tube</strong>. Centrifuge at <strong>1,000 × g (rcf) for 3 min</strong> and carefully withdraw the liquid <em>(preferably ≤0.5 µL residual; possibly 0.3 µL)</em>.</li>
+          <li>Add <strong>11 µL Lysis Buffer [+]</strong> <em>(w/ freshly added Digitonin)</em> to the cells.</li>
+          <li>Incubate <strong>on ice for 10 min</strong>, shaking gently every <strong>2.5 min</strong> <em>(3 times)</em>.</li>
+        </ol>
+      </section>
+
+      <!-- II. Tn5 Tagmentation -->
+      <section class="recipe-card" id="tagmentation" data-rxn-group>
+        <div class="proto-section-heading">
+          <h2>II. Tn5 Tagmentation</h2>
+          <span class="timing-label">TIMING ~1 h or ~3 h or 1 h + O/N + 1 h</span>
+        </div>
+        <div class="calc-bar">
+          <div class="calc-input-group"><span>Scale Tagmentation Mix</span></div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-rxn-n="1">1 rxn</button>
+            <button type="button" class="scale-btn" data-rxn-n="4">4 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="8">8 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="12">12 rxns</button>
+          </div>
+        </div>
+        <ol class="steps-list" start="4">
+          <li>Add the following components, quickly vortex, and spin down. Incubate at <strong>37 °C for 30 min</strong> <em>(usually in a thermocycler)</em>.
+            <div class="table-wrap premix-wrap" style="margin-top:10px;">
+              <table class="proto-table premix-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Handling</th>
+                    <th class="col-num">for <span data-rxn-label>1 rxn</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Cell Lysis (Step 3)</td><td>On ice</td><td class="col-num" data-rxn-amt="11" data-rxn-unit="µL">11 µL</td></tr>
+                  <tr><td>5× TTBL</td><td>Thaw at RT</td><td class="col-num" data-rxn-amt="4" data-rxn-unit="µL">4 µL</td></tr>
+                  <tr><td>TTE V5</td><td>Place on ice</td><td class="col-num" data-rxn-amt="5" data-rxn-unit="µL">5 µL</td></tr>
+                  <tr class="premix-total"><td>Rxn total volume</td><td>—</td><td class="col-num" data-rxn-amt="20" data-rxn-unit="µL">20 µL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Add <strong>2 µL 10% (w/v) SDS<sub class="state">(aq)</sub></strong> to stop the reaction at <strong>RT for 5 min</strong>.</li>
+          <li><span class="opt-badge">optional</span> Add <strong>2 µL 20 ng/µL carrier RNA</strong> and <strong>2 µL Spike-in DNA</strong>.</li>
+          <li>Fully lyse cells at <strong>55 °C for 10 min</strong>.</li>
+          <li>Perform <strong>1:3 (66 µL) AMPure Beads purification</strong> (<a href="spri-beads.html">SPRI protocol</a>) or <strong><a href="phenol-chloroform.html">Phenol-Chloroform purification</a></strong>. Elute DNA in <strong>29 µL NF water</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- III. PCR Amplification -->
+      <section class="recipe-card" id="pcr" data-rxn-group>
+        <div class="proto-section-heading">
+          <h2>III. PCR Amplification</h2>
+          <span class="timing-label">TIMING ~1.5 h</span>
+        </div>
+        <div class="calc-bar">
+          <div class="calc-input-group"><span>Scale PCR Mix</span></div>
+          <div class="recipe-controls">
+            <button type="button" class="scale-btn active" data-rxn-n="1">1 rxn</button>
+            <button type="button" class="scale-btn" data-rxn-n="4">4 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="8">8 rxns</button>
+            <button type="button" class="scale-btn" data-rxn-n="12">12 rxns</button>
+          </div>
+        </div>
+        <ol class="steps-list" start="9">
+          <li>Set up the reaction volume and perform the PCR <em>(~70 min)</em>:
+            <div class="atac-pcr-grid">
+              <div class="table-wrap premix-wrap">
+                <table class="proto-table premix-table">
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Handling</th>
+                      <th class="col-num">for <span data-rxn-label>1 rxn</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Purified DNA (Step 8)</td><td>—</td><td class="col-num" data-rxn-amt="29" data-rxn-unit="µL">29 µL</td></tr>
+                    <tr><td>5× TAB</td><td>Thaw at RT</td><td class="col-num" data-rxn-amt="10" data-rxn-unit="µL">10 µL</td></tr>
+                    <tr><td>TAE</td><td>Place on ice</td><td class="col-num" data-rxn-amt="1" data-rxn-unit="µL">1 µL</td></tr>
+                    <tr><td>N5 index primer</td><td>—</td><td class="col-num" data-rxn-amt="5" data-rxn-unit="µL">5 µL</td></tr>
+                    <tr><td>N7 index primer</td><td>—</td><td class="col-num" data-rxn-amt="5" data-rxn-unit="µL">5 µL</td></tr>
+                    <tr class="premix-total"><td>Rxn total volume</td><td>—</td><td class="col-num" data-rxn-amt="50" data-rxn-unit="µL">50 µL</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="table-wrap cycler-wrap">
+                <table class="proto-table cycler-table">
+                  <thead>
+                    <tr><th>Temp.</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="mono">72 °C</td><td class="mono">3 min</td><td class="mono">1</td><td>Pre-extension</td></tr>
+                    <tr><td class="mono">98 °C</td><td class="mono">30 sec</td><td class="mono">1</td><td>Initial Denaturation</td></tr>
+                    <tr><td class="mono">98 °C</td><td class="mono">15 sec</td><td class="mono" rowspan="3">16</td><td>Cycle Denaturation</td></tr>
+                    <tr><td class="mono">60 °C</td><td class="mono">30 sec</td><td>Annealing</td></tr>
+                    <tr><td class="mono">72 °C</td><td class="mono">3 min</td><td>Extension</td></tr>
+                    <tr><td class="mono">72 °C</td><td class="mono">5 min</td><td class="mono">1</td><td>Final Extension</td></tr>
+                    <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="critical-box" style="margin-top:12px;">
+              <strong>Enzyme Note</strong>
+              Or use your own PCR enzyme and cycling program.
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- IV. Purification -->
+      <section class="recipe-card" id="purification">
+        <div class="proto-section-heading">
+          <h2>IV. Purification</h2>
+          <span class="timing-label">TIMING ~1 h</span>
+        </div>
+        <ol class="steps-list" start="10">
+          <li>Perform <strong>1:0.4 (20 µL) AMPure Beads purification</strong> <em>(to remove big fragments)</em>. Elute DNA in <strong>20 µL NF water</strong>.</li>
+          <li>Perform <strong>1:1.7 (34 µL) AMPure Beads purification</strong>. Elute DNA in <strong>30 µL NF water</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- References -->
+      <section class="recipe-card ref-card" id="references">
+        <div class="recipe-head">
+          <h2 class="recipe-title">References</h2>
+        </div>
+        <ol class="ref-list">
+          <li>Buenrostro, J. D., Giresi, P. G., Zaba, L. C., Chang, H. Y. &amp; Greenleaf, W. J. Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin, DNA-binding proteins and nucleosome position. <em>Nat Methods</em> <strong>10</strong>, 1213–1218 (2013).</li>
+          <li>Corces, M. R. et al. An improved ATAC-seq protocol reduces background and enables interrogation of frozen tissues. <em>Nat Methods</em> <strong>14</strong>, 959–962 (2017).</li>
+          <li>Vazyme TruePrep DNA Library Prep Kit V2 for Illumina (TD502) and TruePrep Index Kit V2 for Illumina (TD202) manuals.</li>
+        </ol>
+      </section>
+
+      <nav class="proto-footer-nav" aria-label="Protocol navigation">
+        <a rel="prev" href="gibson-assembly.html">← Gibson Assembly</a>
+        <a rel="next" href="smart-seq2.html">Smart-seq2 →</a>
+      </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.6</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261230-7"></script>
+  <script src="../section-nav.js?v=20261227-1"></script>
+</body>
+</html>

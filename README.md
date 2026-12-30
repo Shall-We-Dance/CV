@@ -46,13 +46,13 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   - `NodePeek`
 - Each card includes a concise description, 1–2 action chips, tag, and language indicator.
 
-### Wet Lab & Protocols (19 Interactive Protocols + 1 Writing Guide)
+### Wet Lab & Protocols (20 Interactive Protocols + 1 Writing Guide)
 - The homepage displays a **6-category 2×3 grid** from `protocols/catalog.js`. Categories without published entries show “On request”.
   - Clicking the red **`All protocols →`** button opens the dedicated searchable single-row archive at **[`protocols/index.html`](https://liuhj.org/protocols/)** (instant search, category filter, `#slug` deep links, and PDF links).
   - Each category card displays published protocol buttons only (non-clickable card surface to avoid misclicks).
   - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Write Protocols`** (`protocols/guideline.html`).
   - Compact reach-out card with direct `mailto:` and one-click **`Copy email`**.
-- **Dedicated archive page (`protocols/index.html`) + 20 standalone pages** under `protocols/`, sharing `catalog.js`, `protocol.css`, and `protocol.js`:
+- **Dedicated archive page (`protocols/index.html`) + 21 standalone pages** under `protocols/`, sharing `catalog.js`, `protocol.css`, and `protocol.js`:
   | Page | Version | Highlights |
   | --- | --- | --- |
   | `protocols/buffers.html` | `rev.1.2` | 10× PBS, PBSTx, 10× TBST (standard & alt), 1 M Tris-HCl pH 7.9, 1× TE, 50× TAE; batch volume scalers & section anchors |
@@ -69,6 +69,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   | `protocols/ni-ida-resin.html` | `rev.1.0` | Homemade Ni-IDA affinity resin (CL-4B/CL-6B/4FF/6FF): inline scaled activation/coupling/NiSO₄ tables & mini SVGs, overview Figure 1, downstream His-tag gravity-column purification (native/denaturing buffers, SDS-PAGE QC, chemical compatibility), Ni-IDA vs. Ni-NTA table |
   | `protocols/competent-cells.html` | `rev.1.1` | Inoue SEM ultra-competent *E. coli* (DH5α): 0.5 M PIPES/HEPES, Inoue TB, SOB/SOC scalers, Day 1–4 prep, LN₂ snap-freeze, 4-stage workflow SVG, QC heat-shock + live CFU/µg calculator, method comparison |
   | `protocols/gibson-assembly.html` | `rev.1.5` | 5× IRM & 2× Gibson Mix (w/ ET SSB) scalers, live vector/insert reaction calculator |
+  | `protocols/atac-seq.html` | `rev.1.6` | Low-input Native ATAC-seq (20–5,000 cells, Vazyme TD502/TD202): Digitonin Lysis Buffer scaler, 300 bp λDNA spike-in sequence, workflow SVG, reaction scalers, thermal cycler table, SPRI size selection |
   | `protocols/smart-seq2.html` | `rev.2.9` | Bulk Cell Lysis & 5× SSII Buffer scalers, `1 / 4 / 8 / 12 rxns` master-mix scalers for Pre-mix 1–3, SuperScript IV & II RT options, Vazyme TTE & NEB E3340 library prep sections |
   | `protocols/immunofluorescence.html` | `rev.1.8` | Buffer P & 3% BSA Blocking Buffer scalers, step-by-step wholemount/cell fixation, staining, and mounting |
   | `protocols/dna-fish.html` | `rev.1.2` | IF-FISH workflow, In-tube / On-slide mode badges, mouse & *Drosophila* probe oligo table, scaled buffers (`mL` & `µL`) |
@@ -76,9 +77,9 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   | `protocols/polytene-chromosome.html` | `rev.1.0` | *Drosophila* salivary gland polytene chromosome squash: Sigmacote coverslips, 10× PBS / 1× PBSTx / Fixation / 45% AcOH scalers, 5-stage workflow SVG, LN₂ freeze-cracking, phase-contrast & IF QC micrographs |
   | `protocols/guideline.html` | `rev.1.0` | Authoring guide covering Nature Protocols–style layout, reagent checklists, physical-state subscripts, color callouts, inline mini buffer recipes, and thermal cycler tables |
 - **Shared interactive & print capabilities**:
-  - Simplified `Hongjiang Liu Protocols` header (`← Home` + theme toggle) and sticky left-side **`ON THIS PAGE`** TOC sidebar (scroll-spy; collapsible dropdown at `≤ 1024 px`; hidden in print) on all 20 protocol & guide pages.
-  - Separated **`Reagents`** and **`Protocol`** sections, compact `(s)/(l)/(aq)` state subscripts, independent `or ☐` substitute checkboxes, purple `Store at RT / 4 °C / −20 °C` badges, symbol-coded `Pause Point` (purple `■`), `QC` (green `●`), and `Critical` (red `▲`) callouts, and **`Reset checks`** on all 19 protocol pages.
-  - Each archive row links its title to the article and its PDF button to the printable file. The 19 articles offer a shared Export menu, countdown and stopwatch. The writing guide has separate navigation.
+  - Simplified `Hongjiang Liu Protocols` header (`← Home` + theme toggle) and sticky left-side **`ON THIS PAGE`** TOC sidebar (scroll-spy; collapsible dropdown at `≤ 1024 px`; hidden in print) on all 21 protocol & guide pages.
+  - Separated **`Reagents`** and **`Protocol`** sections, compact `(s)/(l)/(aq)` state subscripts, independent `or ☐` substitute checkboxes, purple `Store at RT / 4 °C / −20 °C` badges, symbol-coded `Pause Point` (purple `■`), `QC` (green `●`), and `Critical` (red `▲`) callouts, and **`Reset checks`** on all 20 protocol pages.
+  - Each archive row links its title to the article and its PDF button to the printable file. The 20 articles offer a shared Export menu, countdown and stopwatch. The writing guide has separate navigation.
   - Markdown includes links to figures. Downloaded HTML embeds diagrams and photographs as PNGs. Both formats include the contents of collapsed sections.
   - The PDF button opens the corresponding file under `files/protocols/` in a new tab. Cross-page links use `https://liuhj.org` and same-page links stay inside the PDF.
   - `@media print` overrides `html[data-theme="dark"]` explicitly so exported PDFs always render crisp dark ink on white paper even from dark mode, with a bottom-left footer linking back to `https://liuhj.org` for the latest web version.
@@ -119,6 +120,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │   ├── catalog.js           # Shared protocol metadata catalog (used by homepage & archive)
 │   ├── protocol.css         # Shared protocol page & @media print styles
 │   ├── protocol.js          # Checklists, batch/rxn scalers, live bench calculators
+│   ├── atac-seq.html
 │   ├── buffers.html
 │   ├── competent-cells.html
 │   ├── dna-fish.html
@@ -151,6 +153,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │       ├── Enhanced_Gibson_Assembly.pdf
 │       ├── Homemade_Ni_IDA_Resin.pdf
 │       ├── Immunofluorescence.pdf
+│       ├── Native_ATAC_seq.pdf
 │       ├── Nucleic_Acid_Decontaminant.pdf
 │       ├── PEG_Precipitation_Miniprep.pdf
 │       ├── Phenol_Chloroform_DNA_Extraction.pdf
