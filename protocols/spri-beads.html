@@ -1087,11 +1087,13 @@
                   <rect x="199" y="22" width="58" height="12" rx="3" fill="var(--b-liq-mid)" stroke="var(--b-peg)" stroke-width="0.8" />
                   <text class="m" x="228" y="30.2" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-peg)">PEG 35.5%</text>
 
-                  <!-- Minimal two-tone bar magnet (left wall) -->
+                  <!-- Two-tone bar magnet + minimal magnetic field arcs (left wall) -->
                   <g aria-label="Magnet">
                     <path d="M195,80.5 Q195,78 197.5,78 L200.5,78 Q203,78 203,80.5 L203,98 L195,98 Z" fill="var(--b-mag-n)" />
                     <path d="M195,98 L203,98 L203,115.5 Q203,118 200.5,118 L197.5,118 Q195,118 195,115.5 Z" fill="var(--b-mag-s)" />
                     <line x1="195" y1="98" x2="203" y2="98" stroke="var(--b-bg)" stroke-width="0.9" />
+                    <path d="M204.2,91 Q205.8,98 204.2,105" fill="none" stroke="var(--b-mag-s)" stroke-width="0.75" opacity="0.72" />
+                    <path d="M205.8,94 Q207.0,98 205.8,102" fill="none" stroke="var(--b-mag-s)" stroke-width="0.65" opacity="0.52" />
                   </g>
 
                   <rect x="205" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
@@ -1136,6 +1138,8 @@
                     <path d="M365,80.5 Q365,78 367.5,78 L370.5,78 Q373,78 373,80.5 L373,98 L365,98 Z" fill="var(--b-mag-n)" />
                     <path d="M365,98 L373,98 L373,115.5 Q373,118 370.5,118 L367.5,118 Q365,118 365,115.5 Z" fill="var(--b-mag-s)" />
                     <line x1="365" y1="98" x2="373" y2="98" stroke="var(--b-bg)" stroke-width="0.9" />
+                    <path d="M374.2,91 Q375.8,98 374.2,105" fill="none" stroke="var(--b-mag-s)" stroke-width="0.75" opacity="0.72" />
+                    <path d="M375.8,94 Q377.0,98 375.8,102" fill="none" stroke="var(--b-mag-s)" stroke-width="0.65" opacity="0.52" />
                   </g>
 
                   <rect x="375" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
@@ -1179,6 +1183,8 @@
                     <path d="M529,80.5 Q529,78 531.5,78 L534.5,78 Q537,78 537,80.5 L537,98 L529,98 Z" fill="var(--b-mag-n)" />
                     <path d="M529,98 L537,98 L537,115.5 Q537,118 534.5,118 L531.5,118 Q529,118 529,115.5 Z" fill="var(--b-mag-s)" />
                     <line x1="529" y1="98" x2="537" y2="98" stroke="var(--b-bg)" stroke-width="0.9" />
+                    <path d="M538.2,91 Q539.8,98 538.2,105" fill="none" stroke="var(--b-mag-s)" stroke-width="0.75" opacity="0.72" />
+                    <path d="M539.8,94 Q541.0,98 539.8,102" fill="none" stroke="var(--b-mag-s)" stroke-width="0.65" opacity="0.52" />
                   </g>
 
                   <rect x="539" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
@@ -1204,6 +1210,8 @@
                     <path d="M683,80.5 Q683,78 685.5,78 L688.5,78 Q691,78 691,80.5 L691,98 L683,98 Z" fill="var(--b-mag-n)" />
                     <path d="M683,98 L691,98 L691,115.5 Q691,118 688.5,118 L685.5,118 Q683,118 683,115.5 Z" fill="var(--b-mag-s)" />
                     <line x1="683" y1="98" x2="691" y2="98" stroke="var(--b-bg)" stroke-width="0.9" />
+                    <path d="M692.2,91 Q693.8,98 692.2,105" fill="none" stroke="var(--b-mag-s)" stroke-width="0.75" opacity="0.72" />
+                    <path d="M693.8,94 Q695.0,98 693.8,102" fill="none" stroke="var(--b-mag-s)" stroke-width="0.65" opacity="0.52" />
                   </g>
 
                   <rect x="693" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
@@ -1678,24 +1686,27 @@
 
       var NS = 'http://www.w3.org/2000/svg';
       var X0 = 46, X1 = 656, Y0 = 20, Y1 = 158;
-      var LMIN = 50, LMAX = 2000;
+      var LMIN = 30, LMAX = 10000;
       var LOG_MIN = Math.log10(LMIN), LOG_SPAN = Math.log10(LMAX) - LOG_MIN;
       var K_STEEP = 6.5;
 
       // Empirical anchor points matching typical AMPure XP / SPRIselect dsDNA curves & tables above
+      // Core 0.40x-2.20x calibrated to table; 0.10-0.30x & 2.50-3.00x are smooth schematic extrapolations
       var ANCHORS = [
+        [0.10, 4800], [0.20, 2100], [0.30, 1150],
         [0.40, 760], [0.50, 550], [0.60, 420], [0.70, 340], [0.80, 290],
-        [0.90, 245], [1.00, 210], [1.20, 155], [1.50, 120], [1.80, 95], [2.20, 75]
+        [0.90, 245], [1.00, 210], [1.20, 155], [1.50, 120], [1.80, 95],
+        [2.20, 75], [2.50, 68], [3.00, 60]
       ];
 
       var PRESETS = {
         single: [
+          { label: '0.3×', v: 50, r1: 0.30 },
           { label: '0.5×', v: 50, r1: 0.50 },
-          { label: '0.6×', v: 50, r1: 0.60 },
           { label: '0.8×', v: 50, r1: 0.80 },
           { label: '1.0× (SS2)', v: 25, r1: 1.00 },
-          { label: '1.2×', v: 50, r1: 1.20 },
-          { label: '1.8× PCR', v: 50, r1: 1.80 }
+          { label: '1.8× PCR', v: 50, r1: 1.80 },
+          { label: '3.0×', v: 50, r1: 3.00 }
         ],
         double: [
           { label: '0.50/+0.20', v: 100, r1: 0.50, r2: 0.20 },
@@ -1758,35 +1769,75 @@
         return Y1 - p * (Y1 - Y0);
       }
 
-      // Draw static log-scale grid once
+      // Draw fine log-scale x-axis & linear y-axis grid/ticks once
       (function buildGrid() {
-        [0, 0.5, 1].forEach(function (p) {
+        // Fine Y-axis minor ticks every 5%
+        for (var yp = 0; yp <= 100; yp += 5) {
+          var ym = yOf(yp / 100);
+          var isMajY = yp % 25 === 0;
+          el('line', {
+            x1: (X0 - (isMajY ? 5 : 2.8)).toFixed(1), x2: X0,
+            y1: ym.toFixed(1), y2: ym.toFixed(1),
+            stroke: 'var(--p-sub)', 'stroke-width': isMajY ? '0.9' : '0.6',
+            opacity: isMajY ? '0.75' : '0.45'
+          }, gridG);
+        }
+        [0, 0.25, 0.5, 0.75, 1].forEach(function (p) {
           var y = yOf(p);
+          var isMid = p === 0.5;
+          var isBase = p === 0 || p === 1;
           el('line', {
             x1: X0, x2: X1, y1: y.toFixed(1), y2: y.toFixed(1),
-            stroke: 'var(--p-grid)', 'stroke-width': p === 0 ? '1.1' : '0.8',
-            'stroke-dasharray': p === 0.5 ? '3,3' : ''
+            stroke: 'var(--p-grid)',
+            'stroke-width': p === 0 ? '1.1' : (isBase || isMid ? '0.8' : '0.55'),
+            'stroke-dasharray': isMid ? '3,3' : (!isBase ? '1.5,3' : '')
           }, gridG);
           var lbl = el('text', {
-            x: X0 - 7, y: (y + 3.2).toFixed(1), 'text-anchor': 'end',
-            'font-size': '9', fill: 'var(--p-sub)'
+            x: X0 - 8, y: (y + 3.1).toFixed(1), 'text-anchor': 'end',
+            'font-size': isMid || isBase ? '8.6' : '7.4',
+            fill: 'var(--p-sub)', opacity: isMid || isBase ? '0.95' : '0.7'
           }, gridG);
           lbl.textContent = Math.round(p * 100) + '%';
         });
+        // Left axis spine
+        el('line', { x1: X0, x2: X0, y1: Y0, y2: Y1, stroke: 'var(--p-grid)', 'stroke-width': '1.0' }, gridG);
 
-        var ticks = [
-          [50, '50'], [100, '100'], [150, '150'], [200, '200'],
-          [300, '300'], [500, '500'], [1000, '1k'], [2000, '2k']
+        // Fine X-axis minor ticks & ultra-faint vertical gridlines
+        var minorTicks = [
+          40, 60, 70, 80, 90,
+          150, 250, 350, 400, 450,
+          600, 700, 800, 900,
+          1500, 3000, 4000, 6000, 7000, 8000, 9000
         ];
-        ticks.forEach(function (t) {
+        minorTicks.forEach(function (bp) {
+          var x = xOf(bp);
+          el('line', {
+            x1: x.toFixed(1), x2: x.toFixed(1), y1: Y0, y2: Y1,
+            stroke: 'var(--p-grid)', 'stroke-width': '0.4', opacity: '0.42'
+          }, gridG);
+          el('line', {
+            x1: x.toFixed(1), x2: x.toFixed(1), y1: Y1, y2: Y1 + 3.2,
+            stroke: 'var(--p-sub)', 'stroke-width': '0.6', opacity: '0.5'
+          }, gridG);
+        });
+
+        var majorTicks = [
+          [30, '30'], [50, '50'], [100, '100'], [200, '200'], [300, '300'],
+          [500, '500'], [1000, '1k'], [2000, '2k'], [5000, '5k'], [10000, '10k']
+        ];
+        majorTicks.forEach(function (t) {
           var x = xOf(t[0]);
           el('line', {
             x1: x.toFixed(1), x2: x.toFixed(1), y1: Y0, y2: Y1,
-            stroke: 'var(--p-grid)', 'stroke-width': '0.7'
+            stroke: 'var(--p-grid)', 'stroke-width': '0.75'
+          }, gridG);
+          el('line', {
+            x1: x.toFixed(1), x2: x.toFixed(1), y1: Y1, y2: Y1 + 5,
+            stroke: 'var(--p-sub)', 'stroke-width': '0.85', opacity: '0.75'
           }, gridG);
           var lbl = el('text', {
-            x: x.toFixed(1), y: Y1 + 14, 'text-anchor': 'middle',
-            'font-size': '9', fill: 'var(--p-sub)'
+            x: x.toFixed(1), y: Y1 + 14.5, 'text-anchor': 'middle',
+            'font-size': '8.4', fill: 'var(--p-sub)'
           }, gridG);
           lbl.textContent = t[1];
         });
@@ -1869,13 +1920,13 @@
           slidersWrap.classList.add('is-single');
           r2Wrap.style.display = 'none';
           r1Title.textContent = 'Bead ratio (r₁ · keep beads)';
-          r1El.min = '0.40';
-          r1El.max = '2.00';
+          r1El.min = '0.10';
+          r1El.max = '3.00';
           r1El.step = '0.05';
           r1El.classList.remove('amber');
           r1Val.classList.remove('amber');
           r1El.value = savedSingleR1;
-          r1Ticks.innerHTML = '<span>0.4×</span><span>0.8×</span><span>1.2×</span><span>1.6×</span><span>2.0×</span>';
+          r1Ticks.innerHTML = '<span>0.1×</span><span>0.8×</span><span>1.5×</span><span>2.2×</span><span>3.0×</span>';
           legendEl.innerHTML =
             '<span class="sb-legend-dot"><i style="background:var(--p-tgt,#0F766E);opacity:0.78"></i>Kept (beads)</span>' +
             '<span class="sb-legend-dot"><i style="background:var(--p-sm,#7C3AED);opacity:0.55"></i>Discarded (sup.)</span>';
@@ -1957,7 +2008,8 @@
           el('circle', { cx: xc.toFixed(1), cy: yOf(0.5).toFixed(1), r: '3.4', fill: 'var(--p-tgt)', stroke: 'var(--p-bg)', 'stroke-width': '1.2' }, markersG);
           addPill(xc, Y0 + 9, 'L50 ~' + fmtBp(c1), 'var(--p-tgt)', 'var(--p-bg)', 'var(--p-tgt)');
 
-          mathEl.innerHTML = 'Add <strong>' + fmt(b1) + ' µL</strong> beads (total ' + fmt(t1) + ' µL · PEG <strong>' + fmt(f1) + '%</strong>)';
+          var extNote = (r1 < 0.40 || r1 > 2.20) ? ' · <span style="color:var(--ink-muted);font-style:italic">extrapolated schematic</span>' : '';
+          mathEl.innerHTML = 'Add <strong>' + fmt(b1) + ' µL</strong> beads (total ' + fmt(t1) + ' µL · PEG <strong>' + fmt(f1) + '%</strong>)' + extNote;
           outEl.textContent = r1.toFixed(2) + '× · > ~' + fmtBp(c1);
         } else {
           var c2 = Math.round(l50(rc));
