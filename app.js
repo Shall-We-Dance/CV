@@ -466,10 +466,14 @@ function renderSoftware() {
 function renderProtocols() {
   const el = document.getElementById('protocols-grid');
   if (!el) return;
-  el.innerHTML = PROTOCOLS.filter((p) => (p.available || []).length > 0).map((p) => {
-    const availCount = p.available.length;
-    const statusHtml = `<span class="protocol-status available mono">${availCount} available</span>`;
-    const availHtml = `<div class="protocol-available">${p.available.map((l) => `<a class="pub-chip accent" href="protocols/${l.file}">${l.label}</a>`).join('')}</div>`;
+  el.innerHTML = PROTOCOLS.map((p) => {
+    const availCount = (p.available || []).length;
+    const statusHtml = availCount > 0
+      ? `<span class="protocol-status available mono">${availCount} available</span>`
+      : `<span class="protocol-status mono">On request</span>`;
+    const availHtml = availCount > 0
+      ? `<div class="protocol-available">${p.available.map((l) => `<a class="pub-chip accent" href="protocols/${l.file}">${l.label}</a>`).join('')}</div>`
+      : '';
 
     return `
       <article class="protocol-card" data-slug="${p.slug}">

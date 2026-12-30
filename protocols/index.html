@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../styles.css?v=20261230-3" />
+  <link rel="stylesheet" href="../styles.css?v=20261230-4" />
 
   <!-- Prevent flash of wrong theme before CSS paints -->
   <script>
@@ -951,7 +951,7 @@
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="catalog.js?v=20261230-2"></script>
+  <script src="catalog.js?v=20261230-3"></script>
   <script>
     (function () {
       var catalog = window.PROTOCOLS_CATALOG || [];
@@ -1127,7 +1127,9 @@
             if (res.match) matchedAvail.push({ item: item, tagHit: res.tagHit });
           });
 
-          if (!matchedAvail.length) return;
+          var hasMatches = matchedAvail.length > 0;
+          var showEmptyCat = !hasMatches && !(cat.available || []).length && !tokens.length;
+          if (!hasMatches && !showEmptyCat) return;
           shownAvail += matchedAvail.length;
 
           html += '<section class="archive-section" id="' + esc(cat.slug) + '">';
@@ -1140,13 +1142,17 @@
                 '</div>' +
                 '<h2 class="archive-section-title">' + esc(cat.title) + '</h2>' +
               '</div>' +
-              '<span class="archive-section-count mono has-avail">' + matchedAvail.length + '</span>' +
+              '<span class="archive-section-count mono' + (hasMatches ? ' has-avail' : '') + '">' + matchedAvail.length + '</span>' +
             '</div>';
 
           html += '<div class="archive-list">';
-          matchedAvail.forEach(function (entry) {
-            html += renderRow(entry.item, entry.tagHit);
-          });
+          if (hasMatches) {
+            matchedAvail.forEach(function (entry) {
+              html += renderRow(entry.item, entry.tagHit);
+            });
+          } else {
+            html += '<div class="archive-row"><div class="archive-row-main"><p class="archive-row-summary">Available on request.</p></div></div>';
+          }
           html += '</div></section>';
         });
 

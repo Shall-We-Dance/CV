@@ -867,16 +867,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
   background: var(--surface);
 }
 
-.protocol-card[data-slug="core-benchwork"] {
-  grid-column: 1 / -1;
-  order: -1;
-}
-
-.protocol-card[data-slug="buffers"] { order: 0; }
-.protocol-card[data-slug="cell-culture-imaging"] { order: 1; }
-.protocol-card[data-slug="molecular-engineering"] { order: 2; }
-.protocol-card[data-slug="rna-single-cell"] { order: 3; }
-
 .protocol-head {
   display: flex;
   align-items: center;
@@ -991,6 +981,10 @@ html[data-theme="dark"] .icon-moon { display: none; }
   background: var(--surface);
   text-decoration: none;
   transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.howto-card:only-child {
+  grid-column: 1 / -1;
 }
 
 .howto-card:hover {

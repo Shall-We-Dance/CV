@@ -47,7 +47,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 - Each card includes a concise description, 1–2 action chips, tag, and language indicator.
 
 ### Wet Lab & Protocols (19 Interactive Protocols + 1 Writing Guide)
-- Homepage index organized into **5 active categories** backed by the shared `protocols/catalog.js` catalog (no upcoming placeholder items):
+- Homepage index organized into a **6-category 2×3 grid** backed by the shared `protocols/catalog.js` catalog (no upcoming placeholder items; `Chromatin & 3D Genome` kept as an empty placeholder category for future additions):
   - Clicking the red **`All protocols →`** button opens the dedicated searchable single-row archive at **[`protocols/index.html`](https://liuhj.org/protocols/)** (instant search, category filter, `#slug` deep links, and PDF links).
   - Each category card displays published protocol buttons only (non-clickable card surface to avoid misclicks).
   - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Organize & Write Protocols`** (`protocols/guideline.html`).
@@ -60,7 +60,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   | `protocols/trizol.html` | `rev.1.0` | Homemade monophasic TRIzol reagent (1.0 M GTC, 1.0 M NH₄SCN, 0.1 M NaOAc, 5% glycerol, 40% acid phenol, pH 4.10) with batch scalers and fume-hood prep notes |
   | `protocols/nucleic-acid-decontaminant.html` | `rev.1.0` | Homemade CuSO₄ / L-ascorbic acid / H₂O₂ Fenton-like PCR decontamination spray with inline mechanism SVG, standalone commercial comparison section, and batch scalers |
   | `protocols/proteinase-k.html` | `rev.1.0` | Room-temperature-stable 20 mg/mL Proteinase K storage solution (25 mM Tris-HCl pH 7.8, 5 mM CaCl₂, 0.2 M trehalose, 50% glycerol, 0.05% ProClin 300) validated ≥18 mo at RT |
-  | `protocols/peg-miniprep.html` | `rev.1.0` | PEG 8000 precipitation plasmid miniprep with 7.5 M NH₄OAc, `13,000 × g` wash/air-dry steps, and catalog numbers |
+  | `protocols/peg-miniprep.html` | `rev.1.0` | PEG 8000 precipitation plasmid miniprep with 7.5 M NH₄OAc, `13,000 × g` wash/air-dry steps, 5-stage workflow SVG, and catalog numbers |
   | `protocols/endo-free-miniprep.html` | `rev.1.0` | Homemade P1 / P2 / N3 / blue 10% Triton X-114 ETR buffer set with cloud-point phase-separation SVG, GHS/RDKit reagent cards, and live batch scalers |
   | `protocols/phenol-chloroform.html` | `rev.1.8` | PCI extraction, chloroform back extraction, live ethanol precipitation calculator, collapsible homemade phase-lock tubes DLC |
   | `protocols/spri-beads.html` | `rev.1.0` | AMPure XP / SPRI paramagnetic beads DNA purification & size selection: unified dsDNA + PEG/NaCl mechanism SVG, `N/S` magnet workflow SVG, single/double-sided ratio tables, interactive `0.10–3.00×` retention curve simulator, PEG carry-over calculator, and DIY Sera-Mag SpeedBeads recipe (`10–100 mL` scaler) |

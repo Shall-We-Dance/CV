@@ -183,6 +183,13 @@ window.PROTOCOLS_CATALOG = [
     ]
   },
   {
+    slug: 'chromatin-3d-genome',
+    category: 'Sequencing · Chromatin',
+    title: 'Chromatin & 3D Genome',
+    desc: 'Chromatin profiling and 3D genome capture assays, paired with shallow nanopore QC (ONT-LibQC).',
+    available: []
+  },
+  {
     slug: 'rna-single-cell',
     category: 'Sequencing · RNA & SC',
     title: 'RNA & Single-Cell Assays',

@@ -168,11 +168,11 @@ class SiteTests(unittest.TestCase):
         archive_btn = p.locator('a.btn-primary.protocols-archive-link[href="protocols/index.html"]')
         self.assertEqual(archive_btn.count(), 1)
         self.assertEqual(p.locator(".protocol-card-head-link").count(), 0)
-        self.assertEqual(p.locator(".protocol-card").count(), 5)
+        self.assertEqual(p.locator(".protocol-card").count(), 6)
         self.assertEqual(p.locator(".assay-chip").count(), 0)
         archive_btn.click()
         p.wait_for_url(f"{self.origin}/protocols/index.html")
-        self.assertEqual(p.locator("#archive-sections .archive-section").count(), 5)
+        self.assertEqual(p.locator("#archive-sections .archive-section").count(), 6)
         self.assertEqual(p.locator("#archive-sections .archive-row").count(), 19)
         self.assertEqual(p.locator("section#how-to").count(), 0)
         self.assertEqual(p.locator("[data-status-filter]").count(), 0)
@@ -192,10 +192,12 @@ class SiteTests(unittest.TestCase):
         # Mobile horizontal overflow check on archive.
         p.set_viewport_size({"width": 360, "height": 800})
         self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
-        # Spot-check protocol footer parity, guide separation, and archive breadcrumb links.
+        # Spot-check protocol footer parity, guide separation, and 3-level breadcrumbs.
         self.visit("protocols/dna-fish.html")
         self.assertEqual(p.locator("footer.site-footer").count(), 1)
         self.assertEqual(p.locator('.proto-breadcrumb a[href="index.html"]').count(), 1)
+        self.visit("protocols/buffers.html")
+        self.assertEqual(p.locator(".proto-breadcrumb > span:not(:has-text('/'))").count(), 2)
         self.visit("protocols/guideline.html")
         self.assertEqual(p.locator('.proto-breadcrumb a[href="../index.html#how-to"]').count(), 1)
 
