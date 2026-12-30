@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SPRI / AMPure XP Beads Purification — Hongjiang Liu</title>
-  <meta name="description" content="AMPure XP / SPRI paramagnetic beads DNA purification and size selection protocol: core-shell bead and PEG/NaCl mechanism, single- and double-sided ratio tables, interactive PEG carry-over calculator, di-nucleosomal DNA example (0.55x / +0.20x), and spin-column comparison." />
+  <meta name="description" content="AMPure XP / SPRI paramagnetic beads DNA purification and size selection protocol: core-shell bead and PEG/NaCl mechanism, single- and double-sided ratio tables, interactive PEG carry-over calculator, di-nucleosomal DNA example (0.55x / +0.20x), DIY Sera-Mag SpeedBeads recipe, and 3-method comparison." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +21,13 @@
       --b-div: #CFC7BA;
       --b-peg: #1D4ED8;
       --b-peg-soft: rgba(29, 78, 216, 0.11);
+      --b-liq-0: rgba(148, 163, 184, 0.10);
+      --b-liq-mid: rgba(37, 99, 235, 0.22);
+      --b-liq-hi: rgba(29, 78, 216, 0.38);
+      --b-mag-n: #B31B1B;
+      --b-mag-s: #334155;
+      --b-mag-ink: #FFFFFF;
+      --b-pellet-spent: #78716C;
       --b-bead: #6D28D9;
       --b-bead-soft: rgba(109, 40, 217, 0.12);
       --b-core: #9CA3AF;
@@ -43,6 +50,13 @@
       --b-div: #4D473F;
       --b-peg: #93C5FD;
       --b-peg-soft: rgba(96, 165, 250, 0.15);
+      --b-liq-0: rgba(148, 163, 184, 0.12);
+      --b-liq-mid: rgba(96, 165, 250, 0.25);
+      --b-liq-hi: rgba(59, 130, 246, 0.44);
+      --b-mag-n: #DC2626;
+      --b-mag-s: #64748B;
+      --b-mag-ink: #F8FAFC;
+      --b-pellet-spent: #A8A29E;
       --b-bead: #C4B5FD;
       --b-bead-soft: rgba(167, 139, 250, 0.16);
       --b-core: #6B7280;
@@ -244,6 +258,13 @@
       line-height: 1.46;
       color: var(--ink-muted);
     }
+    .sb-lead {
+      margin: 0 0 9px;
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+    .sb-lead strong { color: var(--ink); }
     @media (max-width: 640px) {
       .sb-key-grid { grid-template-columns: 1fr; }
       .sb-calc-grid { grid-template-columns: 1fr; }
@@ -257,6 +278,13 @@
         --b-div: #CFC7BA !important;
         --b-peg: #1D4ED8 !important;
         --b-peg-soft: rgba(29, 78, 216, 0.11) !important;
+        --b-liq-0: rgba(148, 163, 184, 0.10) !important;
+        --b-liq-mid: rgba(37, 99, 235, 0.22) !important;
+        --b-liq-hi: rgba(29, 78, 216, 0.38) !important;
+        --b-mag-n: #B31B1B !important;
+        --b-mag-s: #334155 !important;
+        --b-mag-ink: #FFFFFF !important;
+        --b-pellet-spent: #78716C !important;
         --b-bead: #5B21B6 !important;
         --b-bead-soft: rgba(109, 40, 217, 0.11) !important;
         --b-core: #9CA3AF !important;
@@ -291,7 +319,24 @@
       .sb-svg-wrap { overflow: visible; padding: 5px 6px 4px; border: 0.75pt solid #D9D4CB; }
       .sb-svg-wrap svg { min-width: 0; width: 100%; }
       #fig-mechanism svg { max-height: 145pt; }
-      #fig-double-sel svg { max-height: 158pt; }
+      #fig-double-sel svg { max-height: 204pt; }
+      #diy-reagents { padding: 4.5px 9px; margin-bottom: 4.5px; }
+      #diy-reagents .reagent-item { padding: 1.4px 0; }
+      #diy-reagents .reagent-text { font-size: 6.35pt; line-height: 1.17; }
+      #diy-reagents .reagent-note { font-size: 5.75pt; line-height: 1.14; margin-top: 0.3px; }
+      #diy-reagents .chem-struct-sm img { height: 14pt; }
+      #diy-reagents .ghs-icon { width: 10pt; height: 10pt; }
+      #diy-recipe { padding: 4.5px 9px; margin-bottom: 4.5px; }
+      #diy-recipe .proto-table td, #diy-recipe .proto-table th { padding: 1.8px 5px; font-size: 6.35pt; line-height: 1.16; }
+      #diy-recipe .sb-table-head { font-size: 7.4pt; margin: 4.5px 0 2px; }
+      #diy-recipe .recipe-tags { font-size: 6.0pt; }
+      #diy-prep { padding: 4.5px 9px; margin-bottom: 4px; }
+      #diy-prep .proto-section-heading { margin-bottom: 2.5px; }
+      #diy-prep .proto-section-heading h2 { font-size: 9.0pt; }
+      #diy-prep .steps-list { gap: 2.0px; font-size: 6.35pt; line-height: 1.19; }
+      #diy-prep .qc-box { margin: 3px 0 0; padding: 2.2px 6px; font-size: 6.1pt; line-height: 1.18; }
+      #diy-spri-lead { font-size: 6.15pt; line-height: 1.18; margin: 0 0 3px; }
+      #diy-spri .proto-part-divider { margin: 3px 0 4px; }
       .sb-caption { margin-top: 3px; font-size: 6.25pt; line-height: 1.22; }
       .sb-table-head { font-size: 8.2pt; margin: 6px 0 2.5px; }
       .proto-table td, .proto-table th { padding: 2.5px 6px; font-size: 6.85pt; line-height: 1.22; }
@@ -381,6 +426,7 @@
               <a href="#double-fig">Double-Selection Diagram</a>
               <a href="#single-sided">A. Single-Sided Cleanup</a>
               <a href="#double-sided">B. Double-Sided Example</a>
+              <a href="#diy-spri">DIY SPRI Beads Recipe</a>
               <a href="#comparison">Methods Comparison &amp; RNA</a>
               <a href="#notes">Notes &amp; Pitfalls</a>
               <a href="#references">References</a>
@@ -764,131 +810,322 @@
               <h2>Double-Sided Selection Schematic</h2>
               <span class="timing-label">0.55× / +0.20× example</span>
             </div>
-            <figure class="sb-fig" id="fig-double-sel" aria-label="Double-sided SPRI bead size selection workflow showing PEG carry-over from 0.55x to 0.75x cumulative">
+            <figure class="sb-fig" id="fig-double-sel" aria-label="Detailed double-sided SPRI bead size selection showing pointed conical tubes, left-wall magnets, pipette aspiration for supernatant versus pellet, and bottom PEG concentration gauge from 0% to 35.5% to 42.9% and back to 0%">
               <div class="sb-svg-wrap">
-                <svg viewBox="0 0 780 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sb-d-title sb-d-desc">
-                  <title id="sb-d-title">Double-Sided SPRI Size Selection (0.55x then +0.20x)</title>
-                  <desc id="sb-d-desc">Stepwise diagram starting with 100 microliters of mixed DNA containing large, target, and small fragments. Round 1 adds 0.55x (55 microliters) SPRI beads yielding 35.5% stock PEG fraction; large fragments bind and are discarded with the beads while 155 microliters of supernatant carrying 55 microliters of PEG is transferred. Round 2 adds 0.20x (20 microliters) fresh beads giving 75 microliters cumulative SPRI buffer (42.9% stock PEG, equal to 0.75x single-sided); target DNA binds, small fragments are discarded in the supernatant, beads are washed twice with 80% ethanol, and purified target DNA is eluted in 25 microliters Tris-HCl pH 8.0.</desc>
+                <svg viewBox="0 0 780 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sb-d-title sb-d-desc">
+                  <title id="sb-d-title">Double-Sided SPRI Size Selection (0.55x then +0.20x) — Detailed Workflow</title>
+                  <desc id="sb-d-desc">Five pointed conical microcentrifuge tubes illustrating double-sided SPRI selection from 100 microliters of mixed dsDNA. Tube 1 (Start, 0% PEG, no magnet) contains large, target, and small fragments. Tube 2 (R1 upper cut, 35.5% stock PEG, magnet on left wall) pulls the bead pellet carrying large fragments to the left wall while a right-wall pipette tip aspirates and transfers 155 microliters of supernatant carrying 55 microliters of PEG (KEEP SUP.). Tube 3 (R2 lower cut, 42.9% stock PEG equivalent to 0.75x cumulative, magnet on left wall) captures target DNA on the left-wall pellet while the right-wall pipette tip removes and discards the supernatant containing short DNA (KEEP PELLET). Tube 4 (Wash and dry on magnet) shows the matte target-bound bead pellet after two 80% ethanol washes (0% PEG). Tube 5 (Elute in 25 microliters Tris-HCl pH 8.0, magnet on left wall, 0% PEG) holds a spent DNA-free pellet on the left while the right-wall pipette recovers the low-volume supernatant containing purified target DNA (KEEP SUP.). A bottom gauge bar aligns the stock PEG percentage beneath each tube.</desc>
                   <defs>
-                    <marker id="sb-darr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <marker id="sb-darr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
                       <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--b-sub)" />
                     </marker>
-                    <clipPath id="sb-tube-c1"><path d="M28,50 L28,108 A20,20 0 0 0 68,108 L68,50 Z" /></clipPath>
-                    <clipPath id="sb-tube-c2"><path d="M180,50 L180,108 A20,20 0 0 0 220,108 L220,50 Z" /></clipPath>
-                    <clipPath id="sb-tube-c3"><path d="M370,50 L370,108 A20,20 0 0 0 410,108 L410,50 Z" /></clipPath>
-                    <clipPath id="sb-tube-c4"><path d="M540,50 L540,108 A20,20 0 0 0 580,108 L580,50 Z" /></clipPath>
-                    <clipPath id="sb-tube-c5"><path d="M688,50 L688,108 A20,20 0 0 0 728,108 L728,50 Z" /></clipPath>
+                    <marker id="sb-darr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--b-tgt)" />
+                    </marker>
+                    <marker id="sb-darr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--b-warn)" />
+                    </marker>
+                    <marker id="sb-darr-peg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--b-peg)" />
+                    </marker>
+                    <marker id="sb-darr-sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--b-sm)" />
+                    </marker>
+                    <!-- Pointed conical microcentrifuge tube interior clipPaths -->
+                    <clipPath id="sb-tube-c1"><path d="M44,67 L44,99 L60.5,145 Q64,152.5 67.5,145 L84,99 L84,67 Z" /></clipPath>
+                    <clipPath id="sb-tube-c2"><path d="M208,67 L208,99 L224.5,145 Q228,152.5 231.5,145 L248,99 L248,67 Z" /></clipPath>
+                    <clipPath id="sb-tube-c3"><path d="M378,67 L378,99 L394.5,145 Q398,152.5 401.5,145 L418,99 L418,67 Z" /></clipPath>
+                    <clipPath id="sb-tube-c4"><path d="M542,67 L542,99 L558.5,145 Q562,152.5 565.5,145 L582,99 L582,67 Z" /></clipPath>
+                    <clipPath id="sb-tube-c5"><path d="M696,67 L696,99 L712.5,145 Q716,152.5 719.5,145 L736,99 L736,67 Z" /></clipPath>
                   </defs>
 
-                  <!-- Tube 1: Starting DNA mix -->
-                  <text class="m" x="48" y="20" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-ink)">START · 100 µL</text>
-                  <rect x="24" y="45" width="48" height="6" rx="2" fill="var(--b-div)" />
+                  <!-- ==================== TUBE 1: START (cx=64, NO magnet) ==================== -->
+                  <text class="m" x="64" y="17" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-ink)">START · 100 µL</text>
+                  <rect x="40" y="22" width="48" height="12.5" rx="3" fill="var(--b-liq-0)" stroke="var(--b-bd)" stroke-width="0.8" />
+                  <text class="m" x="64" y="30.6" text-anchor="middle" font-size="5.6" font-weight="600" fill="var(--b-sub)">PEG: 0%</text>
+
+                  <!-- Conical tube 1 -->
+                  <rect x="41" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
                   <g clip-path="url(#sb-tube-c1)">
-                    <rect x="26" y="72" width="44" height="60" fill="var(--b-peg-soft)" />
-                    <!-- Large (amber), target (teal), small (purple) lines -->
-                    <line x1="34" y1="80" x2="62" y2="80" stroke="var(--b-big)" stroke-width="2.6" stroke-linecap="round" />
-                    <line x1="36" y1="92" x2="54" y2="92" stroke="var(--b-tgt)" stroke-width="2.2" stroke-linecap="round" />
-                    <line x1="39" y1="101" x2="57" y2="101" stroke="var(--b-tgt)" stroke-width="2.2" stroke-linecap="round" />
-                    <line x1="38" y1="111" x2="46" y2="111" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
-                    <line x1="51" y1="115" x2="59" y2="115" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                    <rect x="42" y="96" width="44" height="58" fill="var(--b-liq-0)" />
+                    <line x1="42" y1="96" x2="86" y2="96" stroke="var(--b-sub)" stroke-width="0.7" opacity="0.55" />
+                    <!-- Mixed fragments: large (amber), target (teal), small (purple) -->
+                    <line x1="49" y1="103" x2="79" y2="103" stroke="var(--b-big)" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="51" y1="112" x2="71" y2="112" stroke="var(--b-tgt)" stroke-width="2.1" stroke-linecap="round" />
+                    <line x1="55" y1="120" x2="74" y2="120" stroke="var(--b-tgt)" stroke-width="2.1" stroke-linecap="round" />
+                    <line x1="56" y1="128" x2="64" y2="128" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="63" y1="135" x2="70" y2="135" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
                   </g>
-                  <path d="M28,50 L28,108 A20,20 0 0 0 68,108 L68,50 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.4" />
-                  <text class="m" x="48" y="142" text-anchor="middle" font-size="6.1" fill="var(--b-big)">■ large</text>
-                  <text class="m" x="48" y="152" text-anchor="middle" font-size="6.1" fill="var(--b-tgt)">■ target</text>
-                  <text class="m" x="48" y="162" text-anchor="middle" font-size="6.1" fill="var(--b-sm)">■ small</text>
+                  <path d="M44,67 L44,99 L60.5,145 Q64,152.5 67.5,145 L84,99 L84,67 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.35" />
+                  <g stroke="var(--b-sub)" stroke-width="0.6" opacity="0.5">
+                    <line x1="80" y1="80" x2="83.5" y2="80" />
+                    <line x1="80" y1="92" x2="83.5" y2="92" />
+                    <line x1="78" y1="105" x2="81.2" y2="105" />
+                    <line x1="74" y1="118" x2="77" y2="118" />
+                  </g>
+                  <text class="m" x="64" y="160" text-anchor="middle" font-size="5.3" fill="var(--b-sub)">no magnet</text>
+                  <!-- Compact fragment key under Tube 1 -->
+                  <g class="m" font-size="5.6" font-weight="600">
+                    <line x1="25" y1="172" x2="43" y2="172" stroke="var(--b-big)" stroke-width="2.4" stroke-linecap="round" />
+                    <text x="47" y="174" fill="var(--b-big)">large</text>
+                    <line x1="25" y1="181" x2="38" y2="181" stroke="var(--b-tgt)" stroke-width="2.0" stroke-linecap="round" />
+                    <text x="47" y="183" fill="var(--b-tgt)">target</text>
+                    <line x1="25" y1="190" x2="32" y2="190" stroke="var(--b-sm)" stroke-width="1.7" stroke-linecap="round" />
+                    <text x="47" y="192" fill="var(--b-sm)">small</text>
+                    <!-- Magnet mini-swatch in legend -->
+                    <rect x="78" y="174" width="6" height="6" rx="0.8" fill="var(--b-mag-n)" />
+                    <rect x="78" y="180" width="6" height="6" rx="0.8" fill="var(--b-mag-s)" />
+                    <text x="87" y="182" font-size="5.1" fill="var(--b-sub)">magnet</text>
+                  </g>
 
-                  <!-- Arrow 1->2 -->
-                  <line x1="76" y1="86" x2="170" y2="86" stroke="var(--b-sub)" stroke-width="1.3" marker-end="url(#sb-darr)" />
-                  <text class="m" x="123" y="70" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--b-peg)">+0.55× beads</text>
-                  <text class="m" x="123" y="80" text-anchor="middle" font-size="6.0" fill="var(--b-sub)">55 µL SPRI</text>
-                  <text class="m" x="123" y="99" text-anchor="middle" font-size="5.8" fill="var(--b-sub)">total 155 µL</text>
+                  <!-- ==================== ARROW 1 -> 2 ==================== -->
+                  <line x1="92" y1="104" x2="185" y2="104" stroke="var(--b-sub)" stroke-width="1.25" marker-end="url(#sb-darr)" />
+                  <text class="m" x="138" y="88" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--b-peg)">+0.55× beads</text>
+                  <text class="m" x="138" y="98" text-anchor="middle" font-size="5.7" fill="var(--b-sub)">55 µL SPRI mix</text>
+                  <text class="m" x="138" y="116" text-anchor="middle" font-size="5.5" fill="var(--b-sub)">mix · 5 min RT</text>
+                  <text class="m" x="138" y="125" text-anchor="middle" font-size="5.5" fill="var(--b-sub)">total 155 µL</text>
 
-                  <!-- Tube 2: Round 1 on Magnet (Upper Cutoff) -->
-                  <text class="m" x="200" y="20" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-big)">R1 · UPPER CUT</text>
-                  <text class="m" x="200" y="33" text-anchor="middle" font-size="6.0" fill="var(--b-peg)">PEG: 55/155 = 35.5%</text>
-                  <rect x="176" y="45" width="48" height="6" rx="2" fill="var(--b-div)" />
+                  <!-- ==================== TUBE 2: R1 UPPER CUT (cx=228, magnet LEFT, KEEP SUP.) ==================== -->
+                  <text class="m" x="228" y="17" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-big)">R1 · UPPER CUT</text>
+                  <rect x="197" y="22" width="62" height="12.5" rx="3" fill="var(--b-liq-mid)" stroke="var(--b-peg)" stroke-width="0.8" />
+                  <text class="m" x="228" y="30.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--b-peg)">PEG: 35.5%</text>
+
+                  <!-- Left-wall bar magnet -->
+                  <g aria-label="Magnetic stand">
+                    <rect x="192" y="74" width="11" height="23" rx="1.5" fill="var(--b-mag-n)" />
+                    <rect x="192" y="97" width="11" height="23" rx="1.5" fill="var(--b-mag-s)" />
+                    <text class="m" x="197.5" y="88" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-mag-ink)">N</text>
+                    <text class="m" x="197.5" y="111" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-mag-ink)">S</text>
+                    <path d="M204.5,90 Q206.5,97 204.5,104" fill="none" stroke="var(--b-mag-s)" stroke-width="0.85" opacity="0.65" />
+                    <path d="M206.2,93 Q207.6,97 206.2,101" fill="none" stroke="var(--b-mag-s)" stroke-width="0.7" opacity="0.55" />
+                    <text class="m" x="197.5" y="130" text-anchor="middle" font-size="4.6" font-weight="700" fill="var(--b-sub)">MAG</text>
+                  </g>
+
+                  <!-- Conical tube 2 -->
+                  <rect x="205" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
                   <g clip-path="url(#sb-tube-c2)">
-                    <rect x="178" y="64" width="44" height="68" fill="var(--b-peg-soft)" />
-                    <!-- Magnetic pellet on left wall with large DNA -->
-                    <ellipse cx="185" cy="92" rx="6.5" ry="12" fill="var(--b-big)" opacity="0.88" />
-                    <!-- Target + small free in sup -->
-                    <line x1="198" y1="78" x2="214" y2="78" stroke="var(--b-tgt)" stroke-width="2.1" stroke-linecap="round" />
-                    <line x1="197" y1="88" x2="213" y2="88" stroke="var(--b-tgt)" stroke-width="2.1" stroke-linecap="round" />
-                    <line x1="200" y1="101" x2="208" y2="101" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
-                    <line x1="204" y1="112" x2="212" y2="112" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                    <rect x="206" y="82" width="44" height="72" fill="var(--b-liq-mid)" />
+                    <line x1="206" y1="82" x2="250" y2="82" stroke="var(--b-peg)" stroke-width="0.85" opacity="0.75" />
+                    <!-- Magnetic pellet on left inner wall holding LARGE amber DNA -->
+                    <ellipse cx="212" cy="98" rx="5.2" ry="11.5" fill="var(--b-big)" opacity="0.88" />
+                    <circle cx="211" cy="92" r="1.35" fill="#78350F" opacity="0.65" />
+                    <circle cx="213.5" cy="96" r="1.3" fill="#78350F" opacity="0.65" />
+                    <circle cx="211.2" cy="101" r="1.35" fill="#78350F" opacity="0.65" />
+                    <circle cx="213.8" cy="105.5" r="1.25" fill="#78350F" opacity="0.65" />
+                    <!-- Free target (teal) & small (purple) in supernatant -->
+                    <line x1="223" y1="93" x2="239" y2="93" stroke="var(--b-tgt)" stroke-width="2.0" stroke-linecap="round" />
+                    <line x1="221" y1="103" x2="236" y2="103" stroke="var(--b-tgt)" stroke-width="2.0" stroke-linecap="round" />
+                    <line x1="224" y1="115" x2="231" y2="115" stroke="var(--b-sm)" stroke-width="1.7" stroke-linecap="round" />
+                    <line x1="228" y1="125" x2="235" y2="125" stroke="var(--b-sm)" stroke-width="1.7" stroke-linecap="round" />
+                    <!-- Pipette tip dipping along RIGHT wall (away from pellet!) -->
+                    <polygon points="241,66 244.5,66 240.5,112 238.5,112" fill="var(--b-bg)" stroke="var(--b-tgt)" stroke-width="0.9" opacity="0.92" />
+                    <line x1="239.5" y1="108" x2="241.5" y2="85" stroke="var(--b-tgt)" stroke-width="1.1" marker-end="url(#sb-darr-teal)" />
                   </g>
-                  <path d="M180,50 L180,108 A20,20 0 0 0 220,108 L220,50 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.4" />
-                  <!-- Discard beads label -->
-                  <rect x="155" y="136" width="90" height="28" rx="4.5" fill="var(--b-big-soft)" stroke="var(--b-big)" stroke-width="0.9" />
-                  <text class="m" x="200" y="148" text-anchor="middle" font-size="6.0" font-weight="700" fill="var(--b-big)">✕ discard beads</text>
-                  <text class="m" x="200" y="158" text-anchor="middle" font-size="5.6" fill="var(--b-sub)">(oversized DNA)</text>
+                  <!-- Pipette tip stem above rim -->
+                  <polygon points="243.5,45 248.5,45 244.5,66 241,66" fill="var(--b-bg)" stroke="var(--b-tgt)" stroke-width="0.95" />
+                  <path d="M208,67 L208,99 L224.5,145 Q228,152.5 231.5,145 L248,99 L248,67 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.35" />
 
-                  <!-- Arrow 2->3: Transfer supernatant + PEG carry-over -->
-                  <line x1="228" y1="86" x2="360" y2="86" stroke="var(--b-warn)" stroke-width="1.4" marker-end="url(#sb-darr)" />
-                  <text class="m" x="294" y="64" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--b-warn)">transfer 155 µL sup.</text>
-                  <rect x="242" y="94" width="104" height="24" rx="4" fill="var(--b-peg-soft)" stroke="var(--b-peg)" stroke-width="0.9" />
-                  <text class="m" x="294" y="105" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--b-peg)">carries 55 µL PEG!</text>
-                  <text class="m" x="294" y="114" text-anchor="middle" font-size="5.5" fill="var(--b-sub)">only add +0.20× (20 µL)</text>
+                  <!-- R1 outcome badge: KEEP SUP. (highlighted) + discard pellet -->
+                  <rect x="184" y="159" width="88" height="17" rx="4" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="1.05" />
+                  <text class="m" x="228" y="170" text-anchor="middle" font-size="6.0" font-weight="700" fill="var(--b-tgt)">✓ KEEP SUP. (155 µL)</text>
+                  <text class="m" x="228" y="185" text-anchor="middle" font-size="5.3" font-weight="600" fill="var(--b-big)">✕ discard pellet (large)</text>
 
-                  <!-- Tube 3: Round 2 addition -->
-                  <text class="m" x="390" y="20" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-tgt)">R2 · LOWER CUT</text>
-                  <text class="m" x="390" y="33" text-anchor="middle" font-size="6.0" fill="var(--b-peg)">PEG: 75/175 = 42.9%</text>
-                  <rect x="366" y="45" width="48" height="6" rx="2" fill="var(--b-div)" />
+                  <!-- ==================== TRANSFER ARC 2 -> 3 (SUPERNATANT + PEG CARRY-OVER) ==================== -->
+                  <path d="M250,47 C295,41 334,47 388,58" fill="none" stroke="var(--b-tgt)" stroke-width="1.35" stroke-dasharray="3.2,2.2" marker-end="url(#sb-darr-teal)" />
+                  <text class="m" x="316" y="42" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--b-tgt)">transfer 155 µL sup.</text>
+                  <!-- PEG carry-over callout box in clean center gap -->
+                  <rect x="261" y="86" width="91" height="36" rx="4.5" fill="var(--b-peg-soft)" stroke="var(--b-peg)" stroke-width="0.9" />
+                  <text class="m" x="306.5" y="98.5" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--b-peg)">carries 55 µL R1 PEG</text>
+                  <text class="m" x="306.5" y="108.5" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--b-warn)">+0.20× fresh (20 µL)</text>
+                  <text class="m" x="306.5" y="117.5" text-anchor="middle" font-size="4.9" fill="var(--b-sub)">new tube · total 175 µL</text>
+
+                  <!-- ==================== TUBE 3: R2 LOWER CUT (cx=398, magnet LEFT, KEEP PELLET) ==================== -->
+                  <text class="m" x="398" y="17" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-tgt)">R2 · LOWER CUT</text>
+                  <rect x="364" y="22" width="68" height="12.5" rx="3" fill="var(--b-liq-hi)" stroke="var(--b-peg)" stroke-width="0.95" />
+                  <text class="m" x="398" y="30.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--b-peg)">PEG: 42.9% ↑</text>
+
+                  <!-- Left-wall bar magnet -->
+                  <g>
+                    <rect x="362" y="74" width="11" height="23" rx="1.5" fill="var(--b-mag-n)" />
+                    <rect x="362" y="97" width="11" height="23" rx="1.5" fill="var(--b-mag-s)" />
+                    <text class="m" x="367.5" y="88" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-mag-ink)">N</text>
+                    <text class="m" x="367.5" y="111" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-mag-ink)">S</text>
+                    <path d="M374.5,90 Q376.5,97 374.5,104" fill="none" stroke="var(--b-mag-s)" stroke-width="0.85" opacity="0.65" />
+                    <path d="M376.2,93 Q377.6,97 376.2,101" fill="none" stroke="var(--b-mag-s)" stroke-width="0.7" opacity="0.55" />
+                    <text class="m" x="367.5" y="130" text-anchor="middle" font-size="4.6" font-weight="700" fill="var(--b-sub)">MAG</text>
+                  </g>
+
+                  <!-- Conical tube 3 (visibly higher meniscus + deeper blue PEG tint!) -->
+                  <rect x="375" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
                   <g clip-path="url(#sb-tube-c3)">
-                    <rect x="368" y="60" width="44" height="72" fill="var(--b-peg-soft)" />
-                    <!-- Magnetic pellet with target DNA -->
-                    <ellipse cx="375" cy="92" rx="6.5" ry="12" fill="var(--b-tgt)" opacity="0.90" />
-                    <!-- Small DNA free in sup -->
-                    <line x1="391" y1="80" x2="399" y2="80" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
-                    <line x1="395" y1="95" x2="403" y2="95" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
-                    <line x1="389" y1="110" x2="397" y2="110" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                    <rect x="376" y="75" width="44" height="79" fill="var(--b-liq-hi)" />
+                    <line x1="376" y1="75" x2="420" y2="75" stroke="var(--b-peg)" stroke-width="0.9" opacity="0.85" />
+                    <!-- Magnetic pellet on left wall holding TARGET teal DNA -->
+                    <ellipse cx="382" cy="98" rx="5.3" ry="11.5" fill="var(--b-tgt)" opacity="0.92" />
+                    <circle cx="381" cy="92" r="1.35" fill="#134E4A" opacity="0.65" />
+                    <circle cx="383.5" cy="96" r="1.3" fill="#134E4A" opacity="0.65" />
+                    <circle cx="381.2" cy="101" r="1.35" fill="#134E4A" opacity="0.65" />
+                    <circle cx="383.8" cy="105.5" r="1.25" fill="#134E4A" opacity="0.65" />
+                    <!-- Free small purple DNA / primers in supernatant -->
+                    <line x1="393" y1="88" x2="401" y2="88" stroke="var(--b-sm)" stroke-width="1.75" stroke-linecap="round" />
+                    <line x1="396" y1="101" x2="403.5" y2="101" stroke="var(--b-sm)" stroke-width="1.75" stroke-linecap="round" />
+                    <line x1="394" y1="115" x2="401.5" y2="115" stroke="var(--b-sm)" stroke-width="1.75" stroke-linecap="round" />
+                    <!-- Pipette tip removing WASTE sup. along right wall -->
+                    <polygon points="411,66 414.5,66 410.5,116 408.5,116" fill="var(--b-bg)" stroke="var(--b-sm)" stroke-width="0.9" opacity="0.92" />
+                    <line x1="409.5" y1="111" x2="411.5" y2="85" stroke="var(--b-sm)" stroke-width="1.1" marker-end="url(#sb-darr-sm)" />
                   </g>
-                  <path d="M370,50 L370,108 A20,20 0 0 0 410,108 L410,50 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.4" />
-                  <rect x="344" y="136" width="92" height="28" rx="4.5" fill="var(--b-sm-soft)" stroke="var(--b-sm)" stroke-width="0.9" />
-                  <text class="m" x="390" y="148" text-anchor="middle" font-size="6.0" font-weight="700" fill="var(--b-sm)">✕ discard sup.</text>
-                  <text class="m" x="390" y="158" text-anchor="middle" font-size="5.6" fill="var(--b-sub)">(short DNA / primers)</text>
+                  <!-- Pipette tip stem above rim pointing to waste -->
+                  <polygon points="413.5,45 418.5,45 414.5,66 411,66" fill="var(--b-bg)" stroke="var(--b-sm)" stroke-width="0.95" />
+                  <path d="M417,44 L433,44" stroke="var(--b-sm)" stroke-width="1.1" stroke-dasharray="2.2,1.8" marker-end="url(#sb-darr-sm)" />
+                  <text class="m" x="436" y="46" font-size="5.3" font-weight="700" fill="var(--b-sm)">✕ waste</text>
+                  <path d="M378,67 L378,99 L394.5,145 Q398,152.5 401.5,145 L418,99 L418,67 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.35" />
 
-                  <!-- Arrow 3->4 -->
-                  <line x1="418" y1="86" x2="530" y2="86" stroke="var(--b-sub)" stroke-width="1.3" marker-end="url(#sb-darr)" />
-                  <text class="m" x="474" y="71" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--b-big)">2× 80% EtOH</text>
-                  <text class="m" x="474" y="81" text-anchor="middle" font-size="5.8" fill="var(--b-sub)">500 µL · 1 min</text>
-                  <text class="m" x="474" y="99" text-anchor="middle" font-size="5.7" fill="var(--b-sub)">matte air-dry</text>
+                  <!-- R2 outcome badge: KEEP PELLET (highlighted) + discard sup. -->
+                  <rect x="353" y="159" width="90" height="17" rx="4" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="1.05" />
+                  <text class="m" x="398" y="170" text-anchor="middle" font-size="6.0" font-weight="700" fill="var(--b-tgt)">✓ KEEP PELLET (target)</text>
+                  <text class="m" x="398" y="185" text-anchor="middle" font-size="5.3" font-weight="600" fill="var(--b-sm)">✕ discard sup. (short)</text>
 
-                  <!-- Tube 4: Washed & dried beads -->
-                  <text class="m" x="560" y="20" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-ink)">WASH &amp; DRY</text>
-                  <rect x="536" y="45" width="48" height="6" rx="2" fill="var(--b-div)" />
+                  <!-- ==================== ARROW 3 -> 4 ==================== -->
+                  <line x1="425" y1="104" x2="519" y2="104" stroke="var(--b-sub)" stroke-width="1.25" marker-end="url(#sb-darr)" />
+                  <text class="m" x="472" y="89" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--b-big)">2× 80% EtOH</text>
+                  <text class="m" x="472" y="99" text-anchor="middle" font-size="5.6" fill="var(--b-sub)">500 µL · 1 min</text>
+                  <text class="m" x="472" y="116" text-anchor="middle" font-size="5.4" fill="var(--b-sub)">on magnet</text>
+                  <text class="m" x="472" y="125" text-anchor="middle" font-size="5.4" fill="var(--b-sub)">air-dry to matte</text>
+
+                  <!-- ==================== TUBE 4: WASH & DRY (cx=562, magnet LEFT, KEEP PELLET) ==================== -->
+                  <text class="m" x="562" y="17" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-ink)">WASH &amp; DRY</text>
+                  <rect x="533" y="22" width="58" height="12.5" rx="3" fill="var(--b-big-soft)" stroke="var(--b-big)" stroke-width="0.8" />
+                  <text class="m" x="562" y="30.6" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-big)">80% EtOH</text>
+
+                  <!-- Left-wall bar magnet -->
+                  <g>
+                    <rect x="526" y="74" width="11" height="23" rx="1.5" fill="var(--b-mag-n)" />
+                    <rect x="526" y="97" width="11" height="23" rx="1.5" fill="var(--b-mag-s)" />
+                    <text class="m" x="531.5" y="88" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-mag-ink)">N</text>
+                    <text class="m" x="531.5" y="111" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-mag-ink)">S</text>
+                    <path d="M538.5,90 Q540.5,97 538.5,104" fill="none" stroke="var(--b-mag-s)" stroke-width="0.85" opacity="0.65" />
+                    <path d="M540.2,93 Q541.6,97 540.2,101" fill="none" stroke="var(--b-mag-s)" stroke-width="0.7" opacity="0.55" />
+                    <text class="m" x="531.5" y="130" text-anchor="middle" font-size="4.6" font-weight="700" fill="var(--b-sub)">MAG</text>
+                  </g>
+
+                  <!-- Conical tube 4 (empty liquid, dried matte pellet on left wall) -->
+                  <rect x="539" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
                   <g clip-path="url(#sb-tube-c4)">
-                    <ellipse cx="545" cy="92" rx="6.5" ry="12" fill="var(--b-tgt)" opacity="0.92" />
+                    <ellipse cx="546" cy="98" rx="5.2" ry="11.2" fill="var(--b-tgt)" opacity="0.92" />
+                    <circle cx="545" cy="92" r="1.3" fill="#134E4A" opacity="0.65" />
+                    <circle cx="547.5" cy="96" r="1.3" fill="#134E4A" opacity="0.65" />
+                    <circle cx="545.2" cy="101" r="1.3" fill="#134E4A" opacity="0.65" />
+                    <circle cx="547.8" cy="105.5" r="1.2" fill="#134E4A" opacity="0.65" />
+                    <text class="m" x="567" y="101" text-anchor="middle" font-size="4.9" fill="var(--b-sub)">matte</text>
+                    <text class="m" x="567" y="108" text-anchor="middle" font-size="4.9" fill="var(--b-sub)">pellet</text>
                   </g>
-                  <path d="M540,50 L540,108 A20,20 0 0 0 580,108 L580,50 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.4" />
-                  <text class="m" x="560" y="146" text-anchor="middle" font-size="5.9" fill="var(--b-tgt)">✓ target bound</text>
-                  <text class="m" x="560" y="156" text-anchor="middle" font-size="5.6" fill="var(--b-sub)">no cracks</text>
+                  <path d="M542,67 L542,99 L558.5,145 Q562,152.5 565.5,145 L582,99 L582,67 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.35" />
 
-                  <!-- Arrow 4->5 -->
-                  <line x1="588" y1="86" x2="678" y2="86" stroke="var(--b-sub)" stroke-width="1.3" marker-end="url(#sb-darr)" />
-                  <text class="m" x="633" y="71" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--b-tgt)">25 µL Tris 8.0</text>
-                  <text class="m" x="633" y="81" text-anchor="middle" font-size="5.8" fill="var(--b-sub)">37 °C · 5 min</text>
-                  <text class="m" x="633" y="99" text-anchor="middle" font-size="5.7" fill="var(--b-sub)">magnet 5 min</text>
+                  <rect x="518" y="159" width="88" height="17" rx="4" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="0.95" />
+                  <text class="m" x="562" y="170" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--b-tgt)">✓ KEEP PELLET</text>
+                  <text class="m" x="562" y="185" text-anchor="middle" font-size="5.3" fill="var(--b-sub)">no cracks · PEG gone</text>
 
-                  <!-- Tube 5: Eluted target -->
-                  <text class="m" x="708" y="20" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-tgt)">ELUTE · 25 µL</text>
-                  <rect x="684" y="45" width="48" height="6" rx="2" fill="var(--b-div)" />
+                  <!-- ==================== ARROW 4 -> 5 ==================== -->
+                  <line x1="589" y1="104" x2="673" y2="104" stroke="var(--b-sub)" stroke-width="1.25" marker-end="url(#sb-darr)" />
+                  <text class="m" x="631" y="89" text-anchor="middle" font-size="6.1" font-weight="700" fill="var(--b-tgt)">25 µL Tris 8.0</text>
+                  <text class="m" x="631" y="99" text-anchor="middle" font-size="5.4" fill="var(--b-sub)">off mag · 37 °C</text>
+                  <text class="m" x="631" y="116" text-anchor="middle" font-size="5.4" fill="var(--b-sub)">5 min → magnet</text>
+                  <text class="m" x="631" y="125" text-anchor="middle" font-size="5.4" fill="var(--b-sub)">5 min RT</text>
+
+                  <!-- ==================== TUBE 5: ELUTE (cx=716, magnet LEFT, KEEP SUP.) ==================== -->
+                  <text class="m" x="716" y="17" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-tgt)">ELUTE · 25 µL</text>
+                  <rect x="690" y="22" width="52" height="12.5" rx="3" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="0.8" />
+                  <text class="m" x="716" y="30.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--b-tgt)">PEG: 0%</text>
+
+                  <!-- Left-wall bar magnet -->
+                  <g>
+                    <rect x="680" y="74" width="11" height="23" rx="1.5" fill="var(--b-mag-n)" />
+                    <rect x="680" y="97" width="11" height="23" rx="1.5" fill="var(--b-mag-s)" />
+                    <text class="m" x="685.5" y="88" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-mag-ink)">N</text>
+                    <text class="m" x="685.5" y="111" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-mag-ink)">S</text>
+                    <path d="M692.5,90 Q694.5,97 692.5,104" fill="none" stroke="var(--b-mag-s)" stroke-width="0.85" opacity="0.65" />
+                    <path d="M694.2,93 Q695.6,97 694.2,101" fill="none" stroke="var(--b-mag-s)" stroke-width="0.7" opacity="0.55" />
+                    <text class="m" x="685.5" y="130" text-anchor="middle" font-size="4.6" font-weight="700" fill="var(--b-sub)">MAG</text>
+                  </g>
+
+                  <!-- Conical tube 5 (low-volume 25 µL teal liquid in tip; spent bare gray bead pellet on left wall) -->
+                  <rect x="693" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
                   <g clip-path="url(#sb-tube-c5)">
-                    <rect x="686" y="84" width="44" height="48" fill="var(--b-tgt-soft)" />
-                    <line x1="697" y1="98" x2="716" y2="98" stroke="var(--b-tgt)" stroke-width="2.2" stroke-linecap="round" />
-                    <line x1="700" y1="108" x2="719" y2="108" stroke="var(--b-tgt)" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- Low-volume meniscus in pointed tip -->
+                    <rect x="696" y="115" width="40" height="40" fill="var(--b-tgt-soft)" />
+                    <line x1="696" y1="115" x2="736" y2="115" stroke="var(--b-tgt)" stroke-width="0.85" opacity="0.8" />
+                    <!-- Released pure target DNA in eluate -->
+                    <line x1="708" y1="125" x2="721" y2="125" stroke="var(--b-tgt)" stroke-width="2.0" stroke-linecap="round" />
+                    <line x1="710" y1="133" x2="722" y2="133" stroke="var(--b-tgt)" stroke-width="2.0" stroke-linecap="round" />
+                    <!-- Bare spent bead pellet (gray-brown, DNA released!) -->
+                    <ellipse cx="700" cy="98" rx="5.0" ry="10.8" fill="var(--b-pellet-spent)" opacity="0.78" />
+                    <circle cx="699" cy="92.5" r="1.25" fill="var(--b-sub)" opacity="0.65" />
+                    <circle cx="701.5" cy="97" r="1.25" fill="var(--b-sub)" opacity="0.65" />
+                    <circle cx="699.2" cy="102" r="1.25" fill="var(--b-sub)" opacity="0.65" />
+                    <!-- Pipette tip collecting pure eluate from right side -->
+                    <polygon points="729,66 732.5,66 725,127 723.2,127" fill="var(--b-bg)" stroke="var(--b-tgt)" stroke-width="0.9" opacity="0.92" />
+                    <line x1="724.5" y1="120" x2="728.5" y2="90" stroke="var(--b-tgt)" stroke-width="1.1" marker-end="url(#sb-darr-teal)" />
                   </g>
-                  <path d="M688,50 L688,108 A20,20 0 0 0 728,108 L728,50 Z" fill="none" stroke="var(--b-tgt)" stroke-width="1.5" />
-                  <rect x="664" y="136" width="88" height="28" rx="4.5" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="0.9" />
-                  <text class="m" x="708" y="148" text-anchor="middle" font-size="6.0" font-weight="700" fill="var(--b-tgt)">✓ save sup.</text>
-                  <text class="m" x="708" y="158" text-anchor="middle" font-size="5.6" fill="var(--b-sub)">Qubit (HS) QC</text>
+                  <polygon points="731.5,45 736.5,45 732.5,66 729,66" fill="var(--b-bg)" stroke="var(--b-tgt)" stroke-width="0.95" />
+                  <path d="M735,44 L750,44" stroke="var(--b-tgt)" stroke-width="1.1" stroke-dasharray="2.2,1.8" marker-end="url(#sb-darr-teal)" />
+                  <text class="m" x="753" y="46" font-size="5.3" font-weight="700" fill="var(--b-tgt)">QC</text>
+                  <path d="M696,67 L696,99 L712.5,145 Q716,152.5 719.5,145 L736,99 L736,67 Z" fill="none" stroke="var(--b-tgt)" stroke-width="1.45" />
 
-                  <!-- Bottom summary strip -->
-                  <rect x="18" y="173" width="744" height="19" rx="5" fill="var(--b-peg-soft)" stroke="var(--b-peg)" stroke-width="0.8" />
-                  <text class="m" x="390" y="185.5" text-anchor="middle" font-size="6.3" font-weight="600" fill="var(--b-peg)">[PEG]ᵣ₁ = 55 / 155 = 35.5%   →   [PEG]ᵣ₂ = (55 + 20) / 175 = 42.9%  ≡  0.75× single-sided</text>
+                  <rect x="671" y="159" width="90" height="17" rx="4" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="1.05" />
+                  <text class="m" x="716" y="170" text-anchor="middle" font-size="6.0" font-weight="700" fill="var(--b-tgt)">✓ KEEP SUP. (25 µL)</text>
+                  <text class="m" x="716" y="185" text-anchor="middle" font-size="5.3" fill="var(--b-sub)">discard spent beads</text>
+
+                  <!-- ==================== BOTTOM [PEG] CONCENTRATION TRACK ==================== -->
+                  <rect x="14" y="200" width="752" height="57" rx="6" fill="var(--b-bg)" stroke="var(--b-bd)" stroke-width="0.9" />
+                  <text class="m" x="23" y="212.5" font-size="5.7" font-weight="700" fill="var(--b-peg)">[PEG] stock %</text>
+                  <text class="m" x="96" y="212.5" font-size="5.0" fill="var(--b-sub)">(relative to SPRI buffer stock)</text>
+
+                  <!-- Faint reference line at 64.3% (1.8× PCR) -->
+                  <line x1="22" y1="218" x2="756" y2="218" stroke="var(--b-peg)" stroke-width="0.6" stroke-dasharray="3,2.5" opacity="0.35" />
+                  <text class="m" x="754" y="214.5" text-anchor="end" font-size="4.9" fill="var(--b-peg)" opacity="0.72">ref: 1.8× PCR = 64.3%</text>
+
+                  <!-- Baseline -->
+                  <line x1="22" y1="243" x2="756" y2="243" stroke="var(--b-div)" stroke-width="0.9" />
+
+                  <!-- Bar 1: 0% -->
+                  <rect x="40" y="241" width="48" height="2" rx="1" fill="var(--b-sub)" opacity="0.45" />
+                  <text class="m" x="64" y="236.5" text-anchor="middle" font-size="5.7" font-weight="700" fill="var(--b-sub)">0%</text>
+                  <text class="m" x="64" y="252" text-anchor="middle" font-size="4.9" fill="var(--b-sub)">aqueous DNA</text>
+
+                  <!-- Step arrow 1->2 -->
+                  <line x1="94" y1="234" x2="195" y2="234" stroke="var(--b-peg)" stroke-width="0.85" stroke-dasharray="2.4,2" marker-end="url(#sb-darr-peg)" opacity="0.75" />
+                  <text class="m" x="144" y="230.5" text-anchor="middle" font-size="5.0" fill="var(--b-peg)">+55 µL SPRI</text>
+
+                  <!-- Bar 2: 35.5% (height = 13.8 px -> y = 229.2) -->
+                  <rect x="201" y="229.2" width="54" height="13.8" rx="1.5" fill="var(--b-liq-mid)" stroke="var(--b-peg)" stroke-width="0.9" />
+                  <text class="m" x="228" y="225.5" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--b-peg)">35.5%</text>
+                  <text class="m" x="228" y="252" text-anchor="middle" font-size="4.9" fill="var(--b-sub)">55 / 155 µL (0.55×)</text>
+
+                  <!-- Step arrow 2->3 -->
+                  <line x1="261" y1="229" x2="364" y2="226.5" stroke="var(--b-peg)" stroke-width="0.95" stroke-dasharray="2.4,2" marker-end="url(#sb-darr-peg)" opacity="0.9" />
+                  <text class="m" x="312" y="224" text-anchor="middle" font-size="5.0" font-weight="600" fill="var(--b-peg)">carry 55 + 20 µL</text>
+
+                  <!-- Bar 3: 42.9% (height = 16.7 px -> y = 226.3) -->
+                  <rect x="371" y="226.3" width="54" height="16.7" rx="1.5" fill="var(--b-liq-hi)" stroke="var(--b-peg)" stroke-width="1.05" />
+                  <text class="m" x="398" y="222.8" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--b-peg)">42.9% ≡ 0.75×</text>
+                  <text class="m" x="398" y="252" text-anchor="middle" font-size="4.9" fill="var(--b-sub)">75 / 175 µL (cumul.)</text>
+
+                  <!-- Step arrow 3->4 -->
+                  <line x1="431" y1="234" x2="531" y2="234" stroke="var(--b-big)" stroke-width="0.85" stroke-dasharray="2.4,2" opacity="0.7" />
+                  <text class="m" x="481" y="230.5" text-anchor="middle" font-size="5.0" fill="var(--b-big)">EtOH rinse</text>
+
+                  <!-- Bar 4: 0% -->
+                  <rect x="538" y="241" width="48" height="2" rx="1" fill="var(--b-big)" opacity="0.7" />
+                  <text class="m" x="562" y="236.5" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--b-big)">0%</text>
+                  <text class="m" x="562" y="252" text-anchor="middle" font-size="4.9" fill="var(--b-sub)">PEG removed</text>
+
+                  <!-- Bar 5: 0% -->
+                  <rect x="692" y="241" width="48" height="2" rx="1" fill="var(--b-tgt)" opacity="0.8" />
+                  <text class="m" x="716" y="236.5" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--b-tgt)">0%</text>
+                  <text class="m" x="716" y="252" text-anchor="middle" font-size="4.9" fill="var(--b-sub)">Tris-HCl eluate</text>
                 </svg>
               </div>
-              <figcaption class="sb-caption"><strong>Figure 2 | Double-sided SPRI size selection using the di-nucleosomal DNA protocol (<code>0.55×</code> then <code>+0.20×</code>).</strong> Round 1 binds and removes oversized fragments at lower PEG (<code>35.5%</code> of stock). Because the transferred supernatant carries the entire Round 1 PEG/NaCl load forward, adding only <code>+0.20×</code> fresh beads raises the cumulative ratio to <code>0.75×</code> (<code>42.9%</code> stock PEG), capturing the desired window while leaving short DNA and primers behind.</figcaption>
+              <figcaption class="sb-caption"><strong>Figure 2 | Detailed double-sided SPRI size selection (<code>0.55×</code> then <code>+0.20×</code>).</strong> Magnets (<code>N/S</code>) sit against the <strong>left wall</strong> of each magnetized conical tube, pulling bead pellets away from the right-wall pipette tip. Note the alternating capture target: <strong>R1 keeps the supernatant</strong> (<code>155 µL</code>, discarding the large-DNA pellet), <strong>R2 keeps the pellet</strong> (discarding short DNA in the supernatant), and <strong>Elute keeps the low-volume supernatant</strong> (<code>25 µL</code>, leaving spent beads behind). The bottom track traces stock PEG fraction across steps (<code>0% → 35.5% → 42.9% ≡ 0.75× → 0%</code>).</figcaption>
             </figure>
           </section>
 
@@ -934,7 +1171,240 @@
             <div class="pause-box"><strong>Pause Point</strong>Purified dsDNA libraries and size-selected fragments can be stored at <strong>−20 °C</strong> (or <strong>−30 to −15 °C</strong>) long-term.</div>
           </section>
 
-          <!-- Page 4: Comparison Tables, Notes & References -->
+          <!-- Page 4: DIY SPRI Beads Recipe (Optional Homemade Equivalent) -->
+          <div data-scale-group data-base-vol="50" id="diy-spri">
+            <div class="proto-part-divider page-break-print">DIY SPRI Beads · Open-Source Formulation</div>
+
+            <section class="recipe-card" id="diy-reagents">
+              <div class="recipe-head">
+                <h2 class="recipe-title">Components for Homemade AMPure XP Equivalent</h2>
+              </div>
+              <p class="sb-lead" id="diy-spri-lead">Beckman Coulter’s exact AMPure XP concentrations are proprietary (SDS lists PEG, NaCl, and &lt;0.1% NaN₃), but the core chemistry from <strong>DeAngelis et al. (1995)</strong> and expired <strong>US Patent 5,705,628</strong> (expired Sept 2014) is openly reproduced by <strong>Rohland &amp; Reich (2012)</strong>, <strong>Jolivet &amp; Foley (2015)</strong>, and <strong>BOMB.bio (2019)</strong> at ~1–3% of commercial cost.</p>
+              <ul class="reagent-list">
+                <li class="reagent-item has-alt">
+                  <input class="proto-check" type="checkbox" aria-label="Sera-Mag SpeedBeads E3" />
+                  <div class="reagent-text">
+                    <div class="reagent-main">
+                      <strong>Sera-Mag™ SpeedBeads Carboxylate-Modified [E3] (hydrophobic)<sub class="state">(aq)</sub></strong>
+                      <span class="cat-no mono">(Cytiva, 65152105050250) · 50 mg/mL (5% solids) · <span class="storage-tag">Store at 4 °C</span></span>
+                    </div>
+                    <div class="reagent-alt">
+                      <span class="reagent-alt-tag">or</span>
+                      <input class="proto-check" type="checkbox" aria-label="Sera-Mag SpeedBeads E7" />
+                      <div class="reagent-alt-body">
+                        <strong>Sera-Mag™ SpeedBeads Carboxylate-Modified [E7] (hydrophilic)<sub class="state">(aq)</sub></strong>
+                        <span class="cat-no mono">(Cytiva, 45152105050250) · 50 mg/mL (5% solids) · <span class="storage-tag">Store at 4 °C</span></span>
+                      </div>
+                    </div>
+                    <p class="reagent-note">1 µm dual-magnetite particles shipped in <code>0.05% NaN₃</code> (wash 2× in <code>1× TE</code> before mixing). <strong>[E3] hydrophobic</strong> is widely preferred for lower clumping in high-PEG buffers.</p>
+                  </div>
+                </li>
+                <li class="reagent-item">
+                  <input class="proto-check" type="checkbox" aria-label="PEG-8000" />
+                  <div class="reagent-text">
+                    <strong>PEG-8000 (Polyethylene glycol, MW ~8,000)<sub class="state">(s)</sub></strong>
+                    <span class="cat-no mono">Molecular biology grade · <span class="storage-tag">Store at RT</span></span>
+                    <p class="reagent-note">Chain length directly controls DNA exclusion threshold — do <em>not</em> substitute PEG-3350 or PEG-4000 without recalibrating size cutoffs.</p>
+                  </div>
+                </li>
+                <li class="reagent-item">
+                  <input class="proto-check" type="checkbox" aria-label="NaCl 5 M" />
+                  <div class="reagent-text">
+                    <strong>NaCl (5 M)<sub class="state">(aq)</sub></strong>
+                    <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                    <p class="reagent-note">Provides monovalent <code>Na⁺</code> to screen charge repulsion and bridge DNA <code>−PO₄⁻</code> to bead <code>−COO⁻</code>.</p>
+                  </div>
+                </li>
+                <li class="reagent-item">
+                  <input class="proto-check" type="checkbox" aria-label="Tris-HCl 1 M pH 8.0" />
+                  <div class="reagent-text">
+                    <div class="reagent-row">
+                      <div class="reagent-info">
+                        <strong>Tris-HCl (1 M, pH 8.0)<sub class="state">(aq)</sub></strong>
+                        <span class="cat-no mono"><a href="buffers.html#tris-hcl">See Buffers →</a> · <span class="storage-tag">Store at RT</span></span>
+                      </div>
+                      <div class="reagent-visuals">
+                        <span class="chem-struct chem-struct-sm"><img src="assets/chem/tris.svg" alt="Tris structure" /></span>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li class="reagent-item">
+                  <input class="proto-check" type="checkbox" aria-label="EDTA 0.5 M pH 8.0" />
+                  <div class="reagent-text">
+                    <div class="reagent-row">
+                      <div class="reagent-info">
+                        <strong>EDTA (0.5 M, pH 8.0)<sub class="state">(aq)</sub></strong>
+                        <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                        <p class="reagent-note">Chelates divalent cations (e.g., <code>Mg²⁺</code>) to inhibit nuclease degradation during storage and cleanup.</p>
+                      </div>
+                      <div class="reagent-visuals">
+                        <span class="chem-struct chem-struct-sm"><img src="assets/chem/edta.svg" alt="EDTA structure" /></span>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li class="reagent-item">
+                  <input class="proto-check" type="checkbox" aria-label="Tween-20" />
+                  <div class="reagent-text">
+                    <strong>Tween-20 (10% v/v)<sub class="state">(aq)</sub></strong>
+                    <span class="cat-no mono">(or neat 100%) · <span class="storage-tag">Store at RT</span></span>
+                    <p class="reagent-note">Non-ionic detergent that prevents bead clumping and reduces tube-wall loss during washes.</p>
+                  </div>
+                </li>
+                <li class="reagent-item">
+                  <input class="proto-check" type="checkbox" aria-label="ProClin 300 optional" />
+                  <div class="reagent-text">
+                    <div class="reagent-row">
+                      <div class="reagent-info">
+                        <strong>ProClin™ 300 (PC300)<sub class="state">(l)</sub></strong>
+                        <span class="opt-badge">optional</span>
+                        <span class="opt-badge warn">corrosive · sensitizer · aquatic hazard</span>
+                        <span class="ghs-strip">
+                          <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314)" />
+                          <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant / Sensitizer" title="GHS07: Harmful if swallowed/inhaled (H302+H332), skin sensitizer (H317)" />
+                          <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Very toxic to aquatic life (H410)" />
+                        </span>
+                        <span class="cat-no mono">(Supelco, 48912-U / 48914-U) · <span class="storage-tag">Store at 4 °C</span></span>
+                        <p class="reagent-note">At <code>0.05% v/v</code> (~15 ppm CMIT/MIT), inhibits microbial growth as a safer alternative to toxic/explosive metal-azide-forming <code>NaN₃</code>. May be omitted for short-term batches.</p>
+                      </div>
+                      <div class="reagent-visuals">
+                        <span class="chem-struct-pair">
+                          <span class="chem-struct chem-struct-sm"><img src="assets/chem/cmit.svg" alt="CMIT structure" /><span class="chem-struct-caption">CMIT</span></span>
+                          <span class="chem-struct chem-struct-sm"><img src="assets/chem/mit.svg" alt="MIT structure" /><span class="chem-struct-caption">MIT</span></span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <section class="recipe-card" id="diy-recipe">
+              <div class="recipe-head">
+                <div>
+                  <h2 class="recipe-title">Standard DIY SPRI Mix <span class="recipe-sub">Rohland &amp; Reich / Jolivet &amp; Foley</span></h2>
+                  <div class="recipe-tags mono">
+                    <span>18% PEG-8000 · 1 M NaCl · pH 8.0</span>
+                    <span>·</span>
+                    <span><span class="storage-tag">Store at 4 °C (no freeze)</span></span>
+                  </div>
+                </div>
+                <div class="recipe-controls">
+                  <button type="button" class="scale-btn" data-target-vol="10">10 mL</button>
+                  <button type="button" class="scale-btn" data-target-vol="25">25 mL</button>
+                  <button type="button" class="scale-btn active" data-target-vol="50">50 mL</button>
+                  <button type="button" class="scale-btn" data-target-vol="100">100 mL</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="proto-table">
+                  <thead>
+                    <tr>
+                      <th class="col-check"></th>
+                      <th>Component</th>
+                      <th>Final Conc.</th>
+                      <th>Stock</th>
+                      <th class="col-num">for <span data-vol-label>50 mL</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="col-check"><input class="proto-check" type="checkbox" aria-label="PEG-8000 amount" /></td>
+                      <td>PEG-8000<sub class="state">(s)</sub></td>
+                      <td class="mono">18% (w/v)</td>
+                      <td>Powder</td>
+                      <td class="col-num" data-amt="9" data-unit="g">9 g</td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl amount" /></td>
+                      <td>NaCl<sub class="state">(aq)</sub></td>
+                      <td class="mono">1.0 M</td>
+                      <td class="mono">5 M</td>
+                      <td class="col-num" data-amt="10" data-unit="mL">10 mL</td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris-HCl amount" /></td>
+                      <td>Tris-HCl (pH 8.0)<sub class="state">(aq)</sub></td>
+                      <td class="mono">10 mM</td>
+                      <td class="mono">1 M</td>
+                      <td class="col-num" data-amt="500" data-unit="µL">500 µL</td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="proto-check" type="checkbox" aria-label="EDTA amount" /></td>
+                      <td>EDTA (pH 8.0)<sub class="state">(aq)</sub></td>
+                      <td class="mono">1 mM</td>
+                      <td class="mono">0.5 M</td>
+                      <td class="col-num" data-amt="100" data-unit="µL">100 µL</td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tween-20 amount" /></td>
+                      <td>Tween-20<sub class="state">(aq)</sub><span class="cat-no mono">or neat 100% (0.055%): <span data-amt="27.5" data-unit="µL">27.5 µL</span></span></td>
+                      <td class="mono">0.05% (v/v)</td>
+                      <td class="mono">10% (v/v)</td>
+                      <td class="col-num" data-amt="250" data-unit="µL">250 µL</td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ProClin 300 amount" /></td>
+                      <td>ProClin™ 300<sub class="state">(l)</sub> <span class="opt-badge">optional</span></td>
+                      <td class="mono">0.05% (v/v)</td>
+                      <td class="mono">100%</td>
+                      <td class="col-num" data-amt="25" data-unit="µL">25 µL</td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Washed Sera-Mag SpeedBeads" /></td>
+                      <td><strong>Sera-Mag™ SpeedBeads</strong><sub class="state">(aq)</sub> <span class="cat-no mono">TE-washed (2% v/v of stock)</span></td>
+                      <td class="mono">1 mg/mL</td>
+                      <td class="mono">50 mg/mL</td>
+                      <td class="col-num" data-amt="1" data-unit="mL">1 mL</td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Nuclease-free water" /></td>
+                      <td>Nuclease-free H₂O<sub class="state">(l)</sub></td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td class="col-num" data-kind="to-vol" data-prefix="to " data-unit="mL">to 50 mL</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="sb-table-head">Common Published Buffer Variants (Tuning Size Cutoff)</p>
+              <div class="table-wrap">
+                <table class="proto-table">
+                  <thead>
+                    <tr>
+                      <th>Formulation</th>
+                      <th>PEG-8000 / NaCl</th>
+                      <th>Additive / Beads</th>
+                      <th>Cutoff Behavior vs. AMPure XP</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="sb-highlight-row"><td><strong>Rohland &amp; Reich (2012)</strong><br /><span style="font-weight:400; color:var(--ink-muted);">Serapure / Jolivet &amp; Foley</span></td><td class="mono">18% (w/v) · 1.0 M</td><td class="mono">0.05–0.055% Tween-20 · 1 mg/mL</td><td>Close drop-in equivalent across <code>0.5×–1.8×</code></td></tr>
+                    <tr><td><strong>DeAngelis et al. (1995)</strong><br /><span style="font-weight:400; color:var(--ink-muted);">US 5,705,628 classic</span></td><td class="mono">20% (w/v) · 2.5 M</td><td class="mono">high crowding / ionic strength</td><td>Shifts cutoff to <strong>shorter bp</strong> at the same ratio</td></tr>
+                    <tr><td><strong>Custom PEG titration</strong></td><td class="mono">16–22% (w/v) · 1–2.5 M</td><td class="mono">match TE + Tween-20</td><td>Lower PEG % selects larger DNA; higher captures shorter</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="recipe-card" id="diy-prep">
+              <div class="proto-section-heading">
+                <h2>Preparation &amp; Calibration</h2>
+                <span class="timing-label">TIMING ~30–40 min</span>
+              </div>
+              <ol class="steps-list">
+                <li><span class="step-key">Wash beads (remove NaN₃):</span> Vortex <strong>Sera-Mag SpeedBeads</strong> thoroughly. Transfer <strong data-amt="1" data-unit="mL">1 mL</strong> to a microcentrifuge tube, capture on magnet, discard supernatant (azide-containing — dispose per EHS, not into copper/lead drains), wash <strong>2× with 1 mL 1× TE (pH 8.0)</strong>, and resuspend in <strong data-amt="1" data-unit="mL">1 mL</strong> <code>1× TE</code>.</li>
+                <li><span class="step-key">Dissolve PEG-8000 buffer:</span> Combine <strong data-amt="9" data-unit="g">9 g</strong> <strong>PEG-8000</strong>, <strong data-amt="10" data-unit="mL">10 mL</strong> <strong>5 M NaCl</strong>, <strong data-amt="500" data-unit="µL">500 µL</strong> <strong>1 M Tris-HCl (pH 8.0)</strong>, and <strong data-amt="100" data-unit="µL">100 µL</strong> <strong>0.5 M EDTA (pH 8.0)</strong> with ~<strong data-amt="20" data-unit="mL">20 mL</strong> nuclease-free H₂O. Mix gently with warm water bath (≤50 °C) until completely clear — <em>cool to RT before adding beads</em>.</li>
+                <li><span class="step-key">Add detergent &amp; volume:</span> Add <strong data-amt="250" data-unit="µL">250 µL</strong> <strong>10% Tween-20</strong> (or <strong data-amt="27.5" data-unit="µL">27.5 µL</strong> neat; plus optional <strong data-amt="25" data-unit="µL">25 µL</strong> ProClin™ 300) and top up with nuclease-free H₂O to <strong data-amt="49" data-unit="mL">49 mL</strong>. Swirl gently to minimize foam.</li>
+                <li><span class="step-key">Combine &amp; store:</span> Add the <strong data-amt="1" data-unit="mL">1 mL</strong> washed bead suspension (final <strong data-kind="to-vol" data-prefix="" data-unit="mL">50 mL</strong>). Invert/vortex until uniformly brown. Protect from light or aliquot and <strong>store at 4 °C</strong> (do <em>not</em> freeze; equilibrate 30 min at RT and vortex before each use — homemade beads settle slightly faster than commercial AMPure XP).</li>
+              </ol>
+              <div class="qc-box"><strong>Mandatory Ladder QC</strong>Before using on precious libraries, run a <strong>50 bp or 100 bp DNA ladder</strong> side-by-side against commercial AMPure XP at <code>0.5×</code>, <code>0.8×</code>, <code>1.0×</code>, and <code>1.8×</code> on TapeStation/Bioanalyzer or agarose gel. Adjust PEG-8000 (<code>±1–2%</code>) if the cutoff curve shifts noticeably.</div>
+            </section>
+          </div>
+
+          <!-- Page 5: Comparison Tables, Notes & References -->
           <section class="recipe-card page-break-print" id="comparison">
             <div class="proto-section-heading">
               <h2>Purification Methods &amp; Nucleic Acid Scope</h2>
@@ -1002,6 +1472,10 @@
             <ol class="ref-list">
               <li>Lis, J. T. &amp; Schleif, R. Size fractionation of double-stranded DNA by precipitation with polyethylene glycol. <em>Nucleic Acids Res.</em> <strong>2</strong>(3), 383–389 (1975).</li>
               <li>Lerman, L. S. A transition to a compact form of DNA in polymer solutions. <em>Proc. Natl. Acad. Sci. U.S.A.</em> <strong>68</strong>(8), 1886–1890 (1971).</li>
+              <li>DeAngelis, M. M., Wang, D. G. &amp; Hawkins, T. L. Solid-phase reversible immobilization for the isolation of PCR products. <em>Nucleic Acids Res.</em> <strong>23</strong>(22), 4742–4743 (1995); <a href="https://patents.google.com/patent/US5705628A/en" target="_blank" rel="noopener">US Patent 5,705,628</a> (expired Sept 2014).</li>
+              <li>Rohland, N. &amp; Reich, D. Cost-effective, high-throughput DNA sequencing libraries for multiplexed target capture. <em>Genome Res.</em> <strong>22</strong>(5), 939–946 (2012).</li>
+              <li>Jolivet, P. &amp; Foley, J. W. <em>SPRI bead mix</em> protocol (2015). <a href="https://dx.doi.org/10.17504/protocols.io.bnz4mf8w" target="_blank" rel="noopener">doi:10.17504/protocols.io.bnz4mf8w</a>.</li>
+              <li>Oberacker, P. <em>et al.</em> Bio-On-Magnetic-Beads (BOMB): Open platform for high-throughput nucleic acid extraction and manipulation. <em>PLOS Biol.</em> <strong>17</strong>(1), e3000107 (2019); <a href="https://bomb.bio" target="_blank" rel="noopener">bomb.bio</a>.</li>
               <li>Eamon’s Blog: <a href="https://www.fanyiming.life/?p=14745" target="_blank" rel="noopener">磁珠回收DNA和片段筛选</a> (Aug 19, 2026) — PEG carry-over intuition &amp; adapter-ligation buffer pitfall.</li>
               <li>Yeasen Technical Note: <a href="https://www.yeasen.com/solutiondetail/65" target="_blank" rel="noopener">浅谈DNA磁珠的作用原理</a>.</li>
               <li>Zhihu Column: <a href="https://zhuanlan.zhihu.com/p/148423335" target="_blank" rel="noopener">磁珠吸附DNA和片段筛选原理</a>.</li>
