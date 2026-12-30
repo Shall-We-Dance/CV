@@ -1017,15 +1017,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
   color: var(--accent);
 }
 
-.howto-eyebrow-link {
-  text-decoration: none;
-}
-
-.howto-eyebrow-link:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-}
-
 .howto-note {
   font-size: 11.5px;
   color: var(--ink-muted);

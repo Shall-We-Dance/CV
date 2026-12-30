@@ -13,8 +13,8 @@ Internal maintenance documentation for AI agents working on this repository.
 
 - Static HTML/CSS/vanilla JS site hosted on GitHub Pages (`.nojekyll` present, custom domain `liuhj.org` via `CNAME`).
 - `index.html`, `styles.css`, `app.js` — Homepage (hero, publications, software, wet-lab protocols summary grid linking to `/protocols/` and each category section `#<slug>`, standalone `How-To & Guides` section, reachout card, education, experience, honors/teaching/conferences, skills, links).
-- `protocols/index.html` & `protocols/catalog.js` — Dedicated searchable wet-lab protocol archive (`/protocols/`) and **single source of truth** metadata catalog consumed by both `app.js` and `protocols/index.html`.
-- `protocols/*.html` (excluding `index.html`) — Standalone wet-lab protocol pages sharing `styles.css`, `protocols/protocol.css`, and `protocols/protocol.js`, with breadcrumbs and footers linking back to `index.html` and standard `<footer class="site-footer">` pointing to `liuhj.org`.
+- `protocols/index.html` & `protocols/catalog.js` — Dedicated searchable wet-lab protocol archive (`/protocols/`, single-row-per-protocol compact list, minimal copy, **wet-lab protocols only** — excludes writing/how-to guides) and **single source of truth** metadata catalog consumed by both `app.js` and `protocols/index.html`.
+- `protocols/*.html` (excluding `index.html`) — Standalone wet-lab protocol pages sharing `styles.css`, `protocols/protocol.css`, and `protocols/protocol.js`, with breadcrumbs and footers linking back to `index.html` (writing/how-to guides like `guideline.html` link back to `../index.html#how-to`) and standard `<footer class="site-footer">` pointing to `liuhj.org`.
 - `files/Hongjiang_Liu_CV.pdf` — Author's compiled LaTeX CV PDF (**never overwrite** via automated scripts).
 - `files/protocols/*.pdf` — Printable US Letter PDFs generated from each standalone `protocols/*.html` (excluding `index.html`) via headless Chrome.
 - `README.md` — Public technical overview (keep focused on stack/structure, and keep protocol/page counts in sync with `protocols/catalog.js`).

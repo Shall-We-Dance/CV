@@ -173,18 +173,19 @@ class SiteTests(unittest.TestCase):
         p.locator('.protocol-card-head-link[href="protocols/index.html#core-benchwork"] .protocol-title').click()
         p.wait_for_url(f"{self.origin}/protocols/index.html#core-benchwork")
         self.assertTrue(p.locator("section#core-benchwork").is_visible())
-        self.assertEqual(p.locator("#archive-sections .archive-section").count(), 7)
-        self.assertEqual(p.locator("#archive-sections .archive-card").count(), 20)
+        self.assertEqual(p.locator("#archive-sections .archive-section").count(), 6)
+        self.assertEqual(p.locator("#archive-sections .archive-row").count(), 19)
+        self.assertEqual(p.locator("section#how-to").count(), 0)
         # Search filters to matching protocols and restores when cleared.
         search = p.locator("#archive-search")
         search.fill("SPRI")
-        self.assertEqual(p.locator("#archive-sections .archive-card").count(), 1)
-        self.assertIn("SPRI / AMPure XP", p.locator("#archive-sections .archive-card-title").inner_text())
+        self.assertEqual(p.locator("#archive-sections .archive-row").count(), 1)
+        self.assertIn("SPRI / AMPure XP", p.locator("#archive-sections .archive-row-title").inner_text())
         p.locator("#archive-search-clear").click()
-        self.assertEqual(p.locator("#archive-sections .archive-card").count(), 20)
+        self.assertEqual(p.locator("#archive-sections .archive-row").count(), 19)
         # Status filter & category pill filtering.
         p.locator('[data-status-filter="upcoming"]').click()
-        self.assertEqual(p.locator("#archive-sections .archive-card").count(), 0)
+        self.assertEqual(p.locator("#archive-sections .archive-row").count(), 0)
         self.assertGreater(p.locator(".archive-upcoming-chip").count(), 0)
         p.locator('[data-status-filter="all"]').click()
         p.locator('.archive-cat-pill[data-cat="buffers"]').click()
@@ -194,10 +195,12 @@ class SiteTests(unittest.TestCase):
         # Mobile horizontal overflow check on archive.
         p.set_viewport_size({"width": 360, "height": 800})
         self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
-        # Spot-check protocol footer parity and archive breadcrumb links.
+        # Spot-check protocol footer parity, guide separation, and archive breadcrumb links.
         self.visit("protocols/dna-fish.html")
         self.assertEqual(p.locator("footer.site-footer").count(), 1)
         self.assertEqual(p.locator('.proto-breadcrumb a[href="index.html"]').count(), 1)
+        self.visit("protocols/guideline.html")
+        self.assertEqual(p.locator('.proto-breadcrumb a[href="../index.html#how-to"]').count(), 1)
 
     def test_protocol_exports_leave_cv_untouched(self):
         with TemporaryDirectory() as folder:

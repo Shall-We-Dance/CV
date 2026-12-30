@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../styles.css?v=20261230-1" />
+  <link rel="stylesheet" href="../styles.css?v=20261230-2" />
 
   <!-- Prevent flash of wrong theme before CSS paints -->
   <script>
@@ -462,58 +462,72 @@
       color: var(--accent);
     }
 
-    /* Expanded Protocol Cards */
-    .archive-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .archive-card {
+    /* Compact Single-Row Protocol List */
+    .archive-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: 18px 20px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
-      transition: border-color 0.16s ease, transform 0.16s ease;
+      overflow: hidden;
     }
 
-    .archive-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .archive-card-top {
+    .archive-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px 24px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.14s ease;
     }
 
-    .archive-card-title {
+    .archive-row:last-child {
+      border-bottom: none;
+    }
+
+    .archive-row:hover {
+      background: var(--bg-subtle);
+    }
+
+    .archive-row-main {
+      min-width: 0;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .archive-row-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+    }
+
+    .archive-row-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       letter-spacing: -0.015em;
-      line-height: 1.32;
+      line-height: 1.3;
       color: var(--ink);
     }
 
-    .archive-card-title a {
+    .archive-row-title a {
       text-decoration: none;
       color: inherit;
     }
 
-    .archive-card-title a:hover {
+    .archive-row:hover .archive-row-title a,
+    .archive-row-title a:hover {
       color: var(--accent);
     }
 
     .archive-rev-pill {
       flex-shrink: 0;
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 4px;
       background: var(--accent-soft);
       color: var(--accent);
@@ -523,29 +537,21 @@
       white-space: nowrap;
     }
 
-    .archive-card-summary {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.54;
-      color: var(--ink-secondary);
-    }
-
-    .archive-card-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 8px;
+    .archive-meta-inline {
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--ink-muted);
+      white-space: nowrap;
     }
 
-    .archive-meta-chip {
-      padding: 1px 7px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+    .archive-row-summary {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
       color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .archive-tag-match {
@@ -553,34 +559,49 @@
       font-size: 10.5px;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 4px;
       width: fit-content;
+      margin-top: 2px;
     }
 
-    .archive-card-actions {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
+    .archive-row-side {
+      flex-shrink: 0;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .archive-row-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      min-width: 82px;
+      text-align: right;
+    }
+
+    .archive-row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .archive-open-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
+      gap: 4px;
+      padding: 4px 10px;
       border-radius: 6px;
       border: 1px solid rgba(179, 27, 27, 0.35);
       background: var(--accent-soft);
       color: var(--accent);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       text-decoration: none;
+      white-space: nowrap;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
@@ -597,15 +618,16 @@
     .archive-pdf-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
+      gap: 4px;
+      padding: 4px 9px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink-secondary);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       text-decoration: none;
+      white-space: nowrap;
       transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -757,8 +779,26 @@
         scroll-margin-top: calc(var(--header-h) + 16px);
       }
 
-      .archive-grid {
-        grid-template-columns: 1fr;
+      .archive-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 13px 15px;
+      }
+
+      .archive-row-summary {
+        white-space: normal;
+      }
+
+      .archive-row-side {
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border);
+      }
+
+      .archive-row-date {
+        min-width: 0;
+        text-align: left;
       }
     }
 
@@ -829,16 +869,15 @@
         padding: 8px 0 0;
       }
 
-      .archive-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+      .archive-list {
+        border-color: var(--border-strong);
       }
 
-      .archive-card,
+      .archive-row,
       .archive-upcoming-wrap {
         break-inside: avoid;
         page-break-inside: avoid;
-        padding: 10px 12px;
+        padding: 8px 10px;
       }
 
       .archive-section {
@@ -846,7 +885,7 @@
         margin-bottom: 0;
       }
 
-      .archive-card-actions {
+      .archive-row-actions {
         display: none;
       }
     }
@@ -885,12 +924,8 @@
       </nav>
 
       <header class="archive-hero">
-        <p class="archive-eyebrow mono">Wet Lab Archive · Open Access</p>
+        <p class="archive-eyebrow mono">Wet Lab Archive</p>
         <h1 class="archive-title">Wet Lab Protocols</h1>
-        <p class="archive-subtitle">
-          Bench-ready molecular biology, genomics, and imaging workflows — organized with interactive reagent scalers,
-          SDS-verified GHS hazard icons, RDKit-rendered structures, and printable US Letter PDFs.
-        </p>
         <div class="archive-stats mono" id="archive-stats">
           <a class="archive-license-link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0">
             <img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" />
@@ -909,8 +944,8 @@
               id="archive-search"
               class="archive-search-input"
               type="search"
-              placeholder="Search protocols, reagents, buffers, assays… (e.g. SPRI, Triton, DH5α)"
-              aria-label="Search protocols, reagents, buffers, and assays"
+              placeholder="Search protocols, reagents, assays…"
+              aria-label="Search protocols, reagents, and assays"
               autocomplete="off"
               spellcheck="false"
             />
@@ -935,7 +970,7 @@
 
       <div id="archive-empty" class="archive-empty" hidden>
         <p class="archive-empty-title" id="archive-empty-title">No protocols matched your search.</p>
-        <p class="archive-empty-desc">Try searching by assay name, reagent (e.g., PEG, SDS, Tris, formamide), organism, or clear your filters to browse all categories.</p>
+        <p class="archive-empty-desc">Try another keyword or reset filters.</p>
         <button id="archive-reset-btn" type="button" class="btn-secondary">Reset filters</button>
       </div>
 
@@ -981,7 +1016,6 @@
   <script>
     (function () {
       var catalog = window.PROTOCOLS_CATALOG || [];
-      var guides = window.HOWTO_GUIDES || [];
 
       var searchInput = document.getElementById('archive-search');
       var clearBtn = document.getElementById('archive-search-clear');
@@ -1053,15 +1087,11 @@
 
       function initStats() {
         var totalProtocols = catalog.reduce(function (sum, c) { return sum + (c.available || []).length; }, 0);
-        var totalGuides = guides.length;
         var totalUpcoming = catalog.reduce(function (sum, c) { return sum + (c.upcoming || []).length; }, 0);
-        var totalPdfs = totalProtocols + totalGuides;
 
         var pills = [
           { text: totalProtocols + ' protocols', accent: true },
-          { text: totalGuides + (totalGuides === 1 ? ' guide' : ' guides') },
           { text: catalog.length + ' categories' },
-          { text: totalPdfs + ' PDFs' },
           { text: totalUpcoming + ' upcoming' }
         ];
 
@@ -1081,10 +1111,6 @@
           var active = state.category === c.slug;
           html += '<button type="button" class="archive-cat-pill' + (active ? ' active' : '') + '" data-cat="' + esc(c.slug) + '" aria-pressed="' + active + '">' + esc(c.title) + '</button>';
         });
-        if (guides.length) {
-          var activeGuide = state.category === 'how-to';
-          html += '<button type="button" class="archive-cat-pill' + (activeGuide ? ' active' : '') + '" data-cat="how-to" aria-pressed="' + activeGuide + '">How-To &amp; Guides</button>';
-        }
         catPillsEl.innerHTML = html;
 
         catPillsEl.querySelectorAll('[data-cat]').forEach(function (btn) {
@@ -1119,24 +1145,27 @@
         return { match: true, tagHit: tagHit };
       }
 
-      function renderCard(item, tagHit, isGuide) {
+      function renderRow(item, tagHit) {
         var summary = item.summary || item.desc || '';
-        var metaHtml = '<span class="archive-meta-chip">Updated ' + esc(item.updated) + '</span>';
-        if (item.meta) metaHtml += '<span class="archive-meta-chip">' + esc(item.meta) + '</span>';
-        var tagHtml = tagHit ? '<span class="archive-tag-match">Matched tag: ' + esc(tagHit) + '</span>' : '';
-        var openLabel = isGuide ? 'Open Guide →' : 'Open Protocol →';
+        var metaInline = item.meta ? '<span class="archive-meta-inline">' + esc(item.meta) + '</span>' : '';
+        var tagHtml = tagHit ? '<span class="archive-tag-match">Tag: ' + esc(tagHit) + '</span>' : '';
         return (
-          '<article class="archive-card">' +
-            '<div class="archive-card-top">' +
-              '<h3 class="archive-card-title"><a href="' + esc(item.file) + '">' + esc(item.title) + '</a></h3>' +
-              '<span class="archive-rev-pill">' + esc(item.rev) + '</span>' +
+          '<article class="archive-row">' +
+            '<div class="archive-row-main">' +
+              '<div class="archive-row-title-line">' +
+                '<h3 class="archive-row-title"><a href="' + esc(item.file) + '">' + esc(item.title) + '</a></h3>' +
+                '<span class="archive-rev-pill">' + esc(item.rev) + '</span>' +
+                metaInline +
+              '</div>' +
+              '<p class="archive-row-summary">' + esc(summary) + '</p>' +
+              tagHtml +
             '</div>' +
-            '<p class="archive-card-summary">' + esc(summary) + '</p>' +
-            '<div class="archive-card-meta">' + metaHtml + '</div>' +
-            tagHtml +
-            '<div class="archive-card-actions">' +
-              '<a class="archive-open-btn" href="' + esc(item.file) + '">' + openLabel + '</a>' +
-              '<a class="archive-pdf-btn" href="../files/protocols/' + esc(item.pdf) + '" target="_blank" rel="noopener">' + PDF_ICON + '<span>PDF</span></a>' +
+            '<div class="archive-row-side">' +
+              '<span class="archive-row-date">' + esc(item.updated) + '</span>' +
+              '<div class="archive-row-actions">' +
+                '<a class="archive-open-btn" href="' + esc(item.file) + '">Open →</a>' +
+                '<a class="archive-pdf-btn" href="../files/protocols/' + esc(item.pdf) + '" target="_blank" rel="noopener">' + PDF_ICON + '<span>PDF</span></a>' +
+              '</div>' +
             '</div>' +
           '</article>'
         );
@@ -1153,7 +1182,6 @@
         var totalAvailAll = catalog.reduce(function (s, c) { return s + (c.available || []).length; }, 0);
         var shownAvail = 0;
         var shownUpcoming = 0;
-        var shownGuides = 0;
         var html = '';
 
         catalog.forEach(function (cat) {
@@ -1199,15 +1227,14 @@
                   '<button type="button" class="archive-anchor-btn" data-copy-anchor="' + esc(cat.slug) + '" title="Copy link to ' + esc(cat.title) + '">#</button>' +
                 '</div>' +
                 '<h2 class="archive-section-title">' + esc(cat.title) + '</h2>' +
-                '<p class="archive-section-desc">' + esc(cat.desc) + '</p>' +
               '</div>' +
               '<span class="archive-section-count mono' + (matchedAvail.length ? ' has-avail' : '') + '">' + badgeParts.join(' · ') + '</span>' +
             '</div>';
 
           if (matchedAvail.length) {
-            html += '<div class="archive-grid">';
+            html += '<div class="archive-list">';
             matchedAvail.forEach(function (entry) {
-              html += renderCard(entry.item, entry.tagHit, false);
+              html += renderRow(entry.item, entry.tagHit);
             });
             html += '</div>';
           }
@@ -1215,10 +1242,7 @@
           if (matchedUpcoming.length) {
             var solo = matchedAvail.length === 0;
             html += '<div class="archive-upcoming-wrap' + (solo ? ' solo' : '') + '">';
-            html += '<span class="archive-upcoming-label mono">Planned / Available on Request</span>';
-            if (solo && state.status !== 'upcoming' && !hasQuery) {
-              html += '<p class="archive-upcoming-note">Web pages are being drafted — feel free to reach out below if you need local notes for any of these assays.</p>';
-            }
+            html += '<span class="archive-upcoming-label mono">Upcoming · On Request</span>';
             html += '<div class="archive-upcoming-chips">';
             matchedUpcoming.forEach(function (u) {
               html += '<span class="archive-upcoming-chip' + (u.matched ? ' matched' : '') + '">' + esc(u.name) + '</span>';
@@ -1228,37 +1252,6 @@
 
           html += '</section>';
         });
-
-        // How-To & Guides section
-        if (guides.length && state.status !== 'upcoming' && (state.category === 'all' || state.category === 'how-to')) {
-          var matchedGuides = [];
-          guides.forEach(function (g) {
-            var res = matchesItem(g, { title: 'How-To & Guides', category: 'Standards & Templates' }, tokens);
-            if (res.match) matchedGuides.push({ item: g, tagHit: res.tagHit });
-          });
-
-          if (matchedGuides.length) {
-            shownGuides = matchedGuides.length;
-            html += '<section class="archive-section" id="how-to">';
-            html +=
-              '<div class="archive-section-head">' +
-                '<div class="archive-section-head-left">' +
-                  '<div class="archive-section-eyebrow-row">' +
-                    '<span class="archive-section-eyebrow mono">Standards &amp; Templates</span>' +
-                    '<button type="button" class="archive-anchor-btn" data-copy-anchor="how-to" title="Copy link to How-To &amp; Guides">#</button>' +
-                  '</div>' +
-                  '<h2 class="archive-section-title">How-To &amp; Guides</h2>' +
-                  '<p class="archive-section-desc">Notes on formatting, reagent checklists, safety badges, and structuring reproducible lab protocols.</p>' +
-                '</div>' +
-                '<span class="archive-section-count mono has-avail">' + matchedGuides.length + (matchedGuides.length === 1 ? ' guide' : ' guides') + '</span>' +
-              '</div>' +
-              '<div class="archive-grid">';
-            matchedGuides.forEach(function (entry) {
-              html += renderCard(entry.item, entry.tagHit, true);
-            });
-            html += '</div></section>';
-          }
-        }
 
         sectionsEl.innerHTML = html;
 
@@ -1272,7 +1265,7 @@
           });
         });
 
-        var hasResults = shownAvail + shownUpcoming + shownGuides > 0;
+        var hasResults = shownAvail + shownUpcoming > 0;
         emptyEl.hidden = hasResults;
         if (!hasResults) {
           emptyTitleEl.textContent = state.query.trim()
@@ -1282,10 +1275,7 @@
 
         var parts = [];
         if (state.status !== 'upcoming') {
-          parts.push('Showing ' + shownAvail + ' of ' + totalAvailAll + ' protocols');
-        }
-        if (shownGuides) {
-          parts.push(shownGuides + (shownGuides === 1 ? ' guide' : ' guides'));
+          parts.push(shownAvail + ' / ' + totalAvailAll + ' protocols');
         }
         if (state.status !== 'available' && (shownUpcoming || state.status === 'upcoming')) {
           parts.push(shownUpcoming + ' upcoming');
