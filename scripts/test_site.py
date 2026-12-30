@@ -185,8 +185,10 @@ class SiteTests(unittest.TestCase):
         # Search filters to matching protocols and restores when cleared.
         search = p.locator("#archive-search")
         search.fill("SPRI")
-        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 1)
-        self.assertIn("SPRI / AMPure XP", p.locator("#archive-sections .archive-row-title").inner_text())
+        titles = p.locator("#archive-sections .archive-row-title").all_inner_texts()
+        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 2)
+        self.assertIn("SPRI / AMPure XP Beads Purification", titles)
+        self.assertIn("Native ATAC-seq", titles)
         p.locator("#archive-search-clear").click()
         self.assertEqual(p.locator("#archive-sections article.archive-row").count(), count)
         # Category pill filtering.
