@@ -4,6 +4,8 @@
 
 .proto-site-header .brand-sub {
   display: inline;
+  color: var(--accent);
+  letter-spacing: 0.04em;
 }
 
 .proto-site-header .header-inner {
@@ -1734,6 +1736,8 @@ html[data-theme="dark"] .premix-table tbody tr.premix-member td {
 
   .proto-site-header .brand-sub {
   display: inline;
+  color: var(--accent);
+  letter-spacing: 0.04em;
 }
 
 .proto-site-header .header-inner {

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261230-4" />
-  <link rel="stylesheet" href="protocol.css?v=20261230-3" />
+  <link rel="stylesheet" href="../styles.css?v=20261230-6" />
+  <link rel="stylesheet" href="protocol.css?v=20261230-4" />
   <style>
     /* Scoped palette for SPRI beads mechanism & double-selection SVGs */
     .sb-fig {
@@ -542,10 +542,10 @@
 <body>
   <header class="site-header proto-site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="../index.html">
-        <span class="brand-name">Hongjiang Liu</span>
-        <span class="brand-sub mono">Protocols</span>
-      </a>
+      <div class="brand">
+        <a class="brand-name" href="../index.html">Hongjiang Liu</a>
+        <a class="brand-sub mono" href="index.html">Protocols</a>
+      </div>
       <div class="header-right">
         <a href="../index.html" class="proto-home-btn">← Home</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
@@ -1056,20 +1056,58 @@
                   <g clip-path="url(#sb-tube-c1)">
                     <rect x="42" y="96" width="44" height="58" fill="var(--b-liq-0)" />
                     <line x1="42" y1="96" x2="86" y2="96" stroke="var(--b-sub)" stroke-width="0.7" opacity="0.5" />
-                    <line x1="49" y1="103" x2="79" y2="103" stroke="var(--b-big)" stroke-width="2.5" stroke-linecap="round" />
-                    <line x1="51" y1="112" x2="71" y2="112" stroke="var(--b-tgt)" stroke-width="2.1" stroke-linecap="round" />
-                    <line x1="55" y1="120" x2="74" y2="120" stroke="var(--b-tgt)" stroke-width="2.1" stroke-linecap="round" />
-                    <line x1="56" y1="128" x2="64" y2="128" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
-                    <line x1="63" y1="135" x2="70" y2="135" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                    <g class="sb-mini-dna">
+                      <line x1="56.67" y1="100.60" x2="56.67" y2="103.40" stroke="var(--b-big)" stroke-width="0.6" opacity="0.45" />
+                      <line x1="64.00" y1="100.60" x2="64.00" y2="103.40" stroke="var(--b-big)" stroke-width="0.6" opacity="0.45" />
+                      <line x1="71.33" y1="100.60" x2="71.33" y2="103.40" stroke="var(--b-big)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M53.00,102.00 L53.42,101.68 L53.85,101.36 L54.27,101.07 L54.69,100.81 L55.12,100.58 L55.54,100.41 L55.96,100.28 L56.38,100.21 L56.81,100.20 L57.23,100.25 L57.65,100.36 L58.08,100.52 L58.50,100.73 L58.92,100.98 L59.35,101.26 L59.77,101.57 L60.19,101.89 L60.62,102.22 L61.04,102.54 L61.46,102.84 L61.88,103.11 L62.31,103.35 L62.73,103.54 L63.15,103.68 L63.58,103.77 L64.00,103.80 L64.42,103.77 L64.85,103.68 L65.27,103.54 L65.69,103.35 L66.12,103.11 L66.54,102.84 L66.96,102.54 L67.38,102.22 L67.81,101.89 L68.23,101.57 L68.65,101.26 L69.08,100.98 L69.50,100.73 L69.92,100.52 L70.35,100.36 L70.77,100.25 L71.19,100.20 L71.62,100.21 L72.04,100.28 L72.46,100.41 L72.88,100.58 L73.31,100.81 L73.73,101.07 L74.15,101.36 L74.58,101.68 L75.00,102.00" fill="none" stroke="var(--b-big)" stroke-width="0.98" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M53.00,102.00 L53.42,102.32 L53.85,102.64 L54.27,102.93 L54.69,103.19 L55.12,103.42 L55.54,103.59 L55.96,103.72 L56.38,103.79 L56.81,103.80 L57.23,103.75 L57.65,103.64 L58.08,103.48 L58.50,103.27 L58.92,103.02 L59.35,102.74 L59.77,102.43 L60.19,102.11 L60.62,101.78 L61.04,101.46 L61.46,101.16 L61.88,100.89 L62.31,100.65 L62.73,100.46 L63.15,100.32 L63.58,100.23 L64.00,100.20 L64.42,100.23 L64.85,100.32 L65.27,100.46 L65.69,100.65 L66.12,100.89 L66.54,101.16 L66.96,101.46 L67.38,101.78 L67.81,102.11 L68.23,102.43 L68.65,102.74 L69.08,103.02 L69.50,103.27 L69.92,103.48 L70.35,103.64 L70.77,103.75 L71.19,103.80 L71.62,103.79 L72.04,103.72 L72.46,103.59 L72.88,103.42 L73.31,103.19 L73.73,102.93 L74.15,102.64 L74.58,102.32 L75.00,102.00" fill="none" stroke="var(--b-big)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <g class="sb-mini-dna">
+                      <line x1="56.50" y1="109.83" x2="56.50" y2="112.17" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <line x1="63.50" y1="109.83" x2="63.50" y2="112.17" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M53.00,111.00 L53.42,110.72 L53.85,110.44 L54.27,110.19 L54.70,109.96 L55.12,109.78 L55.55,109.64 L55.97,109.54 L56.39,109.50 L56.82,109.52 L57.24,109.58 L57.67,109.70 L58.09,109.87 L58.52,110.07 L58.94,110.31 L59.36,110.58 L59.79,110.86 L60.21,111.14 L60.64,111.42 L61.06,111.69 L61.48,111.93 L61.91,112.13 L62.33,112.30 L62.76,112.42 L63.18,112.48 L63.61,112.50 L64.03,112.46 L64.45,112.36 L64.88,112.22 L65.30,112.04 L65.73,111.81 L66.15,111.56 L66.58,111.28 L67.00,111.00" fill="none" stroke="var(--b-tgt)" stroke-width="0.89" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M53.00,111.00 L53.42,111.28 L53.85,111.56 L54.27,111.81 L54.70,112.04 L55.12,112.22 L55.55,112.36 L55.97,112.46 L56.39,112.50 L56.82,112.48 L57.24,112.42 L57.67,112.30 L58.09,112.13 L58.52,111.93 L58.94,111.69 L59.36,111.42 L59.79,111.14 L60.21,110.86 L60.64,110.58 L61.06,110.31 L61.48,110.07 L61.91,109.87 L62.33,109.70 L62.76,109.58 L63.18,109.52 L63.61,109.50 L64.03,109.54 L64.45,109.64 L64.88,109.78 L65.30,109.96 L65.73,110.19 L66.15,110.44 L66.58,110.72 L67.00,111.00" fill="none" stroke="var(--b-tgt)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <g class="sb-mini-dna">
+                      <line x1="63.00" y1="117.83" x2="63.00" y2="120.17" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <line x1="70.00" y1="117.83" x2="70.00" y2="120.17" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M59.50,119.00 L59.92,118.72 L60.35,118.44 L60.77,118.19 L61.20,117.96 L61.62,117.78 L62.05,117.64 L62.47,117.54 L62.89,117.50 L63.32,117.52 L63.74,117.58 L64.17,117.70 L64.59,117.87 L65.02,118.07 L65.44,118.31 L65.86,118.58 L66.29,118.86 L66.71,119.14 L67.14,119.42 L67.56,119.69 L67.98,119.93 L68.41,120.13 L68.83,120.30 L69.26,120.42 L69.68,120.48 L70.11,120.50 L70.53,120.46 L70.95,120.36 L71.38,120.22 L71.80,120.04 L72.23,119.81 L72.65,119.56 L73.08,119.28 L73.50,119.00" fill="none" stroke="var(--b-tgt)" stroke-width="0.89" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M59.50,119.00 L59.92,119.28 L60.35,119.56 L60.77,119.81 L61.20,120.04 L61.62,120.22 L62.05,120.36 L62.47,120.46 L62.89,120.50 L63.32,120.48 L63.74,120.42 L64.17,120.30 L64.59,120.13 L65.02,119.93 L65.44,119.69 L65.86,119.42 L66.29,119.14 L66.71,118.86 L67.14,118.58 L67.56,118.31 L67.98,118.07 L68.41,117.87 L68.83,117.70 L69.26,117.58 L69.68,117.52 L70.11,117.50 L70.53,117.54 L70.95,117.64 L71.38,117.78 L71.80,117.96 L72.23,118.19 L72.65,118.44 L73.08,118.72 L73.50,119.00" fill="none" stroke="var(--b-tgt)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <g class="sb-mini-dna">
+                      <line x1="61.00" y1="126.57" x2="61.00" y2="128.43" stroke="var(--b-sm)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M57.25,127.50 L57.67,127.24 L58.08,126.99 L58.50,126.77 L58.92,126.57 L59.33,126.42 L59.75,126.31 L60.17,126.26 L60.58,126.26 L61.00,126.31 L61.42,126.42 L61.83,126.57 L62.25,126.77 L62.67,126.99 L63.08,127.24 L63.50,127.50 L63.92,127.76 L64.33,128.01 L64.75,128.23" fill="none" stroke="var(--b-sm)" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M57.25,127.50 L57.67,127.76 L58.08,128.01 L58.50,128.23 L58.92,128.43 L59.33,128.58 L59.75,128.69 L60.17,128.74 L60.58,128.74 L61.00,128.69 L61.42,128.58 L61.83,128.43 L62.25,128.23 L62.67,128.01 L63.08,127.76 L63.50,127.50 L63.92,127.24 L64.33,126.99 L64.75,126.77" fill="none" stroke="var(--b-sm)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <g class="sb-mini-dna">
+                      <line x1="64.50" y1="133.56" x2="64.50" y2="135.44" stroke="var(--b-sm)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M61.10,134.50 L61.52,134.27 L61.95,134.04 L62.38,133.83 L62.80,133.65 L63.23,133.50 L63.65,133.39 L64.08,133.32 L64.50,133.30 L64.92,133.32 L65.35,133.39 L65.78,133.50 L66.20,133.65 L66.62,133.83 L67.05,134.04 L67.47,134.27 L67.90,134.50" fill="none" stroke="var(--b-sm)" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M61.10,134.50 L61.52,134.73 L61.95,134.96 L62.38,135.17 L62.80,135.35 L63.23,135.50 L63.65,135.61 L64.08,135.68 L64.50,135.70 L64.92,135.68 L65.35,135.61 L65.78,135.50 L66.20,135.35 L66.62,135.17 L67.05,134.96 L67.47,134.73 L67.90,134.50" fill="none" stroke="var(--b-sm)" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
                   </g>
                   <path d="M44,67 L44,99 L60.5,145 Q64,152.5 67.5,145 L84,99 L84,67 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.35" />
                   <!-- Minimal legend under Tube 1 -->
                   <g class="m" font-size="5.5" font-weight="600">
-                    <line x1="25" y1="163" x2="43" y2="163" stroke="var(--b-big)" stroke-width="2.4" stroke-linecap="round" />
+                    <g class="sb-mini-dna">
+                      <line x1="28.60" y1="161.79" x2="28.60" y2="164.21" stroke="var(--b-big)" stroke-width="0.6" opacity="0.45" />
+                      <line x1="35.80" y1="161.79" x2="35.80" y2="164.21" stroke="var(--b-big)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M25.00,163.00 L25.42,162.72 L25.84,162.45 L26.26,162.19 L26.67,161.97 L27.09,161.77 L27.51,161.62 L27.93,161.52 L28.35,161.46 L28.77,161.45 L29.19,161.50 L29.60,161.60 L30.02,161.74 L30.44,161.92 L30.86,162.14 L31.28,162.39 L31.70,162.66 L32.12,162.94 L32.53,163.23 L32.95,163.50 L33.37,163.76 L33.79,163.99 L34.21,164.19 L34.63,164.35 L35.05,164.47 L35.47,164.53 L35.88,164.55 L36.30,164.51 L36.72,164.43 L37.14,164.29 L37.56,164.12 L37.98,163.90 L38.40,163.66 L38.81,163.39 L39.23,163.11 L39.65,162.83 L40.07,162.55 L40.49,162.29 L40.91,162.05 L41.33,161.85 L41.74,161.68 L42.16,161.55 L42.58,161.48 L43.00,161.45" fill="none" stroke="var(--b-big)" stroke-width="0.89" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M25.00,163.00 L25.42,163.28 L25.84,163.55 L26.26,163.81 L26.67,164.03 L27.09,164.23 L27.51,164.38 L27.93,164.48 L28.35,164.54 L28.77,164.55 L29.19,164.50 L29.60,164.40 L30.02,164.26 L30.44,164.08 L30.86,163.86 L31.28,163.61 L31.70,163.34 L32.12,163.06 L32.53,162.77 L32.95,162.50 L33.37,162.24 L33.79,162.01 L34.21,161.81 L34.63,161.65 L35.05,161.53 L35.47,161.47 L35.88,161.45 L36.30,161.49 L36.72,161.57 L37.14,161.71 L37.56,161.88 L37.98,162.10 L38.40,162.34 L38.81,162.61 L39.23,162.89 L39.65,163.17 L40.07,163.45 L40.49,163.71 L40.91,163.95 L41.33,164.15 L41.74,164.32 L42.16,164.45 L42.58,164.52 L43.00,164.55" fill="none" stroke="var(--b-big)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
                     <text x="47" y="165" fill="var(--b-big)">large</text>
-                    <line x1="25" y1="172" x2="38" y2="172" stroke="var(--b-tgt)" stroke-width="2.0" stroke-linecap="round" />
+                    <g class="sb-mini-dna">
+                      <line x1="30.75" y1="170.95" x2="30.75" y2="173.05" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <line x1="37.25" y1="170.95" x2="37.25" y2="173.05" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M27.50,172.00 L27.92,171.73 L28.34,171.47 L28.76,171.23 L29.18,171.02 L29.60,170.85 L30.02,170.73 L30.44,170.67 L30.85,170.65 L31.27,170.69 L31.69,170.79 L32.11,170.93 L32.53,171.12 L32.95,171.34 L33.37,171.60 L33.79,171.86 L34.21,172.14 L34.63,172.40 L35.05,172.66 L35.47,172.88 L35.89,173.07 L36.31,173.21 L36.73,173.31 L37.15,173.35 L37.56,173.33 L37.98,173.27 L38.40,173.15 L38.82,172.98 L39.24,172.77 L39.66,172.53 L40.08,172.27 L40.50,172.00" fill="none" stroke="var(--b-tgt)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M27.50,172.00 L27.92,172.27 L28.34,172.53 L28.76,172.77 L29.18,172.98 L29.60,173.15 L30.02,173.27 L30.44,173.33 L30.85,173.35 L31.27,173.31 L31.69,173.21 L32.11,173.07 L32.53,172.88 L32.95,172.66 L33.37,172.40 L33.79,172.14 L34.21,171.86 L34.63,171.60 L35.05,171.34 L35.47,171.12 L35.89,170.93 L36.31,170.79 L36.73,170.69 L37.15,170.65 L37.56,170.67 L37.98,170.73 L38.40,170.85 L38.82,171.02 L39.24,171.23 L39.66,171.47 L40.08,171.73 L40.50,172.00" fill="none" stroke="var(--b-tgt)" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
                     <text x="47" y="174" fill="var(--b-tgt)">target</text>
-                    <line x1="25" y1="181" x2="32" y2="181" stroke="var(--b-sm)" stroke-width="1.7" stroke-linecap="round" />
+                    <g class="sb-mini-dna">
+                      <line x1="34.00" y1="180.16" x2="34.00" y2="181.84" stroke="var(--b-sm)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M30.25,181.00 L30.67,180.76 L31.08,180.53 L31.50,180.32 L31.92,180.15 L32.33,180.00 L32.75,179.91 L33.17,179.86 L33.58,179.86 L34.00,179.91 L34.42,180.00 L34.83,180.15 L35.25,180.32 L35.67,180.53 L36.08,180.76 L36.50,181.00 L36.92,181.24 L37.33,181.47 L37.75,181.68" fill="none" stroke="var(--b-sm)" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M30.25,181.00 L30.67,181.24 L31.08,181.47 L31.50,181.68 L31.92,181.85 L32.33,182.00 L32.75,182.09 L33.17,182.14 L33.58,182.14 L34.00,182.09 L34.42,182.00 L34.83,181.85 L35.25,181.68 L35.67,181.47 L36.08,181.24 L36.50,181.00 L36.92,180.76 L37.33,180.53 L37.75,180.32" fill="none" stroke="var(--b-sm)" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
                     <text x="47" y="183" fill="var(--b-sm)">small</text>
                     <path d="M78,167.6 Q78,166 79.6,166 L81.9,166 Q83.5,166 83.5,167.6 L83.5,172 L78,172 Z" fill="var(--b-mag-n)" />
                     <path d="M78,172 L83.5,172 L83.5,176.4 Q83.5,178 81.9,178 L79.6,178 Q78,178 78,176.4 Z" fill="var(--b-mag-s)" />
@@ -1101,10 +1139,28 @@
                     <rect x="206" y="82" width="44" height="72" fill="var(--b-liq-mid)" />
                     <line x1="206" y1="82" x2="250" y2="82" stroke="var(--b-peg)" stroke-width="0.85" opacity="0.72" />
                     <ellipse cx="212" cy="98" rx="5.1" ry="11.5" fill="var(--b-big)" opacity="0.9" />
-                    <line x1="220" y1="93" x2="232" y2="93" stroke="var(--b-tgt)" stroke-width="2.0" stroke-linecap="round" />
-                    <line x1="219" y1="104" x2="231" y2="104" stroke="var(--b-tgt)" stroke-width="2.0" stroke-linecap="round" />
-                    <line x1="222" y1="116" x2="229" y2="116" stroke="var(--b-sm)" stroke-width="1.7" stroke-linecap="round" />
-                    <line x1="226" y1="126" x2="232" y2="126" stroke="var(--b-sm)" stroke-width="1.7" stroke-linecap="round" />
+                    <g class="sb-mini-dna">
+                      <line x1="223.88" y1="91.37" x2="223.88" y2="93.63" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <line x1="230.12" y1="91.37" x2="230.12" y2="93.63" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M220.75,92.50 L221.17,92.20 L221.58,91.91 L222.00,91.65 L222.42,91.42 L222.83,91.24 L223.25,91.12 L223.67,91.06 L224.08,91.06 L224.50,91.12 L224.92,91.24 L225.33,91.42 L225.75,91.65 L226.17,91.91 L226.58,92.20 L227.00,92.50 L227.42,92.80 L227.83,93.09 L228.25,93.35 L228.67,93.58 L229.08,93.76 L229.50,93.88 L229.92,93.94 L230.33,93.94 L230.75,93.88 L231.17,93.76 L231.58,93.58 L232.00,93.35 L232.42,93.09 L232.83,92.80 L233.25,92.50" fill="none" stroke="var(--b-tgt)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M220.75,92.50 L221.17,92.80 L221.58,93.09 L222.00,93.35 L222.42,93.58 L222.83,93.76 L223.25,93.88 L223.67,93.94 L224.08,93.94 L224.50,93.88 L224.92,93.76 L225.33,93.58 L225.75,93.35 L226.17,93.09 L226.58,92.80 L227.00,92.50 L227.42,92.20 L227.83,91.91 L228.25,91.65 L228.67,91.42 L229.08,91.24 L229.50,91.12 L229.92,91.06 L230.33,91.06 L230.75,91.12 L231.17,91.24 L231.58,91.42 L232.00,91.65 L232.42,91.91 L232.83,92.20 L233.25,92.50" fill="none" stroke="var(--b-tgt)" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <g class="sb-mini-dna">
+                      <line x1="223.00" y1="102.37" x2="223.00" y2="104.63" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <line x1="229.00" y1="102.37" x2="229.00" y2="104.63" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M220.00,103.50 L220.43,103.18 L220.86,102.87 L221.29,102.60 L221.71,102.37 L222.14,102.19 L222.57,102.09 L223.00,102.05 L223.43,102.09 L223.86,102.19 L224.29,102.37 L224.71,102.60 L225.14,102.87 L225.57,103.18 L226.00,103.50 L226.43,103.82 L226.86,104.13 L227.29,104.40 L227.71,104.63 L228.14,104.81 L228.57,104.91 L229.00,104.95 L229.43,104.91 L229.86,104.81 L230.29,104.63 L230.71,104.40 L231.14,104.13 L231.57,103.82 L232.00,103.50" fill="none" stroke="var(--b-tgt)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M220.00,103.50 L220.43,103.82 L220.86,104.13 L221.29,104.40 L221.71,104.63 L222.14,104.81 L222.57,104.91 L223.00,104.95 L223.43,104.91 L223.86,104.81 L224.29,104.63 L224.71,104.40 L225.14,104.13 L225.57,103.82 L226.00,103.50 L226.43,103.18 L226.86,102.87 L227.29,102.60 L227.71,102.37 L228.14,102.19 L228.57,102.09 L229.00,102.05 L229.43,102.09 L229.86,102.19 L230.29,102.37 L230.71,102.60 L231.14,102.87 L231.57,103.18 L232.00,103.50" fill="none" stroke="var(--b-tgt)" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <g class="sb-mini-dna">
+                      <line x1="226.00" y1="114.11" x2="226.00" y2="115.89" stroke="var(--b-sm)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M222.25,115.00 L222.67,114.75 L223.08,114.51 L223.50,114.29 L223.92,114.11 L224.33,113.96 L224.75,113.86 L225.17,113.81 L225.58,113.81 L226.00,113.86 L226.42,113.96 L226.83,114.11 L227.25,114.29 L227.67,114.51 L228.08,114.75 L228.50,115.00 L228.92,115.25 L229.33,115.49 L229.75,115.71" fill="none" stroke="var(--b-sm)" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M222.25,115.00 L222.67,115.25 L223.08,115.49 L223.50,115.71 L223.92,115.89 L224.33,116.04 L224.75,116.14 L225.17,116.19 L225.58,116.19 L226.00,116.14 L226.42,116.04 L226.83,115.89 L227.25,115.71 L227.67,115.49 L228.08,115.25 L228.50,115.00 L228.92,114.75 L229.33,114.51 L229.75,114.29" fill="none" stroke="var(--b-sm)" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <g class="sb-mini-dna">
+                      <line x1="228.50" y1="124.56" x2="228.50" y2="126.44" stroke="var(--b-sm)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M224.90,125.50 L225.32,125.28 L225.75,125.07 L226.17,124.87 L226.59,124.69 L227.02,124.54 L227.44,124.43 L227.86,124.35 L228.29,124.31 L228.71,124.31 L229.14,124.35 L229.56,124.43 L229.98,124.54 L230.41,124.69 L230.83,124.87 L231.25,125.07 L231.68,125.28 L232.10,125.50" fill="none" stroke="var(--b-sm)" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M224.90,125.50 L225.32,125.72 L225.75,125.93 L226.17,126.13 L226.59,126.31 L227.02,126.46 L227.44,126.57 L227.86,126.65 L228.29,126.69 L228.71,126.69 L229.14,126.65 L229.56,126.57 L229.98,126.46 L230.41,126.31 L230.83,126.13 L231.25,125.93 L231.68,125.72 L232.10,125.50" fill="none" stroke="var(--b-sm)" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
                   </g>
                   <path d="M208,67 L208,99 L224.5,145 Q228,152.5 231.5,145 L248,99 L248,67 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.35" />
 
@@ -1147,9 +1203,21 @@
                     <rect x="376" y="75" width="44" height="79" fill="var(--b-liq-hi)" />
                     <line x1="376" y1="75" x2="420" y2="75" stroke="var(--b-peg)" stroke-width="0.9" opacity="0.82" />
                     <ellipse cx="382" cy="98" rx="5.2" ry="11.5" fill="var(--b-tgt)" opacity="0.92" />
-                    <line x1="391" y1="88" x2="399" y2="88" stroke="var(--b-sm)" stroke-width="1.75" stroke-linecap="round" />
-                    <line x1="394" y1="101" x2="401.5" y2="101" stroke="var(--b-sm)" stroke-width="1.75" stroke-linecap="round" />
-                    <line x1="392" y1="115" x2="399.5" y2="115" stroke="var(--b-sm)" stroke-width="1.75" stroke-linecap="round" />
+                    <g class="sb-mini-dna">
+                      <line x1="396.50" y1="88.11" x2="396.50" y2="89.89" stroke="var(--b-sm)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M392.75,89.00 L393.17,88.75 L393.58,88.51 L394.00,88.29 L394.42,88.11 L394.83,87.96 L395.25,87.86 L395.67,87.81 L396.08,87.81 L396.50,87.86 L396.92,87.96 L397.33,88.11 L397.75,88.29 L398.17,88.51 L398.58,88.75 L399.00,89.00 L399.42,89.25 L399.83,89.49 L400.25,89.71" fill="none" stroke="var(--b-sm)" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M392.75,89.00 L393.17,89.25 L393.58,89.49 L394.00,89.71 L394.42,89.89 L394.83,90.04 L395.25,90.14 L395.67,90.19 L396.08,90.19 L396.50,90.14 L396.92,90.04 L397.33,89.89 L397.75,89.71 L398.17,89.49 L398.58,89.25 L399.00,89.00 L399.42,88.75 L399.83,88.51 L400.25,88.29" fill="none" stroke="var(--b-sm)" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <g class="sb-mini-dna">
+                      <line x1="396.00" y1="100.11" x2="396.00" y2="101.89" stroke="var(--b-sm)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M392.25,101.00 L392.67,100.75 L393.08,100.51 L393.50,100.29 L393.92,100.11 L394.33,99.96 L394.75,99.86 L395.17,99.81 L395.58,99.81 L396.00,99.86 L396.42,99.96 L396.83,100.11 L397.25,100.29 L397.67,100.51 L398.08,100.75 L398.50,101.00 L398.92,101.25 L399.33,101.49 L399.75,101.71" fill="none" stroke="var(--b-sm)" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M392.25,101.00 L392.67,101.25 L393.08,101.49 L393.50,101.71 L393.92,101.89 L394.33,102.04 L394.75,102.14 L395.17,102.19 L395.58,102.19 L396.00,102.14 L396.42,102.04 L396.83,101.89 L397.25,101.71 L397.67,101.49 L398.08,101.25 L398.50,101.00 L398.92,100.75 L399.33,100.51 L399.75,100.29" fill="none" stroke="var(--b-sm)" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <g class="sb-mini-dna">
+                      <line x1="397.50" y1="113.06" x2="397.50" y2="114.94" stroke="var(--b-sm)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M393.90,114.00 L394.32,113.78 L394.75,113.57 L395.17,113.37 L395.59,113.19 L396.02,113.04 L396.44,112.93 L396.86,112.85 L397.29,112.81 L397.71,112.81 L398.14,112.85 L398.56,112.93 L398.98,113.04 L399.41,113.19 L399.83,113.37 L400.25,113.57 L400.68,113.78 L401.10,114.00" fill="none" stroke="var(--b-sm)" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M393.90,114.00 L394.32,114.22 L394.75,114.43 L395.17,114.63 L395.59,114.81 L396.02,114.96 L396.44,115.07 L396.86,115.15 L397.29,115.19 L397.71,115.19 L398.14,115.15 L398.56,115.07 L398.98,114.96 L399.41,114.81 L399.83,114.63 L400.25,114.43 L400.68,114.22 L401.10,114.00" fill="none" stroke="var(--b-sm)" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
                   </g>
                   <path d="M378,67 L378,99 L394.5,145 Q398,152.5 401.5,145 L418,99 L418,67 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.35" />
 
@@ -1218,14 +1286,23 @@
                   <g clip-path="url(#sb-tube-c5)">
                     <rect x="696" y="115" width="40" height="40" fill="var(--b-tgt-soft)" />
                     <line x1="696" y1="115" x2="736" y2="115" stroke="var(--b-tgt)" stroke-width="0.85" opacity="0.8" />
-                    <line x1="707" y1="125" x2="718" y2="125" stroke="var(--b-tgt)" stroke-width="2.0" stroke-linecap="round" />
-                    <line x1="709" y1="133" x2="719" y2="133" stroke="var(--b-tgt)" stroke-width="2.0" stroke-linecap="round" />
+                    <g class="sb-mini-dna">
+                      <line x1="711.45" y1="120.16" x2="711.45" y2="122.24" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <line x1="716.95" y1="120.26" x2="716.95" y2="122.14" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M708.70,121.20 L709.12,120.91 L709.55,120.63 L709.97,120.38 L710.39,120.17 L710.82,120.00 L711.24,119.90 L711.66,119.85 L712.08,119.87 L712.51,119.95 L712.93,120.09 L713.35,120.28 L713.78,120.52 L714.20,120.78 L714.62,121.07 L715.05,121.36 L715.47,121.65 L715.89,121.91 L716.32,122.14 L716.74,122.33 L717.16,122.46 L717.58,122.54 L718.01,122.55 L718.43,122.49 L718.85,122.38 L719.28,122.21 L719.70,121.99" fill="none" stroke="var(--b-tgt)" stroke-width="0.83" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M708.70,121.20 L709.12,121.49 L709.55,121.77 L709.97,122.02 L710.39,122.23 L710.82,122.40 L711.24,122.50 L711.66,122.55 L712.08,122.53 L712.51,122.45 L712.93,122.31 L713.35,122.12 L713.78,121.88 L714.20,121.62 L714.62,121.33 L715.05,121.04 L715.47,120.75 L715.89,120.49 L716.32,120.26 L716.74,120.07 L717.16,119.94 L717.58,119.86 L718.01,119.85 L718.43,119.91 L718.85,120.02 L719.28,120.19 L719.70,120.41" fill="none" stroke="var(--b-tgt)" stroke-width="0.98" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <g class="sb-mini-dna">
+                      <line x1="714.25" y1="129.51" x2="714.25" y2="131.49" stroke="var(--b-tgt)" stroke-width="0.6" opacity="0.45" />
+                      <path d="M710.75,130.50 L711.17,130.22 L711.59,129.96 L712.01,129.72 L712.43,129.52 L712.85,129.36 L713.27,129.25 L713.69,129.20 L714.11,129.21 L714.53,129.28 L714.95,129.40 L715.37,129.58 L715.79,129.79 L716.21,130.04 L716.63,130.30 L717.05,130.58 L717.47,130.85 L717.89,131.11 L718.31,131.34 L718.73,131.53 L719.15,131.68 L719.57,131.77 L719.99,131.80 L720.41,131.77 L720.83,131.69 L721.25,131.55" fill="none" stroke="var(--b-tgt)" stroke-width="0.82" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+                      <path d="M710.75,130.50 L711.17,130.78 L711.59,131.04 L712.01,131.28 L712.43,131.48 L712.85,131.64 L713.27,131.75 L713.69,131.80 L714.11,131.79 L714.53,131.72 L714.95,131.60 L715.37,131.42 L715.79,131.21 L716.21,130.96 L716.63,130.70 L717.05,130.42 L717.47,130.15 L717.89,129.89 L718.31,129.66 L718.73,129.47 L719.15,129.32 L719.57,129.23 L719.99,129.20 L720.41,129.23 L720.83,129.31 L721.25,129.45" fill="none" stroke="var(--b-tgt)" stroke-width="0.96" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
                     <ellipse cx="700" cy="98" rx="4.9" ry="10.8" fill="var(--b-pellet-spent)" opacity="0.78" />
                   </g>
                   <path d="M696,67 L696,99 L712.5,145 Q716,152.5 719.5,145 L736,99 L736,67 Z" fill="none" stroke="var(--b-tgt)" stroke-width="1.45" />
 
                   <!-- Realistic pipette tip collecting pure low-volume eluate -->
-                  <g transform="translate(730,42) rotate(6.2)" aria-label="Pipette tip collecting purified eluate">
+                  <g transform="translate(731.5,42) rotate(5.5)" aria-label="Pipette tip collecting purified eluate">
                     <polygon points="-1.7,57 1.7,57 0.75,85 -0.75,85" fill="var(--b-tgt-soft)" />
                     <polygon points="-4.2,0 4.2,0 3.7,6 -3.7,6" fill="var(--b-tip-fill)" stroke="var(--b-tgt)" stroke-width="0.9" stroke-linejoin="round" />
                     <path d="M-3.5,6 L-3.0,17 L-0.85,85.5 L0.85,85.5 L3.0,17 L3.5,6 Z" fill="var(--b-tip-fill)" stroke="var(--b-tgt)" stroke-width="0.9" stroke-linejoin="round" fill-opacity="0.6" />
@@ -1704,14 +1781,13 @@
           { label: '0.3×', v: 50, r1: 0.30 },
           { label: '0.5×', v: 50, r1: 0.50 },
           { label: '0.8×', v: 50, r1: 0.80 },
-          { label: '1.0× (SS2)', v: 25, r1: 1.00 },
-          { label: '1.8× PCR', v: 50, r1: 1.80 },
+          { label: '1.0×', v: 25, r1: 1.00 },
+          { label: '1.8×', v: 50, r1: 1.80 },
           { label: '3.0×', v: 50, r1: 3.00 }
         ],
         double: [
           { label: '0.50/+0.20', v: 100, r1: 0.50, r2: 0.20 },
           { label: '0.55/+0.20', v: 100, r1: 0.55, r2: 0.20 },
-          { label: '0.60/+0.20', v: 100, r1: 0.60, r2: 0.20 },
           { label: '0.60/+0.30', v: 100, r1: 0.60, r2: 0.30 },
           { label: '0.80/+0.20', v: 100, r1: 0.80, r2: 0.20 }
         ]

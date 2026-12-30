@@ -149,17 +149,6 @@ window.PROTOCOLS_CATALOG = [
         meta: 'Synthesis ~19–20 h',
         summary: 'Epichlorohydrin activation, iminodiacetic acid coupling, NiSO₄ charging on Sepharose CL-4B/6B/4FF/6FF, and His-tag purification.',
         tags: ['His-tag', 'Ni-IDA', 'Ni-NTA', 'Sepharose', 'protein purification', 'affinity resin', 'IMAC']
-      },
-      {
-        label: 'Competent E. coli (Inoue) →',
-        title: 'Competent E. coli (Inoue SEM)',
-        file: 'competent-cells.html',
-        pdf: 'Competent_E_coli_Inoue.pdf',
-        rev: 'rev.1.1',
-        updated: 'Dec 28, 2026',
-        meta: 'Overall 2–4 d',
-        summary: 'Ultra-competent DH5α prep with 0.5 M PIPES/HEPES, Inoue TB, SOB/SOC scalers, LN₂ snap-freezing, and CFU/µg calculator.',
-        tags: ['E. coli', 'DH5a', 'Inoue', 'transformation', 'SOB', 'SOC', 'PIPES', 'cloning']
       }
     ]
   },
@@ -169,6 +158,17 @@ window.PROTOCOLS_CATALOG = [
     title: 'Cloning & Perturbation',
     desc: 'Cloning, genome editing, and protein degradation.',
     available: [
+      {
+        label: 'Competent DH5α (Inoue) →',
+        title: 'Competent E. coli DH5α (Inoue SEM)',
+        file: 'competent-cells.html',
+        pdf: 'Competent_E_coli_Inoue.pdf',
+        rev: 'rev.1.1',
+        updated: 'Dec 28, 2026',
+        meta: 'Overall 2–4 d',
+        summary: 'Ultra-competent DH5α prep with 0.5 M PIPES/HEPES, Inoue TB, SOB/SOC scalers, LN₂ snap-freezing, and CFU/µg calculator.',
+        tags: ['E. coli', 'DH5a', 'Inoue', 'transformation', 'SOB', 'SOC', 'PIPES', 'cloning']
+      },
       {
         label: 'Gibson Assembly →',
         title: 'Enhanced Gibson Assembly',
