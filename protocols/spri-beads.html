@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPRI / AMPure XP Beads Purification — Hongjiang Liu</title>
+  <meta name="description" content="AMPure XP / SPRI paramagnetic beads DNA purification and size selection protocol: core-shell bead and PEG/NaCl mechanism, single- and double-sided ratio tables, interactive PEG carry-over calculator, di-nucleosomal DNA example (0.55x / +0.20x), and spin-column comparison." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261227-2" />
+  <link rel="stylesheet" href="protocol.css?v=20261230-3" />
+  <style>
+    /* Scoped palette for SPRI beads mechanism & double-selection SVGs */
+    .sb-fig {
+      --b-bg: #FAF8F4;
+      --b-bd: #E5DFD5;
+      --b-ink: #1F1D1A;
+      --b-sub: #57534E;
+      --b-div: #CFC7BA;
+      --b-peg: #1D4ED8;
+      --b-peg-soft: rgba(29, 78, 216, 0.11);
+      --b-bead: #6D28D9;
+      --b-bead-soft: rgba(109, 40, 217, 0.12);
+      --b-core: #9CA3AF;
+      --b-fe: #4B5563;
+      --b-big: #B45309;
+      --b-big-soft: rgba(217, 119, 6, 0.14);
+      --b-tgt: #0F766E;
+      --b-tgt-soft: rgba(15, 118, 110, 0.14);
+      --b-sm: #7C3AED;
+      --b-sm-soft: rgba(124, 58, 237, 0.12);
+      --b-warn: #B31B1B;
+      --b-warn-soft: rgba(179, 27, 27, 0.10);
+      margin: 0;
+    }
+    html[data-theme="dark"] .sb-fig {
+      --b-bg: #1E1C19;
+      --b-bd: #3A3631;
+      --b-ink: #F2EFEA;
+      --b-sub: #B5AFA6;
+      --b-div: #4D473F;
+      --b-peg: #93C5FD;
+      --b-peg-soft: rgba(96, 165, 250, 0.15);
+      --b-bead: #C4B5FD;
+      --b-bead-soft: rgba(167, 139, 250, 0.16);
+      --b-core: #6B7280;
+      --b-fe: #9CA3AF;
+      --b-big: #FBBF24;
+      --b-big-soft: rgba(251, 191, 36, 0.14);
+      --b-tgt: #5EEAD4;
+      --b-tgt-soft: rgba(45, 212, 191, 0.16);
+      --b-sm: #C4B5FD;
+      --b-sm-soft: rgba(167, 139, 250, 0.15);
+      --b-warn: #F87171;
+      --b-warn-soft: rgba(248, 113, 113, 0.14);
+    }
+    .sb-svg-wrap {
+      overflow-x: auto;
+      padding: 11px 10px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--b-bd);
+      background: var(--b-bg);
+    }
+    .sb-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 660px;
+      height: auto;
+      font-family: var(--font-sans);
+    }
+    .sb-svg-wrap svg text.m { font-family: var(--font-mono); }
+    .sb-caption {
+      margin: 6px 0 0;
+      font-size: 12px;
+      line-height: 1.46;
+      color: var(--ink-muted);
+    }
+    .sb-caption strong { color: var(--ink); }
+    .sb-key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .sb-key-card {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 12.8px;
+      line-height: 1.46;
+      color: var(--ink-secondary);
+    }
+    .sb-key-card strong { color: var(--ink); }
+    .sb-key-tag {
+      display: inline-block;
+      margin-bottom: 3px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6D28D9;
+    }
+    .sb-key-tag.peg { color: #1D4ED8; }
+    html[data-theme="dark"] .sb-key-tag { color: #C4B5FD; }
+    html[data-theme="dark"] .sb-key-tag.peg { color: #93C5FD; }
+    .sb-table-head {
+      margin: 12px 0 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sb-table-head:first-of-type { margin-top: 2px; }
+    .sb-highlight-row td { background: rgba(15, 118, 110, 0.07) !important; font-weight: 600; }
+    html[data-theme="dark"] .sb-highlight-row td { background: rgba(45, 212, 191, 0.10) !important; }
+    .sb-formula {
+      margin: 8px 0 0;
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+    /* Interactive SPRI Calculator */
+    .sb-calc {
+      margin-top: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .sb-calc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sb-calc-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .sb-calc-presets {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .sb-preset-btn {
+      padding: 2.5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .sb-preset-btn:hover,
+    .sb-preset-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .sb-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 11px 13px;
+    }
+    .sb-field label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11.2px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .sb-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      padding: 0 8px;
+    }
+    .sb-input-wrap:focus-within { border-color: var(--accent); }
+    .sb-input-wrap input {
+      width: 100%;
+      min-width: 0;
+      padding: 6px 2px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+    .sb-input-wrap input::-webkit-outer-spin-button,
+    .sb-input-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .sb-input-wrap input:focus { outline: none; }
+    .sb-unit {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .sb-calc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 9px 13px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .sb-calc-math {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .sb-calc-math strong { color: var(--ink-secondary); font-weight: 600; }
+    .sb-calc-out {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0F766E;
+      font-variant-numeric: tabular-nums;
+    }
+    html[data-theme="dark"] .sb-calc-out { color: #5EEAD4; }
+    .sb-subnote {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      line-height: 1.46;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 640px) {
+      .sb-key-grid { grid-template-columns: 1fr; }
+      .sb-calc-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .sb-fig {
+        --b-bg: #FAF8F4 !important;
+        --b-bd: #D9D4CB !important;
+        --b-ink: #1F1D1A !important;
+        --b-sub: #57534E !important;
+        --b-div: #CFC7BA !important;
+        --b-peg: #1D4ED8 !important;
+        --b-peg-soft: rgba(29, 78, 216, 0.11) !important;
+        --b-bead: #5B21B6 !important;
+        --b-bead-soft: rgba(109, 40, 217, 0.11) !important;
+        --b-core: #9CA3AF !important;
+        --b-fe: #4B5563 !important;
+        --b-big: #B45309 !important;
+        --b-big-soft: rgba(217, 119, 6, 0.14) !important;
+        --b-tgt: #0F766E !important;
+        --b-tgt-soft: rgba(15, 118, 110, 0.14) !important;
+        --b-sm: #6D28D9 !important;
+        --b-sm-soft: rgba(124, 58, 237, 0.11) !important;
+        --b-warn: #B31B1B !important;
+        --b-warn-soft: rgba(179, 27, 27, 0.10) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .proto-header { margin-bottom: 7px; padding-bottom: 5px; }
+      .proto-title { font-size: 17pt; }
+      .proto-part-divider { margin: 6px 0 5px; }
+      .recipe-card { padding: 6px 10px; margin-bottom: 5.5px; }
+      .recipe-head { margin-bottom: 3px; padding-bottom: 0; }
+      .recipe-title { font-size: 9.6pt; }
+      #reagents { padding: 5.5px 9px; margin-bottom: 5px; }
+      #reagents .reagent-item { padding: 2px 0; }
+      #reagents .reagent-text { font-size: 6.9pt; line-height: 1.24; }
+      #reagents .reagent-note { font-size: 6.15pt; line-height: 1.2; margin-top: 0.5px; }
+      #reagents .chem-struct-sm img { height: 18pt; }
+      #reagents .ghs-icon { width: 11pt; height: 11pt; }
+      .sb-key-grid { gap: 6px; margin-bottom: 6px; }
+      .sb-key-card { padding: 4.5px 8px; font-size: 6.65pt; line-height: 1.26; background: #FAF8F4 !important; border-color: #CFC7BA; }
+      .sb-key-tag { font-size: 5.9pt; color: #5B21B6 !important; margin-bottom: 1px; }
+      .sb-key-tag.peg { color: #1D4ED8 !important; }
+      .sb-svg-wrap { overflow: visible; padding: 5px 6px 4px; border: 0.75pt solid #D9D4CB; }
+      .sb-svg-wrap svg { min-width: 0; width: 100%; }
+      #fig-mechanism svg { max-height: 145pt; }
+      #fig-double-sel svg { max-height: 158pt; }
+      .sb-caption { margin-top: 3px; font-size: 6.25pt; line-height: 1.22; }
+      .sb-table-head { font-size: 8.2pt; margin: 6px 0 2.5px; }
+      .proto-table td, .proto-table th { padding: 2.5px 6px; font-size: 6.85pt; line-height: 1.22; }
+      .sb-formula { font-size: 6.2pt; line-height: 1.22; margin-top: 3px; }
+      .sb-calc { display: none !important; }
+      #single-sided, #double-sided { padding: 6px 9px; margin-bottom: 6px; }
+      #single-sided .steps-list, #double-sided .steps-list { gap: 3.5px; font-size: 7.25pt; line-height: 1.3; }
+      .sb-subnote { font-size: 6.45pt; line-height: 1.24; margin-top: 2px; }
+      .pause-box, .qc-box, .critical-box { padding: 3px 7px; margin: 4px 0 2px; font-size: 6.55pt; line-height: 1.24; }
+      #notes .proto-notes li { font-size: 6.9pt; line-height: 1.28; margin-bottom: 2.5px; }
+      #references .ref-list li { font-size: 6.75pt; line-height: 1.28; margin-bottom: 2.2px; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Hongjiang Liu</span>
+        <span class="brand-sub mono">Protocols</span>
+      </a>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="../index.html#protocols">← Back to Protocols</a>
+        <span>/</span>
+        <span>Nucleic Acid &amp; Protein</span>
+        <span>/</span>
+        <span>SPRI / AMPure XP Beads</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Core Benchwork · DNA Purification &amp; Size Selection</p>
+            <h1 class="proto-title">SPRI / AMPure XP Beads Purification</h1>
+            <p class="proto-subtitle"><span class="abbr-key">S</span>olid-<span class="abbr-key">P</span>hase <span class="abbr-key">R</span>eversible <span class="abbr-key">I</span>mmobilization</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.0</span>
+              <span class="proto-meta-pill">Updated Dec 29, 2026</span>
+              <span class="proto-meta-pill storage">OVERALL TIMING ~30–40 min</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/SPRI_Beads_Purification.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#mechanism">Principle &amp; Mechanism</a>
+              <a href="#ratios">Size-Selection Ratios</a>
+              <a href="#double-fig">Double-Selection Diagram</a>
+              <a href="#single-sided">I. Single-Sided Cleanup</a>
+              <a href="#double-sided">II. Double-Sided Example</a>
+              <a href="#comparison">Beads vs. Columns / RNA</a>
+              <a href="#notes">Notes &amp; Pitfalls</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+
+        <div class="proto-content">
+
+          <!-- Part 1: Reagents & Mechanism -->
+          <div class="proto-part-divider">Reagents &amp; Mechanism</div>
+
+          <section class="recipe-card" id="reagents">
+            <div class="recipe-head">
+              <h2 class="recipe-title">Reagents &amp; Equipment</h2>
+            </div>
+            <ul class="reagent-list">
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="AMPure XP or SPRI beads" />
+                <div class="reagent-text">
+                  <strong>AMPure XP / SPRI Paramagnetic Beads<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Beckman Coulter, A63881) · <span class="storage-tag">Store at 4 °C</span></span>
+                  <p class="reagent-note"><strong>Do not freeze.</strong> Equilibrate to <strong>RT for 30 min</strong> and vortex thoroughly to form a uniform brown suspension before pipetting. (Extracted from <a href="smart-seq2.html#purification">Smart-seq2 Parts IV &amp; VII →</a>.)</p>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Ethanol" />
+                <div class="reagent-text">
+                  <div class="reagent-row">
+                    <div class="reagent-info">
+                      <strong>Ethanol (&gt;99.5% v/v)<sub class="state">(l)</sub></strong>
+                      <span class="opt-badge warn">flammable · irritant</span>
+                      <span class="ghs-strip">
+                        <img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Highly flammable liquid and vapor (H225)" />
+                        <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" />
+                      </span>
+                      <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                      <p class="reagent-note">Prepare <strong>fresh 80% (v/v) EtOH</strong> right before each cleanup (75–85% working window; old EtOH absorbs moisture and dissolves bound DNA).</p>
+                    </div>
+                    <div class="reagent-visuals">
+                      <span class="chem-struct chem-struct-sm"><img src="assets/chem/ethanol.svg" alt="Ethanol structure" /></span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="reagent-item has-alt">
+                <input class="proto-check" type="checkbox" aria-label="Nuclease-free water" />
+                <div class="reagent-text">
+                  <div class="reagent-main">
+                    <strong>Nuclease-Free Water<sub class="state">(l)</sub></strong>
+                    <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="10 mM Tris-HCl pH 8.0" />
+                    <div class="reagent-alt-body">
+                      <strong>Tris-HCl (10 mM, pH 8.0)<sub class="state">(aq)</sub></strong>
+                      <span class="cat-no mono"><a href="buffers.html#tris-hcl">See recipe →</a> · <span class="storage-tag">Store at RT</span></span>
+                    </div>
+                  </div>
+                  <p class="reagent-note">Salt- and PEG-free elution solution. <code>10 mM Tris-HCl (pH 8.0)</code> or low-EDTA TE (0.1 mM EDTA) improves long-term dsDNA stability compared to unbuffered water.</p>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Consumables" />
+                <div class="reagent-text">
+                  <strong>Magnetic Stand &amp; Consumables</strong>
+                  <p class="reagent-note">1.5 mL DNA LoBind tubes (or 96-well PCR plates), magnetic rack, vortex mixer, benchtop mini-centrifuge, and Qubit dsDNA HS / TapeStation for QC.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="recipe-card" id="mechanism">
+            <div class="recipe-head">
+              <h2 class="recipe-title">Two Key Components &amp; Binding Mechanism</h2>
+            </div>
+            <div class="sb-key-grid">
+              <div class="sb-key-card">
+                <div class="sb-key-tag">① Paramagnetic Beads (−COOH)</div>
+                <strong>DNA capture surface:</strong> Three-layer core–shell microspheres — polystyrene core → superparamagnetic <strong>Fe₃O₄</strong> shell → polymer coat functionalized with <strong>carboxyl (−COOH)</strong> groups. Beads supply a reversible solid-phase nucleation site; <em>beads themselves do not select fragment length</em>.
+              </div>
+              <div class="sb-key-card">
+                <div class="sb-key-tag peg">② PEG + <span style="text-transform:none">NaCl</span> Buffer</div>
+                <strong>Size-cutoff controller:</strong> <strong>PEG</strong> strips the DNA hydration shell (crowding/compaction) while <strong>Na⁺</strong> forms electrostatic <em>salt bridges</em> between DNA phosphates (<strong>−PO₄⁻</strong>) and bead carboxyls (<strong>−COO⁻</strong>). PEG also raises viscosity to keep beads suspended; its precipitation threshold is sensitive to <strong>pH &amp; temperature</strong>.
+              </div>
+            </div>
+
+            <figure class="sb-fig" id="fig-mechanism" aria-label="Three-layer SPRI bead architecture and salt-bridge binding, wash, and elution mechanism">
+              <div class="sb-svg-wrap">
+                <svg viewBox="0 0 780 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sb-m-title sb-m-desc">
+                  <title id="sb-m-title">SPRI Bead Structure and DNA Purification Mechanism</title>
+                  <desc id="sb-m-desc">Left panel shows a three-layer carboxylated paramagnetic bead (polystyrene core, Fe3O4 magnetite layer, polymer shell with COOH groups). Right panels show bind (PEG dehydrates DNA and Na+ forms salt bridges, with longer dsDNA binding at lower PEG), wash (80% ethanol removes salts while DNA stays aggregated on the bead), and elute (water or Tris-HCl restores hydration shells and releases DNA by electrostatic repulsion).</desc>
+                  <defs>
+                    <marker id="sb-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--b-sub)" />
+                    </marker>
+                  </defs>
+
+                  <!-- Left Panel: 3-Layer Bead -->
+                  <rect x="8" y="10" width="218" height="166" rx="8" fill="var(--b-bead-soft)" stroke="var(--b-bead)" stroke-width="1.1" opacity="0.55" />
+                  <text class="m" x="117" y="27" text-anchor="middle" font-size="7.1" font-weight="700" letter-spacing="0.06em" fill="var(--b-bead)">3-LAYER SPRI BEAD</text>
+                  <!-- Outer polymer + COOH -->
+                  <circle cx="92" cy="96" r="46" fill="var(--b-bg)" stroke="var(--b-bead)" stroke-width="3.2" />
+                  <!-- Fe3O4 magnetite shell -->
+                  <circle cx="92" cy="96" r="33" fill="var(--b-fe)" opacity="0.28" stroke="var(--b-fe)" stroke-width="4.2" />
+                  <!-- Polystyrene core -->
+                  <circle cx="92" cy="96" r="19" fill="var(--b-core)" opacity="0.45" stroke="var(--b-core)" stroke-width="1.1" />
+                  <!-- COOH markers around surface -->
+                  <g class="m" font-size="5.6" font-weight="700" fill="var(--b-bead)">
+                    <text x="92" y="46" text-anchor="middle">COOH</text>
+                    <text x="92" y="151" text-anchor="middle">COOH</text>
+                    <text x="36" y="98" text-anchor="middle">COO⁻</text>
+                  </g>
+                  <!-- Leader labels -->
+                  <g font-size="6.8" fill="var(--b-ink)">
+                    <line x1="108" y1="92" x2="147" y2="75" stroke="var(--b-sub)" stroke-width="0.9" />
+                    <text x="150" y="77" font-weight="600">Polystyrene</text>
+                    <text class="m" x="150" y="86" font-size="5.9" fill="var(--b-sub)">core</text>
+
+                    <line x1="125" y1="100" x2="147" y2="105" stroke="var(--b-sub)" stroke-width="0.9" />
+                    <text x="150" y="106" font-weight="600">Fe₃O₄</text>
+                    <text class="m" x="150" y="115" font-size="5.9" fill="var(--b-sub)">magnetic layer</text>
+
+                    <line x1="133" y1="121" x2="147" y2="133" stroke="var(--b-sub)" stroke-width="0.9" />
+                    <text x="150" y="135" font-weight="600">Polymer</text>
+                    <text class="m" x="150" y="144" font-size="5.9" fill="var(--b-sub)">−COOH shell</text>
+                  </g>
+                  <text class="m" x="117" y="167" text-anchor="middle" font-size="6.0" fill="var(--b-sub)">size cutoff set by PEG, not bead</text>
+
+                  <!-- Right Panel A: BIND -->
+                  <rect x="242" y="10" width="166" height="166" rx="8" fill="var(--b-bg)" stroke="var(--b-bd)" stroke-width="1.1" />
+                  <text class="m" x="325" y="27" text-anchor="middle" font-size="7.1" font-weight="700" letter-spacing="0.06em" fill="var(--b-peg)">1 · BIND (PEG + NaCl)</text>
+                  <!-- Bead arc -->
+                  <circle cx="282" cy="88" r="24" fill="var(--b-bead-soft)" stroke="var(--b-bead)" stroke-width="1.8" />
+                  <text class="m" x="282" y="90" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--b-bead)">COO⁻</text>
+                  <!-- Na+ salt bridge -->
+                  <circle cx="322" cy="88" r="9.5" fill="var(--b-peg-soft)" stroke="var(--b-peg)" stroke-width="1.2" />
+                  <text class="m" x="322" y="90.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--b-peg)">Na⁺</text>
+                  <line x1="306" y1="88" x2="312" y2="88" stroke="var(--b-peg)" stroke-width="1.1" stroke-dasharray="2,1.5" />
+                  <line x1="332" y1="88" x2="338" y2="88" stroke="var(--b-peg)" stroke-width="1.1" stroke-dasharray="2,1.5" />
+                  <!-- Bound long DNA -->
+                  <path d="M339,62 Q351,74 341,88 Q351,102 339,114" fill="none" stroke="var(--b-tgt)" stroke-width="2.4" stroke-linecap="round" />
+                  <text class="m" x="366" y="79" text-anchor="middle" font-size="6.0" font-weight="700" fill="var(--b-tgt)">−PO₄⁻</text>
+                  <text class="m" x="366" y="91" text-anchor="middle" font-size="5.9" fill="var(--b-sub)">long dsDNA</text>
+                  <text class="m" x="366" y="100" text-anchor="middle" font-size="5.6" fill="var(--b-sub)">(low PEG)</text>
+                  <!-- Free short DNA pill -->
+                  <rect x="256" y="128" width="138" height="36" rx="5" fill="var(--b-peg-soft)" stroke="var(--b-peg)" stroke-width="0.8" />
+                  <text x="325" y="142" text-anchor="middle" font-size="6.5" font-weight="600" fill="var(--b-ink)">Short dsDNA needs higher PEG</text>
+                  <text class="m" x="325" y="155" text-anchor="middle" font-size="5.8" fill="var(--b-sub)">strips H₂O shell → more −PO₄⁻ exposed</text>
+
+                  <line x1="411" y1="93" x2="425" y2="93" stroke="var(--b-sub)" stroke-width="1.2" marker-end="url(#sb-arr)" />
+
+                  <!-- Right Panel B: WASH -->
+                  <rect x="428" y="10" width="166" height="166" rx="8" fill="var(--b-bg)" stroke="var(--b-bd)" stroke-width="1.1" />
+                  <text class="m" x="511" y="27" text-anchor="middle" font-size="7.1" font-weight="700" letter-spacing="0.06em" fill="var(--b-big)">2 · WASH (80% EtOH)</text>
+                  <circle cx="484" cy="88" r="24" fill="var(--b-bead-soft)" stroke="var(--b-bead)" stroke-width="1.8" />
+                  <text class="m" x="484" y="90" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--b-bead)">Bead</text>
+                  <!-- DNA stays precipitated on bead surface -->
+                  <path d="M506,68 Q520,76 512,88 Q522,99 506,108" fill="none" stroke="var(--b-tgt)" stroke-width="2.5" stroke-linecap="round" />
+                  <text class="m" x="548" y="75" text-anchor="middle" font-size="6.0" fill="var(--b-big)">salts</text>
+                  <text class="m" x="548" y="84" text-anchor="middle" font-size="6.0" fill="var(--b-big)">rinsed →</text>
+                  <text class="m" x="548" y="99" text-anchor="middle" font-size="5.8" fill="var(--b-tgt)">DNA stays</text>
+                  <text class="m" x="548" y="107" text-anchor="middle" font-size="5.8" fill="var(--b-tgt)">insoluble</text>
+                  <rect x="442" y="128" width="138" height="36" rx="5" fill="var(--b-big-soft)" stroke="var(--b-big)" stroke-width="0.8" />
+                  <text x="511" y="142" text-anchor="middle" font-size="6.5" font-weight="600" fill="var(--b-ink)">Air-dry until matte only</text>
+                  <text class="m" x="511" y="155" text-anchor="middle" font-size="5.8" fill="var(--b-sub)">over-drying cracks → yield drops</text>
+
+                  <line x1="597" y1="93" x2="611" y2="93" stroke="var(--b-sub)" stroke-width="1.2" marker-end="url(#sb-arr)" />
+
+                  <!-- Right Panel C: ELUTE -->
+                  <rect x="614" y="10" width="158" height="166" rx="8" fill="var(--b-bg)" stroke="var(--b-bd)" stroke-width="1.1" />
+                  <text class="m" x="693" y="27" text-anchor="middle" font-size="7.1" font-weight="700" letter-spacing="0.06em" fill="var(--b-tgt)">3 · ELUTE (H₂O / Tris)</text>
+                  <circle cx="656" cy="88" r="24" fill="var(--b-bead-soft)" stroke="var(--b-bead)" stroke-width="1.8" />
+                  <text class="m" x="656" y="90" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--b-bead)">COO⁻</text>
+                  <!-- Repulsion sign -->
+                  <text class="m" x="696" y="91" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--b-warn)">←/→</text>
+                  <!-- Released DNA with hydration halo -->
+                  <path d="M722,64 Q734,76 724,88 Q734,100 722,112" fill="none" stroke="var(--b-tgt-soft)" stroke-width="11" stroke-linecap="round" />
+                  <path d="M722,64 Q734,76 724,88 Q734,100 722,112" fill="none" stroke="var(--b-tgt)" stroke-width="2.4" stroke-linecap="round" />
+                  <text class="m" x="726" y="122" text-anchor="middle" font-size="5.6" fill="var(--b-tgt)">rehydrated</text>
+                  <rect x="628" y="128" width="130" height="36" rx="5" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="0.8" />
+                  <text x="693" y="142" text-anchor="middle" font-size="6.5" font-weight="600" fill="var(--b-ink)">No PEG · no Na⁺ bridges</text>
+                  <text class="m" x="693" y="155" text-anchor="middle" font-size="5.8" fill="var(--b-sub)">(−) DNA repels (−) bead</text>
+                </svg>
+              </div>
+              <figcaption class="sb-caption"><strong>Figure 1 | SPRI bead architecture and DNA capture mechanism.</strong> Carboxylated paramagnetic beads provide the solid capture surface while PEG and NaCl control DNA dehydration and electrostatic salt-bridge formation (one leading mechanistic model; Lis &amp; Schleif, 1975; Lerman, 1971). Because linear dsDNA exposes negative phosphate charges in proportion to length, lower PEG selects only larger fragments while higher PEG precipitates progressively shorter fragments.</figcaption>
+            </figure>
+          </section>
+
+          <!-- Page 2: Ratio Tables, Calculator & Double-Selection Schematic -->
+          <section class="recipe-card page-break-print" id="ratios">
+            <div class="proto-section-heading">
+              <h2>Size-Selection Ratios &amp; Calculator</h2>
+              <span class="timing-label">dsDNA guidelines</span>
+            </div>
+
+            <p class="sb-table-head">Single-Sided (Left-Side) Selection — Keep Beads, Discard Smaller Fragments</p>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th>Ratio (×)</th>
+                    <th class="col-num">Eff. PEG*</th>
+                    <th>Approx. Retention</th>
+                    <th>Typical Application</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono"><strong>0.5×</strong></td><td class="col-num">33.3%</td><td class="mono">&gt; ~500–600 bp</td><td>Large-fragment enrichment; tight upper cutoff</td></tr>
+                  <tr><td class="mono"><strong>0.6×</strong></td><td class="col-num">37.5%</td><td class="mono">&gt; ~400–500 bp</td><td>Large-insert NGS libraries; strong short-DNA removal</td></tr>
+                  <tr><td class="mono"><strong>0.8×</strong></td><td class="col-num">44.4%</td><td class="mono">&gt; ~300 bp</td><td>Standard NGS inserts; clean primer-dimer removal</td></tr>
+                  <tr class="sb-highlight-row"><td class="mono"><strong>1.0×</strong></td><td class="col-num">50.0%</td><td class="mono">&gt; ~200 bp</td><td><strong>Smart-seq2</strong> cDNA &amp; library cleanup (Parts IV &amp; VII)</td></tr>
+                  <tr><td class="mono"><strong>1.2×</strong></td><td class="col-num">54.5%</td><td class="mono">&gt; ~150 bp</td><td>Shorter amplicons &amp; small-insert library cleanups</td></tr>
+                  <tr><td class="mono"><strong>1.8×</strong></td><td class="col-num">64.3%</td><td class="mono">&gt; ~100 bp</td><td>Standard PCR cleanup (removes primers, dNTPs, salts)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="sb-table-head">Double-Sided Selection — Isolate a Defined Fragment Window (Keep Sup. R1 → Keep Beads R2)</p>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th>1st Cut (r₁)</th>
+                    <th>2nd Add (+r₂)</th>
+                    <th>Cumulative</th>
+                    <th class="col-num">Eff. PEG* (R1 → R2)</th>
+                    <th>Approx. Window / Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">0.50×</td><td class="mono">+0.20×</td><td class="mono">0.70×</td><td class="col-num">33.3% → 41.2%</td><td>~400–1000 bp (broad genomic inserts)</td></tr>
+                  <tr class="sb-highlight-row"><td class="mono">0.55×</td><td class="mono">+0.20×</td><td class="mono">0.75×</td><td class="col-num">35.5% → 42.9%</td><td><strong>Di-nucleosomal DNA</strong> (Protocol II below)</td></tr>
+                  <tr><td class="mono">0.60×</td><td class="mono">+0.20×</td><td class="mono">0.80×</td><td class="col-num">37.5% → 44.4%</td><td>~200–600 bp (targeted / scRNA-seq libraries)</td></tr>
+                  <tr><td class="mono">0.60×</td><td class="mono">+0.30×</td><td class="mono">0.90×</td><td class="col-num">37.5% → 47.4%</td><td>~200–500 bp (tighter mid-size cut)</td></tr>
+                  <tr><td class="mono">0.70×</td><td class="mono">+0.20×</td><td class="mono">0.90×</td><td class="col-num">41.2% → 47.4%</td><td>~150–400 bp (short-insert NGS libraries)</td></tr>
+                  <tr><td class="mono">0.80×</td><td class="mono">+0.20×</td><td class="mono">1.00×</td><td class="col-num">44.4% → 50.0%</td><td>~150–300 bp (near lower SPRI bound)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sb-formula">*<strong>Eff. PEG</strong> = fraction of <em>stock SPRI buffer</em> in the reaction assuming negligible PEG in the starting sample: <code>f₁ = r₁ / (1 + r₁)</code> and <code>f₂ = (r₁ + r₂) / (1 + r₁ + r₂)</code>. Exact bp cutoffs vary with DNA concentration, buffer salts, temperature, and vendor formulation — always verify on TapeStation/Bioanalyzer.</p>
+
+            <!-- Interactive web calculator (hidden in print) -->
+            <div class="sb-calc" id="sb-calc" aria-label="SPRI bead ratio and PEG carry-over calculator">
+              <div class="sb-calc-head">
+                <span class="sb-calc-eyebrow">SPRI Ratio &amp; PEG Carry-Over Calculator</span>
+                <div class="sb-calc-presets">
+                  <button type="button" class="sb-preset-btn active" data-sb-preset="100,0.55,0.20">0.55×/+0.20×</button>
+                  <button type="button" class="sb-preset-btn" data-sb-preset="100,0.60,0.20">0.60×/+0.20×</button>
+                  <button type="button" class="sb-preset-btn" data-sb-preset="25,1.0,0">1.0× (SS2)</button>
+                  <button type="button" class="sb-preset-btn" data-sb-preset="50,1.8,0">1.8× PCR</button>
+                </div>
+              </div>
+              <div class="sb-calc-grid">
+                <div class="sb-field">
+                  <label for="sb-vol">Sample volume</label>
+                  <div class="sb-input-wrap">
+                    <input id="sb-vol" type="number" min="1" step="5" value="100" inputmode="decimal" />
+                    <span class="sb-unit">µL</span>
+                  </div>
+                </div>
+                <div class="sb-field">
+                  <label for="sb-r1">1st ratio (r₁)</label>
+                  <div class="sb-input-wrap">
+                    <input id="sb-r1" type="number" min="0.1" step="0.05" value="0.55" inputmode="decimal" />
+                    <span class="sb-unit">×</span>
+                  </div>
+                </div>
+                <div class="sb-field">
+                  <label for="sb-r2">2nd add (+r₂, 0 = single)</label>
+                  <div class="sb-input-wrap">
+                    <input id="sb-r2" type="number" min="0" step="0.05" value="0.20" inputmode="decimal" />
+                    <span class="sb-unit">×</span>
+                  </div>
+                </div>
+              </div>
+              <div class="sb-calc-foot">
+                <div class="sb-calc-math" id="sb-math">R1: <strong>55.0 µL</strong> (total 155 µL · PEG <strong>35.5%</strong>) · R2: <strong>+20.0 µL</strong> (total 175 µL · PEG <strong>42.9%</strong>)</div>
+                <div class="sb-calc-out" id="sb-out">Cumul. 0.75×</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="recipe-card" id="double-fig">
+            <div class="proto-section-heading">
+              <h2>Double-Sided Selection Schematic</h2>
+              <span class="timing-label">0.55× / +0.20× example</span>
+            </div>
+            <figure class="sb-fig" id="fig-double-sel" aria-label="Double-sided SPRI bead size selection workflow showing PEG carry-over from 0.55x to 0.75x cumulative">
+              <div class="sb-svg-wrap">
+                <svg viewBox="0 0 780 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sb-d-title sb-d-desc">
+                  <title id="sb-d-title">Double-Sided SPRI Size Selection (0.55x then +0.20x)</title>
+                  <desc id="sb-d-desc">Stepwise diagram starting with 100 microliters of mixed DNA containing large, target, and small fragments. Round 1 adds 0.55x (55 microliters) SPRI beads yielding 35.5% stock PEG fraction; large fragments bind and are discarded with the beads while 155 microliters of supernatant carrying 55 microliters of PEG is transferred. Round 2 adds 0.20x (20 microliters) fresh beads giving 75 microliters cumulative SPRI buffer (42.9% stock PEG, equal to 0.75x single-sided); target DNA binds, small fragments are discarded in the supernatant, beads are washed twice with 80% ethanol, and purified target DNA is eluted in 25 microliters Tris-HCl pH 8.0.</desc>
+                  <defs>
+                    <marker id="sb-darr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--b-sub)" />
+                    </marker>
+                    <clipPath id="sb-tube-c1"><path d="M28,50 L28,108 A20,20 0 0 0 68,108 L68,50 Z" /></clipPath>
+                    <clipPath id="sb-tube-c2"><path d="M180,50 L180,108 A20,20 0 0 0 220,108 L220,50 Z" /></clipPath>
+                    <clipPath id="sb-tube-c3"><path d="M370,50 L370,108 A20,20 0 0 0 410,108 L410,50 Z" /></clipPath>
+                    <clipPath id="sb-tube-c4"><path d="M540,50 L540,108 A20,20 0 0 0 580,108 L580,50 Z" /></clipPath>
+                    <clipPath id="sb-tube-c5"><path d="M688,50 L688,108 A20,20 0 0 0 728,108 L728,50 Z" /></clipPath>
+                  </defs>
+
+                  <!-- Tube 1: Starting DNA mix -->
+                  <text class="m" x="48" y="20" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-ink)">START · 100 µL</text>
+                  <rect x="24" y="45" width="48" height="6" rx="2" fill="var(--b-div)" />
+                  <g clip-path="url(#sb-tube-c1)">
+                    <rect x="26" y="72" width="44" height="60" fill="var(--b-peg-soft)" />
+                    <!-- Large (amber), target (teal), small (purple) lines -->
+                    <line x1="34" y1="80" x2="62" y2="80" stroke="var(--b-big)" stroke-width="2.6" stroke-linecap="round" />
+                    <line x1="36" y1="92" x2="54" y2="92" stroke="var(--b-tgt)" stroke-width="2.2" stroke-linecap="round" />
+                    <line x1="39" y1="101" x2="57" y2="101" stroke="var(--b-tgt)" stroke-width="2.2" stroke-linecap="round" />
+                    <line x1="38" y1="111" x2="46" y2="111" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="51" y1="115" x2="59" y2="115" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+                  <path d="M28,50 L28,108 A20,20 0 0 0 68,108 L68,50 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.4" />
+                  <text class="m" x="48" y="142" text-anchor="middle" font-size="6.1" fill="var(--b-big)">■ large</text>
+                  <text class="m" x="48" y="152" text-anchor="middle" font-size="6.1" fill="var(--b-tgt)">■ target</text>
+                  <text class="m" x="48" y="162" text-anchor="middle" font-size="6.1" fill="var(--b-sm)">■ small</text>
+
+                  <!-- Arrow 1->2 -->
+                  <line x1="76" y1="86" x2="170" y2="86" stroke="var(--b-sub)" stroke-width="1.3" marker-end="url(#sb-darr)" />
+                  <text class="m" x="123" y="70" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--b-peg)">+0.55× beads</text>
+                  <text class="m" x="123" y="80" text-anchor="middle" font-size="6.0" fill="var(--b-sub)">55 µL SPRI</text>
+                  <text class="m" x="123" y="99" text-anchor="middle" font-size="5.8" fill="var(--b-sub)">total 155 µL</text>
+
+                  <!-- Tube 2: Round 1 on Magnet (Upper Cutoff) -->
+                  <text class="m" x="200" y="20" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-big)">R1 · UPPER CUT</text>
+                  <text class="m" x="200" y="33" text-anchor="middle" font-size="6.0" fill="var(--b-peg)">PEG: 55/155 = 35.5%</text>
+                  <rect x="176" y="45" width="48" height="6" rx="2" fill="var(--b-div)" />
+                  <g clip-path="url(#sb-tube-c2)">
+                    <rect x="178" y="64" width="44" height="68" fill="var(--b-peg-soft)" />
+                    <!-- Magnetic pellet on left wall with large DNA -->
+                    <ellipse cx="185" cy="92" rx="6.5" ry="12" fill="var(--b-big)" opacity="0.88" />
+                    <!-- Target + small free in sup -->
+                    <line x1="198" y1="78" x2="214" y2="78" stroke="var(--b-tgt)" stroke-width="2.1" stroke-linecap="round" />
+                    <line x1="197" y1="88" x2="213" y2="88" stroke="var(--b-tgt)" stroke-width="2.1" stroke-linecap="round" />
+                    <line x1="200" y1="101" x2="208" y2="101" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="204" y1="112" x2="212" y2="112" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+                  <path d="M180,50 L180,108 A20,20 0 0 0 220,108 L220,50 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.4" />
+                  <!-- Discard beads label -->
+                  <rect x="155" y="136" width="90" height="28" rx="4.5" fill="var(--b-big-soft)" stroke="var(--b-big)" stroke-width="0.9" />
+                  <text class="m" x="200" y="148" text-anchor="middle" font-size="6.0" font-weight="700" fill="var(--b-big)">✕ discard beads</text>
+                  <text class="m" x="200" y="158" text-anchor="middle" font-size="5.6" fill="var(--b-sub)">(oversized DNA)</text>
+
+                  <!-- Arrow 2->3: Transfer supernatant + PEG carry-over -->
+                  <line x1="228" y1="86" x2="360" y2="86" stroke="var(--b-warn)" stroke-width="1.4" marker-end="url(#sb-darr)" />
+                  <text class="m" x="294" y="64" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--b-warn)">transfer 155 µL sup.</text>
+                  <rect x="242" y="94" width="104" height="24" rx="4" fill="var(--b-peg-soft)" stroke="var(--b-peg)" stroke-width="0.9" />
+                  <text class="m" x="294" y="105" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--b-peg)">carries 55 µL PEG!</text>
+                  <text class="m" x="294" y="114" text-anchor="middle" font-size="5.5" fill="var(--b-sub)">only add +0.20× (20 µL)</text>
+
+                  <!-- Tube 3: Round 2 addition -->
+                  <text class="m" x="390" y="20" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-tgt)">R2 · LOWER CUT</text>
+                  <text class="m" x="390" y="33" text-anchor="middle" font-size="6.0" fill="var(--b-peg)">PEG: 75/175 = 42.9%</text>
+                  <rect x="366" y="45" width="48" height="6" rx="2" fill="var(--b-div)" />
+                  <g clip-path="url(#sb-tube-c3)">
+                    <rect x="368" y="60" width="44" height="72" fill="var(--b-peg-soft)" />
+                    <!-- Magnetic pellet with target DNA -->
+                    <ellipse cx="375" cy="92" rx="6.5" ry="12" fill="var(--b-tgt)" opacity="0.90" />
+                    <!-- Small DNA free in sup -->
+                    <line x1="391" y1="80" x2="399" y2="80" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="395" y1="95" x2="403" y2="95" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="389" y1="110" x2="397" y2="110" stroke="var(--b-sm)" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+                  <path d="M370,50 L370,108 A20,20 0 0 0 410,108 L410,50 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.4" />
+                  <rect x="344" y="136" width="92" height="28" rx="4.5" fill="var(--b-sm-soft)" stroke="var(--b-sm)" stroke-width="0.9" />
+                  <text class="m" x="390" y="148" text-anchor="middle" font-size="6.0" font-weight="700" fill="var(--b-sm)">✕ discard sup.</text>
+                  <text class="m" x="390" y="158" text-anchor="middle" font-size="5.6" fill="var(--b-sub)">(short DNA / primers)</text>
+
+                  <!-- Arrow 3->4 -->
+                  <line x1="418" y1="86" x2="530" y2="86" stroke="var(--b-sub)" stroke-width="1.3" marker-end="url(#sb-darr)" />
+                  <text class="m" x="474" y="71" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--b-big)">2× 80% EtOH</text>
+                  <text class="m" x="474" y="81" text-anchor="middle" font-size="5.8" fill="var(--b-sub)">500 µL · 1 min</text>
+                  <text class="m" x="474" y="99" text-anchor="middle" font-size="5.7" fill="var(--b-sub)">matte air-dry</text>
+
+                  <!-- Tube 4: Washed & dried beads -->
+                  <text class="m" x="560" y="20" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-ink)">WASH &amp; DRY</text>
+                  <rect x="536" y="45" width="48" height="6" rx="2" fill="var(--b-div)" />
+                  <g clip-path="url(#sb-tube-c4)">
+                    <ellipse cx="545" cy="92" rx="6.5" ry="12" fill="var(--b-tgt)" opacity="0.92" />
+                  </g>
+                  <path d="M540,50 L540,108 A20,20 0 0 0 580,108 L580,50 Z" fill="none" stroke="var(--b-sub)" stroke-width="1.4" />
+                  <text class="m" x="560" y="146" text-anchor="middle" font-size="5.9" fill="var(--b-tgt)">✓ target bound</text>
+                  <text class="m" x="560" y="156" text-anchor="middle" font-size="5.6" fill="var(--b-sub)">no cracks</text>
+
+                  <!-- Arrow 4->5 -->
+                  <line x1="588" y1="86" x2="678" y2="86" stroke="var(--b-sub)" stroke-width="1.3" marker-end="url(#sb-darr)" />
+                  <text class="m" x="633" y="71" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--b-tgt)">25 µL Tris 8.0</text>
+                  <text class="m" x="633" y="81" text-anchor="middle" font-size="5.8" fill="var(--b-sub)">37 °C · 5 min</text>
+                  <text class="m" x="633" y="99" text-anchor="middle" font-size="5.7" fill="var(--b-sub)">magnet 5 min</text>
+
+                  <!-- Tube 5: Eluted target -->
+                  <text class="m" x="708" y="20" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--b-tgt)">ELUTE · 25 µL</text>
+                  <rect x="684" y="45" width="48" height="6" rx="2" fill="var(--b-div)" />
+                  <g clip-path="url(#sb-tube-c5)">
+                    <rect x="686" y="84" width="44" height="48" fill="var(--b-tgt-soft)" />
+                    <line x1="697" y1="98" x2="716" y2="98" stroke="var(--b-tgt)" stroke-width="2.2" stroke-linecap="round" />
+                    <line x1="700" y1="108" x2="719" y2="108" stroke="var(--b-tgt)" stroke-width="2.2" stroke-linecap="round" />
+                  </g>
+                  <path d="M688,50 L688,108 A20,20 0 0 0 728,108 L728,50 Z" fill="none" stroke="var(--b-tgt)" stroke-width="1.5" />
+                  <rect x="664" y="136" width="88" height="28" rx="4.5" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="0.9" />
+                  <text class="m" x="708" y="148" text-anchor="middle" font-size="6.0" font-weight="700" fill="var(--b-tgt)">✓ save sup.</text>
+                  <text class="m" x="708" y="158" text-anchor="middle" font-size="5.6" fill="var(--b-sub)">Qubit (HS) QC</text>
+
+                  <!-- Bottom summary strip -->
+                  <rect x="18" y="173" width="744" height="19" rx="5" fill="var(--b-peg-soft)" stroke="var(--b-peg)" stroke-width="0.8" />
+                  <text class="m" x="390" y="185.5" text-anchor="middle" font-size="6.2" font-weight="600" fill="var(--b-peg)">Why +0.20× instead of 0.75×? Because 55 µL of R1 PEG stays in the transferred supernatant: (55 + 20) / 175 = 42.9% ≡ 0.75× single-sided.</text>
+                </svg>
+              </div>
+              <figcaption class="sb-caption"><strong>Figure 2 | Double-sided SPRI size selection using the di-nucleosomal DNA protocol (<code>0.55×</code> then <code>+0.20×</code>).</strong> Round 1 binds and removes oversized fragments at lower PEG (<code>35.5%</code> of stock). Because the transferred supernatant carries the entire Round 1 PEG/NaCl load forward, adding only <code>+0.20×</code> fresh beads raises the cumulative ratio to <code>0.75×</code> (<code>42.9%</code> stock PEG), capturing the desired window while leaving short DNA and primers behind.</figcaption>
+            </figure>
+          </section>
+
+          <!-- Page 3: Procedure -->
+          <div class="proto-part-divider page-break-print">Procedure</div>
+
+          <section class="recipe-card" id="single-sided">
+            <div class="proto-section-heading">
+              <h2>I. Single-Sided Cleanup (Left-Side Selection)</h2>
+              <span class="timing-label">TIMING ~25–30 min</span>
+            </div>
+            <ol class="steps-list">
+              <li>Equilibrate <strong>AMPure XP / SPRI beads</strong> to <strong>RT for 30 min</strong> and vortex thoroughly until homogeneous. Prepare <strong>fresh 80% (v/v) EtOH</strong>.</li>
+              <li>Mix sample with the target ratio of beads (e.g., <strong><code>1.0×</code></strong> for Smart-seq2 cDNA/library cleanup: <strong>25 µL beads + 25 µL sample</strong>; <strong><code>1.8×</code></strong> for standard PCR cleanup). Pipette gently or vortex briefly, spin down, and incubate at <strong>RT for 5 min</strong>.</li>
+              <li>Place tube/plate on the <strong>magnetic stand</strong> until solution clears (~3–5 min). Carefully aspirate and discard supernatant without disturbing the bead pellet.</li>
+              <li>While on the magnet, wash <strong>2×</strong> with <strong>150–200 µL fresh 80% EtOH</strong> (<code>30–60 s</code> each). Aspirate completely after the final wash (re-spin briefly if droplets cling to walls).</li>
+              <li>Briefly air-dry beads at <strong>RT until matte</strong> (typically 2–5 min). <em>Do not over-dry until cracked</em>, or dsDNA recovery drops sharply.</li>
+              <li>Remove from magnet, resuspend in <strong>20 µL nuclease-free H₂O</strong> (or <code>10 mM Tris-HCl, pH 8.0</code>), incubate <strong>RT for 5 min</strong>, return to magnet until clear, and transfer the clear <strong>supernatant</strong> to a fresh LoBind tube.</li>
+            </ol>
+            <div class="qc-box"><strong>QC Checkpoint</strong>Quantify yield by <strong>Qubit dsDNA HS</strong> (e.g., ~1–30 ng expected from single-cell Smart-seq2 cDNA before diluting to 1 ng/µL for library construction).</div>
+          </section>
+
+          <section class="recipe-card" id="double-sided">
+            <div class="proto-section-heading">
+              <h2>II. Double-Sided Size Selection (Di-nucleosomal DNA Example)</h2>
+              <span class="timing-label">TIMING ~40 min</span>
+            </div>
+            <div class="critical-box">
+              <strong>Watch Out for Hidden PEG in Upstream Buffers</strong>
+              Ratios in commercial NGS kits (e.g., <code>0.3×</code> + <code>0.2×</code> after <em>adapter ligation</em>) assume the ligation buffer already contains high-concentration <strong>PEG</strong>. Never apply ligation-stage ratios blindly to plain PCR products or aqueous DNA — total PEG will fall too low and yield zero recovery.
+            </div>
+            <ol class="steps-list" start="7">
+              <li>Bring <strong>AMPure XP / SPRI beads</strong> to <strong>RT for 30 min</strong> and vortex thoroughly. Prepare <strong>fresh 80% (v/v) EtOH</strong>.</li>
+              <li>Adjust the volume of PCR products to <strong>100 µL</strong> with <strong>nuclease-free water</strong>.
+                <ul class="sb-subnote"><li>Leaving streptavidin beads in the reaction tube during SPRI sizing is fine (optional upstream carryover).</li></ul>
+              </li>
+              <li><span class="step-key">Upper Cutoff:</span> Add <strong><code>0.55×</code> (55 µL) SPRI beads</strong>. Vortex, spin down, and incubate at <strong>RT for 5 min</strong>. Place on the magnetic stand at <strong>RT for 5 min</strong>. <strong>Transfer the supernatant (~155 µL)</strong> to a clean DNA LoBind tube.
+                <ul class="sb-subnote"><li>Discard the beads (they hold oversized DNA). The transferred supernatant carries all 55 µL of R1 PEG/NaCl forward.</li></ul>
+              </li>
+              <li><span class="step-key">Lower Cutoff:</span> Add <strong><code>+0.20×</code> (20 µL) fresh SPRI beads</strong> to the transferred supernatant (<code>75 µL</code> cumulative = <strong><code>0.75×</code></strong>). Vortex, spin down, incubate at <strong>RT for 5 min</strong>, place on the magnetic stand at <strong>RT for 5 min</strong>, and <strong>remove/discard the supernatant</strong>. Wash <strong>2 × 1 min</strong> with <strong>500 µL fresh 80% EtOH</strong>. Remove EtOH completely and briefly air-dry beads until matte.</li>
+              <li>Resuspend SPRI beads in <strong>25 µL 10 mM Tris-HCl (pH 8.0)</strong>, incubate at <strong>37 °C for 5 min</strong> (enhances recovery of larger dsDNA), and place on the magnetic stand at <strong>RT for 5 min</strong>. <strong>Save the supernatant</strong> in a fresh LoBind tube and quantify by <strong>Qubit (HS)</strong> (and TapeStation/Bioanalyzer to verify the peak window).</li>
+            </ol>
+            <div class="pause-box"><strong>Pause Point</strong>Purified dsDNA libraries and size-selected fragments can be stored at <strong>−20 °C</strong> (or <strong>−30 to −15 °C</strong>) long-term.</div>
+          </section>
+
+          <!-- Page 4: Comparison Tables, Notes & References -->
+          <section class="recipe-card page-break-print" id="comparison">
+            <div class="proto-section-heading">
+              <h2>Beads vs. Silica Columns &amp; Nucleic Acid Scope</h2>
+              <span class="timing-label">Quick reference</span>
+            </div>
+
+            <p class="sb-table-head">SPRI Paramagnetic Beads vs. Silica Spin Columns</p>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>SPRI Beads (AMPure XP / SPRIselect)</th>
+                    <th>Silica Spin Columns</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Surface chemistry</strong></td><td>Polymer-coated Fe₃O₄ with carboxyl (<code>−COOH</code>) groups</td><td>Glass-fiber membrane with silanol (<code>Si−OH</code>) groups</td></tr>
+                  <tr><td><strong>Binding driver</strong></td><td>PEG crowding + NaCl salt bridges (gentle, non-denaturing)</td><td>High chaotropic salt (e.g., guanidine) + salt bridges</td></tr>
+                  <tr><td><strong>Size selection</strong></td><td><strong>Tunable</strong> (left, right, or double-sided via PEG ratio)</td><td>Coarse cutoff only (typically &gt; ~100 bp)</td></tr>
+                  <tr><td><strong>Elution volume</strong></td><td>Low (<code>10–25 µL</code>, high concentration)</td><td>Usually higher (<code>30–50 µL</code> minimum)</td></tr>
+                  <tr><td><strong>Throughput</strong></td><td>96-/384-well plates &amp; automation-friendly</td><td>Centrifuge-limited (manual batching)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="sb-table-head">dsDNA vs. ssDNA &amp; RNA Behavior</p>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th>Nucleic Acid</th>
+                    <th>Binds SPRI?</th>
+                    <th>Size Selection?</th>
+                    <th>Key Reason</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>dsDNA</strong></td><td>Yes</td><td><strong>Yes (reliable)</strong></td><td>Rigid linear duplex → exposed <code>−PO₄⁻</code> scales monotonically with length</td></tr>
+                  <tr><td><strong>ssDNA / RNA</strong></td><td>Yes</td><td><strong>No (unreliable)</strong></td><td>Complex secondary structures scramble effective charge vs. length; RNA buffers also alter pH for stability</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="recipe-card" id="notes">
+            <div class="recipe-head">
+              <h2 class="recipe-title">Notes &amp; Pitfalls</h2>
+            </div>
+            <ul class="proto-notes">
+              <li><strong>Equilibrate to RT (30 min):</strong> PEG precipitation is strongly temperature- and pH-sensitive; cold PEG is poorly miscible and highly viscous, causing inconsistent size cutoffs and bead clumping. Keep beads buffered (e.g., low-concentration Tris-HCl) and never freeze them.</li>
+              <li><strong>Ethanol concentration trade-off (75–85%):</strong> Higher EtOH % lowers DNA solubility (better recovery of <strong>&lt;100 bp</strong> fragments; ethanol can even be supplemented during binding for ultra-short DNA), whereas lower EtOH % removes salts more thoroughly at the risk of slight DNA loss. Always prepare 80% EtOH fresh.</li>
+              <li><strong>Do not over-dry beads:</strong> Remove EtOH until the bead pellet looks matte with no visible glossy ring. Over-drying causes irreversible DNA aggregation and severe yield drop during elution.</li>
+              <li><strong>Low-concentration / large-fragment recovery:</strong> Warm elution at <strong>37 °C for 5 min</strong> (or 10 mM Tris-HCl, pH 8.0 instead of acidic water) improves elution completeness for larger fragments such as di-nucleosomal DNA.</li>
+              <li><strong>Double-sided PEG carry-over formula:</strong> Always track <em>cumulative</em> stock SPRI volume relative to the starting sample volume: adding <code>0.55×</code> then <code>+0.20×</code> gives <code>(55 + 20) / 175 = 42.9%</code> stock PEG — identical to a <code>0.75×</code> single-sided addition.</li>
+            </ul>
+          </section>
+
+          <section class="recipe-card ref-card" id="references">
+            <div class="recipe-head">
+              <h2 class="recipe-title">References &amp; Acknowledgment</h2>
+            </div>
+            <ol class="ref-list">
+              <li>Lis, J. T. &amp; Schleif, R. Size fractionation of double-stranded DNA by precipitation with polyethylene glycol. <em>Nucleic Acids Res.</em> <strong>2</strong>(3), 383–389 (1975).</li>
+              <li>Lerman, L. S. A transition to a compact form of DNA in polymer solutions. <em>Proc. Natl. Acad. Sci. U.S.A.</em> <strong>68</strong>(8), 1886–1890 (1971).</li>
+              <li>Eamon’s Blog: <a href="https://www.fanyiming.life/?p=14745" target="_blank" rel="noopener">磁珠回收DNA和片段筛选</a> (Aug 19, 2026) — PEG carry-over intuition &amp; adapter-ligation buffer pitfall.</li>
+              <li>Yeasen Technical Note: <a href="https://www.yeasen.com/solutiondetail/65" target="_blank" rel="noopener">浅谈DNA磁珠的作用原理</a>.</li>
+              <li>Zhihu Column: <a href="https://zhuanlan.zhihu.com/p/148423335" target="_blank" rel="noopener">磁珠吸附DNA和片段筛选原理</a>.</li>
+              <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Spin_column-based_nucleic_acid_purification" target="_blank" rel="noopener">Spin column-based nucleic acid purification</a>.</li>
+              <li>Beckman Coulter AMPure XP (<code>A63881</code>) &amp; SPRIselect Product Guidelines; single-sided cleanup steps adapted from <a href="smart-seq2.html#purification">Smart-seq2 (rev.2.9)</a>.</li>
+            </ol>
+          </section>
+
+          <nav class="proto-footer-nav" aria-label="Protocol navigation">
+            <a href="phenol-chloroform.html">← Phenol-Chloroform</a>
+            <a href="../index.html#protocols">Back to Protocols →</a>
+          </nav>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Hongjiang Liu</span>
+        <span class="mono footer-meta">Wet Lab Protocols · rev.1.0</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">hl2522@cornell.edu</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">liuhj.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261230-4"></script>
+  <script src="../section-nav.js?v=20261227-1"></script>
+  <script>
+    (function () {
+      var volEl = document.getElementById('sb-vol');
+      var r1El = document.getElementById('sb-r1');
+      var r2El = document.getElementById('sb-r2');
+      var mathEl = document.getElementById('sb-math');
+      var outEl = document.getElementById('sb-out');
+      var presets = Array.from(document.querySelectorAll('[data-sb-preset]'));
+      if (!volEl || !outEl) return;
+
+      function fmt(n) {
+        return Number(n.toFixed(1)).toString();
+      }
+
+      function update() {
+        var v = Math.max(0, Number(volEl.value) || 0);
+        var r1 = Math.max(0, Number(r1El.value) || 0);
+        var r2 = Math.max(0, Number(r2El.value) || 0);
+        if (v <= 0 || r1 <= 0) {
+          outEl.textContent = '—';
+          mathEl.textContent = 'Enter positive sample volume and 1st ratio';
+          return;
+        }
+        var b1 = v * r1;
+        var t1 = v + b1;
+        var f1 = (r1 / (1 + r1)) * 100;
+        if (r2 > 0) {
+          var b2 = v * r2;
+          var t2 = t1 + b2;
+          var rc = r1 + r2;
+          var f2 = (rc / (1 + rc)) * 100;
+          mathEl.innerHTML = 'R1: <strong>' + fmt(b1) + ' µL</strong> (total ' + fmt(t1) + ' µL · PEG <strong>' + fmt(f1) + '%</strong>) · R2: <strong>+' + fmt(b2) + ' µL</strong> (total ' + fmt(t2) + ' µL · PEG <strong>' + fmt(f2) + '%</strong>)';
+          outEl.textContent = 'Cumul. ' + rc.toFixed(2) + '×';
+        } else {
+          mathEl.innerHTML = 'Single-sided: add <strong>' + fmt(b1) + ' µL</strong> beads (total ' + fmt(t1) + ' µL · PEG <strong>' + fmt(f1) + '%</strong>)';
+          outEl.textContent = r1.toFixed(2) + '× Left-Side';
+        }
+        var sig = [Number(volEl.value), Number(r1El.value), Number(r2El.value)];
+        presets.forEach(function (btn) {
+          var p = btn.dataset.sbPreset.split(',').map(Number);
+          btn.classList.toggle('active', p[0] === sig[0] && Math.abs(p[1] - sig[1]) < 1e-4 && Math.abs(p[2] - sig[2]) < 1e-4);
+        });
+      }
+
+      [volEl, r1El, r2El].forEach(function (el) { el.addEventListener('input', update); });
+      presets.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.dataset.sbPreset.split(',');
+          volEl.value = p[0];
+          r1El.value = p[1];
+          r2El.value = p[2];
+          update();
+        });
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

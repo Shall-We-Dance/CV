@@ -46,12 +46,12 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   - `NodePeek`
 - Each card includes a concise description, 1–2 action chips, tag, and language indicator.
 
-### Wet Lab & Protocols (18 Interactive Protocols + 1 Writing Guide)
+### Wet Lab & Protocols (19 Interactive Protocols + 1 Writing Guide)
 - Homepage index organized into a **6-category 2×3 grid** ordered from general solutions to specialized assays:
   - Available protocols appear as crimson buttons **above** the dashed divider; local protocols not yet formatted appear **below**.
   - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Organize & Write Protocols`** (`protocols/guideline.html`).
   - Compact reach-out card with direct `mailto:` and one-click **`Copy email`**.
-- **19 standalone pages** under `protocols/`, sharing `protocol.css` and `protocol.js`:
+- **20 standalone pages** under `protocols/`, sharing `protocol.css` and `protocol.js`:
   | Page | Version | Highlights |
   | --- | --- | --- |
   | `protocols/buffers.html` | `rev.1.2` | 10× PBS, PBSTx, 10× TBST (standard & alt), 1 M Tris-HCl pH 7.9, 1× TE, 50× TAE; batch volume scalers & section anchors |
@@ -62,6 +62,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   | `protocols/peg-miniprep.html` | `rev.1.0` | PEG 8000 precipitation plasmid miniprep with 7.5 M NH₄OAc, `13,000 × g` wash/air-dry steps, and catalog numbers |
   | `protocols/endo-free-miniprep.html` | `rev.1.0` | Homemade P1 / P2 / N3 / blue 10% Triton X-114 ETR buffer set with cloud-point phase-separation SVG, GHS/RDKit reagent cards, and live batch scalers |
   | `protocols/phenol-chloroform.html` | `rev.1.8` | PCI extraction, chloroform back extraction, live ethanol precipitation calculator, collapsible homemade phase-lock tubes DLC |
+  | `protocols/spri-beads.html` | `rev.1.0` | AMPure XP / SPRI paramagnetic beads DNA purification & size selection: core-shell + PEG/NaCl mechanism SVG, single/double-sided ratio tables, interactive PEG carry-over calculator, di-nucleosomal DNA example (`0.55× / +0.20×`) |
   | `protocols/western-blot.html` | `rev.1.10` | Individual reagent rows, standalone cards for each lysis/WB buffer + comparison matrix, interactive SDS-PAGE % gel calculator, wet & semi-dry transfer sandwich diagrams, validated antibodies, separate cards for sections I–IX |
   | `protocols/rabbit-pab.html` | `rev.1.0` | Rabbit polyclonal antibody production: recombinant antigen prep, 6:4:10 Freund's CFA/IFA W/O emulsion scaler, CNBr-Sepharose 4B & pre-activated resin coupling, affinity purification, workflow SVG |
   | `protocols/ni-ida-resin.html` | `rev.1.0` | Homemade Ni-IDA affinity resin (CL-4B/CL-6B/4FF/6FF): inline scaled activation/coupling/NiSO₄ tables & mini SVGs, overview Figure 1, downstream His-tag gravity-column purification (native/denaturing buffers, SDS-PAGE QC, chemical compatibility), Ni-IDA vs. Ni-NTA table |
@@ -76,7 +77,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 - **Shared interactive & print capabilities**:
   - Simplified `Hongjiang Liu Protocols` header (`← Home` + theme toggle) and sticky left-side **`ON THIS PAGE`** TOC sidebar (scroll-spy; collapsible dropdown at `≤ 1024 px`; hidden in print) on all 15 pages.
   - Separated **`Reagents`** and **`Protocol`** sections, compact `(s)/(l)/(aq)` state subscripts, independent `or ☐` substitute checkboxes, purple `Store at RT / 4 °C / −20 °C` badges, symbol-coded `Pause Point` (purple `■`), `QC` (green `●`), and `Critical` (red `▲`) callouts, and **`Reset checks`** on all 17 protocol pages.
-  - **`PDF`** pill opens the matching vector PDF in a new tab (19 PDFs under `files/protocols/`; Print button removed).
+  - **`PDF`** pill opens the matching vector PDF in a new tab (20 PDFs under `files/protocols/`; Print button removed).
   - `@media print` overrides `html[data-theme="dark"]` explicitly so exported PDFs always render crisp dark ink on white paper even from dark mode, with a bottom-left footer linking back to `https://liuhj.org` for the latest web version.
 
 ### Academic Background, Recognition, Skills & Links
@@ -130,6 +131,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │   ├── rabbit-pab.html
 │   ├── s2-cell-culture.html
 │   ├── smart-seq2.html
+│   ├── spri-beads.html
 │   ├── trizol.html
 │   └── western-blot.html
 ├── files/
@@ -152,6 +154,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │       ├── Protocol_Writing_Guideline.pdf
 │       ├── Rabbit_Polyclonal_Antibody_Production.pdf
 │       ├── Smart_seq2.pdf
+│       ├── SPRI_Beads_Purification.pdf
 │       ├── TRIzol.pdf
 │       └── Western_Blot.pdf
 ├── agent/                   # Internal maintenance docs (unlinked on site)

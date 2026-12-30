@@ -196,6 +196,7 @@ const PROTOCOLS = [
     desc: 'Extraction, purification, preparation, and analytical detection protocols (incl. homemade phase-lock tubes).',
     available: [
       { label: 'Phenol-Chloroform →', href: 'protocols/phenol-chloroform.html' },
+      { label: 'SPRI / AMPure Beads →', href: 'protocols/spri-beads.html' },
       { label: 'PEG Miniprep →', href: 'protocols/peg-miniprep.html' },
       { label: 'Endo-Free Miniprep →', href: 'protocols/endo-free-miniprep.html' },
       { label: 'Western Blot →', href: 'protocols/western-blot.html' },
