@@ -169,40 +169,56 @@
         page-break-inside: avoid;
       }
       .atac-mech-card .atac-svg-wrap {
-        padding: 7px 8px 5px;
+        padding: 6px 8px 4px;
+      }
+      .atac-mech-card .atac-caption {
+        font-size: 6.9pt;
+        line-height: 1.32;
+        margin-top: 4px;
+      }
+      .atac-mech-card .oligo-table {
+        font-size: 7.6pt;
       }
       .atac-mech-card .oligo-table td {
-        padding: 4.5px 8px;
+        padding: 2.8px 7.5px;
+        line-height: 1.28;
+      }
+      .atac-mech-card .oligo-note {
+        font-size: 6.5pt;
+        line-height: 1.25;
       }
       .atac-step-tight {
-        padding: 9px 14px !important;
-        margin-bottom: 8px !important;
+        padding: 7px 13px !important;
+        margin-bottom: 5.5px !important;
       }
       .atac-step-tight .proto-section-heading {
-        margin-bottom: 5px;
-        padding-bottom: 3px;
+        margin-bottom: 4px;
+        padding-bottom: 2px;
       }
       .atac-step-tight .steps-list {
-        gap: 3px;
+        gap: 2px;
       }
       .atac-step-tight .steps-list li {
-        font-size: 8.6pt;
-        line-height: 1.38;
+        font-size: 8.3pt;
+        line-height: 1.32;
       }
       .atac-step-tight .premix-table th,
       .atac-step-tight .premix-table td,
       .atac-step-tight .cycler-table th,
       .atac-step-tight .cycler-table td {
-        padding: 3.5px 7.5px;
-        font-size: 8pt;
+        padding: 3px 7px;
+        font-size: 7.8pt;
       }
       .atac-step-tight .critical-box {
-        margin-top: 7px !important;
-        padding: 5px 9px;
+        margin-top: 5px !important;
+        padding: 4px 8px;
+      }
+      .atac-step-tight .recipe-head {
+        margin-bottom: 4px;
       }
       .atac-step-tight .ref-list li {
-        font-size: 8pt;
-        line-height: 1.35;
+        font-size: 7.3pt;
+        line-height: 1.26;
       }
       .atac-svg-wrap {
         overflow: visible;
@@ -297,6 +313,7 @@
               <a href="#lysis-buffer">Lysis Buffer [−]</a>
               <a href="#spike-in-seq">Spike-in Sequence</a>
               <a href="#overview">Workflow Overview</a>
+              <a href="#tn5-loading">Tn5 Adaptor Loading</a>
               <a href="#nextera-mechanism">Nextera Adaptor Mechanism</a>
               <a href="#harvest-lysis">I. Harvest &amp; Lysis</a>
               <a href="#tagmentation">II. Tn5 Tagmentation</a>
@@ -601,10 +618,10 @@
           <div class="atac-svg-wrap">
             <svg viewBox="0 0 760 178" width="760" height="178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-stage Native ATAC-seq workflow: Digitonin cell lysis, Tn5 tagmentation of nucleosome-free open chromatin, SDS release of Tn5 and SPRI magnetic bead cleanup, index PCR amplification, and double-sided SPRI size selection">
               <defs>
-                <marker id="atac-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <marker id="atac-arr" viewBox="0 0 10 10" refX="4.98" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                   <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-sub)" />
                 </marker>
-                <marker id="atac-arr-sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+                <marker id="atac-arr-sm" viewBox="0 0 10 10" refX="4.31" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
                   <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-sub)" />
                 </marker>
                 <linearGradient id="atac-nuc-grad" x1="0" y1="0" x2="1" y2="0">
@@ -807,7 +824,118 @@
         Prepare an ice box. Clean the safety cabinet using DNA AWAY (see <a href="nucleic-acid-decontaminant.html">Nucleic Acid Decontaminant</a>). Use filter tips throughout.
       </div>
 
-      <!-- Figure 2: Nextera / Tn5 Adaptor Insertion Mechanism -->
+      <!-- Figure 2: Inside vs Outside Tn5 & Index Loading -->
+      <section class="recipe-card atac-mech-card" id="tn5-loading">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">Inside vs. Outside Tn5 &amp; Index Loading</h2>
+          </div>
+          <div class="recipe-controls">
+            <button type="button" class="link-anchor-btn" data-copy-anchor="tn5-loading" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <figure class="atac-fig">
+          <div class="atac-svg-wrap">
+            <svg viewBox="0 0 760 218" width="760" height="218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison showing that only the 19 bp ME/ME-rev dsDNA sits inside Tn5 while s5/s7 overhangs and optional P5/i5 or P7/i7 index tails remain outside Tn5, comparing pre-loaded TD502 vs custom indexed Tn5 loading">
+              <defs>
+                <marker id="ld-arr" viewBox="0 0 10 10" refX="4.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-sub)" />
+                </marker>
+              </defs>
+
+              <!-- Panel A: Standard Pre-loaded Tn5 (TD502) -->
+              <rect x="10" y="10" width="356" height="198" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="24" y="29" font-size="8.2" font-weight="700" fill="var(--a-ink)">A · PRE-LOADED Tn5 (Vazyme TD502, this protocol)</text>
+              <text class="m" x="24" y="42" font-size="6.8" fill="var(--a-sub)">No index barcode on Tn5 — added later by N5/N7 PCR</text>
+
+              <!-- Shaded "inside Tn5" boundary highlight -->
+              <rect x="122" y="64" width="132" height="58" rx="10" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.2" stroke-dasharray="3.5 2.5" />
+              <text class="m" x="188" y="135" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--a-tn5)">inside Tn5: 19 bp ME / ME-rev dsDNA</text>
+
+              <!-- Two clean outward-clamping Tn5 subunits -->
+              <path d="M188,76 C182,68 158,68 150,76 C145,81 144,87 144,89 L158,93 L144,97 C144,100 146,106 151,110 C159,117 182,117 188,109 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
+              <path d="M188,76 C194,68 218,68 226,76 C231,81 232,87 232,89 L218,93 L232,97 C232,100 230,106 225,110 C217,117 194,117 188,109 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
+              <text class="m" x="169" y="96" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+              <text class="m" x="207" y="96" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+
+              <!-- Left adaptor: s5 OUTSIDE, ME/ME-rev INSIDE -->
+              <line x1="50" y1="90" x2="122" y2="90" stroke="var(--a-p5)" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="122" y1="90" x2="152" y2="90" stroke="var(--a-tn5)" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="122" y1="96" x2="152" y2="96" stroke="var(--a-tn5)" stroke-width="2.2" stroke-dasharray="3.5 2" />
+              <text class="m" x="86" y="83" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p5)">s5 (14 nt)</text>
+              <text class="m" x="86" y="106" text-anchor="middle" font-size="6.0" fill="var(--a-sub)">outside Tn5</text>
+              <text class="m" x="45" y="92.5" text-anchor="end" font-size="6.3" fill="var(--a-p5)">5′</text>
+
+              <!-- Right adaptor: ME/ME-rev INSIDE, s7 OUTSIDE -->
+              <line x1="224" y1="96" x2="254" y2="96" stroke="var(--a-tn5)" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="254" y1="96" x2="326" y2="96" stroke="var(--a-p7)" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="224" y1="90" x2="254" y2="90" stroke="var(--a-tn5)" stroke-width="2.2" stroke-dasharray="3.5 2" />
+              <text class="m" x="290" y="85" text-anchor="middle" font-size="6.0" fill="var(--a-sub)">outside Tn5</text>
+              <text class="m" x="290" y="108" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p7)">s7 (15 nt)</text>
+              <text class="m" x="331" y="98.5" text-anchor="start" font-size="6.3" fill="var(--a-p7)">5′</text>
+
+              <!-- PCR step arrow -->
+              <line x1="188" y1="145" x2="188" y2="162" stroke="var(--a-sub)" stroke-width="1.2" marker-end="url(#ld-arr)" />
+              <rect x="64" y="168" width="248" height="28" rx="6" fill="var(--a-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="188" y="185" text-anchor="middle" font-size="6.8" fill="var(--a-ink)">Step 9 PCR adds <tspan font-weight="700" fill="var(--a-p5)">P5</tspan>+<tspan font-weight="700" fill="var(--a-idx)">i5</tspan> &amp; <tspan font-weight="700" fill="var(--a-idx)">i7</tspan>+<tspan font-weight="700" fill="var(--a-p7)">P7</tspan> (N5 / N7 primers)</text>
+
+              <!-- Panel B: Custom / Indexed Tn5 Loading -->
+              <rect x="380" y="10" width="370" height="198" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="394" y="29" font-size="8.2" font-weight="700" fill="var(--a-ink)">B · CUSTOM / INDEXED Tn5 LOADING (e.g., sci-ATAC)</text>
+              <text class="m" x="394" y="42" font-size="6.8" fill="var(--a-sub)">Same rule: ONLY 19 bp ME duplex enters Tn5; index stays outside</text>
+
+              <!-- Step B1: Anneal -->
+              <text class="m" x="394" y="61" font-size="6.8" font-weight="700" fill="var(--a-ink)">1. Anneal</text>
+              <text class="m" x="438" y="61" font-size="6.1" fill="var(--a-sub)">(95 °C 5 min → RT · TE + 50 mM NaCl)</text>
+              <line x1="406" y1="73" x2="454" y2="73" stroke="var(--a-p5)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="455" y1="73" x2="478" y2="73" stroke="var(--a-idx)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="479" y1="73" x2="510" y2="73" stroke="var(--a-p5)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="511" y1="73" x2="545" y2="73" stroke="var(--a-tn5)" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="511" y1="79" x2="545" y2="79" stroke="var(--a-tn5)" stroke-width="2" stroke-dasharray="3 2" />
+              <text class="m" x="430" y="69.5" text-anchor="middle" font-size="5.6" fill="var(--a-p5)">P5</text>
+              <text class="m" x="466" y="69.5" text-anchor="middle" font-size="5.6" fill="var(--a-idx)">i5</text>
+              <text class="m" x="494" y="69.5" text-anchor="middle" font-size="5.6" fill="var(--a-p5)">s5</text>
+              <text class="m" x="528" y="69.5" text-anchor="middle" font-size="5.6" fill="var(--a-tn5)">ME</text>
+              <text class="m" x="528" y="88" text-anchor="middle" font-size="5.4" fill="var(--a-sub)">5′-P ME-rev</text>
+              <text class="m" x="625" y="77.5" text-anchor="middle" font-size="6.1" fill="var(--a-sub)">(+ matching <tspan font-weight="700" fill="var(--a-p7)">P7</tspan>–<tspan font-weight="700" fill="var(--a-idx)">i7</tspan>–<tspan font-weight="700" fill="var(--a-p7)">s7</tspan>–<tspan font-weight="700" fill="var(--a-tn5)">ME</tspan> / ME-rev)</text>
+
+              <!-- Arrow down to Load -->
+              <line x1="565" y1="90" x2="565" y2="105" stroke="var(--a-sub)" stroke-width="1.2" marker-end="url(#ld-arr)" />
+              <text class="m" x="574" y="100" font-size="6.0" fill="var(--a-sub)">2. Mix w/ unloaded Tn5 (1:1–1:2) · 25 °C, 30 min</text>
+
+              <!-- Loaded indexed Tn5 dimer -->
+              <rect x="499" y="112" width="132" height="58" rx="10" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.2" stroke-dasharray="3.5 2.5" />
+              <path d="M565,124 C559,116 535,116 527,124 C522,129 521,135 521,137 L535,141 L521,145 C521,148 523,154 528,158 C536,165 559,165 565,157 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
+              <path d="M565,124 C571,116 595,116 603,124 C608,129 609,135 609,137 L595,141 L609,145 C609,148 607,154 602,158 C594,165 571,165 565,157 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
+              <text class="m" x="546" y="144" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+              <text class="m" x="584" y="144" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+
+              <!-- Left long indexed tail OUTSIDE Tn5 -->
+              <line x1="398" y1="138" x2="438" y2="138" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="439" y1="138" x2="462" y2="138" stroke="var(--a-idx)" stroke-width="3" stroke-linecap="round" />
+              <line x1="463" y1="138" x2="498" y2="138" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="499" y1="138" x2="529" y2="138" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="499" y1="144" x2="529" y2="144" stroke="var(--a-tn5)" stroke-width="2.1" stroke-dasharray="3.5 2" />
+              <text class="m" x="448" y="131" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--a-p5)">P5–<tspan fill="var(--a-idx)">i5</tspan>–s5 (outside)</text>
+
+              <!-- Right long indexed tail OUTSIDE Tn5 -->
+              <line x1="601" y1="144" x2="631" y2="144" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="632" y1="144" x2="667" y2="144" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
+              <line x1="668" y1="144" x2="691" y2="144" stroke="var(--a-idx)" stroke-width="3" stroke-linecap="round" />
+              <line x1="692" y1="144" x2="732" y2="144" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
+              <line x1="601" y1="138" x2="631" y2="138" stroke="var(--a-tn5)" stroke-width="2.1" stroke-dasharray="3.5 2" />
+              <text class="m" x="682" y="158" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--a-p7)">s7–<tspan fill="var(--a-idx)">i7</tspan>–P7 (outside)</text>
+
+              <!-- Storage & rule bar -->
+              <rect x="406" y="177" width="318" height="22" rx="5" fill="var(--a-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="565" y="191" text-anchor="middle" font-size="6.1" fill="var(--a-sub)">Store loaded Tn5 in 50% glycerol at −20 °C · tagments barcoded DNA directly</text>
+            </svg>
+          </div>
+          <figcaption class="atac-caption"><strong>Figure 2 | Inside vs. outside Tn5 and index loading.</strong> Regardless of overhang length, only the <strong>19 bp double-stranded ME / ME-rev</strong> sits inside Tn5’s DNA-binding groove. Standard pre-loaded kits (e.g., Vazyme TD502) leave <code>s5</code>/<code>s7</code> outside and add <code>P5–i5</code>/<code>i7–P7</code> during PCR; custom/indexed Tn5 workflows (e.g., Picelli et al. 2014) anneal barcoded oligos onto <code>5′-P ME-rev</code> and load onto naked Tn5 at 25 °C for 30 min, keeping the entire barcode tail outside the enzyme.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Figure 3: Nextera / Tn5 Adaptor Insertion Mechanism -->
       <section class="recipe-card atac-mech-card" id="nextera-mechanism">
         <div class="recipe-head">
           <div>
@@ -821,13 +949,13 @@
           <div class="atac-svg-wrap">
             <svg viewBox="0 0 760 618" width="760" height="618" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-step Nextera Tn5 tagmentation mechanism with full nucleotide sequences: pre-loaded transposome with s5/s7 ME adaptors, 9-bp staggered strand transfer, SDS stripping leaving 9-nt gaps, 72 °C gap-fill and strand displacement, and N5/N7 dual-index PCR">
               <defs>
-                <marker id="nm-arr-p5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+                <marker id="nm-arr-p5" viewBox="0 0 10 10" refX="4.67" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
                   <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-p5)" />
                 </marker>
-                <marker id="nm-arr-p7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+                <marker id="nm-arr-p7" viewBox="0 0 10 10" refX="4.67" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
                   <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-p7)" />
                 </marker>
-                <marker id="nm-arr-tn5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto">
+                <marker id="nm-arr-tn5" viewBox="0 0 10 10" refX="4.5" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto">
                   <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-tn5)" />
                 </marker>
                 <linearGradient id="nm-tn5-l" x1="0" y1="0" x2="1" y2="1">
@@ -858,8 +986,8 @@
               </g>
 
               <!-- Left ME-A arm labels -->
-              <text class="m" x="133" y="48" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--a-p5)">s5 / Read 1 (14 nt)</text>
-              <text class="m" x="226" y="48" text-anchor="middle" font-size="7.0" font-weight="600" fill="var(--a-tn5)">ME (19 nt)</text>
+              <text class="m" x="133" y="48" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--a-p5)">s5 (14 nt · outside)</text>
+              <text class="m" x="229" y="48" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--a-tn5)">ME (19 nt · inside)</text>
               <text class="m" x="313" y="61" text-anchor="end" font-size="6.0" font-weight="600" fill="var(--a-tn5)">3′-OH</text>
               <text class="m" x="88" y="61" text-anchor="end" font-size="6.9" fill="var(--a-p5)">5′</text>
               <g class="m" font-size="6.4" font-weight="700" fill="var(--a-p5)" text-anchor="middle">
@@ -993,19 +1121,19 @@
 <text x="666.7" y="82.5">G</text>
 </g>
               <text class="m" x="675.6" y="82.5" text-anchor="start" font-size="6.9" fill="var(--a-p7)">5′</text>
-              <text class="m" x="528" y="95" text-anchor="middle" font-size="7.0" font-weight="600" fill="var(--a-tn5)">ME (19 nt)</text>
-              <text class="m" x="626" y="95" text-anchor="middle" font-size="7.1" font-weight="700" fill="var(--a-p7)">s7 / Read 2 (15 nt)</text>
+              <text class="m" x="526" y="95" text-anchor="middle" font-size="6.8" font-weight="600" fill="var(--a-tn5)">ME (19 nt · inside)</text>
+              <text class="m" x="628" y="95" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--a-p7)">s7 (15 nt · outside)</text>
 
               <!-- ===== STEP 2: Concerted 9-bp Staggered Strand Transfer ===== -->
               <rect x="10" y="124" width="740" height="106" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
               <circle cx="30" cy="141" r="9.5" fill="var(--a-p5)" />
               <text class="m" x="30" y="144.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2</text>
-              <text x="47" y="144.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Concerted Strand Transfer (9-bp Staggered Nicking, example site)</text>
+              <text x="47" y="144.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Concerted Strand Transfer (9-bp Staggered Cut · ~random, weak bias)</text>
               <text class="m" x="734" y="144" text-anchor="end" font-size="7.4" fill="var(--a-sub)">37 °C · 30 min · 5× TTBL (Mg²⁺)</text>
 
               <!-- 9-bp target highlight box -->
               <rect x="322.0" y="177" width="113.8" height="34" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1" stroke-dasharray="3 2" />
-              <text class="m" x="378.8" y="221.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-idx)">9-bp target site (TSD)</text>
+              <text class="m" x="378.8" y="221.5" text-anchor="middle" font-size="6.1" font-weight="700" fill="var(--a-idx)">9-bp TSD (example)</text>
 
               <!-- Target open chromatin dsDNA with flanking bases -->
               <text class="m" x="218" y="189" text-anchor="end" font-size="7.2" fill="var(--a-dna)">5′ ···</text>
@@ -1086,7 +1214,7 @@
               <text class="m" x="595" y="162" text-anchor="start" font-size="6.9" font-weight="700" fill="var(--a-p7)">···s7-5′</text>
               <path d="M442,163 C434,167 434,185 434,195" fill="none" stroke="var(--a-tn5)" stroke-width="1.3" stroke-dasharray="2.5 2" marker-end="url(#nm-arr-tn5)" />
               <line x1="434" y1="195" x2="434" y2="208" stroke="var(--a-p7)" stroke-width="1.6" />
-              <text class="m" x="441" y="221.5" text-anchor="start" font-size="6.2" fill="var(--a-p7)">nick → 5′-P</text>
+              <text class="m" x="443" y="221.5" text-anchor="start" font-size="6.2" fill="var(--a-p7)">nick → 5′-P</text>
 
               <!-- ===== STEP 3: SDS Releases Tn5 -> Full-Sequence Gapped Fragment ===== -->
               <rect x="10" y="240" width="740" height="110" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
@@ -1556,7 +1684,7 @@
               <text class="m" x="380" y="593" text-anchor="middle" font-size="6.6" fill="var(--a-sub)">Top strand shown 5′ → 3′ · +136 bp flanking adaptors (excl. insert) · read-through trim target: CTGTCTCTTATACACATCT</text>
             </svg>
           </div>
-          <figcaption class="atac-caption"><strong>Figure 2 | Step-by-step Nextera / Tn5 adaptor insertion and PCR mechanism.</strong> Canonical Illumina Nextera transposase (ME-A / ME-B) and dual-index PCR chemistry (Document #1000000002694). Note that the 72 °C pre-extension step <em>must</em> occur before initial 98 °C denaturation to fill the 9-nt staggered gaps and copy the s5/s7 primer-binding tails. Trim target for read-through in ATAC-seq: <code>CTGTCTCTTATACACATCT</code> (ME-rev).</figcaption>
+          <figcaption class="atac-caption"><strong>Figure 3 | Step-by-step Nextera / Tn5 adaptor insertion and PCR mechanism.</strong> Canonical Illumina Nextera transposase (ME-A / ME-B) and dual-index PCR chemistry (Document #1000000002694). Note that Tn5 does <em>not</em> require a strict motif and inserts nearly randomly across open chromatin, with a weak palindromic bias (slight G/C enrichment at target-site ends 1/9; Green et al. 2012) — the 9-bp sequence shown is illustrative (standard ATAC-seq read shift: +4 / −5 bp). The 72 °C pre-extension step <em>must</em> occur before initial 98 °C denaturation to fill the 9-nt staggered gaps and copy the s5/s7 primer-binding tails. Trim target for read-through: <code>CTGTCTCTTATACACATCT</code> (ME-rev).</figcaption>
         </figure>
 
         <div class="table-wrap" style="margin-top:14px;">
@@ -1762,6 +1890,8 @@
           <li>Corces, M. R. et al. An improved ATAC-seq protocol reduces background and enables interrogation of frozen tissues. <em>Nat Methods</em> <strong>14</strong>, 959–962 (2017).</li>
           <li>Vazyme TruePrep DNA Library Prep Kit V2 for Illumina (TD502) and TruePrep Index Kit V2 for Illumina (TD202) manuals.</li>
           <li>Illumina Adapter Sequences (Document #1000000002694), Nextera transposase &amp; dual-index primer sequences.</li>
+          <li>Green, B. et al. Insertion site preference of Mu, Tn5, and Tn7 transposons. <em>Mob DNA</em> <strong>3</strong>, 3 (2012).</li>
+          <li>Picelli, S. et al. Tn5 transposase and tagmentation procedures for massively scaled sequencing projects. <em>Genome Res</em> <strong>24</strong>, 2033–2040 (2014).</li>
         </ol>
       </section>
 
