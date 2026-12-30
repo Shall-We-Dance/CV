@@ -24,7 +24,8 @@
       --b-liq-0: rgba(148, 163, 184, 0.10);
       --b-liq-mid: rgba(37, 99, 235, 0.22);
       --b-liq-hi: rgba(29, 78, 216, 0.38);
-      --b-mag-s: #475569;
+      --b-mag-n: #B31B1B;
+      --b-mag-s: #64748B;
       --b-tip-fill: rgba(255, 255, 255, 0.88);
       --b-pellet-spent: #78716C;
       --b-bead: #6D28D9;
@@ -52,6 +53,7 @@
       --b-liq-0: rgba(148, 163, 184, 0.12);
       --b-liq-mid: rgba(96, 165, 250, 0.25);
       --b-liq-hi: rgba(59, 130, 246, 0.44);
+      --b-mag-n: #DC2626;
       --b-mag-s: #94A3B8;
       --b-tip-fill: rgba(30, 28, 25, 0.82);
       --b-pellet-spent: #A8A29E;
@@ -279,7 +281,8 @@
         --b-liq-0: rgba(148, 163, 184, 0.10) !important;
         --b-liq-mid: rgba(37, 99, 235, 0.22) !important;
         --b-liq-hi: rgba(29, 78, 216, 0.38) !important;
-        --b-mag-s: #475569 !important;
+        --b-mag-n: #B31B1B !important;
+        --b-mag-s: #64748B !important;
         --b-tip-fill: rgba(255, 255, 255, 0.90) !important;
         --b-pellet-spent: #78716C !important;
         --b-bead: #5B21B6 !important;
@@ -867,7 +870,9 @@
                     <text x="47" y="174" fill="var(--b-tgt)">target</text>
                     <line x1="25" y1="181" x2="32" y2="181" stroke="var(--b-sm)" stroke-width="1.7" stroke-linecap="round" />
                     <text x="47" y="183" fill="var(--b-sm)">small</text>
-                    <rect x="78" y="166" width="5.5" height="12" rx="1.6" fill="var(--b-mag-s)" opacity="0.88" />
+                    <path d="M78,167.6 Q78,166 79.6,166 L81.9,166 Q83.5,166 83.5,167.6 L83.5,172 L78,172 Z" fill="var(--b-mag-n)" />
+                    <path d="M78,172 L83.5,172 L83.5,176.4 Q83.5,178 81.9,178 L79.6,178 Q78,178 78,176.4 Z" fill="var(--b-mag-s)" />
+                    <line x1="78" y1="172" x2="83.5" y2="172" stroke="var(--b-bg)" stroke-width="0.7" />
                     <text x="87" y="174" font-size="5.2" fill="var(--b-sub)">magnet</text>
                   </g>
 
@@ -881,8 +886,12 @@
                   <rect x="199" y="22" width="58" height="12" rx="3" fill="var(--b-liq-mid)" stroke="var(--b-peg)" stroke-width="0.8" />
                   <text class="m" x="228" y="30.2" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-peg)">PEG 35.5%</text>
 
-                  <!-- Minimal schematic magnet bar (left wall) -->
-                  <rect x="195" y="78" width="8" height="40" rx="2.5" fill="var(--b-mag-s)" opacity="0.88" />
+                  <!-- Minimal two-tone bar magnet (left wall) -->
+                  <g aria-label="Magnet">
+                    <path d="M195,80.5 Q195,78 197.5,78 L200.5,78 Q203,78 203,80.5 L203,98 L195,98 Z" fill="var(--b-mag-n)" />
+                    <path d="M195,98 L203,98 L203,115.5 Q203,118 200.5,118 L197.5,118 Q195,118 195,115.5 Z" fill="var(--b-mag-s)" />
+                    <line x1="195" y1="98" x2="203" y2="98" stroke="var(--b-bg)" stroke-width="0.9" />
+                  </g>
 
                   <rect x="205" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
                   <g clip-path="url(#sb-tube-c2)">
@@ -922,7 +931,11 @@
                   <rect x="366" y="22" width="64" height="12" rx="3" fill="var(--b-liq-hi)" stroke="var(--b-peg)" stroke-width="0.95" />
                   <text class="m" x="398" y="30.2" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-peg)">PEG 42.9% ↑</text>
 
-                  <rect x="365" y="78" width="8" height="40" rx="2.5" fill="var(--b-mag-s)" opacity="0.88" />
+                  <g aria-label="Magnet">
+                    <path d="M365,80.5 Q365,78 367.5,78 L370.5,78 Q373,78 373,80.5 L373,98 L365,98 Z" fill="var(--b-mag-n)" />
+                    <path d="M365,98 L373,98 L373,115.5 Q373,118 370.5,118 L367.5,118 Q365,118 365,115.5 Z" fill="var(--b-mag-s)" />
+                    <line x1="365" y1="98" x2="373" y2="98" stroke="var(--b-bg)" stroke-width="0.9" />
+                  </g>
 
                   <rect x="375" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
                   <g clip-path="url(#sb-tube-c3)">
@@ -961,7 +974,11 @@
                   <rect x="534" y="22" width="56" height="12" rx="3" fill="var(--b-big-soft)" stroke="var(--b-big)" stroke-width="0.8" />
                   <text class="m" x="562" y="30.2" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-big)">80% EtOH</text>
 
-                  <rect x="529" y="78" width="8" height="40" rx="2.5" fill="var(--b-mag-s)" opacity="0.88" />
+                  <g aria-label="Magnet">
+                    <path d="M529,80.5 Q529,78 531.5,78 L534.5,78 Q537,78 537,80.5 L537,98 L529,98 Z" fill="var(--b-mag-n)" />
+                    <path d="M529,98 L537,98 L537,115.5 Q537,118 534.5,118 L531.5,118 Q529,118 529,115.5 Z" fill="var(--b-mag-s)" />
+                    <line x1="529" y1="98" x2="537" y2="98" stroke="var(--b-bg)" stroke-width="0.9" />
+                  </g>
 
                   <rect x="539" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
                   <g clip-path="url(#sb-tube-c4)">
@@ -982,7 +999,11 @@
                   <rect x="694" y="22" width="44" height="12" rx="3" fill="var(--b-tgt-soft)" stroke="var(--b-tgt)" stroke-width="0.8" />
                   <text class="m" x="716" y="30.2" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--b-tgt)">PEG 0%</text>
 
-                  <rect x="683" y="78" width="8" height="40" rx="2.5" fill="var(--b-mag-s)" opacity="0.88" />
+                  <g aria-label="Magnet">
+                    <path d="M683,80.5 Q683,78 685.5,78 L688.5,78 Q691,78 691,80.5 L691,98 L683,98 Z" fill="var(--b-mag-n)" />
+                    <path d="M683,98 L691,98 L691,115.5 Q691,118 688.5,118 L685.5,118 Q683,118 683,115.5 Z" fill="var(--b-mag-s)" />
+                    <line x1="683" y1="98" x2="691" y2="98" stroke="var(--b-bg)" stroke-width="0.9" />
+                  </g>
 
                   <rect x="693" y="62" width="46" height="5" rx="1.4" fill="var(--b-div)" />
                   <g clip-path="url(#sb-tube-c5)">
