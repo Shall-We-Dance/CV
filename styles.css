@@ -858,7 +858,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .protocol-card {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -866,33 +865,17 @@ html[data-theme="dark"] .icon-moon { display: none; }
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
-  transition: border-color 0.16s ease, transform 0.16s ease;
 }
 
-.protocol-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
+.protocol-card[data-slug="core-benchwork"] {
+  grid-column: 1 / -1;
+  order: -1;
 }
 
-.protocol-card-head-link {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  text-decoration: none;
-  color: inherit;
-}
-
-.protocol-card-head-link:hover {
-  color: inherit;
-}
-
-.protocol-card-head-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: 0;
-}
+.protocol-card[data-slug="buffers"] { order: 0; }
+.protocol-card[data-slug="cell-culture-imaging"] { order: 1; }
+.protocol-card[data-slug="molecular-engineering"] { order: 2; }
+.protocol-card[data-slug="rna-single-cell"] { order: 3; }
 
 .protocol-head {
   display: flex;
@@ -906,29 +889,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-}
-
-.protocol-title-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.protocol-card-arrow {
-  font-size: 14px;
-  color: var(--ink-muted);
-  flex-shrink: 0;
-  transition: color 0.16s ease, transform 0.16s ease;
-}
-
-.protocol-card:hover .protocol-title {
-  color: var(--accent);
-}
-
-.protocol-card:hover .protocol-card-arrow {
-  color: var(--accent);
-  transform: translateX(2px);
 }
 
 .protocol-status {
@@ -952,17 +912,10 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .protocol-available {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   padding-top: 6px;
-}
-
-.protocol-upcoming {
-  padding-top: 12px;
-  border-top: 1px dashed var(--border);
 }
 
 .protocol-title {

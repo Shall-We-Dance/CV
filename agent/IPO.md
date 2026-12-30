@@ -34,7 +34,7 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
    - Format steps with crimson colon-terminated lead-ins (`.step-key`), callout boxes **without** colored left borders using CSS geometric `::before` markers (`.pause-box` purple square `■`, `.qc-box` green dot `●`, `.critical-box` red triangle `▲` — never duplicate manual symbols inside `<strong>`), single flush solid-framed inline mini buffer tables (`.inline-recipe-fit` / `.mini-table-wrap`), `.premix-table` pooled mixes with soft steel-blue bands, and 4-column continuous solid-grid PCR tables (`.cycler-wrap` / `.cycler-table`, `td[rowspan]` vertically centered, left-aligned steel-blue `Purpose`). Hide interactive web calculators (`display: none !important`) in `@media print`.
    - End with `References & Acknowledgment` (rednote notes keep post date and omit IP province/location; never commit watermarked third-party photos) and footer nav links.
 3. **Register in shared catalog (`protocols/catalog.js`)**:
-   - Add or update the entry in the matching category's `available` array (`{ label, title, file, pdf, rev, updated, meta, summary, tags }`) and remove it from `upcoming`. Both the homepage (`app.js`, which links cards to `protocols/index.html#<slug>`) and the searchable archive (`protocols/index.html`) read automatically from `protocols/catalog.js`.
+   - Add or update the entry in the matching category's `available` array (`{ label, title, file, pdf, rev, updated, meta, summary, tags }`). Do **not** list upcoming/placeholder protocols. Both the homepage (`app.js`) and the searchable archive (`protocols/index.html`) read automatically from `protocols/catalog.js`.
    - Bump `protocols/catalog.js?v=YYYYMMDD-N` in `index.html` and `protocols/index.html`, and update `README.md` protocol table/counts when adding a page.
    - Set protocol breadcrumb (`← Back to Protocols`) and footer back-links (`Back to Protocols →` / `All Protocols →`) to `index.html`, and include the standard `<footer class="site-footer">` with `liuhj.org`.
 4. **Export printable PDF**:
@@ -163,8 +163,8 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 
 ### Process
 1. Update `protocols/catalog.js` (`window.PROTOCOLS_CATALOG` for wet-lab protocols; keep writing/how-to guides in `window.HOWTO_GUIDES` and on homepage `#how-to`, **outside** `protocols/index.html`). Do not duplicate protocol entries inside `app.js` or `protocols/index.html`.
-2. Keep `protocols/index.html` minimal and scannable (**one protocol per row** in `.archive-list` / `.archive-row`, no 2-column card grid, concise labels with minimal prose). Verify each category retains a unique URL-safe `slug` matching homepage card links (`protocols/index.html#<slug>`) and archive section IDs (`<section id="<slug>">`).
-3. Verify `protocols/index.html` search (title, summary, tags, upcoming topics), status pills (`All` / `Available` / `Upcoming`), category filter pills, empty-state reset, `#slug` deep links, light/dark themes, and `360px` mobile width (`scrollWidth <= innerWidth`).
+2. Keep `protocols/index.html` minimal and scannable (**one protocol per row** in `.archive-list` / `.archive-row`, no 2-column card grid, concise labels with minimal prose, **no upcoming placeholders**). Keep homepage category cards non-clickable (only individual protocol chips and the primary red `All protocols →` button navigate). Verify each category retains a unique URL-safe `slug` matching archive section IDs (`<section id="<slug>">`).
+3. Verify `protocols/index.html` search (title, summary, tags), category filter pills, empty-state reset, `#slug` deep links, light/dark themes, and `360px` mobile width (`scrollWidth <= innerWidth`).
 4. Bump `protocols/catalog.js?v=YYYYMMDD-N` across both `index.html` and `protocols/index.html`.
 
 ### Output

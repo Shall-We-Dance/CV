@@ -165,17 +165,18 @@ class SiteTests(unittest.TestCase):
     def test_protocols_archive(self):
         p = self.page
         self.visit()
-        archive_btn = p.locator('a.protocols-archive-link[href="protocols/index.html"]')
+        archive_btn = p.locator('a.btn-primary.protocols-archive-link[href="protocols/index.html"]')
         self.assertEqual(archive_btn.count(), 1)
-        card_links = p.locator(".protocol-card-head-link")
-        self.assertEqual(card_links.count(), 6)
-        # Click category card title to jump directly into its archive section.
-        p.locator('.protocol-card-head-link[href="protocols/index.html#core-benchwork"] .protocol-title').click()
-        p.wait_for_url(f"{self.origin}/protocols/index.html#core-benchwork")
-        self.assertTrue(p.locator("section#core-benchwork").is_visible())
-        self.assertEqual(p.locator("#archive-sections .archive-section").count(), 6)
+        self.assertEqual(p.locator(".protocol-card-head-link").count(), 0)
+        self.assertEqual(p.locator(".protocol-card").count(), 5)
+        self.assertEqual(p.locator(".assay-chip").count(), 0)
+        archive_btn.click()
+        p.wait_for_url(f"{self.origin}/protocols/index.html")
+        self.assertEqual(p.locator("#archive-sections .archive-section").count(), 5)
         self.assertEqual(p.locator("#archive-sections .archive-row").count(), 19)
         self.assertEqual(p.locator("section#how-to").count(), 0)
+        self.assertEqual(p.locator("[data-status-filter]").count(), 0)
+        self.assertEqual(p.locator(".archive-upcoming-chip").count(), 0)
         # Search filters to matching protocols and restores when cleared.
         search = p.locator("#archive-search")
         search.fill("SPRI")
@@ -183,11 +184,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn("SPRI / AMPure XP", p.locator("#archive-sections .archive-row-title").inner_text())
         p.locator("#archive-search-clear").click()
         self.assertEqual(p.locator("#archive-sections .archive-row").count(), 19)
-        # Status filter & category pill filtering.
-        p.locator('[data-status-filter="upcoming"]').click()
-        self.assertEqual(p.locator("#archive-sections .archive-row").count(), 0)
-        self.assertGreater(p.locator(".archive-upcoming-chip").count(), 0)
-        p.locator('[data-status-filter="all"]').click()
+        # Category pill filtering.
         p.locator('.archive-cat-pill[data-cat="buffers"]').click()
         self.assertEqual(p.locator("#archive-sections .archive-section").count(), 1)
         self.assertTrue(p.locator("section#buffers").is_visible())

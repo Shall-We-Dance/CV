@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../styles.css?v=20261230-2" />
+  <link rel="stylesheet" href="../styles.css?v=20261230-3" />
 
   <!-- Prevent flash of wrong theme before CSS paints -->
   <script>
@@ -637,60 +637,6 @@
       background: var(--accent-soft);
     }
 
-    /* Upcoming / Planned Row */
-    .archive-upcoming-wrap {
-      margin-top: 14px;
-      padding: 12px 15px;
-      border-radius: 8px;
-      border: 1px dashed var(--border-strong);
-      background: var(--bg-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .archive-upcoming-wrap.solo {
-      margin-top: 0;
-    }
-
-    .archive-upcoming-label {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .archive-upcoming-note {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-    }
-
-    .archive-upcoming-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .archive-upcoming-chip {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 5px;
-      border: 1px dashed var(--border-strong);
-      background: var(--surface);
-      color: var(--ink-secondary);
-    }
-
-    .archive-upcoming-chip.matched {
-      border-style: solid;
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 500;
-    }
-
     /* Empty State */
     .archive-empty {
       padding: 40px 24px;
@@ -873,8 +819,7 @@
         border-color: var(--border-strong);
       }
 
-      .archive-row,
-      .archive-upcoming-wrap {
+      .archive-row {
         break-inside: avoid;
         page-break-inside: avoid;
         padding: 8px 10px;
@@ -952,12 +897,6 @@
             <span id="archive-search-kbd" class="archive-search-kbd" aria-hidden="true">/</span>
             <button id="archive-search-clear" class="archive-search-clear" type="button" aria-label="Clear search" hidden>×</button>
           </div>
-
-          <div class="archive-status-group" role="group" aria-label="Filter by availability">
-            <button type="button" class="filter-pill active" data-status-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-pill" data-status-filter="available" aria-pressed="false">Available</button>
-            <button type="button" class="filter-pill" data-status-filter="upcoming" aria-pressed="false">Upcoming</button>
-          </div>
         </div>
 
         <div class="archive-toolbar-bottom">
@@ -1012,7 +951,7 @@
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="catalog.js?v=20261230-1"></script>
+  <script src="catalog.js?v=20261230-2"></script>
   <script>
     (function () {
       var catalog = window.PROTOCOLS_CATALOG || [];
@@ -1030,7 +969,6 @@
 
       var state = {
         query: '',
-        status: 'all',
         category: 'all'
       };
 
@@ -1087,12 +1025,10 @@
 
       function initStats() {
         var totalProtocols = catalog.reduce(function (sum, c) { return sum + (c.available || []).length; }, 0);
-        var totalUpcoming = catalog.reduce(function (sum, c) { return sum + (c.upcoming || []).length; }, 0);
 
         var pills = [
           { text: totalProtocols + ' protocols', accent: true },
-          { text: catalog.length + ' categories' },
-          { text: totalUpcoming + ' upcoming' }
+          { text: catalog.length + ' categories' }
         ];
 
         var frag = document.createDocumentFragment();
@@ -1174,49 +1110,25 @@
       function render() {
         var qNorm = normalize(state.query.trim());
         var tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
-        var hasQuery = tokens.length > 0;
 
         clearBtn.hidden = !state.query.length;
         kbdHint.hidden = Boolean(state.query.length) || document.activeElement === searchInput;
 
         var totalAvailAll = catalog.reduce(function (s, c) { return s + (c.available || []).length; }, 0);
         var shownAvail = 0;
-        var shownUpcoming = 0;
         var html = '';
 
         catalog.forEach(function (cat) {
           if (state.category !== 'all' && state.category !== cat.slug) return;
 
           var matchedAvail = [];
-          if (state.status !== 'upcoming') {
-            (cat.available || []).forEach(function (item) {
-              var res = matchesItem(item, cat, tokens);
-              if (res.match) matchedAvail.push({ item: item, tagHit: res.tagHit });
-            });
-          }
+          (cat.available || []).forEach(function (item) {
+            var res = matchesItem(item, cat, tokens);
+            if (res.match) matchedAvail.push({ item: item, tagHit: res.tagHit });
+          });
 
-          var matchedUpcoming = [];
-          if (state.status !== 'available') {
-            (cat.upcoming || []).forEach(function (name) {
-              if (!hasQuery) {
-                matchedUpcoming.push({ name: name, matched: false });
-              } else {
-                var hay = normalize(name + ' ' + cat.title + ' ' + cat.category);
-                if (tokens.every(function (t) { return hay.indexOf(t) !== -1; })) {
-                  matchedUpcoming.push({ name: name, matched: true });
-                }
-              }
-            });
-          }
-
-          if (!matchedAvail.length && !matchedUpcoming.length) return;
-
+          if (!matchedAvail.length) return;
           shownAvail += matchedAvail.length;
-          shownUpcoming += matchedUpcoming.length;
-
-          var badgeParts = [];
-          if (matchedAvail.length) badgeParts.push(matchedAvail.length + ' available');
-          if (matchedUpcoming.length) badgeParts.push(matchedUpcoming.length + ' upcoming');
 
           html += '<section class="archive-section" id="' + esc(cat.slug) + '">';
           html +=
@@ -1228,29 +1140,14 @@
                 '</div>' +
                 '<h2 class="archive-section-title">' + esc(cat.title) + '</h2>' +
               '</div>' +
-              '<span class="archive-section-count mono' + (matchedAvail.length ? ' has-avail' : '') + '">' + badgeParts.join(' · ') + '</span>' +
+              '<span class="archive-section-count mono has-avail">' + matchedAvail.length + '</span>' +
             '</div>';
 
-          if (matchedAvail.length) {
-            html += '<div class="archive-list">';
-            matchedAvail.forEach(function (entry) {
-              html += renderRow(entry.item, entry.tagHit);
-            });
-            html += '</div>';
-          }
-
-          if (matchedUpcoming.length) {
-            var solo = matchedAvail.length === 0;
-            html += '<div class="archive-upcoming-wrap' + (solo ? ' solo' : '') + '">';
-            html += '<span class="archive-upcoming-label mono">Upcoming · On Request</span>';
-            html += '<div class="archive-upcoming-chips">';
-            matchedUpcoming.forEach(function (u) {
-              html += '<span class="archive-upcoming-chip' + (u.matched ? ' matched' : '') + '">' + esc(u.name) + '</span>';
-            });
-            html += '</div></div>';
-          }
-
-          html += '</section>';
+          html += '<div class="archive-list">';
+          matchedAvail.forEach(function (entry) {
+            html += renderRow(entry.item, entry.tagHit);
+          });
+          html += '</div></section>';
         });
 
         sectionsEl.innerHTML = html;
@@ -1265,7 +1162,7 @@
           });
         });
 
-        var hasResults = shownAvail + shownUpcoming > 0;
+        var hasResults = shownAvail > 0;
         emptyEl.hidden = hasResults;
         if (!hasResults) {
           emptyTitleEl.textContent = state.query.trim()
@@ -1273,14 +1170,7 @@
             : 'No entries match the active filters.';
         }
 
-        var parts = [];
-        if (state.status !== 'upcoming') {
-          parts.push(shownAvail + ' / ' + totalAvailAll + ' protocols');
-        }
-        if (state.status !== 'available' && (shownUpcoming || state.status === 'upcoming')) {
-          parts.push(shownUpcoming + ' upcoming');
-        }
-        countEl.textContent = parts.join(' · ') || '0 matches';
+        countEl.textContent = shownAvail + ' / ' + totalAvailAll + ' protocols';
       }
 
       function scrollToSection(target, behavior) {
@@ -1340,28 +1230,10 @@
         render();
       });
 
-      document.querySelectorAll('[data-status-filter]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.status = btn.dataset.statusFilter;
-          document.querySelectorAll('[data-status-filter]').forEach(function (b) {
-            var active = b.dataset.statusFilter === state.status;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-pressed', String(active));
-          });
-          render();
-        });
-      });
-
       resetBtn.addEventListener('click', function () {
         state.query = '';
-        state.status = 'all';
         state.category = 'all';
         searchInput.value = '';
-        document.querySelectorAll('[data-status-filter]').forEach(function (b) {
-          var active = b.dataset.statusFilter === 'all';
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
         renderCatPills();
         render();
       });

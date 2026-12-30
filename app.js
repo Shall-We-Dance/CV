@@ -466,37 +466,20 @@ function renderSoftware() {
 function renderProtocols() {
   const el = document.getElementById('protocols-grid');
   if (!el) return;
-  el.innerHTML = PROTOCOLS.map((p) => {
-    const availCount = (p.available || []).length;
-    const statusHtml = availCount > 0
-      ? `<span class="protocol-status available mono">${availCount} available</span>`
-      : `<span class="protocol-status mono">On request</span>`;
-
-    const availHtml = availCount > 0
-      ? `<div class="protocol-available">${p.available.map((l) => `<a class="pub-chip accent" href="protocols/${l.file}">${l.label}</a>`).join('')}</div>`
-      : '';
-
-    const upcomingHtml = (p.upcoming || []).length > 0
-      ? `<div class="protocol-upcoming">
-          <div class="protocol-assays">${p.upcoming.map((a) => `<span class="assay-chip mono">${a}</span>`).join('')}</div>
-        </div>`
-      : '';
+  el.innerHTML = PROTOCOLS.filter((p) => (p.available || []).length > 0).map((p) => {
+    const availCount = p.available.length;
+    const statusHtml = `<span class="protocol-status available mono">${availCount} available</span>`;
+    const availHtml = `<div class="protocol-available">${p.available.map((l) => `<a class="pub-chip accent" href="protocols/${l.file}">${l.label}</a>`).join('')}</div>`;
 
     return `
-      <article class="protocol-card">
-        <a class="protocol-card-head-link" href="protocols/index.html#${p.slug}">
-          <div class="protocol-head">
-            <span class="protocol-category mono">${p.category}</span>
-            ${statusHtml}
-          </div>
-          <div class="protocol-title-row">
-            <h3 class="protocol-title">${p.title}</h3>
-            <span class="protocol-card-arrow mono" aria-hidden="true">→</span>
-          </div>
-          <p class="protocol-desc">${p.desc}</p>
-        </a>
+      <article class="protocol-card" data-slug="${p.slug}">
+        <div class="protocol-head">
+          <span class="protocol-category mono">${p.category}</span>
+          ${statusHtml}
+        </div>
+        <h3 class="protocol-title">${p.title}</h3>
+        <p class="protocol-desc">${p.desc}</p>
         ${availHtml}
-        ${upcomingHtml}
       </article>
     `;
   }).join('');

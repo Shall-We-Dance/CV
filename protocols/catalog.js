@@ -65,8 +65,7 @@ window.PROTOCOLS_CATALOG = [
         summary: '20 mg/mL Proteinase K storage solution (Tris-HCl pH 7.8, CaCl₂, trehalose, 50% glycerol, ProClin 300) validated ≥18 mo at RT.',
         tags: ['protease', 'trehalose', 'glycerol', 'ProClin 300', 'CaCl2', 'lysis', 'room temperature']
       }
-    ],
-    upcoming: ['Lysis & wash buffers', 'Media recipes']
+    ]
   },
   {
     slug: 'core-benchwork',
@@ -162,8 +161,7 @@ window.PROTOCOLS_CATALOG = [
         summary: 'Ultra-competent DH5α prep with 0.5 M PIPES/HEPES, Inoue TB, SOB/SOC scalers, LN₂ snap-freezing, and CFU/µg calculator.',
         tags: ['E. coli', 'DH5a', 'Inoue', 'transformation', 'SOB', 'SOC', 'PIPES', 'cloning']
       }
-    ],
-    upcoming: ['Flow Cytometry']
+    ]
   },
   {
     slug: 'molecular-engineering',
@@ -182,16 +180,7 @@ window.PROTOCOLS_CATALOG = [
         summary: 'Isothermal cloning master mixes (5× IRM & 2× Gibson Mix with ET SSB) and live vector/insert molar ratio calculator.',
         tags: ['cloning', 'Gibson', 'IRM', 'ET SSB', 'isothermal assembly', 'plasmid', 'molar ratio']
       }
-    ],
-    upcoming: ['Golden Gate', 'Gateway', 'PCA', 'CRISPR', 'DD / AID / dTAG', 'Anchor-Away']
-  },
-  {
-    slug: 'chromatin-3d-genome',
-    category: 'Sequencing · Chromatin',
-    title: 'Chromatin & 3D Genome',
-    desc: 'Chromatin profiling and 3D genome capture assays, paired with shallow nanopore QC (ONT-LibQC).',
-    available: [],
-    upcoming: ['CUT&RUN', 'ChIP-seq', 'ATAC-seq', 'PRO-cap', 'Micro-C', 'Hi-C']
+    ]
   },
   {
     slug: 'rna-single-cell',
@@ -210,8 +199,7 @@ window.PROTOCOLS_CATALOG = [
         summary: 'Full-length cDNA & sequencing library workflow: SSIV/SSII RT options, Pre-mix 1–3 reaction scalers, Vazyme TTE & NEB E3340 prep.',
         tags: ['RNA-seq', 'single-cell', 'cDNA', 'SSIV', 'SSII', 'TSO', 'Tn5', 'TTE', 'NEB E3340', 'NGS']
       }
-    ],
-    upcoming: ['CLIP-seq', 'GRIP-seq', 'sc(sn)RNA-seq']
+    ]
   },
   {
     slug: 'cell-culture-imaging',
@@ -263,8 +251,7 @@ window.PROTOCOLS_CATALOG = [
         summary: 'Drosophila salivary gland dissection, Sigmacote coverslips, 2% FMA / 45% AcOH fixation, LN₂ freeze-cracking, and QC micrographs.',
         tags: ['Drosophila', 'polytene', 'salivary gland', 'squash', 'Sigmacote', 'LN2', 'IF', 'microscopy']
       }
-    ],
-    upcoming: ['Naïve mESC', 'Transfection', 'AAV production', 'HCR RNA-FISH', 'SABER-FISH', 'ATAC-see']
+    ]
   }
 ];
 

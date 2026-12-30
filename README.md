@@ -47,9 +47,9 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 - Each card includes a concise description, 1–2 action chips, tag, and language indicator.
 
 ### Wet Lab & Protocols (19 Interactive Protocols + 1 Writing Guide)
-- Homepage index organized into a **6-category 2×3 grid** ordered from general solutions to specialized assays, backed by the shared `protocols/catalog.js` catalog:
-  - Clicking **`Browse & search archive →`** or any category card opens the dedicated searchable archive at **[`protocols/index.html`](https://liuhj.org/protocols/)** (with instant search, status/category filters, `#slug` deep links, and PDF links).
-  - Available protocols appear as crimson buttons **above** the dashed divider; local protocols not yet formatted appear **below**.
+- Homepage index organized into **5 active categories** backed by the shared `protocols/catalog.js` catalog (no upcoming placeholder items):
+  - Clicking the red **`All protocols →`** button opens the dedicated searchable single-row archive at **[`protocols/index.html`](https://liuhj.org/protocols/)** (instant search, category filter, `#slug` deep links, and PDF links).
+  - Each category card displays published protocol buttons only (non-clickable card surface to avoid misclicks).
   - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Organize & Write Protocols`** (`protocols/guideline.html`).
   - Compact reach-out card with direct `mailto:` and one-click **`Copy email`**.
 - **Dedicated archive page (`protocols/index.html`) + 20 standalone pages** under `protocols/`, sharing `catalog.js`, `protocol.css`, and `protocol.js`:
