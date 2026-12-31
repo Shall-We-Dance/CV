@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="GHS04 Gas Under Pressure">
+  <title>GHS04 Gas Under Pressure</title>
+  <polygon points="50,7 93,50 50,93 7,50" fill="#FFFFFF" stroke="#D91E18" stroke-width="7.5" stroke-linejoin="miter"/>
+  <g transform="rotate(-45 50 50)" fill="#111111">
+    <rect x="30" y="42" width="38" height="16" rx="7"/>
+    <rect x="65" y="47" width="8" height="6" rx="1"/>
+    <rect x="72" y="45" width="3.5" height="10" rx="1"/>
+  </g>
+</svg>

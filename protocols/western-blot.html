@@ -11,6 +11,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261230-7" />
   <link rel="stylesheet" href="protocol.css?v=20261230-7" />
+  <style>
+    @media print {
+      #reagents { padding: 7px 11px; margin-bottom: 6px; }
+      #reagents .reagent-item { padding: 2.2px 0; }
+      #reagents .chem-struct-sm img { height: 22pt; }
+    }
+  </style>
   <script>
     (function () {
       try {
@@ -172,14 +179,23 @@
             <input class="proto-check" type="checkbox" aria-label="SDS 10%" />
             <div class="reagent-text">
               <strong>SDS (10% w/v)<sub class="state">(aq)</sub></strong>
+              <span class="opt-badge warn">irritant</span>
+              <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye irritation (H315, H319)" /></span>
               <span class="cat-no mono">(Invitrogen, 15553027) · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="EDTA 0.5 M" />
             <div class="reagent-text">
-              <strong>EDTA (0.5 M, pH 8.0)<sub class="state">(aq)</sub></strong>
-              <span class="cat-no mono">(Invitrogen, 15575020) · <span class="storage-tag">Store at RT</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>EDTA (0.5 M, pH 8.0)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Invitrogen, 15575020) · <span class="storage-tag">Store at RT</span></span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/edta.svg" alt="EDTA structure" /></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item has-alt">
@@ -187,6 +203,11 @@
             <div class="reagent-text">
               <div class="reagent-main">
                 <strong>NP-40 (10% w/v)<sub class="state">(aq)</sub></strong>
+                <span class="opt-badge warn">eye damage · aquatic</span>
+                <span class="ghs-strip">
+                  <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Serious eye damage (H318)" />
+                  <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Harmful to aquatic life (H412)" />
+                </span>
                 <span class="cat-no mono">(Thermo Scientific, 85124) · <span class="storage-tag">Store at RT</span></span>
               </div>
               <div class="reagent-alt">
@@ -194,6 +215,12 @@
                 <input class="proto-check" type="checkbox" aria-label="IGEPAL CA-630" />
                 <div class="reagent-alt-body">
                   <strong>IGEPAL CA-630</strong>
+                  <span class="opt-badge warn">harmful · eye damage · aquatic</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Serious eye damage (H318)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Harmful / Irritant" title="GHS07: Harmful if swallowed (H302); skin irritation (H315)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Very toxic to aquatic life (H410)" />
+                  </span>
                   <span class="cat-no mono">(Thermo Scientific, J61055.AE) · <span class="storage-tag">Store at RT</span></span>
                 </div>
               </div>
@@ -276,8 +303,15 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Bromophenol Blue" />
             <div class="reagent-text">
-              <strong>Bromophenol Blue<sub class="state">(s)</sub></strong>
-              <span class="cat-no mono">(Thermo Scientific Chemicals, A18469.09) · <span class="storage-tag">Store at RT</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Bromophenol Blue<sub class="state">(s)</sub></strong>
+                  <span class="cat-no mono">(Thermo Scientific Chemicals, A18469.09) · <span class="storage-tag">Store at RT</span></span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/bpb.svg" alt="Bromophenol Blue structure" /></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item has-alt">
@@ -412,7 +446,7 @@
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris pH 8.0" /></td><td>Tris-HCl (pH 8.0)<sub class="state">(aq)</sub></td><td class="mono">10 mM</td><td class="mono">1 M</td><td class="col-num">500 µL</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaCl" /></td><td>NaCl<sub class="state">(aq)</sub></td><td class="mono">150 mM</td><td class="mono">5 M</td><td class="col-num">1.5 mL</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NP-40" /></td><td>NP-40<sub class="state">(aq)</sub></td><td class="mono">1% (v/v)</td><td class="mono">10% (w/v)</td><td class="col-num">5.0 mL</td></tr>
-              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaDOC" /></td><td>NaDOC<sub class="state">(s)</sub></td><td class="mono">0.5% (w/v)</td><td>Powder</td><td class="col-num">0.25 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="NaDOC" /></td><td>NaDOC<sub class="state">(s)</sub> <span class="opt-badge warn">harmful · irritant</span> <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Harmful / Irritant" title="GHS07: Harmful if swallowed (H302); respiratory irritation (H335)" /></span></td><td class="mono">0.5% (w/v)</td><td>Powder</td><td class="col-num">0.25 g</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS" /></td><td>SDS<sub class="state">(aq)</sub></td><td class="mono">0.05% (w/v)</td><td class="mono">10% (w/v)</td><td class="col-num">250 µL</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 50 mL</td></tr>
             </tbody>
@@ -611,7 +645,7 @@
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris Base" /></td><td>Tris Base<sub class="state">(s)</sub></td><td class="mono">25 mM</td><td>Powder</td><td class="col-num">3.03 g</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycine" /></td><td>Glycine<sub class="state">(s)</sub></td><td class="mono">192 mM</td><td>Powder</td><td class="col-num">14.4 g</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="SDS" /></td><td>SDS<sub class="state">(s)</sub></td><td class="mono">0.1% (w/v)</td><td>Powder</td><td class="col-num">1.00 g</td></tr>
-              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="HCl" /></td><td>HCl<sub class="state">(aq)</sub> <span class="opt-badge">for pH</span></td><td class="mono">~6 mM</td><td class="mono">5 M</td><td class="col-num">~1.2 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="HCl" /></td><td>HCl<sub class="state">(aq)</sub> <span class="opt-badge">for pH</span> <span class="opt-badge warn">fume hood · corrosive</span> <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314); corrosive to metals (H290)" /><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: May cause respiratory irritation (H335)" /></span></td><td class="mono">~6 mM</td><td class="mono">5 M</td><td class="col-num">~1.2 mL</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="dH2O" /></td><td>dH₂O</td><td>—</td><td>—</td><td class="col-num">to 1 L</td></tr>
             </tbody>
           </table>
@@ -633,7 +667,7 @@
             <tbody>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Tris Base" /></td><td>Tris Base<sub class="state">(s)</sub></td><td class="mono">250 mM</td><td>Powder</td><td class="col-num">30.3 g</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Glycine" /></td><td>Glycine<sub class="state">(s)</sub></td><td class="mono">1.92 M</td><td>Powder</td><td class="col-num">144 g</td></tr>
-              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="HCl" /></td><td>HCl<sub class="state">(aq)</sub> <span class="opt-badge">for pH</span></td><td class="mono">~75 mM</td><td class="mono">5 M</td><td class="col-num">~15 mL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="HCl" /></td><td>HCl<sub class="state">(aq)</sub> <span class="opt-badge">for pH</span> <span class="opt-badge warn">fume hood · corrosive</span> <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage (H314); corrosive to metals (H290)" /><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: May cause respiratory irritation (H335)" /></span></td><td class="mono">~75 mM</td><td class="mono">5 M</td><td class="col-num">~15 mL</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 1 L</td></tr>
             </tbody>
           </table>
@@ -733,7 +767,7 @@
               <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 15 mL</th></tr>
             </thead>
             <tbody>
-              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="TCE" /></td><td>Trichloroethanol<sub class="state">(l)</sub> <span class="opt-badge warn">hygroscopic</span></td><td class="mono">0.5% (v/v)</td><td class="mono">100%</td><td class="col-num">75 µL</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="TCE" /></td><td><div class="reagent-row"><div class="reagent-info">Trichloroethanol<sub class="state">(l)</sub> <span class="opt-badge warn">corrosive · harmful · hygroscopic</span> <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Causes serious eye damage (H318)" /><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Harmful" title="GHS07: Harmful if swallowed (H302); dizziness (H336)" /></span></div><div class="reagent-visuals"><span class="chem-struct chem-struct-sm"><img src="assets/chem/tce.svg" alt="2,2,2-Trichloroethanol structure" /></span></div></div></td><td class="mono">0.5% (v/v)</td><td class="mono">100%</td><td class="col-num">75 µL</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 15 mL</td></tr>
             </tbody>
           </table>
@@ -753,7 +787,7 @@
               <tr><th class="col-check"></th><th>Reagent</th><th>Final Conc.</th><th>Stock Conc.</th><th class="col-num">for 1 L</th></tr>
             </thead>
             <tbody>
-              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ponceau S" /></td><td>Ponceau S<sub class="state">(s)</sub></td><td class="mono">0.1% (w/v)</td><td>Powder</td><td class="col-num">1.0 g</td></tr>
+              <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Ponceau S" /></td><td>Ponceau S<sub class="state">(s)</sub> <span class="opt-badge warn">irritant</span> <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye/respiratory irritation (H315, H319, H335)" /></span></td><td class="mono">0.1% (w/v)</td><td>Powder</td><td class="col-num">1.0 g</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="Acetic Acid" /></td><td>Acetic Acid<sub class="state">(l)</sub> <span class="opt-badge warn">acid cabinet · corrosive · flammable</span> <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs02.svg" alt="GHS02 Flammable" title="GHS02: Flammable liquid and vapor" /><img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Severe skin burns &amp; eye damage" /></span></td><td class="mono">5% (v/v)</td><td class="mono">100%</td><td class="col-num">50 mL</td></tr>
               <tr><td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td><td>ddH₂O</td><td>—</td><td>—</td><td class="col-num">to 1 L</td></tr>
             </tbody>
@@ -768,7 +802,7 @@
           <span class="timing-label">30% Acrylamide Mix: 29 g Acrylamide + 1 g BIS in 100 mL ddH₂O</span>
         </div>
         <ul class="proto-notes" style="margin-top:0;margin-bottom:14px;">
-          <li><strong>▲ Acrylamide is neurotoxic.</strong> Acrylamide (Invitrogen, 15512023), BIS (Invitrogen, 15516024), Tris-HCl (1.5 M, pH 8.8) (VWR, 97063-950), APS (10% w/v, fresh) (Thermo Scientific, 17874), TEMED (Thermo Scientific, 17919).</li>
+          <li><strong>▲ Acrylamide is neurotoxic / carcinogenic.</strong> Acrylamide (Invitrogen, 15512023) <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Toxic" title="GHS06: Toxic if swallowed/skin/inhaled (Acrylamide)" /><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Irritant/sensitizer (Acrylamide)" /><img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Mutagen/carcinogen/neurotoxin (H340, H350, H372)" /></span>, BIS (Invitrogen, 15516024; GHS05/06/07/08), Tris-HCl (1.5 M, pH 8.8) (VWR, 97063-950), APS (10% w/v, fresh; Thermo Scientific, 17874; GHS03/07/08), TEMED (Thermo Scientific, 17919; GHS02/05/06/07/08/09).</li>
         </ul>
 
         <div class="calc-bar">

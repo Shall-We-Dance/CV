@@ -11,6 +11,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261230-7" />
   <link rel="stylesheet" href="protocol.css?v=20261230-7" />
+  <style>
+    @media print {
+      #reagents { padding: 7px 11px; margin-bottom: 6px; }
+      #reagents .reagent-item { padding: 2px 0; }
+      #reagents .chem-struct-sm img { height: 22pt; }
+      #reagents .proto-table td, #reagents .proto-table th { padding: 2.5px 6px; }
+      #buffers { padding: 6px 11px; margin-bottom: 6px; }
+      #buffers .proto-table td, #buffers .proto-table th { padding: 2.5px 6px; }
+    }
+  </style>
   <script>
     (function () {
       try {
@@ -110,7 +120,7 @@
                     <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Skin/eye/respiratory irritation; skin sensitizer (H315, H317, H319, H335)" />
                     <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Carcinogen (H350), suspected mutagen (H341)" />
                   </span>
-                  <span class="cat-no mono"><span class="storage-tag">Store at 4 °C up to 6 mo after opening</span> · Polymerizes over time (effective concentration decreases)</span>
+                  <span class="cat-no mono">(Thermo Scientific, 28906) · <span class="storage-tag">Store at 4 °C up to 6 mo after opening</span> · Polymerizes over time (effective concentration decreases)</span>
                 </div>
                 <div class="reagent-visuals">
                   <span class="chem-struct chem-struct-sm"><img src="assets/chem/formaldehyde.svg" alt="Formaldehyde structure" /></span>
@@ -142,10 +152,17 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="NaDOC" />
             <div class="reagent-text">
-              <strong>NaDOC (Sodium Deoxycholate)<sub class="state">(s)</sub></strong> <span class="opt-badge">optional</span>
-              <span class="opt-badge warn">harmful · irritant</span>
-              <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Harmful / Irritant" title="GHS07: Harmful if swallowed (H302); skin/eye/respiratory irritation" /></span>
-              <span class="cat-no mono">(Invitrogen, 89904) · Prepare 10% (w/v) stock, <span class="storage-tag">store at −20 °C</span></span>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>NaDOC (Sodium Deoxycholate)<sub class="state">(s)</sub></strong> <span class="opt-badge">optional</span>
+                  <span class="opt-badge warn">harmful · irritant</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Harmful / Irritant" title="GHS07: Harmful if swallowed (H302); skin/eye/respiratory irritation" /></span>
+                  <span class="cat-no mono">(Invitrogen, 89904) · Prepare 10% (w/v) stock, <span class="storage-tag">store at −20 °C</span></span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/nadoc.svg" alt="Sodium deoxycholate structure" /></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
