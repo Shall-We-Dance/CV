@@ -538,6 +538,14 @@
         line-height: 1.26;
       }
     }
+    @media print {
+      #reagents { padding: 6px 10px; margin-bottom: 5px; }
+      #reagents .reagent-item { padding: 1.5px 0; }
+      #reagents .reagent-text { font-size: 6.7pt; line-height: 1.18; }
+      #reagents .reagent-note { font-size: 5.95pt; line-height: 1.15; margin-top: 0.4px; }
+      #reagents .chem-struct-sm img { height: 17pt; }
+      #reagents .ghs-icon { width: 10.5pt; height: 10.5pt; }
+    }
   </style>
   <script>
     (function () {
@@ -670,24 +678,37 @@
           </li>
 
           <li class="reagent-item">
-            <input class="proto-check" type="checkbox" aria-label="Ampicillin and IPTG" />
+            <input class="proto-check" type="checkbox" aria-label="Ampicillin" />
             <div class="reagent-text">
               <div class="reagent-row">
                 <div class="reagent-info">
-                  <strong>Ampicillin (100 mg/mL, 1,000×)<sub class="state">(aq)</sub> &amp; IPTG (1 M)<sub class="state">(aq)</sub></strong>
-                  <span class="opt-badge warn">sensitizer (Amp)</span>
+                  <strong>Ampicillin Sodium (100 mg/mL, 1,000×)<sub class="state">(aq)</sub></strong>
+                  <span class="opt-badge warn">sensitizer</span>
                   <span class="ghs-strip">
-                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant / Sensitizer" title="GHS07: Skin/eye irritation &amp; skin sensitizer (Ampicillin H315, H317, H319)" />
-                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Respiratory sensitizer (Ampicillin H334)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant / Sensitizer" title="GHS07: Skin/eye irritation &amp; skin sensitizer (H315, H317, H319)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Respiratory sensitizer (H334)" />
                   </span>
-                  <span class="cat-no mono"><span class="storage-tag">Store at −20 °C</span></span>
-                  <p class="reagent-note">Final concentrations: <strong>100 µg/mL</strong> Ampicillin; <strong>0.25 mM</strong> IPTG for induction at <strong>23 °C</strong>.</p>
+                  <span class="cat-no mono">(Sigma-Aldrich, A9518) · <span class="storage-tag">Store at −20 °C</span></span>
+                  <p class="reagent-note">Final concentration: <strong>100 µg/mL</strong> in culture media and LB plates.</p>
                 </div>
                 <div class="reagent-visuals">
-                  <span class="chem-struct-pair">
-                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/ampicillin.svg" alt="Ampicillin structure" /><span class="chem-struct-caption">Amp</span></span>
-                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/iptg.svg" alt="IPTG structure" /><span class="chem-struct-caption">IPTG</span></span>
-                  </span>
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/ampicillin.svg" alt="Ampicillin structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="IPTG" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>IPTG (1 M)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, I6758) · <span class="storage-tag">Store at −20 °C</span></span>
+                  <p class="reagent-note">Final concentration: <strong>0.25 mM</strong> for induction at <strong>23 °C</strong>. Filter-sterilize (0.22 µm) before aliquoting.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/iptg.svg" alt="IPTG structure" /></span>
                 </div>
               </div>
             </div>
@@ -737,18 +758,79 @@
           </li>
 
           <li class="reagent-item">
-            <input class="proto-check" type="checkbox" aria-label="HEPES, EDTA, Triton X-100, Glycerol" />
+            <input class="proto-check" type="checkbox" aria-label="HEPES-KOH 1 M pH 7.2" />
             <div class="reagent-text">
               <div class="reagent-row">
                 <div class="reagent-info">
-                  <strong>HEPES-KOH (1 M, pH 7.2)<sub class="state">(aq)</sub> · NaCl (5 M)<sub class="state">(aq)</sub> · EDTA (0.5 M, pH 8.0)<sub class="state">(aq)</sub></strong>
-                  <p class="reagent-note">Also prepare <strong>Triton X-100 (10% v/v)<sub class="state">(aq)</sub></strong>, sterile <strong>Glycerol (100%)<sub class="state">(l)</sub></strong>, <strong>Tris-HCl (1 M, pH 8.0)<sub class="state">(aq)</sub></strong>, and <strong>cOmplete Protease Inhibitor Cocktail</strong>.</p>
+                  <strong>HEPES-KOH (1 M, pH 7.2)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Sigma-Aldrich, H3375) · <span class="storage-tag">Store at RT / 4 °C</span></span>
+                  <p class="reagent-note">Titrate HEPES free acid to pH 7.2 using KOH.</p>
                 </div>
                 <div class="reagent-visuals">
                   <span class="chem-struct chem-struct-sm"><img src="assets/chem/hepes.svg" alt="HEPES structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="NaCl 5 M" />
+            <div class="reagent-text">
+              <strong>NaCl (5 M)<sub class="state">(aq)</sub></strong>
+              <span class="cat-no mono">(Invitrogen, AM9760G) · <span class="storage-tag">Store at RT</span></span>
+            </div>
+          </li>
+
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="EDTA 0.5 M pH 8.0" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>EDTA (0.5 M, pH 8.0)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Invitrogen, 15575020) · <span class="storage-tag">Store at RT</span></span>
+                </div>
+                <div class="reagent-visuals">
                   <span class="chem-struct chem-struct-sm"><img src="assets/chem/edta.svg" alt="EDTA structure" /></span>
                 </div>
               </div>
+            </div>
+          </li>
+
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Tris-HCl 1 M pH 8.0" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Tris-HCl (1 M, pH 8.0)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(Invitrogen, 15568025) · <span class="storage-tag">Store at RT</span></span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/tris.svg" alt="Tris structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Glycerol 100%" />
+            <div class="reagent-text">
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Glycerol (100%, sterile)<sub class="state">(l)</sub></strong>
+                  <span class="cat-no mono">(Invitrogen, 15514011) · <span class="storage-tag">Store at RT</span></span>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/glycerol.svg" alt="Glycerol structure" /></span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="cOmplete Protease Inhibitor Cocktail" />
+            <div class="reagent-text">
+              <strong>cOmplete Protease Inhibitor Cocktail</strong>
+              <span class="cat-no mono">(Roche, 11836153001) · <span class="storage-tag">Store at 4 °C</span></span>
             </div>
           </li>
 
@@ -762,7 +844,7 @@
                 <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Harmful if swallowed; skin irritation" />
                 <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Toxic to aquatic life" />
               </span>
-              <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+              <span class="cat-no mono">(Thermo Fisher, 85111) · <span class="storage-tag">Store at RT</span></span>
             </div>
           </li>
 
@@ -776,9 +858,17 @@
           </li>
 
           <li class="reagent-item">
-            <input class="proto-check" type="checkbox" aria-label="Amicon 30 kDa and dialysis" />
+            <input class="proto-check" type="checkbox" aria-label="Dialysis tubing" />
             <div class="reagent-text">
-              <strong>Dialysis tubing / cassette (10–20 kDa MWCO) &amp; Amicon Ultra-15 (30 kDa)</strong>
+              <strong>Dialysis Tubing / Cassette (10–20 kDa MWCO)</strong> <span class="opt-badge">equipment</span>
+            </div>
+          </li>
+
+          <li class="reagent-item">
+            <input class="proto-check" type="checkbox" aria-label="Amicon Ultra-15 30 kDa" />
+            <div class="reagent-text">
+              <strong>Amicon Ultra-15 Centrifugal Filter (30 kDa MWCO)</strong> <span class="opt-badge">equipment</span>
+              <span class="cat-no mono">(Millipore, UFC903024)</span>
               <p class="reagent-note">Plus a probe sonicator, 0.45 µm syringe filter, and standard SDS-PAGE / Bradford reagents.</p>
             </div>
           </li>
