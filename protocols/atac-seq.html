@@ -287,7 +287,7 @@
       <header class="proto-header">
         <div class="proto-header-top">
           <div>
-            <p class="proto-eyebrow mono">Sequencing · Chromatin · Vazyme TD502</p>
+            <p class="proto-eyebrow mono">Sequencing · Chromatin</p>
             <h1 class="proto-title">Native ATAC-seq</h1>
             <p class="proto-subtitle">The <span class="abbr-key">A</span>ssay for <span class="abbr-key">T</span>ransposase-<span class="abbr-key">A</span>ccessible <span class="abbr-key">C</span>hromatin with <span class="abbr-key">Seq</span>uencing</p>
             <div class="proto-meta mono">
@@ -744,10 +744,11 @@
               <text class="m" x="196" y="116" text-anchor="end" font-size="7.2" font-weight="700" fill="var(--a-p5)">s5</text>
               <text class="m" x="258" y="116" text-anchor="start" font-size="7.2" font-weight="700" fill="var(--a-p7)">s7</text>
 
-              <text x="227" y="145" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">TTE V5 + 5× TTBL</text>
+              <!-- Stage 2 Tn5/Buffer text (vendor-neutral) -->
+              <text x="227" y="145" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">Tn5 + Mg²⁺ buffer</text>
               <text class="m" x="227" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">37 °C · 30 min</text>
 
-              <!-- Stage 3: SDS strips Tn5 + Magnetic SPRI Tube (no mystery dots) -->
+              <!-- Stage 3: SDS strips Tn5 + Generic Cleanup (SPRI or PCI) -->
               <text class="m" x="391" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">3 · STOP &amp; CLEAN</text>
               <!-- Detached two-subunit Tn5 floating off -->
               <rect x="372" y="30.5" width="38" height="15.5" rx="7.75" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1" stroke-dasharray="2.5 1.8" />
@@ -762,25 +763,13 @@
               <line x1="411" y1="67" x2="421" y2="67" stroke="var(--a-tn5)" stroke-width="2.4" stroke-linecap="round" />
               <line x1="421" y1="67" x2="438" y2="67" stroke="var(--a-p7)" stroke-width="2.4" stroke-linecap="round" />
 
-              <!-- Tapered microtube on mini N/S bar magnet -->
-              <g>
-                <!-- Liquid inside tube -->
-                <rect x="366" y="88" width="28" height="34" fill="var(--a-liq)" clip-path="url(#atac-tube-clip)" />
-                <!-- SPRI paramagnetic bead pellet pulled to the right wall by magnet -->
-                <ellipse cx="390.5" cy="100" rx="3.4" ry="8.5" fill="var(--a-bead)" clip-path="url(#atac-tube-clip)" />
-                <!-- Tube outline + closed rim -->
-                <path d="M367,79 L393,79 L393,103 C393,109 385,117 380,121 C375,117 367,109 367,103 Z" fill="none" stroke="var(--a-cell)" stroke-width="1.3" stroke-linejoin="round" />
-                <line x1="364" y1="79" x2="396" y2="79" stroke="var(--a-cell)" stroke-width="1.6" stroke-linecap="round" />
-                <line x1="367.5" y1="88" x2="392.5" y2="88" stroke="var(--a-dna)" stroke-width="0.8" opacity="0.45" />
-                <!-- Mini two-tone bar magnet (N red / S slate) -->
-                <rect x="398" y="90" width="11" height="20" rx="2" fill="var(--a-mag-n)" />
-                <rect x="409" y="90" width="11" height="20" rx="2" fill="var(--a-mag-s)" />
-                <text class="m" x="403.5" y="102.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="#FFFFFF">N</text>
-                <text class="m" x="414.5" y="102.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="#FFFFFF">S</text>
-                <text class="m" x="380" y="131" text-anchor="middle" font-size="6.4" fill="var(--a-sub)">SPRI beads</text>
-              </g>
+              <!-- Neutral Cleanup badge (no bias toward SPRI vs PCI) -->
+              <line x1="391" y1="73" x2="391" y2="85" stroke="var(--a-sub)" stroke-width="0.95" marker-end="url(#atac-arr-sm)" />
+              <rect x="344" y="90" width="94" height="32" rx="7" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1.2" />
+              <text class="m" x="391" y="104.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="var(--a-ink)">Cleanup</text>
+              <text class="m" x="391" y="115.5" text-anchor="middle" font-size="6.1" fill="var(--a-sub)">beads or PCI</text>
               <text x="391" y="145" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">10% SDS · 55 °C</text>
-              <text class="m" x="391" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">3× SPRI / PCI → 29 µL</text>
+              <text class="m" x="391" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">elute 29 µL NF water</text>
 
               <!-- Stage 4: Index PCR -->
               <text class="m" x="539" y="18" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="var(--a-sub)">4 · INDEX PCR</text>
@@ -799,7 +788,7 @@
               <text class="m" x="539" y="75.5" text-anchor="middle" font-size="6.1" fill="var(--a-dna)">insert</text>
               <text class="m" x="575" y="75.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--a-p7)">i7/P7</text>
               <text class="m" x="539" y="119" text-anchor="middle" font-size="6.9" fill="var(--a-sub)">72 °C gap-fill · 16 cycles</text>
-              <text x="539" y="145" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">5× TAB + TAE + N5/N7</text>
+              <text x="539" y="145" text-anchor="middle" font-size="8.5" fill="var(--a-ink)">PCR Mix + N5 / N7</text>
               <text class="m" x="539" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">50 µL rxn · ~70 min</text>
 
               <!-- Stage 5: Size Selection -->
@@ -815,7 +804,7 @@
               <text class="m" x="689" y="159" text-anchor="middle" font-size="7.3" fill="var(--a-sub)">elute 30 µL NF water</text>
             </svg>
           </div>
-          <figcaption class="atac-caption"><strong>Figure 1 | Native ATAC-seq workflow.</strong> Mild Digitonin lysis permeabilizes 20–5,000 cells on ice, allowing dimeric Tn5 transposome (TTE V5) loaded with s5/s7 Mosaic End (ME) adaptors to cleave and tag nucleosome-free open chromatin. SDS releases Tn5 before paramagnetic SPRI bead cleanup (microtube on N/S magnet) or PCI extraction, 72 °C gap-fill + 16-cycle dual-index PCR, and double-sided SPRI size selection (schematic).</figcaption>
+          <figcaption class="atac-caption"><strong>Figure 1 | Native ATAC-seq workflow.</strong> Mild Digitonin lysis permeabilizes 20–5,000 cells on ice, allowing dimeric Tn5 transposome loaded with s5/s7 Mosaic End (ME) adaptors to cleave and tag nucleosome-free open chromatin. SDS releases Tn5 before post-tagmentation cleanup (beads or PCI), 72 °C gap-fill + 16-cycle dual-index PCR, and double-sided size selection (schematic).</figcaption>
         </figure>
       </section>
 
@@ -824,11 +813,11 @@
         Prepare an ice box. Clean the safety cabinet using DNA AWAY (see <a href="nucleic-acid-decontaminant.html">Nucleic Acid Decontaminant</a>). Use filter tips throughout.
       </div>
 
-      <!-- Figure 2: Inside vs Outside Tn5 & Index Loading -->
+      <!-- Figure 2: Inside Tn5 Structure, Ions & Index Loading -->
       <section class="recipe-card atac-mech-card" id="tn5-loading">
         <div class="recipe-head">
           <div>
-            <h2 class="recipe-title">Inside vs. Outside Tn5 &amp; Index Loading</h2>
+            <h2 class="recipe-title">Inside Tn5: Structure, Ions &amp; Index Loading</h2>
           </div>
           <div class="recipe-controls">
             <button type="button" class="link-anchor-btn" data-copy-anchor="tn5-loading" title="Copy direct link">#</button>
@@ -836,102 +825,151 @@
         </div>
         <figure class="atac-fig">
           <div class="atac-svg-wrap">
-            <svg viewBox="0 0 760 218" width="760" height="218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison showing that only the 19 bp ME/ME-rev dsDNA sits inside Tn5 while s5/s7 overhangs and optional P5/i5 or P7/i7 index tails remain outside Tn5, comparing pre-loaded TD502 vs custom indexed Tn5 loading">
+            <svg viewBox="0 0 760 400" width="760" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tn5 transposome loading and internal 3D domain organization (PDB 1MUS/1MUH): pre-loaded vs custom indexed loading keeping only 19 bp ME inside Tn5, plus orthogonal synaptic complex with N-terminal, catalytic DDE core, and C-terminal dimerization domains and two-metal Mg2+ vs EDTA switch">
               <defs>
                 <marker id="ld-arr" viewBox="0 0 10 10" refX="4.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
                   <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--a-sub)" />
                 </marker>
               </defs>
 
-              <!-- Panel A: Standard Pre-loaded Tn5 (TD502) -->
-              <rect x="10" y="10" width="356" height="198" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
-              <text class="m" x="24" y="29" font-size="8.2" font-weight="700" fill="var(--a-ink)">A · PRE-LOADED Tn5 (Vazyme TD502, this protocol)</text>
-              <text class="m" x="24" y="42" font-size="6.8" fill="var(--a-sub)">No index barcode on Tn5 — added later by N5/N7 PCR</text>
+              <!-- Panel A: Standard Pre-loaded Tn5 (vendor-neutral) -->
+              <rect x="10" y="10" width="356" height="184" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="24" y="28" font-size="8.0" font-weight="700" fill="var(--a-ink)">A · PRE-LOADED Tn5 (standard kit)</text>
+              <text class="m" x="24" y="40" font-size="6.5" fill="var(--a-sub)">No index barcode on Tn5 — added later by N5/N7 PCR</text>
 
-              <!-- Shaded "inside Tn5" boundary highlight -->
-              <rect x="122" y="64" width="132" height="58" rx="10" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.2" stroke-dasharray="3.5 2.5" />
-              <text class="m" x="188" y="135" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--a-tn5)">inside Tn5: 19 bp ME / ME-rev dsDNA</text>
+              <rect x="122" y="56" width="132" height="54" rx="10" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.2" stroke-dasharray="3.5 2.5" />
+              <text class="m" x="188" y="123" text-anchor="middle" font-size="6.3" font-weight="700" fill="var(--a-tn5)">inside Tn5: 19 bp ME / ME-rev dsDNA</text>
 
-              <!-- Two clean outward-clamping Tn5 subunits -->
-              <path d="M188,76 C182,68 158,68 150,76 C145,81 144,87 144,89 L158,93 L144,97 C144,100 146,106 151,110 C159,117 182,117 188,109 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
-              <path d="M188,76 C194,68 218,68 226,76 C231,81 232,87 232,89 L218,93 L232,97 C232,100 230,106 225,110 C217,117 194,117 188,109 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
-              <text class="m" x="169" y="96" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--a-tn5)">Tn5</text>
-              <text class="m" x="207" y="96" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+              <path d="M188,68 C182,60 158,60 150,68 C145,73 144,78 144,80 L158,84 L144,88 C144,91 146,97 151,100 C159,107 182,107 188,99 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" stroke-linejoin="round" />
+              <path d="M188,68 C194,60 218,60 226,68 C231,73 232,78 232,80 L218,84 L232,88 C232,91 230,97 225,100 C217,107 194,107 188,99 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" stroke-linejoin="round" />
+              <text class="m" x="169" y="87" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+              <text class="m" x="207" y="87" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
 
-              <!-- Left adaptor: s5 OUTSIDE, ME/ME-rev INSIDE -->
-              <line x1="50" y1="90" x2="122" y2="90" stroke="var(--a-p5)" stroke-width="3.2" stroke-linecap="round" />
-              <line x1="122" y1="90" x2="152" y2="90" stroke="var(--a-tn5)" stroke-width="3.2" stroke-linecap="round" />
-              <line x1="122" y1="96" x2="152" y2="96" stroke="var(--a-tn5)" stroke-width="2.2" stroke-dasharray="3.5 2" />
-              <text class="m" x="86" y="83" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p5)">s5 (14 nt)</text>
-              <text class="m" x="86" y="106" text-anchor="middle" font-size="6.0" fill="var(--a-sub)">outside Tn5</text>
-              <text class="m" x="45" y="92.5" text-anchor="end" font-size="6.3" fill="var(--a-p5)">5′</text>
+              <line x1="50" y1="81" x2="122" y2="81" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="122" y1="81" x2="152" y2="81" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="122" y1="87" x2="152" y2="87" stroke="var(--a-tn5)" stroke-width="2" stroke-dasharray="3.5 2" />
+              <text class="m" x="86" y="74.5" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--a-p5)">s5 (14 nt)</text>
+              <text class="m" x="86" y="96.5" text-anchor="middle" font-size="5.8" fill="var(--a-sub)">outside Tn5</text>
+              <text class="m" x="45" y="83.5" text-anchor="end" font-size="6.2" fill="var(--a-p5)">5′</text>
 
-              <!-- Right adaptor: ME/ME-rev INSIDE, s7 OUTSIDE -->
-              <line x1="224" y1="96" x2="254" y2="96" stroke="var(--a-tn5)" stroke-width="3.2" stroke-linecap="round" />
-              <line x1="254" y1="96" x2="326" y2="96" stroke="var(--a-p7)" stroke-width="3.2" stroke-linecap="round" />
-              <line x1="224" y1="90" x2="254" y2="90" stroke="var(--a-tn5)" stroke-width="2.2" stroke-dasharray="3.5 2" />
-              <text class="m" x="290" y="85" text-anchor="middle" font-size="6.0" fill="var(--a-sub)">outside Tn5</text>
-              <text class="m" x="290" y="108" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--a-p7)">s7 (15 nt)</text>
-              <text class="m" x="331" y="98.5" text-anchor="start" font-size="6.3" fill="var(--a-p7)">5′</text>
+              <line x1="224" y1="87" x2="254" y2="87" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
+              <line x1="254" y1="87" x2="326" y2="87" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
+              <line x1="224" y1="81" x2="254" y2="81" stroke="var(--a-tn5)" stroke-width="2" stroke-dasharray="3.5 2" />
+              <text class="m" x="290" y="76" text-anchor="middle" font-size="5.8" fill="var(--a-sub)">outside Tn5</text>
+              <text class="m" x="290" y="98" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--a-p7)">s7 (15 nt)</text>
+              <text class="m" x="331" y="89.5" text-anchor="start" font-size="6.2" fill="var(--a-p7)">5′</text>
 
-              <!-- PCR step arrow -->
-              <line x1="188" y1="145" x2="188" y2="162" stroke="var(--a-sub)" stroke-width="1.2" marker-end="url(#ld-arr)" />
-              <rect x="64" y="168" width="248" height="28" rx="6" fill="var(--a-bg)" stroke="var(--a-bd)" stroke-width="1" />
-              <text class="m" x="188" y="185" text-anchor="middle" font-size="6.8" fill="var(--a-ink)">Step 9 PCR adds <tspan font-weight="700" fill="var(--a-p5)">P5</tspan>+<tspan font-weight="700" fill="var(--a-idx)">i5</tspan> &amp; <tspan font-weight="700" fill="var(--a-idx)">i7</tspan>+<tspan font-weight="700" fill="var(--a-p7)">P7</tspan> (N5 / N7 primers)</text>
+              <line x1="188" y1="132" x2="188" y2="148" stroke="var(--a-sub)" stroke-width="1.2" marker-end="url(#ld-arr)" />
+              <rect x="60" y="155" width="256" height="27" rx="6" fill="var(--a-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="188" y="172" text-anchor="middle" font-size="6.6" fill="var(--a-ink)">Index PCR adds <tspan font-weight="700" fill="var(--a-p5)">P5</tspan>+<tspan font-weight="700" fill="var(--a-idx)">i5</tspan> &amp; <tspan font-weight="700" fill="var(--a-idx)">i7</tspan>+<tspan font-weight="700" fill="var(--a-p7)">P7</tspan> (N5 / N7 primers)</text>
 
               <!-- Panel B: Custom / Indexed Tn5 Loading -->
-              <rect x="380" y="10" width="370" height="198" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
-              <text class="m" x="394" y="29" font-size="8.2" font-weight="700" fill="var(--a-ink)">B · CUSTOM / INDEXED Tn5 LOADING (e.g., sci-ATAC)</text>
-              <text class="m" x="394" y="42" font-size="6.8" fill="var(--a-sub)">Same rule: ONLY 19 bp ME duplex enters Tn5; index stays outside</text>
+              <rect x="380" y="10" width="370" height="184" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="394" y="28" font-size="8.0" font-weight="700" fill="var(--a-ink)">B · CUSTOM / INDEXED Tn5 LOADING (e.g., sci-ATAC)</text>
+              <text class="m" x="394" y="40" font-size="6.5" fill="var(--a-sub)">Same rule: ONLY 19 bp ME duplex sits inside; index stays outside</text>
 
-              <!-- Step B1: Anneal -->
-              <text class="m" x="394" y="61" font-size="6.8" font-weight="700" fill="var(--a-ink)">1. Anneal</text>
-              <text class="m" x="438" y="61" font-size="6.1" fill="var(--a-sub)">(95 °C 5 min → RT · TE + 50 mM NaCl)</text>
-              <line x1="406" y1="73" x2="454" y2="73" stroke="var(--a-p5)" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="455" y1="73" x2="478" y2="73" stroke="var(--a-idx)" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="479" y1="73" x2="510" y2="73" stroke="var(--a-p5)" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="511" y1="73" x2="545" y2="73" stroke="var(--a-tn5)" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="511" y1="79" x2="545" y2="79" stroke="var(--a-tn5)" stroke-width="2" stroke-dasharray="3 2" />
-              <text class="m" x="430" y="69.5" text-anchor="middle" font-size="5.6" fill="var(--a-p5)">P5</text>
-              <text class="m" x="466" y="69.5" text-anchor="middle" font-size="5.6" fill="var(--a-idx)">i5</text>
-              <text class="m" x="494" y="69.5" text-anchor="middle" font-size="5.6" fill="var(--a-p5)">s5</text>
-              <text class="m" x="528" y="69.5" text-anchor="middle" font-size="5.6" fill="var(--a-tn5)">ME</text>
-              <text class="m" x="528" y="88" text-anchor="middle" font-size="5.4" fill="var(--a-sub)">5′-P ME-rev</text>
-              <text class="m" x="625" y="77.5" text-anchor="middle" font-size="6.1" fill="var(--a-sub)">(+ matching <tspan font-weight="700" fill="var(--a-p7)">P7</tspan>–<tspan font-weight="700" fill="var(--a-idx)">i7</tspan>–<tspan font-weight="700" fill="var(--a-p7)">s7</tspan>–<tspan font-weight="700" fill="var(--a-tn5)">ME</tspan> / ME-rev)</text>
+              <text class="m" x="394" y="57" font-size="6.5" font-weight="700" fill="var(--a-ink)">1. Anneal</text>
+              <text class="m" x="436" y="57" font-size="5.9" fill="var(--a-sub)">(95 °C 5 min → RT · TE + 50 mM NaCl · NO Mg²⁺)</text>
+              <line x1="406" y1="68" x2="454" y2="68" stroke="var(--a-p5)" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="455" y1="68" x2="478" y2="68" stroke="var(--a-idx)" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="479" y1="68" x2="510" y2="68" stroke="var(--a-p5)" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="511" y1="68" x2="545" y2="68" stroke="var(--a-tn5)" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="511" y1="73.5" x2="545" y2="73.5" stroke="var(--a-tn5)" stroke-width="1.9" stroke-dasharray="3 2" />
+              <text class="m" x="430" y="64.5" text-anchor="middle" font-size="5.4" fill="var(--a-p5)">P5</text>
+              <text class="m" x="466" y="64.5" text-anchor="middle" font-size="5.4" fill="var(--a-idx)">i5</text>
+              <text class="m" x="494" y="64.5" text-anchor="middle" font-size="5.4" fill="var(--a-p5)">s5</text>
+              <text class="m" x="528" y="64.5" text-anchor="middle" font-size="5.4" fill="var(--a-tn5)">ME</text>
+              <text class="m" x="528" y="81.5" text-anchor="middle" font-size="5.2" fill="var(--a-sub)">5′-P ME-rev</text>
+              <text class="m" x="628" y="72.5" text-anchor="middle" font-size="5.9" fill="var(--a-sub)">(+ <tspan font-weight="700" fill="var(--a-p7)">P7</tspan>–<tspan font-weight="700" fill="var(--a-idx)">i7</tspan>–<tspan font-weight="700" fill="var(--a-p7)">s7</tspan>–<tspan font-weight="700" fill="var(--a-tn5)">ME</tspan> / ME-rev)</text>
 
-              <!-- Arrow down to Load -->
-              <line x1="565" y1="90" x2="565" y2="105" stroke="var(--a-sub)" stroke-width="1.2" marker-end="url(#ld-arr)" />
-              <text class="m" x="574" y="100" font-size="6.0" fill="var(--a-sub)">2. Mix w/ unloaded Tn5 (1:1–1:2) · 25 °C, 30 min</text>
+              <line x1="565" y1="83" x2="565" y2="96" stroke="var(--a-sub)" stroke-width="1.2" marker-end="url(#ld-arr)" />
+              <text class="m" x="574" y="92.5" font-size="5.6" fill="var(--a-sub)">2. Load w/ Tn5 (1:1–1:2) · 25 °C, 30 min · EDTA</text>
 
-              <!-- Loaded indexed Tn5 dimer -->
-              <rect x="499" y="112" width="132" height="58" rx="10" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.2" stroke-dasharray="3.5 2.5" />
-              <path d="M565,124 C559,116 535,116 527,124 C522,129 521,135 521,137 L535,141 L521,145 C521,148 523,154 528,158 C536,165 559,165 565,157 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
-              <path d="M565,124 C571,116 595,116 603,124 C608,129 609,135 609,137 L595,141 L609,145 C609,148 607,154 602,158 C594,165 571,165 565,157 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.35" stroke-linejoin="round" />
-              <text class="m" x="546" y="144" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--a-tn5)">Tn5</text>
-              <text class="m" x="584" y="144" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+              <rect x="499" y="102" width="132" height="52" rx="10" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.2" stroke-dasharray="3.5 2.5" />
+              <path d="M565,113 C559,105 535,105 527,113 C522,118 521,123 521,125 L535,129 L521,133 C521,136 523,142 528,145 C536,152 559,152 565,144 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" stroke-linejoin="round" />
+              <path d="M565,113 C571,105 595,105 603,113 C608,118 609,123 609,125 L595,129 L609,133 C609,136 607,142 602,145 C594,152 571,152 565,144 Z" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" stroke-linejoin="round" />
+              <text class="m" x="546" y="131.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
+              <text class="m" x="584" y="131.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--a-tn5)">Tn5</text>
 
-              <!-- Left long indexed tail OUTSIDE Tn5 -->
-              <line x1="398" y1="138" x2="438" y2="138" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="439" y1="138" x2="462" y2="138" stroke="var(--a-idx)" stroke-width="3" stroke-linecap="round" />
-              <line x1="463" y1="138" x2="498" y2="138" stroke="var(--a-p5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="499" y1="138" x2="529" y2="138" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="499" y1="144" x2="529" y2="144" stroke="var(--a-tn5)" stroke-width="2.1" stroke-dasharray="3.5 2" />
-              <text class="m" x="448" y="131" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--a-p5)">P5–<tspan fill="var(--a-idx)">i5</tspan>–s5 (outside)</text>
+              <line x1="398" y1="126" x2="438" y2="126" stroke="var(--a-p5)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="439" y1="126" x2="462" y2="126" stroke="var(--a-idx)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="463" y1="126" x2="498" y2="126" stroke="var(--a-p5)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="499" y1="126" x2="529" y2="126" stroke="var(--a-tn5)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="499" y1="132" x2="529" y2="132" stroke="var(--a-tn5)" stroke-width="2" stroke-dasharray="3.5 2" />
+              <text class="m" x="448" y="119.5" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--a-p5)">P5–<tspan fill="var(--a-idx)">i5</tspan>–s5 (outside)</text>
 
-              <!-- Right long indexed tail OUTSIDE Tn5 -->
-              <line x1="601" y1="144" x2="631" y2="144" stroke="var(--a-tn5)" stroke-width="3" stroke-linecap="round" />
-              <line x1="632" y1="144" x2="667" y2="144" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
-              <line x1="668" y1="144" x2="691" y2="144" stroke="var(--a-idx)" stroke-width="3" stroke-linecap="round" />
-              <line x1="692" y1="144" x2="732" y2="144" stroke="var(--a-p7)" stroke-width="3" stroke-linecap="round" />
-              <line x1="601" y1="138" x2="631" y2="138" stroke="var(--a-tn5)" stroke-width="2.1" stroke-dasharray="3.5 2" />
-              <text class="m" x="682" y="158" text-anchor="middle" font-size="5.8" font-weight="700" fill="var(--a-p7)">s7–<tspan fill="var(--a-idx)">i7</tspan>–P7 (outside)</text>
+              <line x1="601" y1="132" x2="631" y2="132" stroke="var(--a-tn5)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="632" y1="132" x2="667" y2="132" stroke="var(--a-p7)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="668" y1="132" x2="691" y2="132" stroke="var(--a-idx)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="692" y1="132" x2="732" y2="132" stroke="var(--a-p7)" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="601" y1="126" x2="631" y2="126" stroke="var(--a-tn5)" stroke-width="2" stroke-dasharray="3.5 2" />
+              <text class="m" x="682" y="145" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--a-p7)">s7–<tspan fill="var(--a-idx)">i7</tspan>–P7 (outside)</text>
 
-              <!-- Storage & rule bar -->
-              <rect x="406" y="177" width="318" height="22" rx="5" fill="var(--a-bg)" stroke="var(--a-bd)" stroke-width="1" />
-              <text class="m" x="565" y="191" text-anchor="middle" font-size="6.1" fill="var(--a-sub)">Store loaded Tn5 in 50% glycerol at −20 °C · tagments barcoded DNA directly</text>
+              <rect x="400" y="162" width="330" height="21" rx="5" fill="var(--a-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="565" y="175.5" text-anchor="middle" font-size="5.9" fill="var(--a-sub)">Store in 500–800 mM NaCl · 50% glycerol · −20 °C (EDTA prevents cutting)</text>
+
+              <!-- Panel C: Internal Tn5 Synaptic Complex Architecture (PDB 1MUS / 1MUH view) -->
+              <rect x="10" y="206" width="740" height="184" rx="8" fill="var(--a-step-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="24" y="224" font-size="8.0" font-weight="700" fill="var(--a-ink)">C · INTERNAL Tn5 SYNAPTIC COMPLEX ARCHITECTURE (476 aa/monomer · PDB 1MUS / 1MUH view)</text>
+
+              <!-- Left: Orthogonal cross-shaped complex matching crystal structure view -->
+              <g transform="translate(0, 4)">
+                <!-- Protein dimer domains (slate/teal/indigo calm palette, clean flat shapes) -->
+                <!-- Monomer A (upper-left) -->
+                <rect x="82" y="254" width="96" height="54" rx="20" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" />
+                <ellipse cx="95" cy="272" rx="18" ry="11.5" fill="var(--a-p5-soft)" stroke="var(--a-p5)" stroke-width="1" />
+                <text class="m" x="95" y="274" text-anchor="middle" font-size="5.2" font-weight="700" fill="var(--a-p5)">N-term</text>
+                <rect x="148" y="258" width="26" height="14" rx="5" fill="var(--a-p7-soft)" stroke="var(--a-p7)" stroke-width="0.9" />
+                <text class="m" x="161" y="267" text-anchor="middle" font-size="4.8" font-weight="700" fill="var(--a-p7)">C-term</text>
+                <text class="m" x="141" y="286" text-anchor="middle" font-size="5.7" font-weight="700" fill="var(--a-tn5)">RNase H core</text>
+
+                <!-- Monomer B (lower-right) -->
+                <rect x="188" y="298" width="96" height="54" rx="20" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="1.3" />
+                <ellipse cx="271" cy="334" rx="18" ry="11.5" fill="var(--a-p5-soft)" stroke="var(--a-p5)" stroke-width="1" />
+                <text class="m" x="271" y="336" text-anchor="middle" font-size="5.2" font-weight="700" fill="var(--a-p5)">N-term</text>
+                <rect x="192" y="334" width="26" height="14" rx="5" fill="var(--a-p7-soft)" stroke="var(--a-p7)" stroke-width="0.9" />
+                <text class="m" x="205" y="343" text-anchor="middle" font-size="4.8" font-weight="700" fill="var(--a-p7)">C-term</text>
+                <text class="m" x="229" y="321" text-anchor="middle" font-size="5.7" font-weight="700" fill="var(--a-tn5)">RNase H core</text>
+
+                <!-- Diagonal Transposon ME dsDNA arms entering top & bottom (teal + amber) -->
+                <path d="M196,238 C184,256 176,278 183,303 C190,328 182,350 170,368" fill="none" stroke="var(--a-tn5)" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M204,240 C192,258 184,280 191,303 C198,326 190,348 178,366" fill="none" stroke="var(--a-idx)" stroke-width="2.1" stroke-linecap="round" />
+                <text class="m" x="210" y="244" font-size="5.8" font-weight="700" fill="var(--a-tn5)">ME transposon DNA (+ tail out)</text>
+                <text class="m" x="163" y="370" text-anchor="end" font-size="5.5" font-weight="700" fill="var(--a-idx)">ME-rev (orange)</text>
+
+                <!-- Horizontal substrate target dsDNA crossing straight through dimer equator -->
+                <path d="M36,303 C82,303 102,299 183,303 C264,307 284,303 330,303" fill="none" stroke="var(--a-bg)" stroke-width="8" />
+                <path d="M36,299 C86,299 116,307 183,299 C250,307 280,299 330,299" fill="none" stroke="var(--a-dna)" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M36,307 C86,307 116,299 183,307 C250,299 280,307 330,307" fill="none" stroke="var(--a-dna)" stroke-width="2.2" stroke-linecap="round" />
+                <text class="m" x="36" y="321" font-size="5.9" font-weight="700" fill="var(--a-dna)">Substrate dsDNA (open chr.)</text>
+
+                <!-- Two-metal DDE active site markers (amber Mg2+ pairs at cutting cross) -->
+                <circle cx="177" cy="298" r="3" fill="var(--a-mg)" stroke="var(--a-bg)" stroke-width="0.7" />
+                <circle cx="189" cy="308" r="3" fill="var(--a-mg)" stroke="var(--a-bg)" stroke-width="0.7" />
+                <text class="m" x="148" y="250" text-anchor="end" font-size="5.5" font-weight="700" fill="var(--a-mg)">● DDE + 2 Mg²⁺</text>
+              </g>
+
+              <!-- Right: Clean 2-card structural & ionic guide -->
+              <rect x="358" y="236" width="376" height="68" rx="6" fill="var(--a-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="370" y="250.5" font-size="6.8" font-weight="700" fill="var(--a-ink)">3 Protein Domains (476 aa / monomer)</text>
+              <rect x="370" y="258" width="8" height="8" rx="2" fill="var(--a-p5-soft)" stroke="var(--a-p5)" stroke-width="0.9" />
+              <text class="m" x="383" y="264.5" font-size="6.1" fill="var(--a-ink)"><tspan font-weight="700">N-term (aa 1–70)</tspan> · α-helices; binds ME DNA sequence (cis)</text>
+              <rect x="370" y="272" width="8" height="8" rx="2" fill="var(--a-tn5-soft)" stroke="var(--a-tn5)" stroke-width="0.9" />
+              <text class="m" x="383" y="278.5" font-size="6.1" fill="var(--a-ink)"><tspan font-weight="700">Catalytic core (aa 71–370)</tspan> · RNase H-like α/β/α · <tspan font-weight="700" fill="var(--a-mg)">D97 · D188 · E326</tspan></text>
+              <rect x="370" y="286" width="8" height="8" rx="2" fill="var(--a-p7-soft)" stroke="var(--a-p7)" stroke-width="0.9" />
+              <text class="m" x="383" y="292.5" font-size="6.1" fill="var(--a-ink)"><tspan font-weight="700">C-term (aa 371–476)</tspan> · dimerization arm locking synaptic complex</text>
+
+              <rect x="358" y="312" width="376" height="68" rx="6" fill="var(--a-bg)" stroke="var(--a-bd)" stroke-width="1" />
+              <text class="m" x="370" y="326.5" font-size="6.8" font-weight="700" fill="var(--a-ink)">Ions &amp; Buffer Switch (Two-Metal-Ion Mechanism)</text>
+              <circle cx="374" cy="338" r="3" fill="var(--a-sub)" />
+              <text class="m" x="383" y="340.5" font-size="6.0" fill="var(--a-ink)"><tspan font-weight="700">Loading / Storage:</tspan> No Mg²⁺ + <tspan font-weight="700">0.1–1 mM EDTA</tspan> prevents premature cut</text>
+              <circle cx="374" cy="352" r="3" fill="var(--a-mg)" />
+              <text class="m" x="383" y="354.5" font-size="6.0" fill="var(--a-ink)"><tspan font-weight="700">Tagmentation:</tspan> <tspan font-weight="700" fill="var(--a-mg)">Mg²⁺</tspan> (or Mn²⁺ in crystals) activates DDE strand transfer</text>
+              <circle cx="374" cy="366" r="3" fill="var(--a-p5)" />
+              <text class="m" x="383" y="368.5" font-size="6.0" fill="var(--a-ink)"><tspan font-weight="700">Salt &amp; Stop:</tspan> 50–150 mM NaCl loads; 500–800 mM stores; <tspan font-weight="700">SDS</tspan> strips Tn5</text>
             </svg>
           </div>
-          <figcaption class="atac-caption"><strong>Figure 2 | Inside vs. outside Tn5 and index loading.</strong> Regardless of overhang length, only the <strong>19 bp double-stranded ME / ME-rev</strong> sits inside Tn5’s DNA-binding groove. Standard pre-loaded kits (e.g., Vazyme TD502) leave <code>s5</code>/<code>s7</code> outside and add <code>P5–i5</code>/<code>i7–P7</code> during PCR; custom/indexed Tn5 workflows (e.g., Picelli et al. 2014) anneal barcoded oligos onto <code>5′-P ME-rev</code> and load onto naked Tn5 at 25 °C for 30 min, keeping the entire barcode tail outside the enzyme.</figcaption>
+          <figcaption class="atac-caption"><strong>Figure 2 | Inside Tn5: adaptor loading, protein domains, and metal-ion control.</strong> <strong>A–B:</strong> Only the 19 bp dsDNA <code>ME / ME-rev</code> occupies Tn5’s binding groove; <code>s5</code>/<code>s7</code> and any barcode tails remain outside. <strong>C:</strong> Orthogonal synaptic complex schematic modeled on PDB <code>1MUS</code>/<code>1MUH</code> (Davies et al. 2000), showing the three functional domains per 476-aa monomer and the <code>D97–D188–E326</code> (DDE) two-metal catalytic switch: EDTA suppresses cleavage during assembly/storage while <code>Mg²⁺</code> triggers 9-bp staggered tagmentation.</figcaption>
         </figure>
       </section>
 
@@ -1129,7 +1167,7 @@
               <circle cx="30" cy="141" r="9.5" fill="var(--a-p5)" />
               <text class="m" x="30" y="144.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2</text>
               <text x="47" y="144.5" font-size="10.5" font-weight="700" fill="var(--a-ink)">Concerted Strand Transfer (9-bp Staggered Cut · ~random, weak bias)</text>
-              <text class="m" x="734" y="144" text-anchor="end" font-size="7.4" fill="var(--a-sub)">37 °C · 30 min · 5× TTBL (Mg²⁺)</text>
+              <text class="m" x="734" y="144" text-anchor="end" font-size="7.4" fill="var(--a-sub)">37 °C · 30 min · Mg²⁺ buffer</text>
 
               <!-- 9-bp target highlight box -->
               <rect x="322.0" y="177" width="113.8" height="34" rx="4" fill="var(--a-idx-soft)" stroke="var(--a-idx)" stroke-width="1" stroke-dasharray="3 2" />
@@ -1871,12 +1909,12 @@
       <!-- IV. Purification -->
       <section class="recipe-card atac-step-tight" id="purification">
         <div class="proto-section-heading">
-          <h2>IV. Purification</h2>
+          <h2>IV. Purification (Double-Sided SPRI Size Selection)</h2>
           <span class="timing-label">TIMING ~1 h</span>
         </div>
         <ol class="steps-list" start="10">
-          <li>Perform <strong>1:0.4 (20 µL) AMPure Beads purification</strong> <em>(to remove big fragments)</em>. Elute DNA in <strong>20 µL NF water</strong>.</li>
-          <li>Perform <strong>1:1.7 (34 µL) AMPure Beads purification</strong>. Elute DNA in <strong>30 µL NF water</strong>.</li>
+          <li><strong>Upper-size cut (0.4×, removes large fragments):</strong> Add <strong>20 µL (0.4×) AMPure DNA Beads</strong> to the <strong>50 µL</strong> PCR reaction (Step 9), mix well, incubate 5 min at RT, and place on a magnet until clear. <strong>Transfer the supernatant (~70 µL, containing target library) to a new tube</strong> and discard the bead pellet.</li>
+          <li><strong>Lower-size cut (1.7× cumulative, removes primers/dimers):</strong> Add <strong>65 µL fresh AMPure DNA Beads</strong> to the ~70 µL supernatant <em>(85 µL total beads = 1.7× of the original 50 µL PCR volume; see <a href="spri-beads.html">SPRI guide</a>)</em>. Mix, incubate 5 min at RT, capture beads on the magnet, discard the supernatant, wash 2× with 80% EtOH, air-dry briefly, and <strong>elute DNA in 30 µL NF water</strong>.</li>
         </ol>
       </section>
 
@@ -1892,6 +1930,7 @@
           <li>Illumina Adapter Sequences (Document #1000000002694), Nextera transposase &amp; dual-index primer sequences.</li>
           <li>Green, B. et al. Insertion site preference of Mu, Tn5, and Tn7 transposons. <em>Mob DNA</em> <strong>3</strong>, 3 (2012).</li>
           <li>Picelli, S. et al. Tn5 transposase and tagmentation procedures for massively scaled sequencing projects. <em>Genome Res</em> <strong>24</strong>, 2033–2040 (2014).</li>
+          <li>Davies, D. R., Goryshin, I. Y., Reznikoff, W. S. &amp; Rayment, I. Three-dimensional structure of the Tn5 synaptic complex transposition intermediate. <em>Science</em> <strong>289</strong>, 77–85 (2000).</li>
         </ol>
       </section>
 
