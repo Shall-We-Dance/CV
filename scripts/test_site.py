@@ -185,8 +185,10 @@ class SiteTests(unittest.TestCase):
         # Search filters to matching protocols and restores when cleared.
         search = p.locator("#archive-search")
         search.fill("SPRI")
-        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 1)
-        self.assertIn("SPRI / AMPure XP", p.locator("#archive-sections .archive-row-title").inner_text())
+        titles = p.locator("#archive-sections .archive-row-title").all_inner_texts()
+        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 2)
+        self.assertIn("SPRI / AMPure XP Beads Purification", titles)
+        self.assertIn("Native ATAC-seq", titles)
         p.locator("#archive-search-clear").click()
         self.assertEqual(p.locator("#archive-sections article.archive-row").count(), count)
         # Category pill filtering.
@@ -252,14 +254,23 @@ class SiteTests(unittest.TestCase):
                         self.assertRegex(pill.inner_text(), r"^(OVERALL|SYNTHESIS) TIMING ")
                         self.assertNotRegex(pill.inner_text(), r"\d(?:min|h|d|wk)\b")
 
-    def test_archive_empty_category_and_focus(self):
+    def test_archive_category_focus_and_highlight(self):
         p = self.page
-        self.visit("protocols/index.html")
+        self.visit("protocols/index.html#core-benchwork")
+        p.wait_for_selector("section#core-benchwork.is-target")
+        head = p.locator("section#core-benchwork .archive-section-head")
+        active_h = head.evaluate("el => el.getBoundingClientRect().height")
+        p.wait_for_selector("section#core-benchwork.is-target", state="detached")
+        idle_h = head.evaluate("el => el.getBoundingClientRect().height")
+        self.assertEqual(active_h, idle_h)
         category = p.locator('[data-cat="chromatin-3d-genome"]')
         category.press("Enter")
         self.assertTrue(category.evaluate("btn => document.activeElement === btn"))
         self.assertEqual(category.get_attribute("aria-pressed"), "true")
-        self.assertTrue(p.get_by_text("Available on request.").is_visible())
+        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 2)
+        titles = p.locator("#archive-sections .archive-row-title").all_inner_texts()
+        self.assertIn("Native ATAC-seq", titles)
+        self.assertIn("Tn5 Transposase & Nextera", titles)
         self.assertTrue(p.locator("#archive-empty").is_hidden())
         p.locator("#archive-search").fill("no-such-entry")
         self.assertTrue(p.locator("#archive-empty").is_visible())
