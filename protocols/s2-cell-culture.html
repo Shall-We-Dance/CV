@@ -1104,72 +1104,71 @@
                 </marker>
               </defs>
 
-              <!-- ===== PANEL A: Cross-Section of Nested Double EPS Foam Box ===== -->
+              <!-- ===== PANEL A: Cross-Section of Nested Double EPS Foam Box (zero clipping) ===== -->
               <rect x="10" y="8" width="414" height="140" rx="8" fill="var(--s-bg)" stroke="var(--s-bd)" stroke-width="0.9" />
               <text class="m" x="22" y="23" font-size="7.4" font-weight="700" fill="var(--s-ink)">A · CROSS-SECTION (nested EPS foam boxes)</text>
 
-              <!-- Outer EPS box body (thick U-wall) + inner cavity -->
-              <path d="M36,46 L264,46 L264,136 L36,136 Z M54,64 L54,120 L246,120 L246,64 Z" fill="url(#s2-eps-outer)" fill-rule="evenodd" stroke="var(--s-foam-bd)" stroke-width="1.2" stroke-linejoin="round" />
+              <!-- Outer EPS box body (thick U-wall: x=28..264, y=44..134; cavity x=46..246, y=44..118) -->
+              <path d="M28,44 L264,44 L264,134 L28,134 Z M46,44 L46,118 L246,118 L246,44 Z" fill="url(#s2-eps-outer)" fill-rule="evenodd" stroke="var(--s-foam-bd)" stroke-width="1.2" stroke-linejoin="round" />
               <!-- Outer EPS removable lid -->
-              <rect x="33" y="33" width="234" height="13" rx="2.5" fill="url(#s2-eps-outer)" stroke="var(--s-foam-bd)" stroke-width="1.2" />
-              <line x1="54" y1="46" x2="246" y2="46" stroke="var(--s-foam-bd)" stroke-width="0.8" stroke-dasharray="2.5 2" />
+              <rect x="25" y="30" width="242" height="14" rx="2.5" fill="url(#s2-eps-outer)" stroke="var(--s-foam-bd)" stroke-width="1.2" />
 
-              <!-- Trapped air gap hint inside outer cavity -->
-              <text class="m" x="72" y="96" text-anchor="middle" font-size="5.6" fill="var(--s-sub)" opacity="0.85">air</text>
-              <text class="m" x="72" y="103" text-anchor="middle" font-size="5.6" fill="var(--s-sub)" opacity="0.85">gap</text>
-              <text class="m" x="228" y="96" text-anchor="middle" font-size="5.6" fill="var(--s-sub)" opacity="0.85">air</text>
-              <text class="m" x="228" y="103" text-anchor="middle" font-size="5.6" fill="var(--s-sub)" opacity="0.85">gap</text>
+              <!-- Trapped air gap hints inside outer cavity (left x=46..80, right x=212..246) -->
+              <text class="m" x="63" y="92" text-anchor="middle" font-size="5.5" fill="var(--s-sub)" opacity="0.88">air</text>
+              <text class="m" x="63" y="99" text-anchor="middle" font-size="5.5" fill="var(--s-sub)" opacity="0.88">gap</text>
+              <text class="m" x="229" y="92" text-anchor="middle" font-size="5.5" fill="var(--s-sub)" opacity="0.88">air</text>
+              <text class="m" x="229" y="99" text-anchor="middle" font-size="5.5" fill="var(--s-sub)" opacity="0.88">gap</text>
 
-              <!-- Inner EPS box body (thick U-wall) seated inside outer cavity -->
-              <path d="M90,68 L210,68 L210,120 L90,120 Z M105,80 L105,109 L195,109 L195,80 Z" fill="url(#s2-eps-inner)" fill-rule="evenodd" stroke="var(--s-foam-bd)" stroke-width="1.15" stroke-linejoin="round" />
-              <!-- Inner EPS lid -->
-              <rect x="88" y="57.5" width="124" height="10.5" rx="2" fill="url(#s2-eps-inner)" stroke="var(--s-foam-bd)" stroke-width="1.15" />
+              <!-- Inner EPS box body (x=80..212, y=68..117; cavity x=95..197, y=68..106) -->
+              <path d="M80,68 L212,68 L212,117 L80,117 Z M95,68 L95,106 L197,106 L197,68 Z" fill="url(#s2-eps-inner)" fill-rule="evenodd" stroke="var(--s-foam-bd)" stroke-width="1.15" stroke-linejoin="round" />
+              <!-- Inner EPS removable lid -->
+              <rect x="78" y="56" width="136" height="12" rx="2" fill="url(#s2-eps-inner)" stroke="var(--s-foam-bd)" stroke-width="1.15" />
 
-              <!-- Crumpled paper towels / Kimwipes padding (behind vials) -->
-              <path d="M107,108 L107,93 C111,88 117,91 121,95 L125,108 Z" fill="var(--s-paper)" stroke="var(--s-div)" stroke-width="0.9" stroke-linejoin="round" />
-              <path d="M175,108 L178,94 C183,89 190,91 193,96 L193,108 Z" fill="var(--s-paper)" stroke="var(--s-div)" stroke-width="0.9" stroke-linejoin="round" />
+              <!-- Crumpled paper towels strictly flanking the vials (zero overlap with cryovials!) -->
+              <path d="M96,105 L96,91 C100,87 104,90 107,88 C111,86 115,91 116,95 L116,105 Z" fill="var(--s-paper)" stroke="var(--s-div)" stroke-width="0.9" stroke-linejoin="round" />
+              <path d="M99,98 C103,95 108,97 113,94" fill="none" stroke="var(--s-div)" stroke-width="0.7" opacity="0.75" />
+              <path d="M176,105 L176,94 C179,89 183,87 187,90 C191,88 195,91 196,95 L196,105 Z" fill="var(--s-paper)" stroke="var(--s-div)" stroke-width="0.9" stroke-linejoin="round" />
+              <path d="M179,96 C184,94 189,97 193,95" fill="none" stroke="var(--s-div)" stroke-width="0.7" opacity="0.75" />
 
-              <!-- 4 Upright Cryovials with caps & cell suspension meniscus -->
+              <!-- 4 Upright Cryovials cleanly centered in x=119..173 (2-5 px clear of walls & paper towels!) -->
               <g>
-                <!-- Vial 1 -->
-                <rect x="118" y="83" width="11" height="24" rx="2" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
-                <rect x="119" y="96" width="9" height="10" rx="1" fill="var(--s-med-soft)" />
-                <rect x="117" y="79" width="13" height="4.8" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
-                <!-- Vial 2 -->
-                <rect x="135" y="83" width="11" height="24" rx="2" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
-                <rect x="136" y="95" width="9" height="11" rx="1" fill="var(--s-med-soft)" />
-                <rect x="134" y="79" width="13" height="4.8" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
-                <!-- Vial 3 -->
-                <rect x="152" y="83" width="11" height="24" rx="2" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
-                <rect x="153" y="96.5" width="9" height="9.5" rx="1" fill="var(--s-med-soft)" />
-                <rect x="151" y="79" width="13" height="4.8" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
-                <!-- Vial 4 -->
-                <rect x="169" y="83" width="11" height="24" rx="2" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
-                <rect x="170" y="95.5" width="9" height="10.5" rx="1" fill="var(--s-med-soft)" />
-                <rect x="168" y="79" width="13" height="4.8" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
+                <!-- Vial 1 (x=119..129) -->
+                <rect x="119" y="81" width="10" height="24" rx="1.8" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
+                <rect x="120" y="94" width="8" height="10" rx="1" fill="var(--s-med-soft)" />
+                <rect x="118" y="76.5" width="12" height="4.5" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
+                <!-- Vial 2 (x=134..144) -->
+                <rect x="134" y="81" width="10" height="24" rx="1.8" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
+                <rect x="135" y="93.5" width="8" height="10.5" rx="1" fill="var(--s-med-soft)" />
+                <rect x="133" y="76.5" width="12" height="4.5" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
+                <!-- Vial 3 (x=149..159) -->
+                <rect x="149" y="81" width="10" height="24" rx="1.8" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
+                <rect x="150" y="94.5" width="8" height="9.5" rx="1" fill="var(--s-med-soft)" />
+                <rect x="148" y="76.5" width="12" height="4.5" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
+                <!-- Vial 4 (x=164..174) -->
+                <rect x="164" y="81" width="10" height="24" rx="1.8" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
+                <rect x="165" y="93.5" width="8" height="10.5" rx="1" fill="var(--s-med-soft)" />
+                <rect x="163" y="76.5" width="12" height="4.5" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
               </g>
-              <!-- Subtle front crumpled tissue edge holding vials snug -->
-              <path d="M107,108 L107,101 C113,98 119,103 127,101 C132,100 135,104 139,108 Z" fill="var(--s-paper)" stroke="var(--s-div)" stroke-width="0.85" opacity="0.92" />
-              <path d="M163,108 C167,103 172,100 179,102 C185,104 189,99 193,102 L193,108 Z" fill="var(--s-paper)" stroke="var(--s-div)" stroke-width="0.85" opacity="0.92" />
 
               <!-- Crisp right-side leader callouts -->
               <g font-size="6.4" fill="var(--s-ink)">
-                <line x1="268" y1="39.5" x2="292" y2="39.5" stroke="var(--s-foam-bd)" stroke-width="0.9" />
-                <text class="m" x="296" y="41.5" font-weight="700">Outer EPS box + lid</text>
+                <line x1="268" y1="37" x2="290" y2="37" stroke="var(--s-foam-bd)" stroke-width="0.9" />
+                <text class="m" x="294" y="39" font-weight="700">Outer EPS box + lid</text>
 
-                <line x1="213" y1="62.5" x2="292" y2="62.5" stroke="var(--s-foam-bd)" stroke-width="0.9" />
-                <text class="m" x="296" y="64.5" font-weight="700">Inner EPS box + lid</text>
+                <line x1="215" y1="62" x2="290" y2="62" stroke="var(--s-foam-bd)" stroke-width="0.9" />
+                <text class="m" x="294" y="64" font-weight="700">Inner EPS box + lid</text>
 
-                <line x1="184" y1="88" x2="292" y2="88" stroke="var(--s-cryo)" stroke-width="0.9" stroke-dasharray="2.5 2" />
-                <text class="m" x="296" y="87" font-weight="700" fill="var(--s-cryo)">Cryovials (5M / mL)</text>
-                <text class="m" x="296" y="95.5" font-size="5.6" fill="var(--s-sub)">+ crumpled paper towels</text>
+                <line x1="178" y1="86" x2="290" y2="86" stroke="var(--s-cryo)" stroke-width="0.9" stroke-dasharray="2.5 2" />
+                <circle cx="176" cy="86" r="1.4" fill="var(--s-cryo)" />
+                <text class="m" x="294" y="85" font-weight="700" fill="var(--s-cryo)">Cryovials (5M / mL)</text>
+                <text class="m" x="294" y="93.5" font-size="5.6" fill="var(--s-sub)">+ paper towels (sides)</text>
 
-                <rect x="296" y="110" width="114" height="22" rx="4.5" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.9" />
-                <text class="m" x="353" y="120" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--s-cryo)">−80 °C freezer · O/N</text>
-                <text class="m" x="353" y="128" text-anchor="middle" font-size="5.2" fill="var(--s-sub)">next day → dry ice → LN₂</text>
+                <rect x="294" y="109" width="116" height="22" rx="4.5" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.9" />
+                <text class="m" x="352" y="119" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--s-cryo)">−80 °C freezer · O/N</text>
+                <text class="m" x="352" y="127" text-anchor="middle" font-size="5.2" fill="var(--s-sub)">next day → dry ice → LN₂</text>
               </g>
 
-              <!-- ===== PANEL B: Cooling Profile (Schematic) ===== -->
+              <!-- ===== PANEL B: Cooling Profile (Simplified Schematic) ===== -->
               <rect x="436" y="8" width="334" height="140" rx="8" fill="var(--s-bg)" stroke="var(--s-bd)" stroke-width="0.9" />
               <text class="m" x="448" y="23" font-size="7.4" font-weight="700" fill="var(--s-ink)">B · COOLING PROFILE (schematic)</text>
 
@@ -1187,14 +1186,12 @@
 
               <!-- Direct -80 °C drop (dashed coral) -->
               <path d="M482,42 C488,64 493,115 516,121 L732,122" fill="none" stroke="var(--s-heat)" stroke-width="1.5" stroke-dasharray="4 2.5" />
-              <text class="m" x="519" y="106.5" font-size="5.7" font-weight="600" fill="var(--s-heat)">Direct −80 °C</text>
-              <text class="m" x="519" y="114" font-size="5.0" fill="var(--s-sub)">fast ice damage</text>
+              <text class="m" x="520" y="112" font-size="6.0" font-weight="600" fill="var(--s-heat)">Direct −80 °C</text>
 
               <!-- Double EPS box slow passive cooling (solid purple) -->
               <path d="M482,42 C530,54 585,77 652,108 C678,118 704,121 732,122" fill="none" stroke="var(--s-cryo)" stroke-width="2.1" stroke-linecap="round" />
-              <text class="m" x="602" y="61" font-size="6.1" font-weight="700" fill="var(--s-cryo)">Double EPS box</text>
-              <text class="m" x="602" y="69.5" font-size="5.2" fill="var(--s-sub)">~−1 °C/min (approx.) · higher viability</text>
-              <line x1="600" y1="65" x2="574" y2="75" stroke="var(--s-cryo)" stroke-width="0.85" />
+              <text class="m" x="602" y="64" font-size="6.2" font-weight="700" fill="var(--s-cryo)">Double box (~−1 °C/min)</text>
+              <line x1="600" y1="66" x2="574" y2="75" stroke="var(--s-cryo)" stroke-width="0.85" />
             </svg>
           </div>
         </figure>
