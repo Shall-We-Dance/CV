@@ -29,6 +29,11 @@
       --s-cryo-soft: rgba(109, 40, 217, 0.11);
       --s-heat: #B31B1B;
       --s-heat-soft: rgba(179, 27, 27, 0.10);
+      --s-foam: #EFECE6;
+      --s-foam-in: #E6E1D8;
+      --s-foam-dot: #D5CEC2;
+      --s-foam-bd: #A8A095;
+      --s-paper: #FDFBF7;
       margin: 0;
     }
     html[data-theme="dark"] .s2-fig {
@@ -47,6 +52,11 @@
       --s-cryo-soft: rgba(167, 139, 250, 0.15);
       --s-heat: #F87171;
       --s-heat-soft: rgba(248, 113, 113, 0.14);
+      --s-foam: #312E2A;
+      --s-foam-in: #292623;
+      --s-foam-dot: #443F39;
+      --s-foam-bd: #78716C;
+      --s-paper: #423D37;
     }
     .s2-svg-wrap {
       background: var(--s-bg);
@@ -313,6 +323,11 @@
         --s-cryo-soft: rgba(109, 40, 217, 0.11) !important;
         --s-heat: #B31B1B !important;
         --s-heat-soft: rgba(179, 27, 27, 0.10) !important;
+        --s-foam: #EFECE6 !important;
+        --s-foam-in: #E6E1D8 !important;
+        --s-foam-dot: #D5CEC2 !important;
+        --s-foam-bd: #8C8478 !important;
+        --s-paper: #FDFBF7 !important;
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -335,7 +350,7 @@
       .s2-svg-wrap svg { min-width: 0; width: 100%; max-height: 148pt; margin: 0 auto; }
       .s2-mini-wrap { overflow: visible; padding: 3.5px 5px; margin: 3px 0 4px; border: 0.75pt solid #D9D4CB; }
       .s2-mini-wrap svg { min-width: 0; width: 100%; }
-      #s2-fbs-fig svg { max-height: 36pt; }
+      #s2-fbs-fig svg { max-height: 31pt; }
       #s2-origin-fig svg { max-height: 68pt; }
       #s2-rec-fig svg { max-height: 88pt; }
       #about-s2 { padding: 5.5px 9px; margin-bottom: 5px; }
@@ -354,12 +369,19 @@
       #schematic .s2-svg-wrap svg { max-height: 112pt; }
       .s2-caption { margin-top: 2.5px; font-size: 6.15pt; line-height: 1.2; }
       #media-prep .s2-opt-label { font-size: 7.0pt; font-weight: 700; margin: 3.5px 0 1.5px; color: #1F1D1A; }
-      #media-prep, #thawing, #passaging, #cryopreservation { padding: 4.8px 9px; margin-bottom: 4px; }
-      #media-prep .proto-section-heading, #thawing .proto-section-heading, #passaging .proto-section-heading, #cryopreservation .proto-section-heading { margin-bottom: 2px; }
-      #media-prep .proto-section-heading h2, #thawing .proto-section-heading h2, #passaging .proto-section-heading h2, #cryopreservation .proto-section-heading h2 { font-size: 8.8pt; }
-      #media-prep .steps-list, #thawing .steps-list, #passaging .steps-list, #cryopreservation .steps-list { margin: 1.5px 0; }
-      #media-prep .steps-list li, #thawing .steps-list li, #passaging .steps-list li, #cryopreservation .steps-list li { margin-bottom: 1.25px; line-height: 1.17; font-size: 6.35pt; }
-      #media-prep .critical-box, #cryopreservation .pause-box, #cryopreservation .qc-box { padding: 2px 5.5px; margin: 2px 0; font-size: 6.0pt; line-height: 1.16; }
+      #media-prep, #thawing, #passaging, #cryopreservation { padding: 4px 8.5px; margin-bottom: 3px; }
+      #media-prep .proto-section-heading, #thawing .proto-section-heading, #passaging .proto-section-heading, #cryopreservation .proto-section-heading { margin-bottom: 1.5px; }
+      #media-prep .proto-section-heading h2, #thawing .proto-section-heading h2, #passaging .proto-section-heading h2, #cryopreservation .proto-section-heading h2 { font-size: 8.6pt; }
+      #media-prep .steps-list, #thawing .steps-list, #passaging .steps-list, #cryopreservation .steps-list { margin: 1px 0; }
+      #media-prep .steps-list li, #thawing .steps-list li, #passaging .steps-list li, #cryopreservation .steps-list li { margin-bottom: 0.6px; line-height: 1.11; font-size: 6.15pt; }
+      #media-prep .critical-box, #cryopreservation .pause-box, #cryopreservation .qc-box { padding: 1.5px 5px; margin: 1.2px 0; font-size: 5.85pt; line-height: 1.11; }
+      #diy-freezing-box { padding: 3.5px 8px; margin-bottom: 0; break-inside: avoid; }
+      #diy-freezing-box .recipe-head { margin-bottom: 1.5px; }
+      #diy-freezing-box .recipe-title { font-size: 8.4pt; }
+      #diy-freezing-box .s2-svg-wrap { padding: 2.5px 4px 2px !important; }
+      #diy-freezing-box .s2-svg-wrap svg { max-height: 76pt; }
+      #diy-freezing-box .proto-notes { margin: 2px 0 0 !important; padding-left: 12px; }
+      #diy-freezing-box .proto-notes li { font-size: 5.75pt; line-height: 1.12; margin-bottom: 0.5px; }
       #s2-calc { display: none !important; }
       #sdm-media .proto-notes li { font-size: 6.5pt; line-height: 1.23; }
       #reference-tables .proto-table td, #reference-tables .proto-table th { padding: 2.4px 6px; font-size: 6.85pt; line-height: 1.22; }
@@ -450,6 +472,7 @@
               <a href="#thawing">II. Thawing</a>
               <a href="#passaging">III. Passaging &amp; Counting</a>
               <a href="#cryopreservation">IV. Cryopreservation</a>
+              <a href="#diy-freezing-box">DIY Freezing Box</a>
               <a href="#reference-tables">Volumes &amp; Adaptation</a>
               <a href="#notes">Notes</a>
               <a href="#references">References</a>
@@ -1040,12 +1063,143 @@
         <ol class="steps-list" start="18">
           <li>Harvest healthy log-phase cells (ideally ≥90% viability) and count as above. Pellet required cells at <strong>300 × g for 5 min</strong> and aspirate spent medium completely.</li>
           <li>Gently resuspend pellet in fresh <strong><a href="#freeze-media">S2 Freezing Medium</a></strong> (M3-BPYE or SDM + 10–20% HI-FBS + <strong>10% DMSO</strong>) to <strong>5 × 10⁶ cells/mL</strong>.</li>
-          <li>Dispense <strong>1 mL per labeled cryovial</strong> (line, passage P#, date, <code>5M</code>, medium). Place immediately inside a <strong>programmed cooling box</strong> (~<code>−1 °C/min</code>) at <strong>−80 °C overnight</strong>.</li>
+          <li>Dispense <strong>1 mL per labeled cryovial</strong> (line, passage P#, date, <code>5M</code>, medium). Place immediately inside a <strong>programmed cooling box</strong> (~<code>−1 °C/min</code>; or see the <a href="#diy-freezing-box">DIY double foam box</a> below) at <strong>−80 °C overnight</strong>.</li>
           <li>Next day, transfer cryovials rapidly <strong>on dry ice</strong> into the <strong>liquid N₂ tank</strong> for long-term storage.</li>
         </ol>
 
         <div class="qc-box"><strong>QC Checkpoint</strong>Post-thaw recovery should show rising density of bright, round, phase-refractile S2 cells from Day 0 → Day 2 → Day 4. Test-thaw <strong>1 frozen vial</strong> whenever banking a large batch before discarding backup flasks.</div>
         <div class="pause-box"><strong>Pause Point</strong>S2 stocks banked at <strong>5 × 10⁶ cells/vial</strong> in 10% DMSO remain viable in <strong>LN₂</strong> long-term.</div>
+      </section>
+
+      <!-- DIY Double-Box Passive Freezing Container -->
+      <section class="recipe-card" id="diy-freezing-box">
+        <div class="recipe-head">
+          <div>
+            <h2 class="recipe-title">DIY Controlled-Rate Freezing Box <span class="recipe-sub">Double Styrofoam box alternative</span></h2>
+          </div>
+          <div class="recipe-controls">
+            <span class="timing-label" style="margin-right:4px;">~−1 °C/min passive</span>
+            <button type="button" class="link-anchor-btn" data-copy-anchor="diy-freezing-box" title="Copy direct link">#</button>
+          </div>
+        </div>
+        <figure class="s2-fig" id="s2-diy-fig" aria-label="DIY double-nested Styrofoam box for slow cryopreservation at -80 °C">
+          <div class="s2-svg-wrap">
+            <svg viewBox="0 0 780 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="s2-diy-title s2-diy-desc">
+              <title id="s2-diy-title">DIY Double-Nested EPS Foam Freezing Box</title>
+              <desc id="s2-diy-desc">Cross-section showing a small thick-walled Styrofoam box nested inside a larger Styrofoam shipping box with both lids closed, cryovials standing upright in crumpled paper towels inside the inner box, and a schematic cooling curve comparing direct -80 °C freezing against slow passive cooling in the double box.</desc>
+              <defs>
+                <pattern id="s2-eps-outer" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <rect width="10" height="10" fill="var(--s-foam)" />
+                  <circle cx="2.5" cy="2.5" r="1.45" fill="none" stroke="var(--s-foam-dot)" stroke-width="0.65" />
+                  <circle cx="7.5" cy="5.0" r="1.55" fill="none" stroke="var(--s-foam-dot)" stroke-width="0.65" />
+                  <circle cx="3.2" cy="8.2" r="1.35" fill="none" stroke="var(--s-foam-dot)" stroke-width="0.65" />
+                </pattern>
+                <pattern id="s2-eps-inner" width="9" height="9" patternUnits="userSpaceOnUse">
+                  <rect width="9" height="9" fill="var(--s-foam-in)" />
+                  <circle cx="2.2" cy="2.4" r="1.3" fill="none" stroke="var(--s-foam-dot)" stroke-width="0.6" />
+                  <circle cx="6.8" cy="6.2" r="1.35" fill="none" stroke="var(--s-foam-dot)" stroke-width="0.6" />
+                </pattern>
+                <marker id="s2-diy-arr" viewBox="0 0 10 10" refX="4.8" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto">
+                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--s-sub)" />
+                </marker>
+              </defs>
+
+              <!-- ===== PANEL A: Cross-Section of Nested Double EPS Foam Box (zero clipping) ===== -->
+              <rect x="10" y="8" width="414" height="140" rx="8" fill="var(--s-bg)" stroke="var(--s-bd)" stroke-width="0.9" />
+              <text class="m" x="22" y="23" font-size="7.4" font-weight="700" fill="var(--s-ink)">A · CROSS-SECTION (nested EPS foam boxes)</text>
+
+              <!-- Outer EPS box body (thick U-wall: x=28..264, y=44..134; cavity x=46..246, y=44..118) -->
+              <path d="M28,44 L264,44 L264,134 L28,134 Z M46,44 L46,118 L246,118 L246,44 Z" fill="url(#s2-eps-outer)" fill-rule="evenodd" stroke="var(--s-foam-bd)" stroke-width="1.2" stroke-linejoin="round" />
+              <!-- Outer EPS removable lid -->
+              <rect x="25" y="30" width="242" height="14" rx="2.5" fill="url(#s2-eps-outer)" stroke="var(--s-foam-bd)" stroke-width="1.2" />
+
+              <!-- Trapped air gap hints inside outer cavity (left x=46..80, right x=212..246) -->
+              <text class="m" x="63" y="92" text-anchor="middle" font-size="5.5" fill="var(--s-sub)" opacity="0.88">air</text>
+              <text class="m" x="63" y="99" text-anchor="middle" font-size="5.5" fill="var(--s-sub)" opacity="0.88">gap</text>
+              <text class="m" x="229" y="92" text-anchor="middle" font-size="5.5" fill="var(--s-sub)" opacity="0.88">air</text>
+              <text class="m" x="229" y="99" text-anchor="middle" font-size="5.5" fill="var(--s-sub)" opacity="0.88">gap</text>
+
+              <!-- Inner EPS box body (x=80..212, y=68..117; cavity x=95..197, y=68..106) -->
+              <path d="M80,68 L212,68 L212,117 L80,117 Z M95,68 L95,106 L197,106 L197,68 Z" fill="url(#s2-eps-inner)" fill-rule="evenodd" stroke="var(--s-foam-bd)" stroke-width="1.15" stroke-linejoin="round" />
+              <!-- Inner EPS removable lid -->
+              <rect x="78" y="56" width="136" height="12" rx="2" fill="url(#s2-eps-inner)" stroke="var(--s-foam-bd)" stroke-width="1.15" />
+
+              <!-- Crumpled paper towels strictly flanking the vials (zero overlap with cryovials!) -->
+              <path d="M96,105 L96,91 C100,87 104,90 107,88 C111,86 115,91 116,95 L116,105 Z" fill="var(--s-paper)" stroke="var(--s-div)" stroke-width="0.9" stroke-linejoin="round" />
+              <path d="M99,98 C103,95 108,97 113,94" fill="none" stroke="var(--s-div)" stroke-width="0.7" opacity="0.75" />
+              <path d="M176,105 L176,94 C179,89 183,87 187,90 C191,88 195,91 196,95 L196,105 Z" fill="var(--s-paper)" stroke="var(--s-div)" stroke-width="0.9" stroke-linejoin="round" />
+              <path d="M179,96 C184,94 189,97 193,95" fill="none" stroke="var(--s-div)" stroke-width="0.7" opacity="0.75" />
+
+              <!-- 4 Upright Cryovials cleanly centered in x=119..173 (2-5 px clear of walls & paper towels!) -->
+              <g>
+                <!-- Vial 1 (x=119..129) -->
+                <rect x="119" y="81" width="10" height="24" rx="1.8" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
+                <rect x="120" y="94" width="8" height="10" rx="1" fill="var(--s-med-soft)" />
+                <rect x="118" y="76.5" width="12" height="4.5" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
+                <!-- Vial 2 (x=134..144) -->
+                <rect x="134" y="81" width="10" height="24" rx="1.8" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
+                <rect x="135" y="93.5" width="8" height="10.5" rx="1" fill="var(--s-med-soft)" />
+                <rect x="133" y="76.5" width="12" height="4.5" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
+                <!-- Vial 3 (x=149..159) -->
+                <rect x="149" y="81" width="10" height="24" rx="1.8" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
+                <rect x="150" y="94.5" width="8" height="9.5" rx="1" fill="var(--s-med-soft)" />
+                <rect x="148" y="76.5" width="12" height="4.5" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
+                <!-- Vial 4 (x=164..174) -->
+                <rect x="164" y="81" width="10" height="24" rx="1.8" fill="var(--s-bg)" stroke="var(--s-cryo)" stroke-width="1.0" />
+                <rect x="165" y="93.5" width="8" height="10.5" rx="1" fill="var(--s-med-soft)" />
+                <rect x="163" y="76.5" width="12" height="4.5" rx="1.2" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.95" />
+              </g>
+
+              <!-- Crisp right-side leader callouts -->
+              <g font-size="6.4" fill="var(--s-ink)">
+                <line x1="268" y1="37" x2="290" y2="37" stroke="var(--s-foam-bd)" stroke-width="0.9" />
+                <text class="m" x="294" y="39" font-weight="700">Outer EPS box + lid</text>
+
+                <line x1="215" y1="62" x2="290" y2="62" stroke="var(--s-foam-bd)" stroke-width="0.9" />
+                <text class="m" x="294" y="64" font-weight="700">Inner EPS box + lid</text>
+
+                <line x1="178" y1="86" x2="290" y2="86" stroke="var(--s-cryo)" stroke-width="0.9" stroke-dasharray="2.5 2" />
+                <circle cx="176" cy="86" r="1.4" fill="var(--s-cryo)" />
+                <text class="m" x="294" y="85" font-weight="700" fill="var(--s-cryo)">Cryovials (5M / mL)</text>
+                <text class="m" x="294" y="93.5" font-size="5.6" fill="var(--s-sub)">+ paper towels (sides)</text>
+
+                <rect x="294" y="109" width="116" height="22" rx="4.5" fill="var(--s-cryo-soft)" stroke="var(--s-cryo)" stroke-width="0.9" />
+                <text class="m" x="352" y="119" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--s-cryo)">−80 °C freezer · O/N</text>
+                <text class="m" x="352" y="127" text-anchor="middle" font-size="5.2" fill="var(--s-sub)">next day → dry ice → LN₂</text>
+              </g>
+
+              <!-- ===== PANEL B: Cooling Profile (Simplified Schematic) ===== -->
+              <rect x="436" y="8" width="334" height="140" rx="8" fill="var(--s-bg)" stroke="var(--s-bd)" stroke-width="0.9" />
+              <text class="m" x="448" y="23" font-size="7.4" font-weight="700" fill="var(--s-ink)">B · COOLING PROFILE (schematic)</text>
+
+              <!-- Axes -->
+              <line x1="482" y1="126" x2="742" y2="126" stroke="var(--s-sub)" stroke-width="1.1" marker-end="url(#s2-diy-arr)" />
+              <line x1="482" y1="126" x2="482" y2="34" stroke="var(--s-sub)" stroke-width="1.1" marker-end="url(#s2-diy-arr)" />
+              <text class="m" x="742" y="139" text-anchor="end" font-size="6.2" fill="var(--s-sub)">Time → O/N</text>
+              <text class="m" x="476" y="42" text-anchor="end" font-size="5.8" fill="var(--s-sub)">25 °C</text>
+              <line x1="479" y1="62" x2="482" y2="62" stroke="var(--s-sub)" stroke-width="0.8" />
+              <text class="m" x="476" y="64" text-anchor="end" font-size="5.8" fill="var(--s-sub)">0 °C</text>
+              <line x1="479" y1="94" x2="482" y2="94" stroke="var(--s-sub)" stroke-width="0.8" />
+              <text class="m" x="476" y="96" text-anchor="end" font-size="5.8" fill="var(--s-sub)">−40</text>
+              <line x1="479" y1="122" x2="736" y2="122" stroke="var(--s-div)" stroke-width="0.7" stroke-dasharray="2.5 2.5" />
+              <text class="m" x="476" y="124" text-anchor="end" font-size="5.8" fill="var(--s-sub)">−80</text>
+
+              <!-- Direct -80 °C drop (dashed coral) -->
+              <path d="M482,42 C488,64 493,115 516,121 L732,122" fill="none" stroke="var(--s-heat)" stroke-width="1.5" stroke-dasharray="4 2.5" />
+              <text class="m" x="520" y="112" font-size="6.0" font-weight="600" fill="var(--s-heat)">Direct −80 °C</text>
+
+              <!-- Double EPS box slow passive cooling (solid purple) -->
+              <path d="M482,42 C530,54 585,77 652,108 C678,118 704,121 732,122" fill="none" stroke="var(--s-cryo)" stroke-width="2.1" stroke-linecap="round" />
+              <text class="m" x="602" y="64" font-size="6.2" font-weight="700" fill="var(--s-cryo)">Double box (~−1 °C/min)</text>
+              <line x1="600" y1="66" x2="574" y2="75" stroke="var(--s-cryo)" stroke-width="0.85" />
+            </svg>
+          </div>
+        </figure>
+        <ul class="proto-notes">
+          <li><strong>No commercial cooling box?</strong> Nest a <strong>small thick-walled EPS Styrofoam box</strong> inside a <strong>larger Styrofoam shipping box</strong> (leave a small air gap between walls; reuse clean reagent shipping boxes).</li>
+          <li><strong>Pack snug &amp; upright:</strong> Stand labeled cryovials upright inside the inner box and stuff dry <strong>crumpled paper towels or Kimwipes</strong> around them so vials stay vertical and air convection is minimized.</li>
+          <li><strong>Freeze &amp; transfer:</strong> Close <strong>both lids</strong>, place the nested box at <strong>−80 °C overnight</strong> (passive ~<code>−1 °C/min</code> insulation approximating a commercial Mr. Frosty / CoolCell), then transfer vials rapidly on dry ice to <strong>LN₂</strong> the next day. Confirm recovery with a standard test-thaw vial.</li>
+        </ul>
       </section>
 
       <!-- Culture Volumes, Media Transition, Troubleshooting & Recovery Schematic (Page 4) -->
