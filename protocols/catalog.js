@@ -149,17 +149,6 @@ window.PROTOCOLS_CATALOG = [
         meta: 'Synthesis ~19–20 h',
         summary: 'Epichlorohydrin activation, iminodiacetic acid coupling, NiSO₄ charging on Sepharose CL-4B/6B/4FF/6FF, and His-tag purification.',
         tags: ['His-tag', 'Ni-IDA', 'Ni-NTA', 'Sepharose', 'protein purification', 'affinity resin', 'IMAC']
-      },
-      {
-        label: 'Tn5 & Nextera →',
-        title: 'Tn5 Transposase & Nextera',
-        file: 'tn5-nextera.html',
-        pdf: 'Tn5_Nextera_Transposase.pdf',
-        rev: 'rev.1.0',
-        updated: 'Dec 31, 2026',
-        meta: '3 d prep · 1 h load',
-        summary: 'In-house pTXB1-Tn5 purification (chitin/intein), standard & indexed ME oligo loading, interactive 3D PDB 1MUS viewer, and Nextera mechanism.',
-        tags: ['Tn5', 'Nextera', 'transposase', 'pTXB1', 'ATAC-seq', 'Smart-seq2', 'sci-ATAC', 'CUT&Tag', 'ME', 'ME-rev', 'index loading', 'chitin', 'PDB 1MUS', '3D']
       }
     ]
   },
@@ -209,6 +198,17 @@ window.PROTOCOLS_CATALOG = [
         meta: 'Vazyme TD502',
         summary: 'Low-input native ATAC-seq (20–5,000 cells) with Digitonin lysis, Vazyme TTE V5 tagmentation, index PCR, and SPRI size selection.',
         tags: ['ATAC-seq', 'chromatin', 'accessibility', 'Tn5', 'TTE', 'Vazyme', 'TD502', 'TD202', 'Digitonin', 'lambda DNA', 'spike-in', 'NGS']
+      },
+      {
+        label: 'Tn5 & Nextera →',
+        title: 'Tn5 Transposase & Nextera',
+        file: 'tn5-nextera.html',
+        pdf: 'Tn5_Nextera_Transposase.pdf',
+        rev: 'rev.1.0',
+        updated: 'Dec 31, 2026',
+        meta: '3 d prep · 1 h load',
+        summary: 'In-house pTXB1-Tn5 purification (chitin/intein), standard & indexed ME oligo loading, interactive 3D PDB 1MUS viewer, and Nextera mechanism.',
+        tags: ['Tn5', 'Nextera', 'transposase', 'pTXB1', 'ATAC-seq', 'Smart-seq2', 'sci-ATAC', 'CUT&Tag', 'ME', 'ME-rev', 'index loading', 'chitin', 'PDB 1MUS', '3D']
       }
     ]
   },
