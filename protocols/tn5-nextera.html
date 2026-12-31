@@ -672,9 +672,24 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="Ampicillin and IPTG" />
             <div class="reagent-text">
-              <strong>Ampicillin (100 mg/mL, 1,000×)<sub class="state">(aq)</sub> &amp; IPTG (1 M)<sub class="state">(aq)</sub></strong>
-              <span class="cat-no mono"><span class="storage-tag">Store at −20 °C</span></span>
-              <p class="reagent-note">Final concentrations: <strong>100 µg/mL</strong> Ampicillin; <strong>0.25 mM</strong> IPTG for induction at <strong>23 °C</strong>.</p>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>Ampicillin (100 mg/mL, 1,000×)<sub class="state">(aq)</sub> &amp; IPTG (1 M)<sub class="state">(aq)</sub></strong>
+                  <span class="opt-badge warn">sensitizer (Amp)</span>
+                  <span class="ghs-strip">
+                    <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant / Sensitizer" title="GHS07: Skin/eye irritation &amp; skin sensitizer (Ampicillin H315, H317, H319)" />
+                    <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Respiratory sensitizer (Ampicillin H334)" />
+                  </span>
+                  <span class="cat-no mono"><span class="storage-tag">Store at −20 °C</span></span>
+                  <p class="reagent-note">Final concentrations: <strong>100 µg/mL</strong> Ampicillin; <strong>0.25 mM</strong> IPTG for induction at <strong>23 °C</strong>.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct-pair">
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/ampicillin.svg" alt="Ampicillin structure" /><span class="chem-struct-caption">Amp</span></span>
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/iptg.svg" alt="IPTG structure" /><span class="chem-struct-caption">IPTG</span></span>
+                  </span>
+                </div>
+              </div>
             </div>
           </li>
 
@@ -741,7 +756,7 @@
             <input class="proto-check" type="checkbox" aria-label="Triton X-100" />
             <div class="reagent-text">
               <strong>Triton X-100 (10% v/v stock)<sub class="state">(aq)</sub></strong>
-              <span class="opt-badge warn">corrosive · env. hazard</span>
+              <span class="opt-badge warn">harmful · eye damage · aquatic hazard</span>
               <span class="ghs-strip">
                 <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosive" title="GHS05: Serious eye damage" />
                 <img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Harmful if swallowed; skin irritation" />

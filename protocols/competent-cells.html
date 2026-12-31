@@ -450,7 +450,7 @@
                   <p class="reagent-note">Zwitterionic buffer (pK<sub>a</sub> 6.76) yielding highest competence in Inoue TB. Adjust to <strong>pH 6.7 with KOH</strong> (never above pH 7.0, or Mn²⁺ precipitates).</p>
                 </div>
                 <div class="reagent-visuals">
-                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/pipes.svg" alt="PIPES structure" /></span>
+                  <span class="chem-struct-pair"><span class="chem-struct chem-struct-sm"><img src="assets/chem/pipes.svg" alt="PIPES structure" /><span class="chem-struct-caption">PIPES</span></span><span class="chem-struct chem-struct-sm"><img src="assets/chem/hepes.svg" alt="HEPES structure" /><span class="chem-struct-caption">HEPES</span></span></span>
                 </div>
               </div>
             </div>
@@ -500,11 +500,18 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="CaCl2 dihydrate" />
             <div class="reagent-text">
-              <strong>CaCl₂·2H₂O (Calcium Chloride Dihydrate)<sub class="state">(s)</sub></strong>
-              <span class="opt-badge warn">irritant</span>
-              <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" /></span>
-              <span class="cat-no mono">MW 147.01 · <span class="storage-tag">Store at RT</span> (dry)</span>
-              <p class="reagent-note">Shields negative charges on plasmid DNA phosphate backbone and LPS during ice adsorption.</p>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>CaCl₂·2H₂O (Calcium Chloride Dihydrate)<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">irritant</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Serious eye irritation (H319)" /></span>
+                  <span class="cat-no mono">MW 147.01 · <span class="storage-tag">Store at RT</span> (dry)</span>
+                  <p class="reagent-note">Shields negative charges on plasmid DNA phosphate backbone and LPS during ice adsorption.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct chem-struct-sm"><img src="assets/chem/cacl2.svg" alt="CaCl2 structure" /></span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
@@ -518,11 +525,21 @@
           <li class="reagent-item">
             <input class="proto-check" type="checkbox" aria-label="MgCl2 and MgSO4" />
             <div class="reagent-text">
-              <strong>MgCl₂<sub class="state">(s)</sub></strong> &amp; <strong>MgSO₄·7H₂O<sub class="state">(s)</sub></strong>
-              <span class="opt-badge warn">irritant</span>
-              <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Mild eye/skin irritation" /></span>
-              <span class="cat-no mono">MgCl₂ anh. 95.21 (·6H₂O 203.30) · MgSO₄·7H₂O 246.48 · <span class="storage-tag">Store at RT</span></span>
-              <p class="reagent-note">Divalent Mg²⁺ supplements for SOB/SOC (10 mM each); autoclave separately and add after cooling.</p>
+              <div class="reagent-row">
+                <div class="reagent-info">
+                  <strong>MgCl₂<sub class="state">(s)</sub></strong> &amp; <strong>MgSO₄·7H₂O<sub class="state">(s)</sub></strong>
+                  <span class="opt-badge warn">irritant</span>
+                  <span class="ghs-strip"><img class="ghs-icon" src="assets/ghs/ghs07.svg" alt="GHS07 Irritant" title="GHS07: Mild eye/skin irritation" /></span>
+                  <span class="cat-no mono">MgCl₂ anh. 95.21 (·6H₂O 203.30) · MgSO₄·7H₂O 246.48 · <span class="storage-tag">Store at RT</span></span>
+                  <p class="reagent-note">Divalent Mg²⁺ supplements for SOB/SOC (10 mM each); autoclave separately and add after cooling.</p>
+                </div>
+                <div class="reagent-visuals">
+                  <span class="chem-struct-pair">
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/mgcl2.svg" alt="MgCl2 structure" /><span class="chem-struct-caption">MgCl₂</span></span>
+                    <span class="chem-struct chem-struct-sm"><img src="assets/chem/mgso4.svg" alt="MgSO4 structure" /><span class="chem-struct-caption">MgSO₄</span></span>
+                  </span>
+                </div>
+              </div>
             </div>
           </li>
           <li class="reagent-item">
@@ -562,7 +579,7 @@
             <div class="reagent-text">
               <strong>Tryptone · Yeast Extract · NaCl · LB Agar · pUC19 DNA · Ampicillin · Liquid N₂</strong>
               <span class="cat-no mono">pUC19 QC stock: 10 pg/µL (<span class="storage-tag">−20 °C</span>) · Ampicillin plates: 50–100 µg/mL (<span class="storage-tag">4 °C</span>)</span>
-              <p class="reagent-note">Use sterile <strong>polypropylene</strong> tubes for transformation (glass reduces competence ~10×). Use prerinsed <code>0.45 µm</code> filter units for PIPES and Inoue TB.</p>
+              <p class="reagent-note">Use sterile <strong>polypropylene</strong> tubes for transformation (glass reduces competence ~10×). Use prerinsed <code>0.45 µm</code> filter units for PIPES and Inoue TB. Handle <strong>Ampicillin</strong> as a sensitizer (GHS07/GHS08) and <strong>LN₂</strong> as cryogenic/asphyxiant (GHS04).</p>
             </div>
           </li>
         </ul>
