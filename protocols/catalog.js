@@ -179,6 +179,17 @@ window.PROTOCOLS_CATALOG = [
         meta: '5× IRM / 2× Mix',
         summary: 'Isothermal cloning master mixes (5× IRM & 2× Gibson Mix with ET SSB) and live vector/insert molar ratio calculator.',
         tags: ['cloning', 'Gibson', 'IRM', 'ET SSB', 'isothermal assembly', 'plasmid', 'molar ratio']
+      },
+      {
+        label: 'Error-Prone PCR →',
+        title: 'Error-Prone PCR',
+        file: 'error-prone-pcr.html',
+        pdf: 'Error_Prone_PCR.pdf',
+        rev: 'rev.1.1',
+        updated: 'Jan 1, 2027',
+        meta: 'Overall ~3 h',
+        summary: 'Random mutagenesis via Mn²⁺-supplemented Taq and unbalanced dNTPs (plus 2× pre-mix option), live volume/rate calculator, DpnI & SPRI cleanup.',
+        tags: ['PCR', 'error-prone', 'epPCR', 'mutagenesis', 'random', 'MnCl2', 'Taq', 'library', 'cloning', 'DpnI']
       }
     ]
   },

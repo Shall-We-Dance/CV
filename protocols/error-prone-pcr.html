@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error-Prone PCR — Hongjiang Liu</title>
+  <meta name="description" content="Error-prone PCR (epPCR) random mutagenesis protocol: mechanism SVG, in-house Taq + MnCl2 + biased dNTP recipe with interactive volume and mutation-rate calculator, 2x pre-mix option, corrected thermal cycler conditions, DpnI/SPRI cleanup, and troubleshooting." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261230-7" />
+  <link rel="stylesheet" href="protocol.css?v=20261230-7" />
+  <style>
+    /* Scoped palette for epPCR mechanism SVG & calculator */
+    .ep-fig {
+      --ep-bg: #FAF8F4;
+      --ep-bd: #E5DFD5;
+      --ep-ink: #1F1D1A;
+      --ep-sub: #57534E;
+      --ep-wt: #0F766E;
+      --ep-wt-soft: rgba(15, 118, 110, 0.13);
+      --ep-mut: #B31B1B;
+      --ep-mut-soft: rgba(179, 27, 27, 0.11);
+      --ep-mn: #6D28D9;
+      --ep-mn-soft: rgba(109, 40, 217, 0.12);
+      --ep-dntp: #B45309;
+      --ep-dntp-soft: rgba(217, 119, 6, 0.14);
+      --ep-blue: #1D4ED8;
+      --ep-blue-soft: rgba(29, 78, 216, 0.11);
+      margin: 0;
+    }
+    html[data-theme="dark"] .ep-fig {
+      --ep-bg: #1E1C19;
+      --ep-bd: #3A3631;
+      --ep-ink: #F2EFEA;
+      --ep-sub: #B5AFA6;
+      --ep-wt: #5EEAD4;
+      --ep-wt-soft: rgba(45, 212, 191, 0.16);
+      --ep-mut: #F87171;
+      --ep-mut-soft: rgba(248, 113, 113, 0.15);
+      --ep-mn: #C4B5FD;
+      --ep-mn-soft: rgba(167, 139, 250, 0.16);
+      --ep-dntp: #FBBF24;
+      --ep-dntp-soft: rgba(251, 191, 36, 0.14);
+      --ep-blue: #93C5FD;
+      --ep-blue-soft: rgba(96, 165, 250, 0.15);
+    }
+    .ep-svg-wrap {
+      overflow-x: auto;
+      padding: 10px 10px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--ep-bd);
+      background: var(--ep-bg);
+    }
+    .ep-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+      font-family: var(--font-sans);
+    }
+    .ep-svg-wrap svg text.m { font-family: var(--font-mono); }
+    .ep-caption {
+      margin: 6px 0 0;
+      font-size: 12px;
+      line-height: 1.46;
+      color: var(--ink-muted);
+    }
+    .ep-caption strong { color: var(--ink); }
+    .ep-calc-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0 10px;
+    }
+    .ep-stat {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+    }
+    .ep-stat-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .ep-stat-val {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .ep-stat-val.accent { color: var(--accent); }
+    .ep-regime-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+    }
+    .ep-ctrl-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .ep-ctrl-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-right: 2px;
+    }
+    .ep-pill {
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .ep-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .ep-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .ep-doubling-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      padding: 9px 12px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      font-size: 12.2px;
+      color: var(--ink-secondary);
+    }
+    .ep-doubling-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.2px;
+    }
+    .ep-doubling-bar input {
+      width: 66px;
+      padding: 3px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ep-doubling-out {
+      font-family: var(--font-mono);
+      font-size: 11.6px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-left: auto;
+    }
+    .ep-subhead {
+      margin: 12px 0 5px;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    @media (max-width: 640px) {
+      .ep-calc-summary { grid-template-columns: 1fr; }
+      .ep-doubling-out { margin-left: 0; }
+    }
+    @media print {
+      .ep-fig {
+        --ep-bg: #FAF8F4 !important;
+        --ep-bd: #D9D4CB !important;
+        --ep-ink: #1F1D1A !important;
+        --ep-sub: #57534E !important;
+        --ep-wt: #0F766E !important;
+        --ep-wt-soft: rgba(15, 118, 110, 0.13) !important;
+        --ep-mut: #B31B1B !important;
+        --ep-mut-soft: rgba(179, 27, 27, 0.11) !important;
+        --ep-mn: #5B21B6 !important;
+        --ep-mn-soft: rgba(109, 40, 217, 0.12) !important;
+        --ep-dntp: #B45309 !important;
+        --ep-dntp-soft: rgba(217, 119, 6, 0.14) !important;
+        --ep-blue: #1D4ED8 !important;
+        --ep-blue-soft: rgba(29, 78, 216, 0.11) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .proto-header { margin-bottom: 6px; padding-bottom: 5px; }
+      .proto-title { font-size: 17pt; }
+      .proto-part-divider { margin: 5px 0 4px; }
+      .recipe-card { padding: 5.5px 9px; margin-bottom: 5px; }
+      .recipe-head { margin-bottom: 2.5px; padding-bottom: 0; }
+      .recipe-title { font-size: 9.4pt; }
+      #reagents .reagent-item { padding: 1.55px 0; }
+      #reagents .reagent-text { font-size: 6.6pt; line-height: 1.19; }
+      #reagents .reagent-note { font-size: 5.95pt; line-height: 1.16; margin-top: 0.4px; }
+      #reagents .chem-struct-sm img { height: 15.5pt; }
+      #reagents .ghs-icon { width: 10.5pt; height: 10.5pt; }
+      .ep-svg-wrap { overflow: visible; padding: 5px 6px 4px; border: 0.75pt solid #D9D4CB; }
+      .ep-svg-wrap svg { min-width: 0; width: 100%; max-height: 162pt; }
+      .ep-caption { font-size: 6.1pt; line-height: 1.2; margin-top: 2.5px; }
+      .ep-regime-bar, .ep-doubling-bar { display: none !important; }
+      .ep-calc-summary { gap: 5px; margin: 4px 0 5px; }
+      .ep-stat { padding: 3px 6px; background: #FAF8F4 !important; border-color: #CFC7BA; }
+      .ep-stat-label { font-size: 5.6pt; }
+      .ep-stat-val { font-size: 7.4pt; }
+      .ep-subhead { font-size: 7.5pt; margin: 5px 0 2px; }
+      .proto-table td, .proto-table th { padding: 2.1px 5.5px; font-size: 6.75pt; line-height: 1.19; }
+      .steps-list { gap: 2.3px; font-size: 6.9pt; line-height: 1.24; }
+      .pause-box, .qc-box, .critical-box { padding: 2.5px 6px; margin: 3px 0 2px; font-size: 6.35pt; line-height: 1.2; }
+      #notes .proto-notes li { font-size: 6.5pt; line-height: 1.23; margin-bottom: 1.8px; }
+      #references .ref-list li { font-size: 6.4pt; line-height: 1.22; margin-bottom: 1.5px; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header proto-site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="brand-name" href="../index.html">Hongjiang Liu</a>
+        <a class="brand-sub mono" href="index.html">Protocols</a>
+      </div>
+      <div class="header-right">
+        <a href="../index.html" class="proto-home-btn">← Home</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="proto-container has-sidebar">
+      <nav class="proto-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="index.html">← Back to Protocols</a>
+        <span>/</span>
+        <a href="index.html#molecular-engineering">Cloning &amp; Perturbation</a>
+        <span>/</span>
+        <span aria-current="page">Error-Prone PCR</span>
+      </nav>
+
+      <header class="proto-header">
+        <div class="proto-header-top">
+          <div>
+            <p class="proto-eyebrow mono">Molecular Engineering · Cloning &amp; Mutagenesis</p>
+            <h1 class="proto-title">Error-Prone PCR</h1>
+            <p class="proto-subtitle">Random Mutagenesis via Mn²⁺-Supplemented Taq &amp; Unbalanced dNTPs (plus 2× Pre-Mix Option)</p>
+            <div class="proto-meta mono">
+              <span class="proto-meta-pill accent">rev.1.1</span>
+              <span class="proto-meta-pill">Updated Jan 1, 2027</span>
+              <span class="proto-meta-pill timing">OVERALL TIMING ~3 h</span>
+              <a class="proto-license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" title="Licensed under CC BY-NC-SA 4.0"><img src="../assets/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" /></a>
+            </div>
+          </div>
+          <div class="proto-header-actions">
+            <button type="button" class="btn-secondary" data-reset-checks>Reset checks</button>
+            <a class="btn-primary" href="../files/protocols/Error_Prone_PCR.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>PDF</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="proto-layout">
+        <aside class="proto-sidebar" aria-label="On this page">
+          <details class="proto-toc-details" open>
+            <summary class="proto-toc-summary mono">On this page</summary>
+            <nav class="proto-toc" aria-label="Section navigation">
+              <a href="#reagents">Reagents</a>
+              <a href="#mechanism">Mechanism</a>
+              <a href="#reaction-mix">Reaction Setup</a>
+              <a href="#procedure">I–IV. Procedure</a>
+              <a href="#notes">Notes &amp; Troubleshooting</a>
+              <a href="#references">References</a>
+            </nav>
+          </details>
+        </aside>
+
+        <div class="proto-content">
+          <!-- ==================== PART 1: REAGENTS ==================== -->
+          <div class="proto-part-divider">Reagents &amp; Mechanism</div>
+
+          <section class="recipe-card" id="reagents">
+            <div class="recipe-head">
+              <h2 class="recipe-title">Reagents &amp; Stocks</h2>
+            </div>
+            <ul class="reagent-list">
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Template DNA" />
+                <div class="reagent-text">
+                  <strong>Template DNA<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono"><span class="storage-tag">Store at −20 °C</span> · working stock <strong>&lt; 20 ng/µL</strong> (typical 0.1–10 ng plasmid / rxn)</span>
+                  <p class="reagent-note">Linearized plasmid or purified PCR amplicon minimizes background wild-type carryover; avoid circular template overload.</p>
+                </div>
+              </li>
+
+              <li class="reagent-item has-alt">
+                <input class="proto-check" type="checkbox" aria-label="Taq DNA Polymerase" />
+                <div class="reagent-text">
+                  <div class="reagent-main">
+                    <strong><em>Taq</em> DNA Polymerase + 10× Standard Buffer<sub class="state">(aq)</sub></strong>
+                    <span class="cat-no mono">(NEB, M0273S) · 5 U/µL · 1× buffer has 1.5 mM MgCl₂ · <span class="storage-tag">Store at −20 °C</span></span>
+                  </div>
+                  <div class="reagent-alt">
+                    <span class="reagent-alt-tag">or</span>
+                    <input class="proto-check" type="checkbox" aria-label="GeneMorph II kit" />
+                    <div class="reagent-alt-body">
+                      <strong>GeneMorph II Random Mutagenesis Kit (Mutazyme II)<sub class="state">(aq)</sub></strong>
+                      <span class="cat-no mono">(Agilent, 200550) · <span class="storage-tag">Store at −20 °C</span> · balanced mutation spectrum</span>
+                    </div>
+                  </div>
+                  <p class="reagent-note"><span class="text-critical">Never use proofreading polymerases</span> (e.g., Q5, Phusion, KAPA HiFi) — their 3′→5′ exonuclease activity corrects misincorporations.</p>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Individual dNTP Set" />
+                <div class="reagent-text">
+                  <strong>Individual dNTP Set (dATP, dCTP, dGTP, dTTP; 100 mM each)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono">(NEB, N0446S) · <span class="storage-tag">Store at −20 °C</span> · dilute each 1:10 to <strong>10 mM</strong> working stock</span>
+                  <p class="reagent-note">Unbalanced pool (<code>1.0 mM dCTP / dTTP</code> vs. <code>0.2 mM dATP / dGTP</code>) promotes misincorporation; standard equimolar mix (<code>NEB, N0447S</code>) suffices only for mild rates.</p>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="MnCl2 tetrahydrate" />
+                <div class="reagent-text">
+                  <div class="reagent-row">
+                    <div class="reagent-info">
+                      <strong>MnCl₂·4H₂O (Manganese(II) Chloride Tetrahydrate)<sub class="state">(s)</sub></strong>
+                      <span class="opt-badge warn">toxic · eye damage · organ hazard · aquatic</span>
+                      <span class="ghs-strip">
+                        <img class="ghs-icon" src="assets/ghs/ghs05.svg" alt="GHS05 Corrosion" title="GHS05: Serious eye damage (H318)" />
+                        <img class="ghs-icon" src="assets/ghs/ghs06.svg" alt="GHS06 Acute Toxicity" title="GHS06: Toxic if swallowed (H301)" />
+                        <img class="ghs-icon" src="assets/ghs/ghs08.svg" alt="GHS08 Health Hazard" title="GHS08: Target organ toxicity on repeated exposure (H373)" />
+                        <img class="ghs-icon" src="assets/ghs/ghs09.svg" alt="GHS09 Environmental Hazard" title="GHS09: Toxic to aquatic life with long-lasting effects (H411)" />
+                      </span>
+                      <span class="cat-no mono">(Sigma-Aldrich, M3634) · MW 197.90 · prepare <strong>5 mM</strong> fresh working stock in ddH₂O</span>
+                      <p class="reagent-note">Decreases <em>Taq</em> base-pairing specificity. Filter-sterilize or discard unused stock once oxidized (turns brown); dispose of Mn²⁺ waste per EHS SOP.</p>
+                    </div>
+                    <div class="reagent-visuals">
+                      <span class="chem-struct chem-struct-sm"><img src="assets/chem/mncl2.svg" alt="MnCl2 structure" /></span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="MgCl2 1 M" />
+                <div class="reagent-text">
+                  <div class="reagent-row">
+                    <div class="reagent-info">
+                      <strong>MgCl₂ (1 M)<sub class="state">(aq)</sub></strong>
+                      <span class="cat-no mono">(Invitrogen, AM9530G) · <span class="storage-tag">Store at RT</span> · dilute to <strong>50 mM</strong> working stock</span>
+                      <p class="reagent-note">Elevated total Mg²⁺ (<code>7.0 mM</code>) stabilizes non-canonical mispairs during extension.</p>
+                    </div>
+                    <div class="reagent-visuals">
+                      <span class="chem-struct chem-struct-sm"><img src="assets/chem/mgcl2.svg" alt="MgCl2 structure" /></span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Primers F and R" />
+                <div class="reagent-text">
+                  <strong>Primer F &amp; Primer R (10 µM each)<sub class="state">(aq)</sub></strong>
+                  <span class="cat-no mono"><span class="storage-tag">Store at −20 °C</span> · match <em>T</em><sub>m</sub> within ±2 °C (target 58–65 °C)</span>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="DpnI optional" />
+                <div class="reagent-text">
+                  <strong>DpnI (20 U/µL)<sub class="state">(aq)</sub></strong> <span class="opt-badge">optional</span>
+                  <span class="cat-no mono">(NEB, R0176S) · <span class="storage-tag">Store at −20 °C</span></span>
+                  <p class="reagent-note">Selectively digests methylated parental plasmid template after PCR to remove wild-type background.</p>
+                </div>
+              </li>
+
+              <li class="reagent-item">
+                <input class="proto-check" type="checkbox" aria-label="Nuclease-free ddH2O" />
+                <div class="reagent-text">
+                  <strong>Nuclease-free ddH₂O<sub class="state">(l)</sub></strong>
+                  <span class="cat-no mono"><span class="storage-tag">Store at RT</span></span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="recipe-card" id="mechanism">
+            <div class="recipe-head">
+              <h2 class="recipe-title">How Error-Prone PCR Works</h2>
+            </div>
+
+            <figure class="ep-fig" id="fig-ep-mech" aria-label="Comparison of standard Taq PCR and error-prone Taq PCR with MnCl2 and unbalanced dNTPs">
+              <div class="ep-svg-wrap">
+                <svg viewBox="0 0 780 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ep-m-title ep-m-desc">
+                  <title id="ep-m-title">Standard vs. Error-Prone Taq PCR Mechanism</title>
+                  <desc id="ep-m-desc">Left panel shows standard Taq PCR using 1.5 mM Mg2+ and balanced dNTPs producing faithful wild-type copies. Right panel shows error-prone Taq PCR supplemented with 0.1–0.5 mM Mn2+, 7 mM total Mg2+, and elevated dCTP/dTTP introducing random point mutations that accumulate across 30–35 cycles to yield a mutant library. Bottom bar summarizes mutation rate ranges across MnCl2 concentrations.</desc>
+                  <defs>
+                    <marker id="ep-arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 z" fill="var(--ep-sub)" />
+                    </marker>
+                  </defs>
+
+                  <!-- Left Panel: Standard Taq PCR -->
+                  <rect x="8" y="8" width="364" height="142" rx="8" fill="var(--ep-bg)" stroke="var(--ep-bd)" stroke-width="1" />
+                  <text class="m" x="190" y="25" text-anchor="middle" font-size="7.2" font-weight="700" letter-spacing="0.05em" fill="var(--ep-wt)">STANDARD Taq PCR  ·  HIGH FIDELITY</text>
+                  <text class="m" x="190" y="38" text-anchor="middle" font-size="5.6" fill="var(--ep-sub)">1.5 mM Mg²⁺  ·  0.2 mM balanced dNTPs  ·  ~0.02–0.1 mut/kb</text>
+
+                  <!-- Template & nascent strands -->
+                  <line x1="34" y1="74" x2="218" y2="74" stroke="var(--ep-wt)" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="34" y1="86" x2="152" y2="86" stroke="var(--ep-blue)" stroke-width="2.2" stroke-linecap="round" />
+                  <!-- Matching base-pair ticks -->
+                  <g stroke="var(--ep-wt)" stroke-width="1.0" opacity="0.55">
+                    <line x1="48" y1="76" x2="48" y2="84" />
+                    <line x1="64" y1="76" x2="64" y2="84" />
+                    <line x1="80" y1="76" x2="80" y2="84" />
+                    <line x1="96" y1="76" x2="96" y2="84" />
+                    <line x1="112" y1="76" x2="112" y2="84" />
+                    <line x1="128" y1="76" x2="128" y2="84" />
+                    <line x1="144" y1="76" x2="144" y2="84" />
+                  </g>
+                  <!-- Taq dome -->
+                  <path d="M136,96 C136,44 196,44 196,96 Z" fill="var(--ep-wt-soft)" stroke="var(--ep-wt)" stroke-width="1.3" />
+                  <text class="m" x="166" y="65" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--ep-wt)">Taq</text>
+                  <!-- Mg2+ dot -->
+                  <circle cx="152" cy="109" r="8" fill="var(--ep-wt-soft)" stroke="var(--ep-wt)" stroke-width="1" />
+                  <text class="m" x="152" y="111.5" text-anchor="middle" font-size="5.2" font-weight="700" fill="var(--ep-wt)">Mg²⁺</text>
+                  <text class="m" x="190" y="111" font-size="5.1" fill="var(--ep-sub)">strict pairing</text>
+
+                  <!-- Arrow to WT copies -->
+                  <line x1="226" y1="80" x2="254" y2="80" stroke="var(--ep-sub)" stroke-width="1.2" stroke-linecap="butt" marker-end="url(#ep-arr)" />
+                  <text class="m" x="240" y="73" text-anchor="middle" font-size="4.8" fill="var(--ep-sub)">30× cyc</text>
+
+                  <!-- WT copies stack -->
+                  <g stroke="var(--ep-wt)" stroke-width="2.1" stroke-linecap="round">
+                    <line x1="268" y1="60" x2="346" y2="60" />
+                    <line x1="268" y1="74" x2="346" y2="74" />
+                    <line x1="268" y1="88" x2="346" y2="88" />
+                    <line x1="268" y1="102" x2="346" y2="102" />
+                  </g>
+                  <text class="m" x="307" y="122" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--ep-wt)">Wild-type copies</text>
+
+                  <line x1="24" y1="131" x2="356" y2="131" stroke="var(--ep-bd)" stroke-width="0.7" />
+                  <text class="m" x="190" y="142.5" text-anchor="middle" font-size="5.3" fill="var(--ep-sub)">Exact template replication</text>
+
+                  <!-- Right Panel: Error-Prone Taq PCR -->
+                  <rect x="408" y="8" width="364" height="142" rx="8" fill="var(--ep-bg)" stroke="var(--ep-mut)" stroke-width="1" stroke-opacity="0.65" />
+                  <text class="m" x="590" y="25" text-anchor="middle" font-size="7.2" font-weight="700" letter-spacing="0.05em" fill="var(--ep-mut)">ERROR-PRONE Taq PCR  ·  MUTAGENIC</text>
+                  <text class="m" x="590" y="38" text-anchor="middle" font-size="5.6" fill="var(--ep-sub)">7 mM Mg²⁺  ·  + 0.1–0.5 mM Mn²⁺  ·  dCTP/dTTP 5× ↑</text>
+
+                  <!-- Template & nascent strands with mismatch bubbles -->
+                  <line x1="434" y1="74" x2="618" y2="74" stroke="var(--ep-wt)" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="434" y1="86" x2="552" y2="86" stroke="var(--ep-blue)" stroke-width="2.2" stroke-linecap="round" />
+                  <!-- Base pairs incl. mismatch X markers -->
+                  <g stroke="var(--ep-wt)" stroke-width="1.0" opacity="0.55">
+                    <line x1="448" y1="76" x2="448" y2="84" />
+                    <line x1="461" y1="76" x2="461" y2="84" />
+                    <line x1="489" y1="76" x2="489" y2="84" />
+                    <line x1="502" y1="76" x2="502" y2="84" />
+                    <line x1="530" y1="76" x2="530" y2="84" />
+                  </g>
+                  <!-- Mismatch markers -->
+                  <g stroke="var(--ep-mut)" stroke-width="1.45" stroke-linecap="round">
+                    <line x1="471" y1="76.5" x2="477" y2="83.5" /><line x1="477" y1="76.5" x2="471" y2="83.5" />
+                    <line x1="513" y1="76.5" x2="519" y2="83.5" /><line x1="519" y1="76.5" x2="513" y2="83.5" />
+                  </g>
+                  <circle cx="474" cy="86" r="2.6" fill="var(--ep-mut)" />
+                  <circle cx="516" cy="86" r="2.6" fill="var(--ep-mut)" />
+
+                  <!-- Taq dome with Mn2+ distortion -->
+                  <path d="M536,96 C536,44 596,44 596,96 Z" fill="var(--ep-mut-soft)" stroke="var(--ep-mut)" stroke-width="1.3" />
+                  <text class="m" x="566" y="65" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--ep-mut)">Taq</text>
+                  <!-- Mn2+ + biased dNTP chips -->
+                  <circle cx="546" cy="109" r="8.2" fill="var(--ep-mn-soft)" stroke="var(--ep-mn)" stroke-width="1.1" />
+                  <text class="m" x="546" y="111.5" text-anchor="middle" font-size="5.2" font-weight="700" fill="var(--ep-mn)">Mn²⁺</text>
+                  <rect x="560" y="101.5" width="52" height="15" rx="4" fill="var(--ep-dntp-soft)" stroke="var(--ep-dntp)" stroke-width="0.9" />
+                  <text class="m" x="586" y="111" text-anchor="middle" font-size="4.8" font-weight="700" fill="var(--ep-dntp)">dC/dT 1 mM</text>
+
+                  <!-- Arrow to mutant library -->
+                  <line x1="626" y1="80" x2="654" y2="80" stroke="var(--ep-sub)" stroke-width="1.2" stroke-linecap="butt" marker-end="url(#ep-arr)" />
+                  <text class="m" x="640" y="73" text-anchor="middle" font-size="4.8" fill="var(--ep-sub)">30× cyc</text>
+
+                  <!-- Mutant library duplexes -->
+                  <g stroke="var(--ep-wt)" stroke-width="2.1" stroke-linecap="round">
+                    <line x1="668" y1="60" x2="746" y2="60" />
+                    <line x1="668" y1="74" x2="746" y2="74" />
+                    <line x1="668" y1="88" x2="746" y2="88" />
+                    <line x1="668" y1="102" x2="746" y2="102" />
+                  </g>
+                  <!-- Scattered mutation dots -->
+                  <circle cx="684" cy="60" r="2.6" fill="var(--ep-mut)" />
+                  <circle cx="726" cy="60" r="2.6" fill="var(--ep-mn)" />
+                  <circle cx="702" cy="74" r="2.6" fill="var(--ep-dntp)" />
+                  <circle cx="678" cy="88" r="2.6" fill="var(--ep-mn)" />
+                  <circle cx="718" cy="88" r="2.6" fill="var(--ep-mut)" />
+                  <circle cx="739" cy="88" r="2.6" fill="var(--ep-mut)" />
+                  <circle cx="693" cy="102" r="2.6" fill="var(--ep-mut)" />
+                  <circle cx="732" cy="102" r="2.6" fill="var(--ep-dntp)" />
+                  <text class="m" x="707" y="122" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--ep-mut)">Mutant library</text>
+
+                  <line x1="424" y1="131" x2="756" y2="131" stroke="var(--ep-bd)" stroke-width="0.7" />
+                  <text class="m" x="590" y="142.5" text-anchor="middle" font-size="5.3" fill="var(--ep-sub)">Random point mutations (AT→GC bias w/ Taq + Mn²⁺)</text>
+
+                  <!-- Divider VS -->
+                  <text class="m" x="390" y="83" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--ep-sub)">vs.</text>
+
+                  <!-- Bottom Mutation Rate Tuning Bar -->
+                  <rect x="8" y="160" width="764" height="50" rx="8" fill="var(--ep-bg)" stroke="var(--ep-bd)" stroke-width="1" />
+                  <text class="m" x="24" y="175" font-size="6.0" font-weight="700" letter-spacing="0.05em" fill="var(--ep-ink)">MUTATION-RATE TUNING GUIDE  (Taq + 7 mM Mg²⁺ + biased dNTPs)</text>
+
+                  <!-- Segmented gradient bar -->
+                  <rect x="24" y="182" width="176" height="14" rx="3" fill="var(--ep-wt-soft)" stroke="var(--ep-wt)" stroke-width="0.8" />
+                  <text class="m" x="112" y="191.5" text-anchor="middle" font-size="5.4" font-weight="700" fill="var(--ep-wt)">LOW · 0.1 mM Mn²⁺ · ~1–3 mut/kb</text>
+
+                  <rect x="206" y="182" width="184" height="14" rx="3" fill="var(--ep-dntp-soft)" stroke="var(--ep-dntp)" stroke-width="0.8" />
+                  <text class="m" x="298" y="191.5" text-anchor="middle" font-size="5.4" font-weight="700" fill="var(--ep-dntp)">MED · 0.3 mM Mn²⁺ · ~3–7 mut/kb</text>
+
+                  <rect x="396" y="182" width="184" height="14" rx="3" fill="var(--ep-mut-soft)" stroke="var(--ep-mut)" stroke-width="0.8" />
+                  <text class="m" x="488" y="191.5" text-anchor="middle" font-size="5.4" font-weight="700" fill="var(--ep-mut)">HIGH · 0.5 mM Mn²⁺ · ~7–12 mut/kb</text>
+
+                  <rect x="586" y="182" width="170" height="14" rx="3" fill="var(--ep-mn-soft)" stroke="var(--ep-mn)" stroke-width="0.8" />
+                  <text class="m" x="671" y="191.5" text-anchor="middle" font-size="5.4" font-weight="700" fill="var(--ep-mn)">SERIAL / NESTED · &gt;12 mut/kb</text>
+
+                  <text class="m" x="24" y="204.5" font-size="4.9" fill="var(--ep-sub)">Higher template input = fewer effective doublings (lower mut/kb)  ·  Lower input / serial rounds = higher mut/kb  ·  Avoid &gt;0.5 mM MnCl₂ (kills yield)</text>
+                </svg>
+              </div>
+              <figcaption class="ep-caption"><strong>Figure 1 | Standard vs. error-prone <em>Taq</em> PCR mechanism.</strong> Because <em>Taq</em> lacks 3′→5′ proofreading exonuclease activity, raising <code>Mg²⁺</code> to <code>7 mM</code>, adding <code>0.1–0.5 mM Mn²⁺</code>, and biasing pyrimidines (<code>1 mM dCTP/dTTP</code> vs. <code>0.2 mM dATP/dGTP</code>) stabilizes mismatches and drives random point mutations across amplification cycles (Cadwell &amp; Joyce, 1992). For a more balanced transition/transversion spectrum, use <strong>Mutazyme II</strong> (GeneMorph II) instead of <em>Taq</em>/Mn²⁺.</figcaption>
+            </figure>
+          </section>
+
+          <!-- ==================== PART 2: REACTION SETUP & PROTOCOL ==================== -->
+          <div class="proto-part-divider page-break-print">Reaction Setup &amp; Protocol</div>
+
+          <section class="recipe-card" id="reaction-mix">
+            <div class="proto-section-heading">
+              <h2>Reaction Setup Calculator</h2>
+              <span class="timing-label">Option A (in-house Taq) &amp; Option B (2× pre-mix)</span>
+            </div>
+
+            <div class="ep-regime-bar" aria-label="Error-prone PCR calculator controls">
+              <div class="ep-ctrl-group">
+                <span class="ep-ctrl-label">Volume:</span>
+                <button type="button" class="ep-pill" data-ep-vol="10">10 µL</button>
+                <button type="button" class="ep-pill" data-ep-vol="25">25 µL</button>
+                <button type="button" class="ep-pill active" data-ep-vol="50">50 µL</button>
+                <button type="button" class="ep-pill" data-ep-vol="100">100 µL</button>
+              </div>
+              <div class="ep-ctrl-group">
+                <span class="ep-ctrl-label">MnCl₂ regime:</span>
+                <button type="button" class="ep-pill" data-ep-mn="0.1">Low (0.1 mM)</button>
+                <button type="button" class="ep-pill active" data-ep-mn="0.3">Med (0.3 mM)</button>
+                <button type="button" class="ep-pill" data-ep-mn="0.5">High (0.5 mM)</button>
+              </div>
+            </div>
+
+            <div class="ep-calc-summary">
+              <div class="ep-stat">
+                <div class="ep-stat-label">Total Mg²⁺ / Mn²⁺</div>
+                <div class="ep-stat-val" id="ep-stat-ions">7.0 mM / 0.3 mM</div>
+              </div>
+              <div class="ep-stat">
+                <div class="ep-stat-label">Expected Rate (Taq)</div>
+                <div class="ep-stat-val accent" id="ep-stat-rate">~3–7 mut/kb</div>
+              </div>
+              <div class="ep-stat">
+                <div class="ep-stat-label">Total Volume</div>
+                <div class="ep-stat-val" id="ep-stat-vol">50 µL</div>
+              </div>
+            </div>
+
+            <p class="ep-subhead">Option A — In-House Mutagenic <em>Taq</em> Mix (Cadwell–Joyce Adapted)</p>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th class="col-check"></th>
+                    <th>Component</th>
+                    <th>Stock</th>
+                    <th>Final</th>
+                    <th class="col-num" id="ep-vol-head">for 50 µL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="10x Taq Buffer" /></td>
+                    <td>10× Standard <em>Taq</em> Buffer <span class="cat-no mono">(1.5 mM MgCl₂ at 1×)</span></td>
+                    <td class="mono">10×</td>
+                    <td class="mono">1×</td>
+                    <td class="col-num" id="ep-buf">5.0 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Supplemental MgCl2" /></td>
+                    <td>MgCl₂ <span class="cat-no mono">(brings total Mg²⁺ to 7.0 mM)</span></td>
+                    <td class="mono">50 mM</td>
+                    <td class="mono">+5.5 mM</td>
+                    <td class="col-num" id="ep-mg">5.5 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="dATP" /></td>
+                    <td>dATP</td>
+                    <td class="mono">10 mM</td>
+                    <td class="mono">0.2 mM</td>
+                    <td class="col-num" id="ep-da">1.0 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="dGTP" /></td>
+                    <td>dGTP</td>
+                    <td class="mono">10 mM</td>
+                    <td class="mono">0.2 mM</td>
+                    <td class="col-num" id="ep-dg">1.0 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="dCTP" /></td>
+                    <td>dCTP <span class="opt-badge">5× ↑</span></td>
+                    <td class="mono">10 mM</td>
+                    <td class="mono">1.0 mM</td>
+                    <td class="col-num" id="ep-dc">5.0 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="dTTP" /></td>
+                    <td>dTTP <span class="opt-badge">5× ↑</span></td>
+                    <td class="mono">10 mM</td>
+                    <td class="mono">1.0 mM</td>
+                    <td class="col-num" id="ep-dt">5.0 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Primer F" /></td>
+                    <td>Primer F</td>
+                    <td class="mono">10 µM</td>
+                    <td class="mono">0.5 µM</td>
+                    <td class="col-num" id="ep-pf">2.5 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Primer R" /></td>
+                    <td>Primer R</td>
+                    <td class="mono">10 µM</td>
+                    <td class="mono">0.5 µM</td>
+                    <td class="col-num" id="ep-pr">2.5 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Template DNA" /></td>
+                    <td>Template DNA <span class="cat-no mono">(&lt;20 ng/µL; typ. 0.1–10 ng plasmid)</span></td>
+                    <td class="mono">&lt;20 ng/µL</td>
+                    <td class="mono">0.1–10 ng</td>
+                    <td class="col-num" id="ep-tmpl">1.0 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="Taq DNA Polymerase" /></td>
+                    <td><em>Taq</em> DNA Polymerase</td>
+                    <td class="mono">5 U/µL</td>
+                    <td class="mono">0.05 U/µL</td>
+                    <td class="col-num" id="ep-taq">0.5 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="MnCl2" /></td>
+                    <td>MnCl₂ <span class="opt-badge warn">add last · fresh</span></td>
+                    <td class="mono">5 mM</td>
+                    <td class="mono" id="ep-mn-final">0.3 mM</td>
+                    <td class="col-num" id="ep-mn">3.0 µL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-check"><input class="proto-check" type="checkbox" aria-label="ddH2O" /></td>
+                    <td>Nuclease-free ddH₂O</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td class="col-num" id="ep-h2o">18.0 µL</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="ep-subhead">Option B — Quick 2× Pre-Mix Setup (Original 2023 Bench Sheet)</p>
+            <div class="table-wrap">
+              <table class="proto-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th class="col-num">10 µL rxn</th>
+                    <th class="col-num">50 µL rxn</th>
+                    <th>Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2× Pre-Mix <span class="cat-no mono">(buffer, enzyme, dNTPs)</span></td>
+                    <td class="col-num">5.0 µL</td>
+                    <td class="col-num">25.0 µL</td>
+                    <td>Add MnCl₂ (0.1–0.5 mM) if using standard non-mutagenic 2× <em>Taq</em> mix</td>
+                  </tr>
+                  <tr>
+                    <td>Template DNA <span class="cat-no mono">(C<sub>stock</sub> &lt; 20 ng/µL)</span></td>
+                    <td class="col-num">0.5 µL</td>
+                    <td class="col-num">1.0 µL</td>
+                    <td>Corrected from 2023 draft (<code>20 µg/µL</code> → <code>20 ng/µL</code>)</td>
+                  </tr>
+                  <tr>
+                    <td>Primer F (10 µM)</td>
+                    <td class="col-num">0.5 µL</td>
+                    <td class="col-num">1.0 µL</td>
+                    <td>Adjust if primer stock concentration differs</td>
+                  </tr>
+                  <tr>
+                    <td>Primer R (10 µM)</td>
+                    <td class="col-num">0.5 µL</td>
+                    <td class="col-num">1.0 µL</td>
+                    <td>Match <em>T</em><sub>m</sub> with Primer F</td>
+                  </tr>
+                  <tr>
+                    <td>ddH₂O</td>
+                    <td class="col-num">to 10 µL (3.5)</td>
+                    <td class="col-num">to 50 µL (22.0)</td>
+                    <td>Bring to final reaction volume on ice</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ep-doubling-bar" aria-label="Effective doubling estimator">
+              <label>Input copies (e.g. ng):
+                <input id="ep-in-ng" type="number" min="0.001" step="0.1" value="1" />
+              </label>
+              <label>Product yield (ng):
+                <input id="ep-out-ng" type="number" min="1" step="10" value="500" />
+              </label>
+              <span class="ep-doubling-out" id="ep-doubling-out">~9.0 effective doublings (yield/input = 500×)</span>
+            </div>
+          </section>
+
+          <section class="recipe-card" id="procedure">
+            <div class="proto-section-heading">
+              <h2>Procedure</h2>
+              <span class="timing-label">TIMING ~2.5–3 h</span>
+            </div>
+
+            <ol class="steps-list">
+              <li><strong class="step-key">Prepare on ice:</strong> Set up a small ice box and label thin-wall PCR tubes (include a <strong>no-template negative control</strong> and, for initial optimization, a <code>0 mM MnCl₂</code> yield control).</li>
+              <li><strong class="step-key">Assemble master mix:</strong> Combine all components from <strong>Option A</strong> (or <strong>Option B</strong>) on ice, adding <strong><em>Taq</em></strong> near the end and <strong>fresh 5 mM MnCl₂ last</strong> to avoid local precipitation and premature oxidation. Gently mix by pipetting or brief flicking.</li>
+              <li><strong class="step-key">Spin down:</strong> Centrifuge briefly at low speed (e.g., 1,000–2,000 × <em>g</em>, 3–5 s) to collect all liquid at the bottom of each tube.</li>
+              <li><strong class="step-key">Thermocycle:</strong> Transfer to a preheated thermal cycler (lid 105 °C) and run the program below. (Note: fixes the original 2023 draft typo of <code>25</code> cycles on initial denaturation → <strong><code>1</code> cycle</strong>.)
+                <div class="table-wrap cycler-wrap" style="margin-top:7px;">
+                  <table class="proto-table cycler-table">
+                    <thead>
+                      <tr><th>Temp</th><th>Time</th><th>Cycles</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="mono">94 °C</td><td class="mono">3 min</td><td class="mono">1</td><td>Initial denaturation</td></tr>
+                      <tr><td class="mono">94 °C</td><td class="mono">30 s</td><td class="mono" rowspan="3">30–35</td><td>Denature</td></tr>
+                      <tr><td class="mono">58 °C*</td><td class="mono">30 s</td><td>Anneal (*or <em>T</em><sub>m</sub> − 5 °C)</td></tr>
+                      <tr><td class="mono">72 °C</td><td class="mono">1 min/kb</td><td>Extend (<em>Taq</em>)</td></tr>
+                      <tr><td class="mono">72 °C</td><td class="mono">5 min</td><td class="mono">1</td><td>Final extension</td></tr>
+                      <tr><td class="mono">4 °C</td><td class="mono">Hold</td><td class="mono">1</td><td>Safe storage</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+              <li><strong class="step-key">Optional template removal:</strong> If amplifying from a <em>dam</em>-methylated plasmid, add <strong>1 µL DpnI</strong> (20 U) directly to a 50 µL reaction and incubate at <strong>37 °C for 30–60 min</strong> to eliminate wild-type parental DNA before cloning.</li>
+              <li><strong class="step-key">Gel QC &amp; purification:</strong> Run a small aliquot (2–5 µL) on a <code>1%</code> agarose gel (using <a href="dna-loading-buffer.html">6× DNA Loading Buffer →</a>) to confirm a single expected band (higher Mn²⁺ reduces yield and can generate faint smears). Purify the remaining product by <a href="spri-beads.html">SPRI beads (0.8–1.0×) →</a> or spin-column / gel extraction.</li>
+              <li><strong class="step-key">Library cloning &amp; QC:</strong> Clone the purified amplicon pool into your vector (e.g., <a href="gibson-assembly.html">Enhanced Gibson Assembly →</a>) and transform into high-efficiency cells (<a href="competent-cells.html">Competent <em>E. coli</em> DH5α →</a>). Sanger-sequence <strong>8–12 single colonies</strong> to verify actual mutation frequency (<code>mut/kb</code>), stop-codon rate, and substitution spectrum before large-scale screening.</li>
+            </ol>
+
+            <div class="pause-box">
+              <strong>Pause Point</strong>
+              Purified error-prone PCR products can be stored at <strong>−20 °C</strong> for several months before cloning.
+            </div>
+            <div class="qc-box">
+              <strong>QC Checkpoint</strong>
+              If yield drops sharply at <code>0.5 mM MnCl₂</code>, split into a <strong>serial (nested) epPCR</strong> using <code>0.15–0.3 mM MnCl₂</code> and dilute 1:100 of round 1 product into round 2 instead of pushing Mn²⁺ higher.
+            </div>
+            <div class="critical-box">
+              <strong>Critical</strong>
+              Never mix <strong>MnCl₂</strong> with phosphate buffers or store opened MnCl₂ solution indefinitely — precipitate/oxidation lowers effective Mn²⁺ and drops reproducibility across batches.
+            </div>
+          </section>
+
+          <section class="recipe-card" id="notes">
+            <div class="recipe-head">
+              <h2 class="recipe-title">Notes, Corrections &amp; Troubleshooting</h2>
+            </div>
+            <ul class="proto-notes">
+              <li><strong>Updates from 2023 draft:</strong> Fixed initial denaturation from <code>25</code> → <strong><code>1</code> cycle</strong>, fixed template concentration from <code>&lt; 20 µg/µL</code> → <strong><code>&lt; 20 ng/µL</code></strong>, clarified Step 5 from generic “blotting” to <strong>agarose gel QC + DpnI / SPRI cleanup</strong>, and added the complete Cadwell–Joyce mutagenic <code>Taq / MnCl₂ / biased dNTP</code> recipe alongside the original 2× pre-mix table.</li>
+              <li><strong>Mutational bias:</strong> Standard <em>Taq</em> + Mn²⁺ + elevated dCTP/dTTP favors <strong>transitions</strong> (especially <code>A/T → G/C</code>). If uniform amino-acid sampling is critical, switch to <strong>GeneMorph II (Mutazyme II)</strong> or combine two complementary error-prone libraries.</li>
+              <li><strong>Why serial PCR works:</strong> Mutation count scales roughly with <strong>error rate × effective doublings</strong> (<code>log₂[yield / input]</code>). Increasing cycle count past saturation (plateau) adds little new diversity while enriching PCR chimeras.</li>
+            </ul>
+          </section>
+
+          <section class="recipe-card ref-card" id="references">
+            <div class="recipe-head">
+              <h2 class="recipe-title">References</h2>
+            </div>
+            <ol class="ref-list">
+              <li>Cadwell, R. C. &amp; Joyce, G. F. Randomization of genes by PCR mutagenesis. <em>PCR Methods Appl.</em> <strong>2</strong>, 28–33 (1992). doi:<a href="https://doi.org/10.1101/gr.2.1.28" target="_blank" rel="noopener">10.1101/gr.2.1.28</a></li>
+              <li>Cirino, P. C., Mayer, K. M. &amp; Umeno, D. Generating mutant libraries using error-prone PCR. <em>Methods Mol. Biol.</em> <strong>231</strong>, 3–9 (2003). doi:<a href="https://doi.org/10.1385/1-59259-395-X:3" target="_blank" rel="noopener">10.1385/1-59259-395-X:3</a></li>
+              <li>McCullum, E. O., Williams, B. A. R., Zhang, J. &amp; Chaput, J. C. Random mutagenesis by error-prone PCR. <em>Methods Mol. Biol.</em> <strong>634</strong>, 103–109 (2010). doi:<a href="https://doi.org/10.1007/978-1-60761-652-8_7" target="_blank" rel="noopener">10.1007/978-1-60761-652-8_7</a></li>
+            </ol>
+          </section>
+
+          <nav class="proto-footer-nav" aria-label="Protocol navigation">
+            <a rel="prev" href="gibson-assembly.html">← Gibson Assembly</a>
+            <a rel="next" href="atac-seq.html">Native ATAC-seq →</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="mono footer-meta">© 2027 liuhj.org</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="https://github.com/Shall-We-Dance" target="_blank" rel="noopener">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <span>Updated Jan 2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="protocol.js?v=20261230-7"></script>
+  <script src="../section-nav.js?v=20261227-1"></script>
+  <script>
+    (function () {
+      let vol = 50;
+      let mn = 0.3;
+      const rateMap = { '0.1': '~1–3 mut/kb', '0.3': '~3–7 mut/kb', '0.5': '~7–12 mut/kb' };
+      const fmt = v => (Math.round(v * 100) / 100).toFixed(v < 1 ? 2 : 1).replace(/\.0$/, '.0');
+      const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+      function renderMix() {
+        const s = vol / 50;
+        const buf = 5.0 * s;
+        const mg = 5.5 * s;
+        const da = 1.0 * s;
+        const dg = 1.0 * s;
+        const dc = 5.0 * s;
+        const dt = 5.0 * s;
+        const pf = 2.5 * s;
+        const pr = 2.5 * s;
+        const tmpl = 1.0 * s;
+        const taq = 0.5 * s;
+        const mnVol = (mn / 5) * vol; // 5 mM working stock
+        const h2o = vol - (buf + mg + da + dg + dc + dt + pf + pr + tmpl + taq + mnVol);
+
+        set('ep-vol-head', `for ${vol} µL`);
+        set('ep-stat-vol', `${vol} µL`);
+        set('ep-stat-ions', `7.0 mM / ${mn.toFixed(1)} mM`);
+        set('ep-stat-rate', rateMap[mn.toFixed(1)] || '~3–7 mut/kb');
+        set('ep-mn-final', `${mn.toFixed(1)} mM`);
+
+        set('ep-buf', `${fmt(buf)} µL`);
+        set('ep-mg', `${fmt(mg)} µL`);
+        set('ep-da', `${fmt(da)} µL`);
+        set('ep-dg', `${fmt(dg)} µL`);
+        set('ep-dc', `${fmt(dc)} µL`);
+        set('ep-dt', `${fmt(dt)} µL`);
+        set('ep-pf', `${fmt(pf)} µL`);
+        set('ep-pr', `${fmt(pr)} µL`);
+        set('ep-tmpl', `${fmt(tmpl)} µL`);
+        set('ep-taq', `${fmt(taq)} µL`);
+        set('ep-mn', `${fmt(mnVol)} µL`);
+        set('ep-h2o', `${fmt(h2o)} µL`);
+      }
+
+      document.querySelectorAll('[data-ep-vol]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          vol = parseFloat(btn.dataset.epVol);
+          document.querySelectorAll('[data-ep-vol]').forEach(b => b.classList.toggle('active', b === btn));
+          renderMix();
+        });
+      });
+      document.querySelectorAll('[data-ep-mn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mn = parseFloat(btn.dataset.epMn);
+          document.querySelectorAll('[data-ep-mn]').forEach(b => b.classList.toggle('active', b === btn));
+          renderMix();
+        });
+      });
+
+      const inNg = document.getElementById('ep-in-ng');
+      const outNg = document.getElementById('ep-out-ng');
+      function renderDoublings() {
+        const a = Math.max(1e-6, parseFloat(inNg.value) || 1);
+        const b = Math.max(a, parseFloat(outNg.value) || 500);
+        const ratio = b / a;
+        const d = Math.log2(ratio);
+        set('ep-doubling-out', `~${d.toFixed(1)} effective doublings (yield/input = ${Math.round(ratio)}×)`);
+      }
+      if (inNg && outNg) {
+        inNg.addEventListener('input', renderDoublings);
+        outNg.addEventListener('input', renderDoublings);
+        renderDoublings();
+      }
+      renderMix();
+    })();
+  </script>
+</body>
+</html>

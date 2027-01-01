@@ -52,7 +52,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   - Each category card displays published protocol buttons only (non-clickable card surface to avoid misclicks).
   - Standalone **`How-To & Guides`** section (`#how-to`) links to **`How I Write Protocols`** (`protocols/guideline.html`).
   - Compact reach-out card with direct `mailto:` and one-click **`Copy email`**.
-- **Dedicated archive page (`protocols/index.html`) + 22 standalone pages** under `protocols/`, sharing `catalog.js`, `protocol.css`, and `protocol.js`:
+- **Dedicated archive page (`protocols/index.html`) + 23 standalone pages** under `protocols/`, sharing `catalog.js`, `protocol.css`, and `protocol.js`:
   | Page | Version | Highlights |
   | --- | --- | --- |
   | `protocols/buffers.html` | `rev.1.2` | 10× PBS, PBSTx, 10× TBST (standard & alt), 1 M Tris-HCl pH 7.9, 1× TE, 50× TAE; batch volume scalers & section anchors |
@@ -70,6 +70,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
   | `protocols/tn5-nextera.html` | `rev.1.0` | In-house hyperactive `pTXB1-Tn5` purification (Addgene #60240, HEGX/PEI/chitin/DTT/dialysis scalers), standard & indexed ME oligo annealing/loading (`1× / 2× / 5×`), interactive 3D `PDB 1MUS` viewer (`Rotate`, `Zoom` slider, `Ghost` mode), Nextera mechanism SVG & oligo table |
   | `protocols/competent-cells.html` | `rev.1.1` | Inoue SEM ultra-competent *E. coli* (DH5α): 0.5 M PIPES/HEPES, Inoue TB, SOB/SOC scalers, Day 1–4 prep, LN₂ snap-freeze, 4-stage workflow SVG, QC heat-shock + live CFU/µg calculator, method comparison |
   | `protocols/gibson-assembly.html` | `rev.1.5` | 5× IRM & 2× Gibson Mix (w/ ET SSB) scalers, live vector/insert reaction calculator |
+  | `protocols/error-prone-pcr.html` | `rev.1.1` | Random mutagenesis via Mn²⁺-supplemented *Taq* & biased dNTPs (plus 2× pre-mix option), mechanism SVG, live volume/Mn²⁺/doubling calculator, DpnI & SPRI cleanup |
   | `protocols/atac-seq.html` | `rev.1.6` | Low-input Native ATAC-seq (20–5,000 cells, Vazyme TD502/TD202): Digitonin Lysis Buffer scaler, 300 bp λDNA spike-in sequence, workflow SVG, reaction scalers, thermal cycler table, SPRI size selection |
   | `protocols/smart-seq2.html` | `rev.2.9` | Bulk Cell Lysis & 5× SSII Buffer scalers, `1 / 4 / 8 / 12 rxns` master-mix scalers for Pre-mix 1–3, SuperScript IV & II RT options, Vazyme TTE & NEB E3340 library prep sections |
   | `protocols/immunofluorescence.html` | `rev.1.8` | Buffer P & 3% BSA Blocking Buffer scalers, step-by-step wholemount/cell fixation, staining, and mounting |
@@ -127,6 +128,7 @@ A standalone, zero-build static site (**Editorial Academic Minimal**) with no Je
 │   ├── dna-fish.html
 │   ├── dna-loading-buffer.html
 │   ├── endo-free-miniprep.html
+│   ├── error-prone-pcr.html
 │   ├── gibson-assembly.html
 │   ├── guideline.html
 │   ├── immunofluorescence.html
