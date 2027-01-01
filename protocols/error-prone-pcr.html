@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261230-7" />
-  <link rel="stylesheet" href="protocol.css?v=20261230-7" />
+  <link rel="stylesheet" href="protocol.css?v=20270101-1" />
   <style>
     /* Scoped palette for epPCR mechanism SVG & calculator */
     .ep-fig {
@@ -222,6 +222,7 @@
       .ep-subhead { font-size: 7.5pt; margin: 5px 0 2px; }
       .proto-table td, .proto-table th { padding: 2.1px 5.5px; font-size: 6.75pt; line-height: 1.19; }
       .steps-list { gap: 2.3px; font-size: 6.9pt; line-height: 1.24; }
+      .steps-list .opt-badge { font-size: 5.8pt; padding: 0.4px 3.5px; margin-left: 1px; vertical-align: 0.05em; }
       .pause-box, .qc-box, .critical-box { padding: 2.5px 6px; margin: 3px 0 2px; font-size: 6.35pt; line-height: 1.2; }
       #notes .proto-notes li { font-size: 6.5pt; line-height: 1.23; margin-bottom: 1.8px; }
       #references .ref-list li { font-size: 6.4pt; line-height: 1.22; margin-bottom: 1.5px; }
@@ -995,7 +996,7 @@
                     <td>Template DNA <span class="cat-no mono">(C<sub>stock</sub> &lt; 20 ng/µL)</span></td>
                     <td class="col-num">0.5 µL</td>
                     <td class="col-num">1.0 µL</td>
-                    <td>Corrected from 2023 draft (<code>20 µg/µL</code> → <code>20 ng/µL</code>)</td>
+                    <td>Typical working stock <code>&lt; 20 ng/µL</code></td>
                   </tr>
                   <tr>
                     <td>Primer F (10 µM)</td>
@@ -1037,10 +1038,9 @@
             </div>
 
             <ol class="steps-list">
-              <li><strong class="step-key">Prepare on ice:</strong> Set up a small ice box and label thin-wall PCR tubes (include a <strong>no-template negative control</strong> and, for initial optimization, a <code>0 mM MnCl₂</code> yield control).</li>
-              <li><strong class="step-key">Assemble master mix:</strong> Combine all components from <strong>Option A</strong> (or <strong>Option B</strong>) on ice, adding <strong><em>Taq</em></strong> near the end and <strong>fresh 5 mM MnCl₂ last</strong> to avoid local precipitation and premature oxidation. Gently mix by pipetting or brief flicking.</li>
-              <li><strong class="step-key">Spin down:</strong> Centrifuge briefly at low speed (e.g., 1,000–2,000 × <em>g</em>, 3–5 s) to collect all liquid at the bottom of each tube.</li>
-              <li><strong class="step-key">Thermocycle:</strong> Transfer to a preheated thermal cycler (lid 105 °C) and run the program below. (Note: fixes the original 2023 draft typo of <code>25</code> cycles on initial denaturation → <strong><code>1</code> cycle</strong>.)
+              <li><strong class="step-key">Prepare on ice:</strong> Set up an ice box and label thin-wall PCR tubes.</li>
+              <li><strong class="step-key">Assemble master mix:</strong> Combine all components from <strong>Option A</strong> (or <strong>Option B</strong>) on ice, adding <strong><em>Taq</em></strong> near the end and <strong>fresh 5 mM MnCl₂ last</strong> to avoid local precipitation and premature oxidation. Gently mix by pipetting and briefly spin down to collect liquid at the bottom of each tube.</li>
+              <li><strong class="step-key">Thermocycle:</strong> Run the program below (lid 105 °C).
                 <div class="table-wrap cycler-wrap" style="margin-top:7px;">
                   <table class="proto-table cycler-table">
                     <thead>
@@ -1057,7 +1057,7 @@
                   </table>
                 </div>
               </li>
-              <li><strong class="step-key">Optional template removal:</strong> If amplifying from a <em>dam</em>-methylated plasmid, add <strong>1 µL DpnI</strong> (20 U) directly to a 50 µL reaction and incubate at <strong>37 °C for 30–60 min</strong> to eliminate wild-type parental DNA before cloning.</li>
+              <li><strong class="step-key">Template removal:</strong> <span class="opt-badge">optional</span> If amplifying from a <em>dam</em>-methylated plasmid, add <strong>1 µL DpnI</strong> (20 U) directly to a 50 µL reaction and incubate at <strong>37 °C for 30–60 min</strong> to eliminate wild-type parental DNA before cloning.</li>
               <li><strong class="step-key">Gel QC &amp; purification:</strong> Run a small aliquot (2–5 µL) on a <code>1%</code> agarose gel (using <a href="dna-loading-buffer.html">6× DNA Loading Buffer →</a>) to confirm a single expected band (higher Mn²⁺ reduces yield and can generate faint smears). Purify the remaining product by <a href="spri-beads.html">SPRI beads (0.8–1.0×) →</a> or spin-column / gel extraction.</li>
               <li><strong class="step-key">Library cloning &amp; QC:</strong> Clone the purified amplicon pool into your vector (e.g., <a href="gibson-assembly.html">Enhanced Gibson Assembly →</a>) and transform into high-efficiency cells (<a href="competent-cells.html">Competent <em>E. coli</em> DH5α →</a>). Sanger-sequence <strong>8–12 single colonies</strong> to verify actual mutation frequency (<code>mut/kb</code>), stop-codon rate, and substitution spectrum before large-scale screening.</li>
             </ol>
@@ -1078,10 +1078,9 @@
 
           <section class="recipe-card" id="notes">
             <div class="recipe-head">
-              <h2 class="recipe-title">Notes, Corrections &amp; Troubleshooting</h2>
+              <h2 class="recipe-title">Notes &amp; Troubleshooting</h2>
             </div>
             <ul class="proto-notes">
-              <li><strong>Updates from 2023 draft:</strong> Fixed initial denaturation from <code>25</code> → <strong><code>1</code> cycle</strong>, fixed template concentration from <code>&lt; 20 µg/µL</code> → <strong><code>&lt; 20 ng/µL</code></strong>, clarified Step 5 from generic “blotting” to <strong>agarose gel QC + DpnI / SPRI cleanup</strong>, and added the complete Cadwell–Joyce mutagenic <code>Taq / MnCl₂ / biased dNTP</code> recipe alongside the original 2× pre-mix table.</li>
               <li><strong>Mutational bias:</strong> Standard <em>Taq</em> + Mn²⁺ + elevated dCTP/dTTP favors <strong>transitions</strong> (especially <code>A/T → G/C</code>). If uniform amino-acid sampling is critical, switch to <strong>GeneMorph II (Mutazyme II)</strong> or combine two complementary error-prone libraries.</li>
               <li><strong>Why serial PCR works:</strong> Mutation count scales roughly with <strong>error rate × effective doublings</strong> (<code>log₂[yield / input]</code>). Increasing cycle count past saturation (plateau) adds little new diversity while enriching PCR chimeras.</li>
             </ul>
@@ -1121,7 +1120,7 @@
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
-  <script src="protocol.js?v=20261230-7"></script>
+  <script src="protocol.js?v=20270101-1"></script>
   <script src="../section-nav.js?v=20261227-1"></script>
   <script>
     (function () {
