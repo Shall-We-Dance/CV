@@ -262,6 +262,7 @@ class SiteTests(unittest.TestCase):
     def test_archive_category_focus_and_highlight(self):
         p = self.page
         self.visit("protocols/index.html#core-benchwork")
+        groups = p.evaluate("PROTOCOLS_CATALOG.length")
         p.wait_for_selector("section#core-benchwork.is-target")
         head = p.locator("section#core-benchwork .archive-section-head")
         active_h = head.evaluate("el => el.getBoundingClientRect().height")
