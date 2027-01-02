@@ -11,6 +11,111 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261230-7" />
   <link rel="stylesheet" href="protocol.css?v=20270101-1" />
+  <style>
+    /* Scoped palette for TRIzol phase-separation mechanism SVG */
+    .tz-fig {
+      --t-bg: #FAF8F4;
+      --t-card: #FFFFFF;
+      --t-bd: #E5DFD5;
+      --t-ink: #1F1D1A;
+      --t-sub: #57534E;
+      --t-div: #CFC7BA;
+      --t-tube: #FFFFFF;
+      --t-tube-stroke: #64748B;
+      --t-mono: rgba(190, 24, 93, 0.13);
+      --t-aq: rgba(148, 163, 184, 0.11);
+      --t-inter: #F1F5F9;
+      --t-inter-bd: #94A3B8;
+      --t-org: #BE185D;
+      --t-org-soft: rgba(190, 24, 93, 0.18);
+      --t-rna: #0F766E;
+      --t-dna: #1D4ED8;
+      --t-prot: #B45309;
+      margin: 0;
+    }
+    html[data-theme="dark"] .tz-fig {
+      --t-bg: #1B1917;
+      --t-card: #23201C;
+      --t-bd: #332F2B;
+      --t-ink: #F5F2EC;
+      --t-sub: #B8B0A4;
+      --t-div: #443E38;
+      --t-tube: #23201C;
+      --t-tube-stroke: #A8A29E;
+      --t-mono: rgba(244, 114, 182, 0.16);
+      --t-aq: rgba(148, 163, 184, 0.10);
+      --t-inter: #334155;
+      --t-inter-bd: #64748B;
+      --t-org: #F472B6;
+      --t-org-soft: rgba(244, 114, 182, 0.22);
+      --t-rna: #5EEAD4;
+      --t-dna: #60A5FA;
+      --t-prot: #FBBF24;
+    }
+    .tz-svg-wrap {
+      background: var(--t-bg);
+      border: 1px solid var(--t-bd);
+      border-radius: 10px;
+      padding: 10px 12px 9px;
+      overflow-x: auto;
+    }
+    .tz-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+      font-family: var(--font-sans);
+    }
+    .tz-svg-wrap svg .m { font-family: var(--font-mono); }
+    .tz-caption {
+      margin: 7px 0 0;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+    }
+    .tz-caption strong { color: var(--ink); }
+    @media print {
+      .tz-fig {
+        --t-bg: #FAF8F4 !important;
+        --t-card: #FFFFFF !important;
+        --t-bd: #D9D4CB !important;
+        --t-ink: #1F1D1A !important;
+        --t-sub: #57534E !important;
+        --t-div: #CFC7BA !important;
+        --t-tube: #FFFFFF !important;
+        --t-tube-stroke: #64748B !important;
+        --t-mono: rgba(190, 24, 93, 0.13) !important;
+        --t-aq: rgba(148, 163, 184, 0.11) !important;
+        --t-inter: #F1F5F9 !important;
+        --t-inter-bd: #94A3B8 !important;
+        --t-org: #BE185D !important;
+        --t-org-soft: rgba(190, 24, 93, 0.18) !important;
+        --t-rna: #0F766E !important;
+        --t-dna: #1D4ED8 !important;
+        --t-prot: #B45309 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      #preparation { padding: 7px 11px; margin-bottom: 6px; }
+      #preparation .proto-section-heading { margin-bottom: 4px; }
+      #preparation .critical-box { padding: 4px 8px; margin: 3px 0 5px; font-size: 7.4pt; line-height: 1.28; }
+      #preparation .steps-list { margin: 2px 0 4px; }
+      #preparation .steps-list li { margin-bottom: 2.8px; font-size: 7.6pt; line-height: 1.3; }
+      #preparation .pause-box { padding: 4px 8px; margin: 3px 0 0; font-size: 7.3pt; line-height: 1.28; }
+      #mechanism { padding: 6px 10px; margin-bottom: 6px; break-inside: avoid; page-break-inside: avoid; }
+      #mechanism .proto-section-heading { margin-bottom: 3px; }
+      .tz-svg-wrap { overflow: visible; padding: 4px 6px; border: 0.75pt solid #D9D4CB; }
+      .tz-svg-wrap svg { min-width: 0; width: 100%; max-height: 146pt; }
+      .tz-caption { font-size: 6.2pt; line-height: 1.23; margin-top: 2.5px; }
+      #notes { padding: 6px 11px; margin-bottom: 6px; }
+      #notes .recipe-head { margin-bottom: 3px; }
+      #notes .proto-notes { margin: 0; }
+      #notes .proto-notes li { margin-bottom: 2px; font-size: 7.3pt; line-height: 1.28; }
+      #references { padding: 6px 11px; margin-bottom: 0; }
+      #references .recipe-head { margin-bottom: 2px; }
+      #references .ref-list li { margin-bottom: 1.6px; font-size: 7.2pt; line-height: 1.25; }
+    }
+  </style>
   <script>
     (function () {
       try {
@@ -83,6 +188,7 @@
               <a href="#reagents">Reagents</a>
               <a href="#recipe">TRIzol Recipe</a>
               <a href="#preparation">Preparation</a>
+              <a href="#mechanism">How It Works</a>
               <a href="#notes">Notes</a>
               <a href="#references">References</a>
             </nav>
@@ -370,6 +476,133 @@
         </div>
       </section>
       </div>
+
+      <section class="recipe-card" id="mechanism">
+        <div class="proto-section-heading">
+          <h2>How TRIzol Works</h2>
+          <span class="timing-label">Acid GTC–phenol phase separation</span>
+        </div>
+        <figure class="tz-fig" id="fig-trizol-mech" aria-label="TRIzol monophasic lysis and acid phenol-chloroform phase separation">
+          <div class="tz-svg-wrap">
+            <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tz-svg-title tz-svg-desc">
+              <title id="tz-svg-title">TRIzol acid guanidinium thiocyanate-phenol-chloroform phase separation</title>
+              <desc id="tz-svg-desc">Three-panel schematic of homemade TRIzol Reagent: top inline legend maps RNA (teal single-stranded wave), gDNA (blue double helix), proteins and lipids (amber coils), and acid phenol phase (rose-pink). Panel 1 shows monophasic lysis at pH 4.1 where GTC and NH4SCN rapidly denature RNases while keeping RNA, DNA, and proteins dissolved. After adding chloroform, mixing, and centrifuging, Panel 2 shows three distinct phases inside a tapered microcentrifuge tube: upper aqueous phase (~60 percent) retaining RNA with a pipette tip aspirating cleanly above the boundary, cloudy interphase trapping gDNA with protein, and lower rose-pink organic phase containing proteins and lipids. Panel 3 compares neutral pH 7-8 (DNA and RNA both aqueous) with acidic pH 4.1 (RNA only in aqueous, because acidic pH partially protonates DNA bases while the hydrophilic 2-prime OH retains ssRNA in water).</desc>
+              <defs>
+                <clipPath id="tz-clip-1"><path d="M 65.0 62.0 L 107.0 62.0 L 107.0 134.0 L 89.4 176.0 Q 86.0 180.0 82.6 176.0 L 65.0 134.0 Z" /></clipPath>
+                <clipPath id="tz-clip-2"><path d="M 251.0 62.0 L 293.0 62.0 L 293.0 134.0 L 275.4 176.0 Q 272.0 180.0 268.6 176.0 L 251.0 134.0 Z" /></clipPath>
+                <clipPath id="tz-clip-m1"><path d="M 530.5 86.0 L 565.5 86.0 L 565.5 135.0 L 551.0 164.0 Q 548.0 168.0 545.0 164.0 L 530.5 135.0 Z" /></clipPath>
+                <clipPath id="tz-clip-m2"><path d="M 650.5 86.0 L 685.5 86.0 L 685.5 135.0 L 671.0 164.0 Q 668.0 168.0 665.0 164.0 L 650.5 135.0 Z" /></clipPath>
+              </defs>
+              <!-- Inline legend -->
+              <rect x="10" y="6" width="740" height="22" rx="6" fill="var(--t-card)" stroke="var(--t-bd)" stroke-width="0.85" />
+              <path d="M 23.0,17.0 Q 25.0,15.0 27.0,17.0 T 31.0,17.0 T 35.0,17.0 T 39.0,17.0" fill="none" stroke="var(--t-rna)" stroke-width="1.35" stroke-linecap="round" />
+              <text class="m" x="45" y="19.3" font-size="6.4" fill="var(--t-sub)">RNA (ss)</text>
+              <line x1="109.0" y1="15.6" x2="109.0" y2="18.4" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="112.0" y1="15.6" x2="112.0" y2="18.4" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="118.0" y1="18.4" x2="118.0" y2="15.6" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="121.0" y1="18.4" x2="121.0" y2="15.6" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 106.0,17.0 L 107.5,18.0 L 109.0,18.7 L 110.5,19.0 L 112.0,18.7 L 113.5,18.0 L 115.0,17.0 L 116.5,16.0 L 118.0,15.3 L 119.5,15.0 L 121.0,15.3 L 122.5,16.0 L 124.0,17.0" fill="none" stroke="var(--t-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 106.0,17.0 L 107.5,16.0 L 109.0,15.3 L 110.5,15.0 L 112.0,15.3 L 113.5,16.0 L 115.0,17.0 L 116.5,18.0 L 118.0,18.7 L 119.5,19.0 L 121.0,18.7 L 122.5,18.0 L 124.0,17.0" fill="none" stroke="var(--t-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+              <text class="m" x="130" y="19.3" font-size="6.4" fill="var(--t-sub)">gDNA (ds)</text>
+              <path d="M 196.0,18.5 Q 197.2,15.1 198.5,14.5 Q 200.0,18.2 201.5,19.2 Q 202.8,15.8 204.0,15.2 Q 205.4,18.3 206.8,18.6 Q 208.2,15.8 209.5,15.8" fill="none" stroke="var(--t-prot)" stroke-width="1.20" stroke-linecap="round" />
+              <text class="m" x="217" y="19.3" font-size="6.4" fill="var(--t-sub)">Proteins / lipids</text>
+              <rect x="322" y="12.5" width="12" height="9" rx="2" fill="var(--t-org-soft)" stroke="var(--t-org)" stroke-width="0.95" />
+              <text class="m" x="340" y="19.3" font-size="6.4" fill="var(--t-sub)">Acid phenol / CHCl₃</text>
+              <text class="m" x="738" y="19.3" text-anchor="end" font-size="6.5" font-weight="700" fill="var(--t-org)">1.0 M GTC · 1.0 M NH₄SCN · 40% phenol · pH 4.10</text>
+              <!-- Panel headers -->
+              <text class="m" x="86" y="42.5" text-anchor="middle" font-size="8.4" font-weight="600" letter-spacing="0.06em" fill="var(--t-sub)">1 · LYSIS (MONOPHASIC)</text>
+              <text class="m" x="340" y="42.5" text-anchor="middle" font-size="8.4" font-weight="600" letter-spacing="0.06em" fill="var(--t-sub)">2 · PHASE SEPARATION</text>
+              <text class="m" x="610" y="42.5" text-anchor="middle" font-size="8.4" font-weight="600" letter-spacing="0.06em" fill="var(--t-sub)">3 · WHY pH 4.10?</text>
+              <line x1="172.0" y1="54.0" x2="172.0" y2="92.0" stroke="var(--t-div)" stroke-width="1.0" stroke-dasharray="2.92 2.92" stroke-linecap="butt" />
+              <line x1="172.0" y1="138.0" x2="172.0" y2="214.0" stroke="var(--t-div)" stroke-width="1.0" stroke-dasharray="3.04 3.04" stroke-linecap="butt" />
+              <line x1="466.0" y1="54.0" x2="466.0" y2="214.0" stroke="var(--t-div)" stroke-width="1.0" stroke-dasharray="3.02 3.02" stroke-linecap="butt" />
+              <!-- Panel 1: Monophasic lysis tube -->
+              <path d="M 65.0 62.0 L 107.0 62.0 L 107.0 134.0 L 89.4 176.0 Q 86.0 180.0 82.6 176.0 L 65.0 134.0 Z" fill="var(--t-tube)" stroke="none" />
+              <g clip-path="url(#tz-clip-1)">
+                <path d="M 63 86 Q 86 90 109 86 L 109 182 L 63 182 Z" fill="var(--t-mono)" />
+                <path d="M 63 86 Q 86 90 109 86" fill="none" stroke="var(--t-org)" stroke-width="1.0" opacity="0.7" />
+                <path d="M 71.0,102.0 Q 73.0,100.0 75.0,102.0 T 79.0,102.0 T 83.0,102.0 T 87.0,102.0" fill="none" stroke="var(--t-rna)" stroke-width="1.3" stroke-linecap="round" />
+                <line x1="84.7" y1="116.6" x2="84.7" y2="119.4" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="87.8" y1="116.6" x2="87.8" y2="119.4" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="94.2" y1="119.4" x2="94.2" y2="116.6" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="97.3" y1="119.4" x2="97.3" y2="116.6" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 81.5,118.0 L 83.1,119.0 L 84.7,119.7 L 86.2,120.0 L 87.8,119.7 L 89.4,119.0 L 91.0,118.0 L 92.6,117.0 L 94.2,116.3 L 95.8,116.0 L 97.3,116.3 L 98.9,117.0 L 100.5,118.0" fill="none" stroke="var(--t-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 81.5,118.0 L 83.1,117.0 L 84.7,116.3 L 86.2,116.0 L 87.8,116.3 L 89.4,117.0 L 91.0,118.0 L 92.6,119.0 L 94.2,119.7 L 95.8,120.0 L 97.3,119.7 L 98.9,119.0 L 100.5,118.0" fill="none" stroke="var(--t-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+                <path d="M 73.6,134.4 Q 74.7,131.3 75.9,130.7 Q 77.2,134.2 78.6,135.0 Q 79.8,131.9 80.9,131.3 Q 82.2,134.2 83.5,134.5 Q 84.7,131.9 86.0,131.9" fill="none" stroke="var(--t-prot)" stroke-width="1.10" stroke-linecap="round" />
+                <path d="M 84.5,146.0 Q 86.4,144.2 88.2,146.0 T 92.0,146.0 T 95.8,146.0 T 99.5,146.0" fill="none" stroke="var(--t-rna)" stroke-width="1.25" stroke-linecap="round" />
+                <line x1="78.3" y1="156.9" x2="78.3" y2="159.1" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="80.7" y1="156.9" x2="80.7" y2="159.1" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="85.3" y1="159.1" x2="85.3" y2="156.9" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="87.7" y1="159.1" x2="87.7" y2="156.9" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 76.0,158.0 L 77.2,158.8 L 78.3,159.4 L 79.5,159.6 L 80.7,159.4 L 81.8,158.8 L 83.0,158.0 L 84.2,157.2 L 85.3,156.6 L 86.5,156.4 L 87.7,156.6 L 88.8,157.2 L 90.0,158.0" fill="none" stroke="var(--t-dna)" stroke-width="0.95" stroke-linecap="round" /><path d="M 76.0,158.0 L 77.2,157.2 L 78.3,156.6 L 79.5,156.4 L 80.7,156.6 L 81.8,157.2 L 83.0,158.0 L 84.2,158.8 L 85.3,159.4 L 86.5,159.6 L 87.7,159.4 L 88.8,158.8 L 90.0,158.0" fill="none" stroke="var(--t-dna)" stroke-width="0.95" stroke-linecap="round" opacity="0.72" />
+                <path d="M 81.5,171.0 Q 82.3,168.8 83.1,168.4 Q 84.0,170.8 85.0,171.4 Q 85.8,169.2 86.7,168.8 Q 87.6,170.8 88.5,171.0 Q 89.3,169.2 90.2,169.2" fill="none" stroke="var(--t-prot)" stroke-width="0.78" stroke-linecap="round" />
+              </g>
+              <path d="M 65.0 62.0 L 107.0 62.0 L 107.0 134.0 L 89.4 176.0 Q 86.0 180.0 82.6 176.0 L 65.0 134.0 Z" fill="none" stroke="var(--t-tube-stroke)" stroke-width="1.35" stroke-linejoin="round" />
+              <line x1="63" y1="62" x2="109" y2="62" stroke="var(--t-tube-stroke)" stroke-width="1.8" stroke-linecap="round" />
+              <text x="86" y="198" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--t-ink)">Single rose-pink phase</text>
+              <text class="m" x="86" y="210" text-anchor="middle" font-size="6.7" fill="var(--t-sub)">chaotropes inhibit RNases</text>
+              <line x1="142.0" y1="114.0" x2="201.3" y2="114.0" stroke="var(--t-sub)" stroke-width="1.35" stroke-linecap="butt" /><polygon points="206.0,114.0 201.0,111.0 201.0,117.0" fill="var(--t-sub)" />
+              <text class="m" x="172" y="106" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--t-ink)">+ CHCl₃</text>
+              <text class="m" x="172" y="128" text-anchor="middle" font-size="6.2" fill="var(--t-sub)">mix · spin</text>
+              <!-- Panel 2: Three-phase separation tube + pipette -->
+              <path d="M 251.0 62.0 L 293.0 62.0 L 293.0 134.0 L 275.4 176.0 Q 272.0 180.0 268.6 176.0 L 251.0 134.0 Z" fill="var(--t-tube)" stroke="none" />
+              <g clip-path="url(#tz-clip-2)">
+                <path d="M 249 82 Q 272 86 295 82 L 295 128 L 249 128 Z" fill="var(--t-aq)" />
+                <path d="M 249 82 Q 272 86 295 82" fill="none" stroke="var(--t-tube-stroke)" stroke-width="0.7" opacity="0.55" />
+                <path d="M 256.5,105.0 Q 258.1,103.3 259.8,105.0 T 263.0,105.0 T 266.2,105.0 T 269.5,105.0" fill="none" stroke="var(--t-rna)" stroke-width="1.2" stroke-linecap="round" />
+                <path d="M 274.5,113.0 Q 276.1,111.3 277.8,113.0 T 281.0,113.0 T 284.2,113.0 T 287.5,113.0" fill="none" stroke="var(--t-rna)" stroke-width="1.2" stroke-linecap="round" />
+                <path d="M 261.0,121.0 Q 262.8,119.4 264.5,121.0 T 268.0,121.0 T 271.5,121.0 T 275.0,121.0" fill="none" stroke="var(--t-rna)" stroke-width="1.2" stroke-linecap="round" />
+                <rect x="249" y="127" width="46" height="10" fill="var(--t-inter)" />
+                <line x1="249" y1="127" x2="295" y2="127" stroke="var(--t-inter-bd)" stroke-width="0.75" opacity="0.85" />
+                <line x1="249" y1="137" x2="295" y2="137" stroke="var(--t-inter-bd)" stroke-width="0.75" opacity="0.85" />
+                <line x1="258.7" y1="131.0" x2="258.7" y2="133.0" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="260.8" y1="131.0" x2="260.8" y2="133.0" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="265.2" y1="133.0" x2="265.2" y2="131.0" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="267.3" y1="133.0" x2="267.3" y2="131.0" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 256.5,132.0 L 257.6,132.8 L 258.7,133.3 L 259.8,133.5 L 260.8,133.3 L 261.9,132.8 L 263.0,132.0 L 264.1,131.2 L 265.2,130.7 L 266.2,130.5 L 267.3,130.7 L 268.4,131.2 L 269.5,132.0" fill="none" stroke="var(--t-dna)" stroke-width="0.9" stroke-linecap="round" /><path d="M 256.5,132.0 L 257.6,131.2 L 258.7,130.7 L 259.8,130.5 L 260.8,130.7 L 261.9,131.2 L 263.0,132.0 L 264.1,132.8 L 265.2,133.3 L 266.2,133.5 L 267.3,133.3 L 268.4,132.8 L 269.5,132.0" fill="none" stroke="var(--t-dna)" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+                <line x1="276.7" y1="131.0" x2="276.7" y2="133.0" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="278.8" y1="131.0" x2="278.8" y2="133.0" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="283.2" y1="133.0" x2="283.2" y2="131.0" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="285.3" y1="133.0" x2="285.3" y2="131.0" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 274.5,132.0 L 275.6,132.8 L 276.7,133.3 L 277.8,133.5 L 278.8,133.3 L 279.9,132.8 L 281.0,132.0 L 282.1,131.2 L 283.2,130.7 L 284.2,130.5 L 285.3,130.7 L 286.4,131.2 L 287.5,132.0" fill="none" stroke="var(--t-dna)" stroke-width="0.9" stroke-linecap="round" /><path d="M 274.5,132.0 L 275.6,131.2 L 276.7,130.7 L 277.8,130.5 L 278.8,130.7 L 279.9,131.2 L 281.0,132.0 L 282.1,132.8 L 283.2,133.3 L 284.2,133.5 L 285.3,133.3 L 286.4,132.8 L 287.5,132.0" fill="none" stroke="var(--t-dna)" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+                <rect x="249" y="137" width="46" height="46" fill="var(--t-org-soft)" />
+                <path d="M 259.1,150.3 Q 260.1,147.4 261.2,146.9 Q 262.4,150.1 263.7,150.9 Q 264.8,148.0 265.9,147.5 Q 267.0,150.1 268.2,150.4 Q 269.4,148.0 270.5,148.0" fill="none" stroke="var(--t-prot)" stroke-width="1.02" stroke-linecap="round" />
+                <path d="M 273.5,159.2 Q 274.5,156.5 275.5,156.1 Q 276.7,159.0 277.8,159.7 Q 278.8,157.1 279.8,156.6 Q 280.9,159.0 282.0,159.2 Q 283.0,157.1 284.1,157.1" fill="none" stroke="var(--t-prot)" stroke-width="0.94" stroke-linecap="round" />
+                <path d="M 268.5,168.8 Q 269.1,167.1 269.8,166.8 Q 270.5,168.6 271.2,169.1 Q 271.9,167.4 272.5,167.1 Q 273.2,168.7 273.9,168.8 Q 274.6,167.4 275.2,167.4" fill="none" stroke="var(--t-prot)" stroke-width="0.60" stroke-linecap="round" />
+              </g>
+              <path d="M 251.0 62.0 L 293.0 62.0 L 293.0 134.0 L 275.4 176.0 Q 272.0 180.0 268.6 176.0 L 251.0 134.0 Z" fill="none" stroke="var(--t-tube-stroke)" stroke-width="1.35" stroke-linejoin="round" />
+              <line x1="249" y1="62" x2="295" y2="62" stroke="var(--t-tube-stroke)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M 267.8 54.0 L 276.2 54.0 L 275.5 65.0 L 273.3 96.0 L 270.7 96.0 L 268.5 65.0 Z" fill="var(--t-card)" stroke="var(--t-tube-stroke)" stroke-width="1.05" stroke-linejoin="round" /><line x1="268.3" y1="62.0" x2="275.7" y2="62.0" stroke="var(--t-tube-stroke)" stroke-width="0.75" opacity="0.75" /><line x1="266.8" y1="54.0" x2="277.2" y2="54.0" stroke="var(--t-tube-stroke)" stroke-width="1.3" stroke-linecap="round" />
+              <line x1="284.0" y1="102.0" x2="284.0" y2="90.3" stroke="var(--t-rna)" stroke-width="1.05" stroke-linecap="butt" /><polygon points="284.0,87.0 281.8,90.6 286.2,90.6" fill="var(--t-rna)" />
+              <line x1="297.0" y1="104.0" x2="316.0" y2="104.0" stroke="var(--t-rna)" stroke-width="1.0" stroke-dasharray="2.32 1.85" stroke-linecap="butt" />
+              <text x="321" y="102.5" font-size="7.9" font-weight="700" fill="var(--t-ink)">Aqueous (~60%)</text>
+              <text class="m" x="321" y="112.3" font-size="6.4" fill="var(--t-rna)">RNA stays soluble</text>
+              <line x1="297.0" y1="132.0" x2="316.0" y2="132.0" stroke="var(--t-dna)" stroke-width="1.0" stroke-dasharray="2.32 1.85" stroke-linecap="butt" />
+              <text x="321" y="130.5" font-size="7.9" font-weight="700" fill="var(--t-ink)">Interphase</text>
+              <text class="m" x="321" y="140.3" font-size="6.4" fill="var(--t-dna)">gDNA · w/ protein</text>
+              <line x1="297.0" y1="158.0" x2="316.0" y2="158.0" stroke="var(--t-org)" stroke-width="1.0" stroke-dasharray="2.32 1.85" stroke-linecap="butt" />
+              <text x="321" y="156.5" font-size="7.9" font-weight="700" fill="var(--t-ink)">Organic phase</text>
+              <text class="m" x="321" y="166.3" font-size="6.4" fill="var(--t-org)">proteins · lipids</text>
+              <text x="340" y="198" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--t-ink)">Take aqueous phase only</text>
+              <text class="m" x="340" y="210" text-anchor="middle" font-size="6.7" fill="var(--t-sub)">precipitate RNA · avoid interphase</text>
+              <!-- Panel 3: Neutral (pH 7-8) vs Acidic (pH 4.1) comparison -->
+              <rect x="484" y="56" width="252" height="122" rx="8" fill="var(--t-card)" stroke="var(--t-bd)" stroke-width="0.9" />
+              <line x1="610.0" y1="66.0" x2="610.0" y2="170.0" stroke="var(--t-div)" stroke-width="0.9" stroke-dasharray="2.97 2.97" stroke-linecap="butt" />
+              <text class="m" x="548" y="72" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--t-sub)">pH 7–8 (e.g., PCI)</text>
+              <path d="M 530.5 86.0 L 565.5 86.0 L 565.5 135.0 L 551.0 164.0 Q 548.0 168.0 545.0 164.0 L 530.5 135.0 Z" fill="var(--t-tube)" stroke="none" />
+              <g clip-path="url(#tz-clip-m1)">
+                <rect x="529" y="102" width="38" height="36" fill="var(--t-aq)" />
+                <line x1="529" y1="102" x2="567" y2="102" stroke="var(--t-tube-stroke)" stroke-width="0.6" opacity="0.5" />
+                <path d="M 539.0,113.0 Q 541.2,111.3 543.5,113.0 T 548.0,113.0 T 552.5,113.0 T 557.0,113.0" fill="none" stroke="var(--t-rna)" stroke-width="1.15" stroke-linecap="round" />
+                <line x1="542.0" y1="124.8" x2="542.0" y2="127.2" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="545.0" y1="124.8" x2="545.0" y2="127.2" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="551.0" y1="127.2" x2="551.0" y2="124.8" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="554.0" y1="127.2" x2="554.0" y2="124.8" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 539.0,126.0 L 540.5,126.8 L 542.0,127.5 L 543.5,127.7 L 545.0,127.5 L 546.5,126.8 L 548.0,126.0 L 549.5,125.2 L 551.0,124.5 L 552.5,124.3 L 554.0,124.5 L 555.5,125.2 L 557.0,126.0" fill="none" stroke="var(--t-dna)" stroke-width="0.95" stroke-linecap="round" /><path d="M 539.0,126.0 L 540.5,125.2 L 542.0,124.5 L 543.5,124.3 L 545.0,124.5 L 546.5,125.2 L 548.0,126.0 L 549.5,126.8 L 551.0,127.5 L 552.5,127.7 L 554.0,127.5 L 555.5,126.8 L 557.0,126.0" fill="none" stroke="var(--t-dna)" stroke-width="0.95" stroke-linecap="round" opacity="0.72" />
+                <rect x="529" y="138" width="38" height="32" fill="var(--t-org-soft)" />
+                <line x1="529" y1="138" x2="567" y2="138" stroke="var(--t-org)" stroke-width="0.7" opacity="0.7" />
+                <path d="M 543.0,152.1 Q 543.9,149.6 544.8,149.2 Q 545.8,151.9 546.9,152.6 Q 547.8,150.1 548.7,149.7 Q 549.7,151.9 550.7,152.2 Q 551.7,150.1 552.7,150.1" fill="none" stroke="var(--t-prot)" stroke-width="0.86" stroke-linecap="round" />
+              </g>
+              <path d="M 530.5 86.0 L 565.5 86.0 L 565.5 135.0 L 551.0 164.0 Q 548.0 168.0 545.0 164.0 L 530.5 135.0 Z" fill="none" stroke="var(--t-tube-stroke)" stroke-width="1.15" stroke-linejoin="round" />
+              <line x1="529" y1="86" x2="567" y2="86" stroke="var(--t-tube-stroke)" stroke-width="1.5" stroke-linecap="round" />
+              <text class="m" x="668" y="72" text-anchor="middle" font-size="6.9" font-weight="700" fill="var(--t-org)">pH 4.10 (TRIzol)</text>
+              <path d="M 650.5 86.0 L 685.5 86.0 L 685.5 135.0 L 671.0 164.0 Q 668.0 168.0 665.0 164.0 L 650.5 135.0 Z" fill="var(--t-tube)" stroke="none" />
+              <g clip-path="url(#tz-clip-m2)">
+                <rect x="649" y="102" width="38" height="32" fill="var(--t-aq)" />
+                <line x1="649" y1="102" x2="687" y2="102" stroke="var(--t-tube-stroke)" stroke-width="0.6" opacity="0.5" />
+                <path d="M 659.0,118.0 Q 661.2,116.2 663.5,118.0 T 668.0,118.0 T 672.5,118.0 T 677.0,118.0" fill="none" stroke="var(--t-rna)" stroke-width="1.25" stroke-linecap="round" />
+                <rect x="649" y="133" width="38" height="8" fill="var(--t-inter)" />
+                <line x1="649" y1="133" x2="687" y2="133" stroke="var(--t-inter-bd)" stroke-width="0.65" />
+                <line x1="649" y1="141" x2="687" y2="141" stroke="var(--t-inter-bd)" stroke-width="0.65" />
+                <line x1="663.0" y1="136.1" x2="663.0" y2="137.9" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="665.5" y1="136.1" x2="665.5" y2="137.9" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="670.5" y1="137.9" x2="670.5" y2="136.1" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><line x1="673.0" y1="137.9" x2="673.0" y2="136.1" stroke="var(--t-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 660.5,137.0 L 661.8,137.7 L 663.0,138.2 L 664.2,138.3 L 665.5,138.2 L 666.8,137.7 L 668.0,137.0 L 669.2,136.3 L 670.5,135.8 L 671.8,135.7 L 673.0,135.8 L 674.2,136.3 L 675.5,137.0" fill="none" stroke="var(--t-dna)" stroke-width="0.85" stroke-linecap="round" /><path d="M 660.5,137.0 L 661.8,136.3 L 663.0,135.8 L 664.2,135.7 L 665.5,135.8 L 666.8,136.3 L 668.0,137.0 L 669.2,137.7 L 670.5,138.2 L 671.8,138.3 L 673.0,138.2 L 674.2,137.7 L 675.5,137.0" fill="none" stroke="var(--t-dna)" stroke-width="0.85" stroke-linecap="round" opacity="0.72" />
+                <rect x="649" y="141" width="38" height="29" fill="var(--t-org-soft)" />
+                <path d="M 663.0,153.1 Q 663.9,150.6 664.8,150.2 Q 665.8,152.9 666.9,153.6 Q 667.8,151.1 668.7,150.7 Q 669.7,152.9 670.7,153.2 Q 671.7,151.1 672.7,151.1" fill="none" stroke="var(--t-prot)" stroke-width="0.86" stroke-linecap="round" />
+              </g>
+              <path d="M 650.5 86.0 L 685.5 86.0 L 685.5 135.0 L 671.0 164.0 Q 668.0 168.0 665.0 164.0 L 650.5 135.0 Z" fill="none" stroke="var(--t-org)" stroke-width="1.25" stroke-linejoin="round" />
+              <line x1="649" y1="86" x2="687" y2="86" stroke="var(--t-org)" stroke-width="1.55" stroke-linecap="round" />
+              <text class="m" x="548" y="191.5" text-anchor="middle" font-size="6.4" font-weight="600" fill="var(--t-dna)">DNA + RNA in aq</text>
+              <text class="m" x="668" y="191.5" text-anchor="middle" font-size="6.4" font-weight="600" fill="var(--t-rna)">RNA only in aq</text>
+              <text x="610" y="204.5" text-anchor="middle" font-size="6.6" fill="var(--t-sub)">acid pH partially protonates DNA bases (→ interphase)</text>
+              <text x="610" y="214.5" text-anchor="middle" font-size="6.6" fill="var(--t-sub)">polar 2′-OH keeps ssRNA hydrophilic (→ aqueous)</text>
+            </svg>
+          </div>
+          <figcaption class="tz-caption"><strong>Figure 1 | Acid GTC–phenol–chloroform phase separation.</strong> Chaotropic <strong>GTC</strong> and <strong>NH₄SCN</strong> lyse cells and denature RNases in a single acidic phase (<code>pH 4.10</code>). Adding chloroform splits the mixture into an upper <strong>aqueous phase</strong> (~60%) holding <strong>RNA</strong>, a cloudy <strong>interphase</strong> trapping <strong>gDNA</strong> with denatured protein, and a lower rose-pink <strong>organic phase</strong> (proteins and lipids). Unlike neutral PCI (<code>pH 7–8</code>, where DNA and RNA co-partition into water), acidic pH partially protonates DNA bases while ribose <code>2′-OH</code> keeps ssRNA hydrophilic.</figcaption>
+        </figure>
+      </section>
 
       <section class="recipe-card" id="notes">
         <div class="recipe-head">
