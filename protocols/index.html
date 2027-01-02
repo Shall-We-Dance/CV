@@ -183,46 +183,20 @@
       display: block;
     }
 
-    /* Archive 2-column layout with sticky homepage-style left rail */
-    .archive-container {
-      max-width: 1160px;
-    }
-
-    .archive-layout {
-      display: grid;
-      grid-template-columns: 204px minmax(0, 1fr);
-      gap: 32px;
-      align-items: start;
-    }
-
+    /* Floating minimal left rail outside centered container (mirrors homepage .home-side-rail) */
     .archive-side-rail {
-      position: sticky;
-      top: calc(var(--header-h) + 22px);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 6px 0;
-    }
-
-    .archive-side-rail-heading {
-      margin: 0 0 4px;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+      display: none;
     }
 
     .archive-side-rail .side-rail-link {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 2px 0;
       text-decoration: none;
       color: var(--ink-muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      line-height: 1.35;
+      line-height: 1.32;
       letter-spacing: 0.01em;
       transition: color 0.18s ease, opacity 0.18s ease;
     }
@@ -263,11 +237,7 @@
       pointer-events: none;
     }
 
-    .archive-content {
-      min-width: 0;
-    }
-
-    /* Search Toolbar (single sleek sticky row on desktop) */
+    /* Search Toolbar (single sleek sticky row on wide viewports) */
     .archive-toolbar {
       position: sticky;
       top: calc(var(--header-h) + 10px);
@@ -388,15 +358,16 @@
       flex-wrap: wrap;
     }
 
-    /* Mobile-only horizontal category jump pills (hidden when left rail shows) */
+    /* Horizontal category jump pills (shown when floating outer rail is hidden) */
     .archive-mobile-nav {
-      display: none;
+      display: block;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
     }
 
     .archive-cat-pills {
       display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
+      flex-wrap: wrap;
       gap: 6px;
       min-width: 0;
       scrollbar-width: none;
@@ -780,19 +751,36 @@
     }
 
     /* Responsive */
-    @media (max-width: 1024px) {
-      .archive-layout {
-        display: block;
+    @media (min-width: 1320px) and (min-height: 500px) {
+      .archive-side-rail {
+        position: fixed;
+        left: max(14px, calc((100vw - var(--container-max)) / 2 - 176px));
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
 
-      .archive-side-rail {
-        display: none;
+      .archive-side-rail .side-rail-label {
+        white-space: normal;
+        max-width: 138px;
       }
 
       .archive-mobile-nav {
-        display: block;
-        padding-top: 8px;
-        border-top: 1px dashed var(--border);
+        display: none;
+      }
+    }
+
+    @media (min-width: 1420px) and (min-height: 500px) {
+      .archive-side-rail {
+        left: max(18px, calc((100vw - var(--container-max)) / 2 - 210px));
+      }
+
+      .archive-side-rail .side-rail-label {
+        white-space: nowrap;
+        max-width: none;
       }
     }
 
@@ -912,6 +900,11 @@
         gap: 6px 10px;
       }
 
+      .archive-cat-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+
       .archive-result-count {
         white-space: normal;
         max-width: 100%;
@@ -936,10 +929,6 @@
       #theme-toggle,
       .toast {
         display: none !important;
-      }
-
-      .archive-layout {
-        display: block;
       }
 
       .archive-main {
@@ -987,8 +976,10 @@
     </div>
   </header>
 
+  <nav class="archive-side-rail" id="archive-side-rail" aria-label="Protocol categories"></nav>
+
   <main id="main" class="archive-main">
-    <div class="container archive-container">
+    <div class="container">
       <nav class="archive-breadcrumb mono" aria-label="Breadcrumb">
         <a href="../index.html">← Home</a>
         <span>/</span>
@@ -1005,66 +996,58 @@
         </div>
       </header>
 
-      <div class="archive-layout">
-        <nav class="archive-side-rail" id="archive-side-rail" aria-label="Protocol categories">
-          <p class="archive-side-rail-heading mono">Categories</p>
-        </nav>
-
-        <div class="archive-content">
-          <section class="archive-toolbar" aria-label="Search protocols">
-            <div class="archive-toolbar-top">
-              <div class="archive-search-wrap">
-                <svg class="archive-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input
-                  id="archive-search"
-                  class="archive-search-input"
-                  type="search"
-                  placeholder="Search protocols, reagents, assays…"
-                  aria-label="Search protocols, reagents, and assays"
-                  autocomplete="off"
-                  spellcheck="false"
-                />
-                <span id="archive-search-kbd" class="archive-search-kbd" aria-hidden="true">/</span>
-                <button id="archive-search-clear" class="archive-search-clear" type="button" aria-label="Clear search" hidden>×</button>
-              </div>
-              <span class="archive-result-count mono" id="archive-result-count" aria-live="polite"></span>
-            </div>
-
-            <div class="archive-mobile-nav">
-              <div class="archive-cat-pills" id="archive-cat-pills" role="navigation" aria-label="Jump to category"></div>
-            </div>
-          </section>
-
-          <div id="archive-sections" class="archive-sections"></div>
-
-          <div id="archive-empty" class="archive-empty" hidden>
-            <p class="archive-empty-title" id="archive-empty-title">No protocols matched your search.</p>
-            <p class="archive-empty-desc">Try another keyword or reset filters.</p>
-            <button id="archive-reset-btn" type="button" class="btn-secondary">Reset filters</button>
+      <section class="archive-toolbar" aria-label="Search protocols">
+        <div class="archive-toolbar-top">
+          <div class="archive-search-wrap">
+            <svg class="archive-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="archive-search"
+              class="archive-search-input"
+              type="search"
+              placeholder="Search protocols, reagents, assays…"
+              aria-label="Search protocols, reagents, and assays"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <span id="archive-search-kbd" class="archive-search-kbd" aria-hidden="true">/</span>
+            <button id="archive-search-clear" class="archive-search-clear" type="button" aria-label="Clear search" hidden>×</button>
           </div>
+          <span class="archive-result-count mono" id="archive-result-count" aria-live="polite"></span>
+        </div>
 
-          <div class="reachout-card">
-            <div class="reachout-copy">
-              <h3 class="reachout-title">Happy to share protocols</h3>
-              <p class="reachout-desc">
-                I have more protocols kept locally that aren’t organized here yet — feel free to reach out for a copy or
-                to discuss adapting a workflow to your system.
-              </p>
-            </div>
-            <div class="reachout-actions">
-              <a class="btn-primary" href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                </svg>
-                Reach out
-              </a>
-              <button id="copy-email-btn" class="btn-secondary" type="button">Copy email</button>
-            </div>
-          </div>
+        <div class="archive-mobile-nav">
+          <div class="archive-cat-pills" id="archive-cat-pills" role="navigation" aria-label="Jump to category"></div>
+        </div>
+      </section>
+
+      <div id="archive-sections" class="archive-sections"></div>
+
+      <div id="archive-empty" class="archive-empty" hidden>
+        <p class="archive-empty-title" id="archive-empty-title">No protocols matched your search.</p>
+        <p class="archive-empty-desc">Try another keyword or reset filters.</p>
+        <button id="archive-reset-btn" type="button" class="btn-secondary">Reset filters</button>
+      </div>
+
+      <div class="reachout-card">
+        <div class="reachout-copy">
+          <h3 class="reachout-title">Happy to share protocols</h3>
+          <p class="reachout-desc">
+            I have more protocols kept locally that aren’t organized here yet — feel free to reach out for a copy or
+            to discuss adapting a workflow to your system.
+          </p>
+        </div>
+        <div class="reachout-actions">
+          <a class="btn-primary" href="mailto:hl2522@cornell.edu?subject=Protocol%20Inquiry">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            Reach out
+          </a>
+          <button id="copy-email-btn" class="btn-secondary" type="button">Copy email</button>
         </div>
       </div>
     </div>
