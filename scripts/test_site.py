@@ -186,9 +186,10 @@ class SiteTests(unittest.TestCase):
         search = p.locator("#archive-search")
         search.fill("SPRI")
         titles = p.locator("#archive-sections .archive-row-title").all_inner_texts()
-        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 2)
+        self.assertEqual(p.locator("#archive-sections article.archive-row").count(), 3)
         self.assertIn("SPRI / AMPure XP Beads Purification", titles)
         self.assertIn("Native ATAC-seq", titles)
+        self.assertIn("Error-Prone PCR", titles)
         p.locator("#archive-search-clear").click()
         self.assertEqual(p.locator("#archive-sections article.archive-row").count(), count)
         # Category pill filtering.

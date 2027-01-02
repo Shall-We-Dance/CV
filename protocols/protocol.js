@@ -1776,4 +1776,304 @@ ${bodyHtml}
     style.textContent = `@page { @top-left { content: "${leftText}"; white-space: nowrap; } @top-right { content: "${rightText}"; white-space: nowrap; } } @page :first { margin-top: 0.4in; @top-left { content: none; margin: 0; padding: 0; } @top-right { content: none; margin: 0; padding: 0; } }`;
     document.head.appendChild(style);
   })();
+
+  /* ========================================================================
+     Inline cross-protocol reference buttons + hover preview popover
+     - Enhances every sibling *.html link inside .proto-content (except nav)
+     - Uses protocols/catalog.js as single source of truth + cached section
+       heading lookup for anchored links (e.g. buffers.html#tris-hcl)
+     ======================================================================== */
+  (function initProtocolRefs() {
+    const contentEl = document.querySelector('.proto-content');
+    if (!contentEl) return;
+
+    const REF_RE = /^(?:https:\/\/liuhj\.org\/protocols\/)?([a-z0-9-]+\.html)(?:#([a-z0-9-]+))?$/i;
+    const PAPER_SVG =
+      '<svg class="proto-ref-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M9.5 1.75H4a1.25 1.25 0 0 0-1.25 1.25v10A1.25 1.25 0 0 0 4 14.25h8a1.25 1.25 0 0 0 1.25-1.25V5.5L9.5 1.75z"></path>' +
+      '<path d="M9.25 1.9V5.75h3.85"></path>' +
+      '<line x1="5.25" y1="8.75" x2="10.75" y2="8.75"></line>' +
+      '<line x1="5.25" y1="11.25" x2="9.25" y2="11.25"></line>' +
+      '</svg>';
+
+    const links = Array.from(contentEl.querySelectorAll('a[href]')).filter((a) => {
+      if (a.closest('.proto-footer-nav, .proto-header-actions, .proto-toc, .proto-ref-preview')) return false;
+      if (a.classList.contains('proto-ref') || a.classList.contains('btn-primary') || a.classList.contains('btn-secondary') || a.classList.contains('proto-meta-pill')) return false;
+      const href = (a.getAttribute('href') || '').trim();
+      const m = href.match(REF_RE);
+      if (!m || m[1].toLowerCase() === 'index.html') return false;
+      return true;
+    });
+
+    if (!links.length) return;
+
+    function stripTrailingArrow(el) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let lastText = null;
+      while (walker.nextNode()) {
+        if (walker.currentNode.nodeValue && walker.currentNode.nodeValue.trim() !== '') {
+          lastText = walker.currentNode;
+        }
+      }
+      if (lastText) {
+        lastText.nodeValue = lastText.nodeValue.replace(/\s*→\s*$/, '');
+      }
+    }
+
+    links.forEach((a) => {
+      const m = (a.getAttribute('href') || '').trim().match(REF_RE);
+      a.classList.add('proto-ref');
+      a.dataset.protoFile = m[1];
+      if (m[2]) a.dataset.protoAnchor = m[2];
+      stripTrailingArrow(a);
+      a.insertAdjacentHTML('afterbegin', PAPER_SVG + '&#8288;');
+    });
+
+    let catalogMap = null;
+    let catalogPromise = null;
+    const sectionCache = new Map();
+    const docCache = new Map();
+
+    function buildCatalogMap() {
+      const map = new Map();
+      (window.PROTOCOLS_CATALOG || []).forEach((grp) => {
+        (grp.available || []).forEach((item) => {
+          map.set(item.file, {
+            category: grp.title || grp.category || 'Protocol',
+            title: item.title,
+            rev: item.rev || '',
+            updated: item.updated || '',
+            meta: item.meta || '',
+            summary: item.summary || '',
+          });
+        });
+      });
+      (window.HOWTO_GUIDES || []).forEach((g) => {
+        map.set(g.file, {
+          category: 'Guide',
+          title: g.title,
+          rev: g.rev || '',
+          updated: g.updated || '',
+          meta: 'Formatting standard',
+          summary: g.desc || '',
+        });
+      });
+      return map;
+    }
+
+    function ensureCatalog() {
+      if (catalogMap) return Promise.resolve(catalogMap);
+      if (window.PROTOCOLS_CATALOG) {
+        catalogMap = buildCatalogMap();
+        return Promise.resolve(catalogMap);
+      }
+      if (catalogPromise) return catalogPromise;
+      catalogPromise = new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = 'catalog.js?v=20270101-1';
+        s.async = true;
+        s.onload = () => {
+          catalogMap = buildCatalogMap();
+          resolve(catalogMap);
+        };
+        s.onerror = () => resolve(new Map());
+        document.head.appendChild(s);
+      });
+      return catalogPromise;
+    }
+
+    function humanizeAnchor(anchor) {
+      if (!anchor) return '';
+      return anchor.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+
+    function fetchSectionInfo(file, anchor) {
+      const key = `${file}#${anchor}`;
+      if (sectionCache.has(key)) return sectionCache.get(key);
+      if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+        return Promise.resolve(null);
+      }
+      const p = (docCache.has(file)
+        ? docCache.get(file)
+        : (() => {
+            const fp = fetch(file, { credentials: 'same-origin' })
+              .then((r) => (r.ok ? r.text() : null))
+              .then((txt) => (txt ? new DOMParser().parseFromString(txt, 'text/html') : null))
+              .catch(() => null);
+            docCache.set(file, fp);
+            return fp;
+          })()
+      ).then((doc) => {
+        if (!doc) return null;
+        const target = doc.getElementById(anchor);
+        if (!target) return null;
+        let headingEl = target.matches('h2, h3, h4, summary')
+          ? target
+          : target.querySelector('h2, h3, h4, .recipe-title, summary');
+        let heading = '';
+        if (headingEl) {
+          const clone = headingEl.cloneNode(true);
+          clone.querySelectorAll('.link-anchor-btn, .copy-anchor, button, svg, .recipe-controls').forEach((n) => n.remove());
+          heading = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+        let detail = '';
+        const tagsEl = target.querySelector('.recipe-tags, .proto-subtitle, .reagent-note');
+        if (tagsEl) {
+          detail = (tagsEl.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+        if (!detail) {
+          const pEl = target.querySelector('p');
+          if (pEl) detail = (pEl.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+        return heading || detail ? { heading, detail } : null;
+      });
+      sectionCache.set(key, p);
+      return p;
+    }
+
+    // Single floating preview card attached to body (never affects exports or layout)
+    const preview = document.createElement('div');
+    preview.className = 'proto-ref-preview';
+    preview.id = 'proto-ref-preview';
+    preview.setAttribute('role', 'tooltip');
+    preview.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(preview);
+
+    let activeLink = null;
+    let openTimer = null;
+    let closeTimer = null;
+    let renderToken = 0;
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function positionPreview(link) {
+      const r = link.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pad = 12;
+      const gap = 8;
+      // Measure rendered size
+      const pr = preview.getBoundingClientRect();
+      const pw = pr.width || 308;
+      const ph = pr.height || 120;
+      let left = r.left + r.width / 2 - pw / 2;
+      if (left < pad) left = pad;
+      if (left + pw > vw - pad) left = vw - pad - pw;
+      const placeAbove = r.top >= ph + gap + pad || (vh - r.bottom < ph + gap + pad && r.top > vh - r.bottom);
+      const top = placeAbove ? Math.max(pad, r.top - ph - gap) : Math.min(vh - ph - pad, r.bottom + gap);
+      preview.style.left = `${Math.round(left)}px`;
+      preview.style.top = `${Math.round(top)}px`;
+    }
+
+    function renderPreviewHtml(info, file, anchor, sec) {
+      const cat = info ? info.category : 'Protocol';
+      const title = info ? info.title : file.replace(/\.html$/i, '').replace(/-/g, ' ');
+      const rev = info && info.rev ? `<span class="proto-ref-preview-rev">${esc(info.rev)}</span>` : '';
+      const secLabel = sec && sec.heading ? sec.heading : humanizeAnchor(anchor);
+      const secHtml = anchor ? `<div class="proto-ref-preview-section">§ ${esc(secLabel)}</div>` : '';
+      const summaryText = (sec && sec.detail && sec.detail.length > 18) ? sec.detail : (info ? info.summary : '');
+      const summaryHtml = summaryText ? `<p class="proto-ref-preview-summary">${esc(summaryText)}</p>` : '';
+      const footLeft = [info && info.meta, info && info.updated ? `Updated ${info.updated}` : '']
+        .filter(Boolean)
+        .join(' · ');
+      return (
+        `<div class="proto-ref-preview-top">` +
+          `<span class="proto-ref-preview-cat">` +
+            `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+              `<path d="M9.5 1.75H4a1.25 1.25 0 0 0-1.25 1.25v10A1.25 1.25 0 0 0 4 14.25h8a1.25 1.25 0 0 0 1.25-1.25V5.5L9.5 1.75z"></path>` +
+              `<path d="M9.25 1.9V5.75h3.85"></path>` +
+            `</svg>` +
+            `${esc(cat)}` +
+          `</span>` +
+          rev +
+        `</div>` +
+        `<p class="proto-ref-preview-title">${esc(title)}</p>` +
+        secHtml +
+        summaryHtml +
+        `<div class="proto-ref-preview-foot">` +
+          `<span>${esc(footLeft || file)}</span>` +
+          `<span class="proto-ref-preview-cta">Open →</span>` +
+        `</div>`
+      );
+    }
+
+    function showFor(link) {
+      const file = link.dataset.protoFile;
+      const anchor = link.dataset.protoAnchor || '';
+      const tok = ++renderToken;
+      activeLink = link;
+      link.setAttribute('aria-describedby', preview.id);
+
+      ensureCatalog().then((map) => {
+        if (tok !== renderToken || activeLink !== link) return;
+        const info = map.get(file) || null;
+        preview.innerHTML = renderPreviewHtml(info, file, anchor, null);
+        preview.setAttribute('aria-hidden', 'false');
+        positionPreview(link);
+        preview.classList.add('is-visible');
+
+        if (anchor) {
+          fetchSectionInfo(file, anchor).then((sec) => {
+            if (!sec || tok !== renderToken || activeLink !== link) return;
+            preview.innerHTML = renderPreviewHtml(info, file, anchor, sec);
+            positionPreview(link);
+          });
+        }
+      });
+    }
+
+    function hidePreview() {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      renderToken += 1;
+      if (activeLink) {
+        activeLink.removeAttribute('aria-describedby');
+        activeLink = null;
+      }
+      preview.classList.remove('is-visible');
+      preview.setAttribute('aria-hidden', 'true');
+    }
+
+    function scheduleShow(link, delay) {
+      clearTimeout(closeTimer);
+      clearTimeout(openTimer);
+      openTimer = setTimeout(() => showFor(link), delay);
+    }
+
+    function scheduleHide() {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(hidePreview, 90);
+    }
+
+    links.forEach((link) => {
+      link.addEventListener('pointerenter', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        scheduleShow(link, 90);
+      });
+      link.addEventListener('pointerleave', scheduleHide);
+      link.addEventListener('focus', () => {
+        try {
+          if (!link.matches(':focus-visible')) return;
+        } catch (err) {}
+        scheduleShow(link, 60);
+      });
+      link.addEventListener('blur', hidePreview);
+    });
+
+    document.addEventListener('scroll', hidePreview, true);
+    window.addEventListener('resize', hidePreview);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hidePreview();
+    });
+
+    // Preload catalog quietly so the very first hover renders instantaneously
+    ensureCatalog();
+  })();
 })();
