@@ -363,6 +363,9 @@
             </tbody>
           </table>
         </div>
+        <ul class="proto-notes">
+          <li><strong>ET SSB</strong> (Extreme Thermostable Single-Stranded DNA Binding Protein) binds exposed 3′ ssDNA overhangs at 50 °C to prevent hairpins and non-specific annealing, improving assembly efficiency.</li>
+        </ul>
       </section>
 
       <!-- Reaction Setup + Guidelines -->
@@ -479,7 +482,7 @@
           <div class="ga-svg-wrap">
             <svg viewBox="0 0 780 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ga-m-title ga-m-desc">
                   <title id="ga-m-title">Enhanced Gibson Assembly Isothermal Mechanism</title>
-                  <desc id="ga-m-desc">Four-step isothermal Enhanced Gibson Assembly at 50 C with enzyme cartoons at every enzymatic step: (1) Vector and Insert dsDNA share 15-40 bp homologous overlap, (2) T5 exonuclease Pac-Man chews back 5-prime ends while ET SSB beads stabilize exposed 3-prime ssDNA overhangs, (3) complementary overlaps anneal and C-clamp Phusion HF polymerases fill remaining gaps 5-prime to 3-prime, and (4) 2-domain ring Taq DNA Ligase clamps seal both nicks into a seamless recombinant plasmid.</desc>
+                  <desc id="ga-m-desc">Four-step isothermal Enhanced Gibson Assembly at 50 C with enzyme cartoons at every enzymatic step: (1) Vector and Insert dsDNA share 15-40 bp homologous overlap, (2) T5 exonuclease Pac-Man chews back 5-prime ends while ET SSB beads bind exposed 3-prime ssDNA overhangs to prevent hairpins, (3) complementary overlaps anneal and C-clamp Phusion HF polymerases fill remaining gaps 5-prime to 3-prime, and (4) 2-domain ring Taq DNA Ligase clamps seal both nicks into a seamless recombinant plasmid.</desc>
                   <!-- Inline color + enzyme-silhouette legend -->
                   <rect x="10" y="6" width="760" height="22" rx="6" fill="var(--ga-card)" stroke="var(--ga-bd)" stroke-width="0.85" />
                   <line x1="22" y1="17" x2="36" y2="17" stroke="var(--ga-vec)" stroke-width="2.6" stroke-linecap="round" />
@@ -536,7 +539,7 @@
                   <line x1="208" y1="145" x2="348" y2="145" stroke="var(--ga-vec)" stroke-width="2.1" stroke-linecap="round" />
                   <g stroke="var(--ga-ovl)" stroke-width="0.9" opacity="0.6"><line x1="374" y1="130" x2="374" y2="134.2" /><line x1="384" y1="130" x2="384" y2="134.2" /><line x1="394" y1="130" x2="394" y2="134.2" /><line x1="404" y1="130" x2="404" y2="134.2" /><line x1="414" y1="130" x2="414" y2="134.2" /><line x1="424" y1="130" x2="424" y2="134.2" /><line x1="434" y1="130" x2="434" y2="134.2" /></g>
                   <ellipse cx="388.0" cy="123.8" rx="4.4" ry="2.7" fill="var(--ga-bg)" stroke="none" /><ellipse cx="388.0" cy="123.8" rx="4.4" ry="2.7" fill="var(--ga-ssb-soft)" stroke="var(--ga-ssb)" stroke-width="1.0" /><ellipse cx="410.0" cy="123.8" rx="4.4" ry="2.7" fill="var(--ga-bg)" stroke="none" /><ellipse cx="410.0" cy="123.8" rx="4.4" ry="2.7" fill="var(--ga-ssb-soft)" stroke="var(--ga-ssb)" stroke-width="1.0" /><ellipse cx="432.0" cy="123.8" rx="4.4" ry="2.7" fill="var(--ga-bg)" stroke="none" /><ellipse cx="432.0" cy="123.8" rx="4.4" ry="2.7" fill="var(--ga-ssb-soft)" stroke="var(--ga-ssb)" stroke-width="1.0" />
-                  <text class="m" x="410" y="118.2" text-anchor="middle" font-size="4.3" font-weight="600" fill="var(--ga-ssb)">ET SSB (no hairpins)</text>
+                  <text class="m" x="410" y="118.2" text-anchor="middle" font-size="4.3" font-weight="600" fill="var(--ga-ssb)">ET SSB (prevents hairpins)</text>
                   <path d="M 356.0,145.0 L 348.5,140.3 A 8.8,8.8 0 1 1 348.5,149.7 Z" fill="var(--ga-bg)" stroke="none" /><path d="M 356.0,145.0 L 348.5,140.3 A 8.8,8.8 0 1 1 348.5,149.7 Z" fill="var(--ga-exo-soft)" stroke="var(--ga-exo)" stroke-width="1.2" stroke-linejoin="round" /><text class="m" x="359.7" y="146.6" text-anchor="middle" font-size="4.2" font-weight="700" fill="var(--ga-exo)">T5</text>
                   <circle cx="374" cy="144" r="1.45" fill="var(--ga-ovl)" opacity="0.55" />
                   <circle cx="382" cy="147.5" r="1.45" fill="var(--ga-ovl)" opacity="0.55" />
@@ -616,7 +619,7 @@
                   <text class="m" x="702" y="304.6" text-anchor="middle" font-size="4.0" fill="var(--ga-sub)">plasmid</text>
                 </svg>
           </div>
-          <figcaption class="ga-caption"><strong>Figure 1 | Isothermal Enhanced Gibson Assembly (50 °C).</strong> Fragments sharing <code>15–40 bp</code> homology are chewed back <code>5′→3′</code> by <strong>T5 exonuclease</strong> to expose complementary <code>3′</code> overhangs; <strong>ET SSB</strong> suppresses ssDNA hairpins prior to annealing. <strong>Phusion HF</strong> fills gaps from <code>3′-OH</code> termini, and <strong><em>Taq</em> DNA ligase</strong> (NAD⁺) seals both nicks into a seamless recombinant plasmid.</figcaption>
+          <figcaption class="ga-caption"><strong>Figure 1 | Isothermal Enhanced Gibson Assembly (50 °C).</strong> Fragments sharing <code>15–40 bp</code> homology are chewed back <code>5′→3′</code> by <strong>T5 exonuclease</strong> to expose complementary <code>3′</code> overhangs; <strong>ET SSB</strong> binds these overhangs to prevent hairpins and non-specific annealing. <strong>Phusion HF</strong> fills gaps from <code>3′-OH</code> termini, and <strong><em>Taq</em> DNA ligase</strong> (NAD⁺) seals both nicks into a seamless recombinant plasmid.</figcaption>
         </figure>
       </section>
 
