@@ -183,16 +183,70 @@
       display: block;
     }
 
-    /* Search & Filter Toolbar */
+    /* Floating minimal left rail outside centered container (mirrors homepage .home-side-rail) */
+    .archive-side-rail {
+      display: none;
+    }
+
+    .archive-side-rail .side-rail-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.32;
+      letter-spacing: 0.01em;
+      transition: color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .archive-side-rail .side-rail-tick {
+      width: 12px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .archive-side-rail .side-rail-label {
+      white-space: nowrap;
+    }
+
+    .archive-side-rail .side-rail-link:hover {
+      color: var(--ink);
+    }
+
+    .archive-side-rail .side-rail-link:hover .side-rail-tick {
+      width: 18px;
+      background: var(--ink-muted);
+    }
+
+    .archive-side-rail .side-rail-link.active {
+      color: var(--accent);
+    }
+
+    .archive-side-rail .side-rail-link.active .side-rail-tick {
+      width: 24px;
+      background: var(--accent);
+    }
+
+    .archive-side-rail .side-rail-link.is-dim {
+      opacity: 0.36;
+      pointer-events: none;
+    }
+
+    /* Search Toolbar (single sleek sticky row on wide viewports) */
     .archive-toolbar {
       position: sticky;
       top: calc(var(--header-h) + 10px);
       z-index: 25;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 14px 16px;
-      margin-bottom: 30px;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 26px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: rgba(255, 255, 255, 0.94);
@@ -208,7 +262,6 @@
 
     .archive-toolbar-top {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 10px 14px;
     }
@@ -305,33 +358,36 @@
       flex-wrap: wrap;
     }
 
-    .archive-toolbar-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 14px;
-      padding-top: 10px;
+    /* Horizontal category jump pills (shown when floating outer rail is hidden) */
+    .archive-mobile-nav {
+      display: block;
+      padding-top: 8px;
       border-top: 1px dashed var(--border);
     }
 
     .archive-cat-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
+      scrollbar-width: none;
+    }
+
+    .archive-cat-pills::-webkit-scrollbar {
+      display: none;
     }
 
     .archive-cat-pill {
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink-secondary);
       font-family: var(--font-mono);
-      font-size: 11px;
-      cursor: pointer;
+      font-size: 10.5px;
+      text-decoration: none;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -347,12 +403,19 @@
       font-weight: 500;
     }
 
+    .archive-cat-pill.is-dim {
+      opacity: 0.36;
+      pointer-events: none;
+    }
+
     .archive-result-count {
       font-size: 11px;
       color: var(--ink-muted);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
       line-height: 1.4;
+      flex-shrink: 0;
+      padding-right: 4px;
     }
 
     /* Sections */
@@ -363,7 +426,7 @@
     }
 
     .archive-section {
-      scroll-margin-top: calc(var(--header-h) + 148px);
+      scroll-margin-top: calc(var(--header-h) + 86px);
       padding-bottom: 34px;
       border-bottom: 1px solid var(--border);
     }
@@ -688,6 +751,39 @@
     }
 
     /* Responsive */
+    @media (min-width: 1320px) and (min-height: 500px) {
+      .archive-side-rail {
+        position: fixed;
+        left: max(14px, calc((100vw - var(--container-max)) / 2 - 176px));
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .archive-side-rail .side-rail-label {
+        white-space: normal;
+        max-width: 138px;
+      }
+
+      .archive-mobile-nav {
+        display: none;
+      }
+    }
+
+    @media (min-width: 1420px) and (min-height: 500px) {
+      .archive-side-rail {
+        left: max(18px, calc((100vw - var(--container-max)) / 2 - 210px));
+      }
+
+      .archive-side-rail .side-rail-label {
+        white-space: nowrap;
+        max-width: none;
+      }
+    }
+
     @media (max-width: 720px) {
       .proto-site-header {
         height: 54px;
@@ -799,16 +895,14 @@
         padding-right: 36px;
       }
 
-      .archive-cat-pills {
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        width: 100%;
-        padding-bottom: 2px;
-        scrollbar-width: none;
+      .archive-toolbar-top {
+        flex-wrap: wrap;
+        gap: 6px 10px;
       }
 
-      .archive-cat-pills::-webkit-scrollbar {
-        display: none;
+      .archive-cat-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
       }
 
       .archive-result-count {
@@ -825,6 +919,8 @@
 
     /* Print */
     @media print {
+      .archive-side-rail,
+      .archive-mobile-nav,
       .archive-toolbar,
       .archive-anchor-btn,
       .archive-pdf-btn,
@@ -880,6 +976,8 @@
     </div>
   </header>
 
+  <nav class="archive-side-rail" id="archive-side-rail" aria-label="Protocol categories"></nav>
+
   <main id="main" class="archive-main">
     <div class="container">
       <nav class="archive-breadcrumb mono" aria-label="Breadcrumb">
@@ -898,7 +996,7 @@
         </div>
       </header>
 
-      <section class="archive-toolbar" aria-label="Search and filter protocols">
+      <section class="archive-toolbar" aria-label="Search protocols">
         <div class="archive-toolbar-top">
           <div class="archive-search-wrap">
             <svg class="archive-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -917,11 +1015,11 @@
             <span id="archive-search-kbd" class="archive-search-kbd" aria-hidden="true">/</span>
             <button id="archive-search-clear" class="archive-search-clear" type="button" aria-label="Clear search" hidden>×</button>
           </div>
+          <span class="archive-result-count mono" id="archive-result-count" aria-live="polite"></span>
         </div>
 
-        <div class="archive-toolbar-bottom">
-          <div class="archive-cat-pills" id="archive-cat-pills" role="group" aria-label="Filter by category"></div>
-          <span class="archive-result-count mono" id="archive-result-count" aria-live="polite"></span>
+        <div class="archive-mobile-nav">
+          <div class="archive-cat-pills" id="archive-cat-pills" role="navigation" aria-label="Jump to category"></div>
         </div>
       </section>
 
@@ -978,6 +1076,7 @@
       var searchInput = document.getElementById('archive-search');
       var clearBtn = document.getElementById('archive-search-clear');
       var kbdHint = document.getElementById('archive-search-kbd');
+      var sideRailEl = document.getElementById('archive-side-rail');
       var catPillsEl = document.getElementById('archive-cat-pills');
       var sectionsEl = document.getElementById('archive-sections');
       var emptyEl = document.getElementById('archive-empty');
@@ -988,8 +1087,9 @@
 
       var state = {
         query: '',
-        category: 'all'
+        activeSlug: ''
       };
+      var requestedHash = '';
 
       var PDF_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>';
 
@@ -1060,33 +1160,110 @@
         statsEl.insertBefore(frag, statsEl.firstChild);
       }
 
-      function initCatPills() {
-        var categories = [{slug: 'all', title: 'All'}].concat(catalog);
-        categories.forEach(function (cat) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'archive-cat-pill';
-          btn.dataset.cat = cat.slug;
-          btn.textContent = cat.title;
-          btn.addEventListener('click', function () {
-            selectCategory(cat.slug);
-            if (cat.slug !== 'all') {
-              var sec = document.getElementById(cat.slug);
-              if (sec) scrollToSection(sec, 'smooth');
-            }
+      function jumpToCategory(slug) {
+        var sec = document.getElementById(slug);
+        if (!sec) return;
+        requestedHash = slug;
+        try { history.replaceState(null, '', '#' + slug); } catch (e) {}
+        setActiveNav(slug);
+        triggerSectionHighlight(sec);
+        scrollToSection(sec, 'smooth');
+      }
+
+      function initCategoryNav() {
+        // Desktop left-side tick rail (mirrors homepage .home-side-rail)
+        catalog.forEach(function (cat) {
+          var a = document.createElement('a');
+          a.className = 'side-rail-link';
+          a.href = '#' + cat.slug;
+          a.dataset.cat = cat.slug;
+          a.innerHTML =
+            '<span class="side-rail-tick" aria-hidden="true"></span>' +
+            '<span class="side-rail-label">' + esc(cat.title) + '</span>';
+          a.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            jumpToCategory(cat.slug);
           });
-          catPillsEl.appendChild(btn);
+          sideRailEl.appendChild(a);
+
+          // Mobile horizontal pill fallback (<=1024px)
+          var pill = document.createElement('a');
+          pill.className = 'archive-cat-pill';
+          pill.href = '#' + cat.slug;
+          pill.dataset.cat = cat.slug;
+          pill.textContent = cat.title;
+          pill.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            jumpToCategory(cat.slug);
+          });
+          catPillsEl.appendChild(pill);
         });
       }
 
-      function selectCategory(slug) {
-        state.category = slug;
-        catPillsEl.querySelectorAll('[data-cat]').forEach(function (btn) {
-          var active = btn.dataset.cat === slug;
-          btn.classList.toggle('active', active);
-          btn.setAttribute('aria-pressed', String(active));
+      function setActiveNav(slug) {
+        state.activeSlug = slug;
+        [sideRailEl, catPillsEl].forEach(function (container) {
+          container.querySelectorAll('[data-cat]').forEach(function (el) {
+            var active = el.dataset.cat === slug;
+            el.classList.toggle('active', active);
+            if (active) el.setAttribute('aria-current', 'location');
+            else el.removeAttribute('aria-current');
+          });
         });
-        render();
+      }
+
+      function syncNavAvailability(visibleSlugs) {
+        [sideRailEl, catPillsEl].forEach(function (container) {
+          container.querySelectorAll('[data-cat]').forEach(function (el) {
+            var dim = !visibleSlugs.has(el.dataset.cat);
+            el.classList.toggle('is-dim', dim);
+            if (dim) el.setAttribute('aria-disabled', 'true');
+            else el.removeAttribute('aria-disabled');
+          });
+        });
+      }
+
+      function updateScrollSpy() {
+        var secs = Array.from(sectionsEl.querySelectorAll('.archive-section'));
+        if (!secs.length) {
+          setActiveNav('');
+          return;
+        }
+        var headerEl = document.querySelector('.site-header');
+        var toolbarEl = document.querySelector('.archive-toolbar');
+        var offset = (headerEl ? headerEl.getBoundingClientRect().height : 64) + 26;
+        if (toolbarEl && getComputedStyle(toolbarEl).position === 'sticky') {
+          offset += toolbarEl.getBoundingClientRect().height;
+        }
+        var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (window.scrollY <= 4) {
+          setActiveNav(requestedHash && document.getElementById(requestedHash) ? requestedHash : secs[0].id);
+          return;
+        }
+        if (requestedHash) {
+          var reqEl = document.getElementById(requestedHash);
+          if (reqEl) {
+            var dist = Math.abs(reqEl.getBoundingClientRect().top - offset);
+            if (dist <= 36 || window.scrollY >= maxScroll - 2) {
+              setActiveNav(requestedHash);
+              return;
+            }
+          }
+          requestedHash = '';
+        }
+        var current = secs[0].id;
+        if (window.scrollY >= maxScroll - 2) {
+          current = secs[secs.length - 1].id;
+        } else {
+          for (var i = 0; i < secs.length; i++) {
+            if (secs[i].getBoundingClientRect().top <= offset + 90) {
+              current = secs[i].id;
+            }
+          }
+        }
+        setActiveNav(current);
       }
 
       function matchesItem(item, cat, tokens) {
@@ -1136,11 +1313,10 @@
 
         var totalAvailAll = catalog.reduce(function (s, c) { return s + (c.available || []).length; }, 0);
         var shownAvail = 0;
+        var visibleSlugs = new Set();
         var html = '';
 
         catalog.forEach(function (cat) {
-          if (state.category !== 'all' && state.category !== cat.slug) return;
-
           var matchedAvail = [];
           (cat.available || []).forEach(function (item) {
             var res = matchesItem(item, cat, tokens);
@@ -1151,6 +1327,7 @@
           var showEmptyCat = !hasMatches && !(cat.available || []).length && !tokens.length;
           if (!hasMatches && !showEmptyCat) return;
           shownAvail += matchedAvail.length;
+          visibleSlugs.add(cat.slug);
 
           html += '<section class="archive-section" id="' + esc(cat.slug) + '">';
           html +=
@@ -1197,6 +1374,8 @@
         }
 
         countEl.textContent = shownAvail + ' / ' + totalAvailAll + ' protocols';
+        syncNavAvailability(visibleSlugs);
+        updateScrollSpy();
       }
 
       function scrollToSection(target, behavior) {
@@ -1217,10 +1396,7 @@
 
       var highlightTimer = 0;
 
-      function highlightHashTarget() {
-        var raw = (location.hash || '').slice(1);
-        if (!raw) return;
-        var target = document.getElementById(raw);
+      function triggerSectionHighlight(target) {
         if (!target || !target.classList.contains('archive-section')) return;
         clearTimeout(highlightTimer);
         document.querySelectorAll('.archive-section.is-target').forEach(function (el) {
@@ -1229,15 +1405,25 @@
         // Restart CSS keyframe cleanly on repeated jumps to the same hash.
         void target.offsetWidth;
         target.classList.add('is-target');
+        highlightTimer = setTimeout(function () {
+          target.classList.remove('is-target');
+        }, 2850);
+      }
+
+      function highlightHashTarget() {
+        var raw = (location.hash || '').slice(1);
+        if (!raw) return;
+        var target = document.getElementById(raw);
+        if (!target || !target.classList.contains('archive-section')) return;
+        requestedHash = raw;
+        setActiveNav(raw);
+        triggerSectionHighlight(target);
         requestAnimationFrame(function () {
           scrollToSection(target, 'instant');
         });
         setTimeout(function () {
           scrollToSection(target, 'instant');
         }, 120);
-        highlightTimer = setTimeout(function () {
-          target.classList.remove('is-target');
-        }, 2850);
       }
 
       // Event bindings
@@ -1264,7 +1450,8 @@
       resetBtn.addEventListener('click', function () {
         state.query = '';
         searchInput.value = '';
-        selectCategory('all');
+        requestedHash = '';
+        render();
         searchInput.focus();
       });
 
@@ -1300,13 +1487,15 @@
         });
       }
 
+      window.addEventListener('scroll', updateScrollSpy, { passive: true });
+      window.addEventListener('resize', updateScrollSpy);
       window.addEventListener('hashchange', highlightHashTarget);
       window.addEventListener('load', highlightHashTarget);
 
       // Boot
       initStats();
-      initCatPills();
-      selectCategory(state.category);
+      initCategoryNav();
+      render();
       highlightHashTarget();
     })();
   </script>
