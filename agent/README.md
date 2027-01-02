@@ -6,6 +6,7 @@ Internal maintenance documentation for AI agents working on this repository.
 ## Files
 
 - [`IPO.md`](IPO.md) — Input → Process → Output specifications for every repeatable workflow (protocol authoring, asset updates, PDF export, visual QA, PR release).
+- [`diagram-style.md`](diagram-style.md) — Author's scientific diagram & schematic design philosophy (anti-clipping, color identity, chemical/structural accuracy, minimalist labels, interactive/3D conventions, visual QA).
 - [`PROMPTS.md`](PROMPTS.md) — Copy-pasteable English prompts for future agents to reproduce the site's protocol formatting, QA, and release conventions.
 - [`protocol-checklist.md`](protocol-checklist.md) — Pre-PR verification checklist.
 

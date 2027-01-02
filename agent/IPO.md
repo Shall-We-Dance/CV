@@ -115,6 +115,8 @@ Repeatable workflows for maintaining `liuhj.org` and authoring standardized wet-
 
 ## Workflow 6: Inline Vector SVG Protocol Schematics
 
+See [`diagram-style.md`](diagram-style.md) for the full schematic, anti-clipping, color-consistency, and structural accuracy philosophy.
+
 ### Input
 - Key chemical reaction mechanism, physical separation step, or multi-stage wet-lab workflow to illustrate inside a protocol page (e.g., `nucleic-acid-decontaminant.html`, `phenol-chloroform.html`, `dna-fish.html`).
 
