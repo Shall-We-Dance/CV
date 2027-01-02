@@ -368,7 +368,7 @@
     .archive-cat-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
       scrollbar-width: none;
     }
@@ -378,13 +378,13 @@
     }
 
     .archive-cat-pill {
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink-secondary);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
@@ -1161,13 +1161,6 @@
       }
 
       function jumpToCategory(slug) {
-        if (slug === 'top') {
-          requestedHash = '';
-          try { history.replaceState(null, '', location.pathname); } catch (e) {}
-          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
-          setActiveNav(catalog.length ? catalog[0].slug : '');
-          return;
-        }
         var sec = document.getElementById(slug);
         if (!sec) return;
         requestedHash = slug;
@@ -1179,8 +1172,7 @@
 
       function initCategoryNav() {
         // Desktop left-side tick rail (mirrors homepage .home-side-rail)
-        var railEntries = [{ slug: 'top', title: 'All' }].concat(catalog);
-        railEntries.forEach(function (cat) {
+        catalog.forEach(function (cat) {
           var a = document.createElement('a');
           a.className = 'side-rail-link';
           a.href = '#' + cat.slug;
@@ -1225,8 +1217,7 @@
       function syncNavAvailability(visibleSlugs) {
         [sideRailEl, catPillsEl].forEach(function (container) {
           container.querySelectorAll('[data-cat]').forEach(function (el) {
-            var slug = el.dataset.cat;
-            var dim = slug !== 'top' && !visibleSlugs.has(slug);
+            var dim = !visibleSlugs.has(el.dataset.cat);
             el.classList.toggle('is-dim', dim);
             if (dim) el.setAttribute('aria-disabled', 'true');
             else el.removeAttribute('aria-disabled');
@@ -1237,7 +1228,7 @@
       function updateScrollSpy() {
         var secs = Array.from(sectionsEl.querySelectorAll('.archive-section'));
         if (!secs.length) {
-          setActiveNav('top');
+          setActiveNav('');
           return;
         }
         var headerEl = document.querySelector('.site-header');
@@ -1248,7 +1239,7 @@
         }
         var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         if (window.scrollY <= 4) {
-          setActiveNav(requestedHash && document.getElementById(requestedHash) ? requestedHash : 'top');
+          setActiveNav(requestedHash && document.getElementById(requestedHash) ? requestedHash : secs[0].id);
           return;
         }
         if (requestedHash) {

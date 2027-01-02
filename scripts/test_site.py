@@ -198,7 +198,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(p.locator("#archive-sections .archive-section").count(), groups)
         self.assertTrue(p.locator("section#buffers").is_visible())
         self.assertEqual(p.locator('#archive-side-rail a[data-cat="buffers"].active').count(), 1)
-        p.locator('#archive-side-rail a[data-cat="top"]').click()
+        self.assertEqual(p.locator('[data-cat="top"]').count(), 0)
         # Mobile horizontal overflow check on archive.
         p.set_viewport_size({"width": 360, "height": 800})
         self.assertFalse(p.locator("#archive-side-rail").is_visible())
