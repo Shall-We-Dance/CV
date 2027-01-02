@@ -15,13 +15,17 @@
     /* Scoped palette for 6x DNA loading buffer schematic SVG */
     .ldb-fig {
       --l-bg: #FAF8F4;
+      --l-card: #FFFFFF;
       --l-bd: #E5DFD5;
       --l-ink: #1F1D1A;
       --l-sub: #57534E;
       --l-div: #CFC7BA;
+      --l-tube: #FFFFFF;
+      --l-tube-stroke: #64748B;
       --l-gel: rgba(148, 163, 184, 0.16);
       --l-gel-bd: #94A3B8;
-      --l-buf: rgba(56, 189, 248, 0.10);
+      --l-buf: rgba(148, 163, 184, 0.11);
+      --l-buf-line: #94A3B8;
       --l-bpb: #1D4ED8;
       --l-bpb-soft: rgba(29, 78, 216, 0.18);
       --l-xcff: #0891B2;
@@ -33,13 +37,17 @@
     }
     html[data-theme="dark"] .ldb-fig {
       --l-bg: #1B1917;
+      --l-card: #23201C;
       --l-bd: #332F2B;
       --l-ink: #F5F2EC;
       --l-sub: #B8B0A4;
       --l-div: #443E38;
+      --l-tube: #23201C;
+      --l-tube-stroke: #A8A29E;
       --l-gel: rgba(148, 163, 184, 0.12);
       --l-gel-bd: #64748B;
-      --l-buf: rgba(56, 189, 248, 0.10);
+      --l-buf: rgba(148, 163, 184, 0.09);
+      --l-buf-line: #64748B;
       --l-bpb: #60A5FA;
       --l-bpb-soft: rgba(96, 165, 250, 0.22);
       --l-xcff: #22D3EE;
@@ -122,13 +130,17 @@
     @media print {
       .ldb-fig {
         --l-bg: #FAF8F4 !important;
+        --l-card: #FFFFFF !important;
         --l-bd: #D9D4CB !important;
         --l-ink: #1F1D1A !important;
         --l-sub: #57534E !important;
         --l-div: #CFC7BA !important;
+        --l-tube: #FFFFFF !important;
+        --l-tube-stroke: #64748B !important;
         --l-gel: rgba(148, 163, 184, 0.16) !important;
         --l-gel-bd: #94A3B8 !important;
-        --l-buf: rgba(56, 189, 248, 0.10) !important;
+        --l-buf: rgba(148, 163, 184, 0.11) !important;
+        --l-buf-line: #94A3B8 !important;
         --l-bpb: #1D4ED8 !important;
         --l-bpb-soft: rgba(29, 78, 216, 0.18) !important;
         --l-xcff: #0891B2 !important;
@@ -393,114 +405,121 @@
         </div>
         <figure class="ldb-fig">
           <div class="ldb-svg-wrap">
-            <svg viewBox="0 0 760 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ldb-svg-title ldb-svg-desc">
+            <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ldb-svg-title ldb-svg-desc">
               <title id="ldb-svg-title">6x glycerol-based DNA loading buffer mixing, well loading, and agarose gel dye migration</title>
-              <desc id="ldb-svg-desc">Three-stage diagram showing mixing 5 microliters of DNA sample with 1 microliter of 6x glycerol loading buffer to 1x final concentration (5 percent glycerol), dispensing the dense blue sample into an agarose gel well submerged in running buffer so it sinks cleanly without floating, and agarose gel electrophoresis dye migration toward the positive anode with Xylene Cyanol FF migrating near 3 to 5 kb and Bromophenol Blue near 300 to 500 bp.</desc>
+              <desc id="ldb-svg-desc">Three-stage schematic following site diagram standards: (1) mixing 5 microliters of aqueous DNA with 1 microliter of 6x glycerol loading buffer in tapered microcentrifuge tubes yields 6 microliters at 1x (5 percent glycerol, density ~1.013 g/mL); (2) a tapered pipette tip dispenses the denser sample into a submerged agarose gel well where glycerol sinks dsDNA cleanly to the bottom; (3) during electrophoresis toward the positive anode, Xylene Cyanol FF (cyan, ~3-5 kb) trails Bromophenol Blue (royal blue, ~300-500 bp) relative to a DNA ladder.</desc>
               <defs>
-                <marker id="ldb-arr" viewBox="0 0 10 10" refX="5.57" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--l-sub)" />
-                </marker>
-                <marker id="ldb-down" viewBox="0 0 10 10" refX="5.3" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-                  <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="var(--l-plus)" />
-                </marker>
+                <clipPath id="ldb-clip-t1"><path d="M 32.0 54.0 L 60.0 54.0 L 60.0 108.0 L 48.8 134.5 Q 46.0 138.0 43.2 134.5 L 32.0 108.0 Z" /></clipPath>
+                <clipPath id="ldb-clip-t2"><path d="M 96.0 54.0 L 124.0 54.0 L 124.0 108.0 L 112.8 134.5 Q 110.0 138.0 107.2 134.5 L 96.0 108.0 Z" /></clipPath>
+                <clipPath id="ldb-clip-t3"><path d="M 175.5 48.0 L 208.5 48.0 L 208.5 106.0 L 195.0 134.5 Q 192.0 138.0 189.0 134.5 L 175.5 106.0 Z" /></clipPath>
+                <clipPath id="ldb-clip-well"><path d="M 332 98 L 392 98 L 392 142 Q 392 148 386 148 L 338 148 Q 332 148 332 142 Z" /></clipPath>
               </defs>
-
               <!-- Stage headers -->
-              <text class="m" x="115" y="18" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--l-sub)">1 · MIX (5 : 1 → 1×)</text>
-              <text class="m" x="348" y="18" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--l-sub)">2 · SINK INTO WELL</text>
-              <text class="m" x="612" y="18" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--l-sub)">3 · TRACK MIGRATION</text>
-
-              <!-- Dashed vertical dividers (gapped around transition arrows) -->
-              <line x1="230" y1="26" x2="230" y2="86" stroke="var(--l-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="230" y1="130" x2="230" y2="196" stroke="var(--l-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="466" y1="26" x2="466" y2="86" stroke="var(--l-div)" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="466" y1="130" x2="466" y2="196" stroke="var(--l-div)" stroke-width="1" stroke-dasharray="3 3" />
-
-              <!-- Stage 1: Mixing formula cards -->
-              <rect x="26" y="42" width="178" height="32" rx="6" fill="none" stroke="var(--l-dna)" stroke-width="1.2" />
-              <text x="115" y="57" text-anchor="middle" font-size="9.2" font-weight="600" fill="var(--l-ink)">5 µL DNA sample</text>
-              <text class="m" x="115" y="68" text-anchor="middle" font-size="7.2" fill="var(--l-sub)">in H₂O / TE / PCR mix</text>
-
-              <text x="115" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--l-sub)">+</text>
-
-              <rect x="26" y="96" width="178" height="44" rx="6" fill="var(--l-bpb-soft)" stroke="var(--l-bpb)" stroke-width="1.2" />
-              <text x="115" y="112" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--l-bpb)">1 µL 6× Loading Buffer</text>
-              <text class="m" x="115" y="124" text-anchor="middle" font-size="7.0" fill="var(--l-ink)">30% glycerol · 0.25% BPB</text>
-              <text class="m" x="115" y="134" text-anchor="middle" font-size="6.8" fill="var(--l-sub)">± XCFF · Tris · EDTA</text>
-
-              <line x1="115" y1="143" x2="115" y2="159" stroke="var(--l-sub)" stroke-width="1.2" marker-end="url(#ldb-arr)" />
-              <text x="115" y="176" text-anchor="middle" font-size="9.2" font-weight="600" fill="var(--l-ink)">1× final: 5% glycerol</text>
-              <text class="m" x="115" y="189" text-anchor="middle" font-size="7.4" fill="var(--l-sub)">dense &amp; DNase-protected</text>
-
-              <!-- Arrow 1->2 -->
-              <line x1="212" y1="108" x2="250" y2="108" stroke="var(--l-sub)" stroke-width="1.4" marker-end="url(#ldb-arr)" />
-
-              <!-- Stage 2: Side-view gel cross-section & pipette loading -->
-              <!-- Running buffer bath -->
-              <rect x="262" y="76" width="172" height="22" fill="var(--l-buf)" />
-              <line x1="262" y1="76" x2="434" y2="76" stroke="var(--l-xcff)" stroke-width="1" stroke-dasharray="3 2" opacity="0.65" />
-              <text class="m" x="428" y="89" text-anchor="end" font-size="6.8" fill="var(--l-xcff)">TAE / TBE</text>
-              <!-- Agarose gel slab with recessed well -->
-              <path d="M262,98 L322,98 L322,146 L374,146 L374,98 L434,98 L434,162 L262,162 Z" fill="var(--l-gel)" stroke="var(--l-gel-bd)" stroke-width="1.4" />
-              <!-- Dense blue sample sitting neatly at bottom of well -->
-              <rect x="323.5" y="121" width="49" height="24" rx="2" fill="var(--l-bpb)" opacity="0.82" />
-              <!-- Pipette tip dispensing -->
-              <path d="M342,36 L354,36 L350.5,112 L345.5,112 Z" fill="var(--l-bg)" stroke="var(--l-tip)" stroke-width="1.3" stroke-linejoin="round" />
-              <!-- Gravity sink arrows -->
-              <line x1="333" y1="112" x2="333" y2="119" stroke="var(--l-bpb)" stroke-width="1.2" marker-end="url(#ldb-arr)" />
-              <line x1="363" y1="112" x2="363" y2="119" stroke="var(--l-bpb)" stroke-width="1.2" marker-end="url(#ldb-arr)" />
-              <text class="m" x="292" y="135" text-anchor="middle" font-size="6.8" fill="var(--l-sub)">agarose</text>
-              <text class="m" x="404" y="135" text-anchor="middle" font-size="6.8" fill="var(--l-sub)">agarose</text>
-              <text class="m" x="348" y="136" text-anchor="middle" font-size="6.8" font-weight="700" fill="#FFFFFF">DNA + dye</text>
-              <text x="348" y="176" text-anchor="middle" font-size="9.2" font-weight="600" fill="var(--l-ink)">Glycerol sinks sample</text>
-              <text class="m" x="348" y="189" text-anchor="middle" font-size="7.4" fill="var(--l-sub)">stays inside gel well</text>
-
-              <!-- Arrow 2->3 -->
-              <line x1="444" y1="108" x2="482" y2="108" stroke="var(--l-sub)" stroke-width="1.4" marker-end="url(#ldb-arr)" />
-
-              <!-- Stage 3: Top-down agarose gel electrophoresis migration -->
-              <!-- Polarity indicator -->
-              <text class="m" x="502" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--l-sub)">−</text>
-              <line x1="502" y1="49" x2="502" y2="146" stroke="var(--l-plus)" stroke-width="1.4" marker-end="url(#ldb-down)" />
-              <text class="m" x="502" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--l-plus)">+</text>
-
-              <!-- Gel body -->
-              <rect x="520" y="34" width="128" height="128" rx="6" fill="var(--l-gel)" stroke="var(--l-gel-bd)" stroke-width="1.4" />
-              <!-- Well slots -->
-              <rect x="536" y="44" width="38" height="8" rx="1.5" fill="var(--l-bg)" stroke="var(--l-sub)" stroke-width="1" />
-              <rect x="594" y="44" width="38" height="8" rx="1.5" fill="var(--l-bg)" stroke="var(--l-sub)" stroke-width="1" />
-              <text class="m" x="555" y="40" text-anchor="middle" font-size="6.4" fill="var(--l-sub)">Ladder</text>
-              <text class="m" x="613" y="40" text-anchor="middle" font-size="6.4" fill="var(--l-sub)">6× Dye</text>
-
-              <!-- Ladder bands -->
-              <rect x="538" y="64" width="34" height="2.4" rx="1" fill="var(--l-dna)" />
-              <rect x="538" y="76" width="34" height="3.2" rx="1" fill="var(--l-dna)" />
-              <rect x="538" y="92" width="34" height="2.2" rx="1" fill="var(--l-dna)" />
-              <rect x="538" y="109" width="34" height="2.8" rx="1" fill="var(--l-dna)" />
-              <rect x="538" y="128" width="34" height="2.4" rx="1" fill="var(--l-dna)" />
-              <rect x="538" y="143" width="34" height="2.2" rx="1" fill="var(--l-dna)" />
-
-              <!-- Dye tracking bands -->
-              <!-- Xylene Cyanol FF (slow, cyan, ~3-5 kb) -->
-              <rect x="594" y="74" width="38" height="6.5" rx="2" fill="var(--l-xcff)" opacity="0.88" />
-              <line x1="636" y1="77" x2="652" y2="77" stroke="var(--l-xcff)" stroke-width="1" stroke-dasharray="2 1.5" />
-              <text class="m" x="656" y="74" font-size="7.4" font-weight="700" fill="var(--l-xcff)">XCFF (opt.)</text>
-              <text class="m" x="656" y="84" font-size="6.9" fill="var(--l-sub)">~3–5 kb</text>
-
-              <!-- Bromophenol Blue (fast, royal blue, ~300-500 bp) -->
-              <rect x="594" y="126" width="38" height="6.5" rx="2" fill="var(--l-bpb)" opacity="0.92" />
-              <line x1="636" y1="129" x2="652" y2="129" stroke="var(--l-bpb)" stroke-width="1" stroke-dasharray="2 1.5" />
-              <text class="m" x="656" y="126" font-size="7.4" font-weight="700" fill="var(--l-bpb)">BPB</text>
-              <text class="m" x="656" y="136" font-size="6.9" fill="var(--l-sub)">~300–500 bp</text>
-
-              <text x="584" y="176" text-anchor="middle" font-size="9.2" font-weight="600" fill="var(--l-ink)">Agarose gel front dyes</text>
-              <text class="m" x="584" y="189" text-anchor="middle" font-size="7.4" fill="var(--l-sub)">approximate dsDNA sizes</text>
+              <text class="m" x="118" y="18" text-anchor="middle" font-size="9.0" font-weight="600" letter-spacing="0.06em" fill="var(--l-sub)">1 · MIX (5 : 1 → 1×)</text>
+              <text class="m" x="362" y="18" text-anchor="middle" font-size="9.0" font-weight="600" letter-spacing="0.06em" fill="var(--l-sub)">2 · LOAD &amp; SINK</text>
+              <text class="m" x="618" y="18" text-anchor="middle" font-size="9.0" font-weight="600" letter-spacing="0.06em" fill="var(--l-sub)">3 · TRACK MIGRATION</text>
+              <line x1="244.0" y1="28.0" x2="244.0" y2="78.0" stroke="var(--l-div)" stroke-width="1.0" stroke-dasharray="2.94 2.94" stroke-linecap="butt" />
+              <line x1="244.0" y1="118.0" x2="244.0" y2="196.0" stroke="var(--l-div)" stroke-width="1.0" stroke-dasharray="2.89 2.89" stroke-linecap="butt" />
+              <line x1="472.0" y1="28.0" x2="472.0" y2="78.0" stroke="var(--l-div)" stroke-width="1.0" stroke-dasharray="2.94 2.94" stroke-linecap="butt" />
+              <line x1="472.0" y1="118.0" x2="472.0" y2="196.0" stroke="var(--l-div)" stroke-width="1.0" stroke-dasharray="2.89 2.89" stroke-linecap="butt" />
+              <!-- Stage 1: Tapered microcentrifuge tubes (5 uL DNA + 1 uL 6x -> 6 uL 1x) -->
+              <path d="M 32.0 54.0 L 60.0 54.0 L 60.0 108.0 L 48.8 134.5 Q 46.0 138.0 43.2 134.5 L 32.0 108.0 Z" fill="var(--l-tube)" stroke="none" />
+              <g clip-path="url(#ldb-clip-t1)">
+                <path d="M 30 78 Q 46 82 62 78 L 62 140 L 30 140 Z" fill="var(--l-buf)" />
+                <path d="M 30 78 Q 46 82 62 78" fill="none" stroke="var(--l-buf-line)" stroke-width="0.9" opacity="0.7" />
+                <line x1="40.7" y1="90.7" x2="40.7" y2="93.3" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="43.3" y1="90.7" x2="43.3" y2="93.3" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="48.7" y1="93.3" x2="48.7" y2="90.7" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="51.3" y1="93.3" x2="51.3" y2="90.7" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 38.0,92.0 L 39.3,92.9 L 40.7,93.6 L 42.0,93.8 L 43.3,93.6 L 44.7,92.9 L 46.0,92.0 L 47.3,91.1 L 48.7,90.4 L 50.0,90.2 L 51.3,90.4 L 52.7,91.1 L 54.0,92.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 38.0,92.0 L 39.3,91.1 L 40.7,90.4 L 42.0,90.2 L 43.3,90.4 L 44.7,91.1 L 46.0,92.0 L 47.3,92.9 L 48.7,93.6 L 50.0,93.8 L 51.3,93.6 L 52.7,92.9 L 54.0,92.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+                <line x1="40.0" y1="104.8" x2="40.0" y2="107.2" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="42.5" y1="104.8" x2="42.5" y2="107.2" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="47.5" y1="107.2" x2="47.5" y2="104.8" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="50.0" y1="107.2" x2="50.0" y2="104.8" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 37.5,106.0 L 38.8,106.8 L 40.0,107.5 L 41.2,107.7 L 42.5,107.5 L 43.8,106.8 L 45.0,106.0 L 46.2,105.2 L 47.5,104.5 L 48.8,104.3 L 50.0,104.5 L 51.2,105.2 L 52.5,106.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 37.5,106.0 L 38.8,105.2 L 40.0,104.5 L 41.2,104.3 L 42.5,104.5 L 43.8,105.2 L 45.0,106.0 L 46.2,106.8 L 47.5,107.5 L 48.8,107.7 L 50.0,107.5 L 51.2,106.8 L 52.5,106.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+                <line x1="42.7" y1="119.0" x2="42.7" y2="121.0" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="44.3" y1="119.0" x2="44.3" y2="121.0" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="47.7" y1="121.0" x2="47.7" y2="119.0" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="49.3" y1="121.0" x2="49.3" y2="119.0" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 41.0,120.0 L 41.8,120.7 L 42.7,121.2 L 43.5,121.4 L 44.3,121.2 L 45.2,120.7 L 46.0,120.0 L 46.8,119.3 L 47.7,118.8 L 48.5,118.6 L 49.3,118.8 L 50.2,119.3 L 51.0,120.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 41.0,120.0 L 41.8,119.3 L 42.7,118.8 L 43.5,118.6 L 44.3,118.8 L 45.2,119.3 L 46.0,120.0 L 46.8,120.7 L 47.7,121.2 L 48.5,121.4 L 49.3,121.2 L 50.2,120.7 L 51.0,120.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+              </g>
+              <path d="M 32.0 54.0 L 60.0 54.0 L 60.0 108.0 L 48.8 134.5 Q 46.0 138.0 43.2 134.5 L 32.0 108.0 Z" fill="none" stroke="var(--l-tube-stroke)" stroke-width="1.25" stroke-linejoin="round" />
+              <line x1="29" y1="54" x2="63" y2="54" stroke="var(--l-tube-stroke)" stroke-width="1.7" stroke-linecap="round" />
+              <text x="46" y="153" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--l-ink)">5 µL DNA</text>
+              <text class="m" x="46" y="163" text-anchor="middle" font-size="6.4" fill="var(--l-sub)">H₂O / TE</text>
+              <text x="78" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--l-sub)">+</text>
+              <path d="M 96.0 54.0 L 124.0 54.0 L 124.0 108.0 L 112.8 134.5 Q 110.0 138.0 107.2 134.5 L 96.0 108.0 Z" fill="var(--l-tube)" stroke="none" />
+              <g clip-path="url(#ldb-clip-t2)">
+                <path d="M 94 108 Q 110 111 126 108 L 126 140 L 94 140 Z" fill="var(--l-bpb)" opacity="0.88" />
+                <path d="M 94 108 Q 110 111 126 108" fill="none" stroke="var(--l-bpb)" stroke-width="0.9" />
+              </g>
+              <path d="M 96.0 54.0 L 124.0 54.0 L 124.0 108.0 L 112.8 134.5 Q 110.0 138.0 107.2 134.5 L 96.0 108.0 Z" fill="none" stroke="var(--l-tube-stroke)" stroke-width="1.25" stroke-linejoin="round" />
+              <line x1="93" y1="54" x2="127" y2="54" stroke="var(--l-tube-stroke)" stroke-width="1.7" stroke-linecap="round" />
+              <text x="110" y="153" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--l-bpb)">1 µL 6×</text>
+              <text class="m" x="110" y="163" text-anchor="middle" font-size="6.4" fill="var(--l-sub)">30% glyc.</text>
+              <line x1="134.0" y1="98.0" x2="159.5" y2="98.0" stroke="var(--l-sub)" stroke-width="1.25" stroke-linecap="butt" /><polygon points="164.0,98.0 159.2,95.2 159.2,100.8" fill="var(--l-sub)" />
+              <path d="M 175.5 48.0 L 208.5 48.0 L 208.5 106.0 L 195.0 134.5 Q 192.0 138.0 189.0 134.5 L 175.5 106.0 Z" fill="var(--l-tube)" stroke="none" />
+              <g clip-path="url(#ldb-clip-t3)">
+                <path d="M 173 70 Q 192 74 211 70 L 211 140 L 173 140 Z" fill="var(--l-bpb-soft)" />
+                <path d="M 173 70 Q 192 74 211 70" fill="none" stroke="var(--l-bpb)" stroke-width="1.0" opacity="0.7" />
+                <line x1="185.7" y1="83.7" x2="185.7" y2="86.3" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="188.8" y1="83.7" x2="188.8" y2="86.3" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="195.2" y1="86.3" x2="195.2" y2="83.7" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="198.3" y1="86.3" x2="198.3" y2="83.7" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 182.5,85.0 L 184.1,86.0 L 185.7,86.6 L 187.2,86.9 L 188.8,86.6 L 190.4,86.0 L 192.0,85.0 L 193.6,84.0 L 195.2,83.4 L 196.8,83.1 L 198.3,83.4 L 199.9,84.0 L 201.5,85.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 182.5,85.0 L 184.1,84.0 L 185.7,83.4 L 187.2,83.1 L 188.8,83.4 L 190.4,84.0 L 192.0,85.0 L 193.6,86.0 L 195.2,86.6 L 196.8,86.9 L 198.3,86.6 L 199.9,86.0 L 201.5,85.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+                <line x1="186.0" y1="98.7" x2="186.0" y2="101.3" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="189.0" y1="98.7" x2="189.0" y2="101.3" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="195.0" y1="101.3" x2="195.0" y2="98.7" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="198.0" y1="101.3" x2="198.0" y2="98.7" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 183.0,100.0 L 184.5,100.9 L 186.0,101.6 L 187.5,101.8 L 189.0,101.6 L 190.5,100.9 L 192.0,100.0 L 193.5,99.1 L 195.0,98.4 L 196.5,98.2 L 198.0,98.4 L 199.5,99.1 L 201.0,100.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 183.0,100.0 L 184.5,99.1 L 186.0,98.4 L 187.5,98.2 L 189.0,98.4 L 190.5,99.1 L 192.0,100.0 L 193.5,100.9 L 195.0,101.6 L 196.5,101.8 L 198.0,101.6 L 199.5,100.9 L 201.0,100.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+                <line x1="187.7" y1="113.9" x2="187.7" y2="116.1" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="189.8" y1="113.9" x2="189.8" y2="116.1" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="194.2" y1="116.1" x2="194.2" y2="113.9" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="196.3" y1="116.1" x2="196.3" y2="113.9" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 185.5,115.0 L 186.6,115.8 L 187.7,116.3 L 188.8,116.5 L 189.8,116.3 L 190.9,115.8 L 192.0,115.0 L 193.1,114.2 L 194.2,113.7 L 195.2,113.5 L 196.3,113.7 L 197.4,114.2 L 198.5,115.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 185.5,115.0 L 186.6,114.2 L 187.7,113.7 L 188.8,113.5 L 189.8,113.7 L 190.9,114.2 L 192.0,115.0 L 193.1,115.8 L 194.2,116.3 L 195.2,116.5 L 196.3,116.3 L 197.4,115.8 L 198.5,115.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+              </g>
+              <path d="M 175.5 48.0 L 208.5 48.0 L 208.5 106.0 L 195.0 134.5 Q 192.0 138.0 189.0 134.5 L 175.5 106.0 Z" fill="none" stroke="var(--l-tube-stroke)" stroke-width="1.25" stroke-linejoin="round" />
+              <line x1="173" y1="48" x2="211" y2="48" stroke="var(--l-tube-stroke)" stroke-width="1.7" stroke-linecap="round" />
+              <text x="192" y="153" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--l-ink)">6 µL (1×)</text>
+              <text class="m" x="192" y="163" text-anchor="middle" font-size="6.4" fill="var(--l-sub)">5% glycerol</text>
+              <text x="118" y="181" text-anchor="middle" font-size="8.6" font-weight="600" fill="var(--l-ink)">1× final: 5% glycerol</text>
+              <text class="m" x="118" y="193" text-anchor="middle" font-size="6.9" fill="var(--l-sub)">ρ ≈ 1.013 g/mL · &gt; TAE / TBE</text>
+              <line x1="225.0" y1="98.0" x2="258.1" y2="98.0" stroke="var(--l-sub)" stroke-width="1.35" stroke-linecap="butt" /><polygon points="263.0,98.0 257.8,94.9 257.8,101.1" fill="var(--l-sub)" />
+              <!-- Stage 2: Side-view gel cross-section & tapered pipette tip -->
+              <rect x="272" y="74" width="180" height="24" fill="var(--l-buf)" />
+              <line x1="272.0" y1="74.0" x2="452.0" y2="74.0" stroke="var(--l-buf-line)" stroke-width="1.0" stroke-dasharray="4.02 3.02" stroke-linecap="butt" opacity="0.85" />
+              <text class="m" x="446" y="88" text-anchor="end" font-size="6.5" fill="var(--l-sub)">TAE / TBE</text>
+              <path d="M 272 98 L 332 98 L 332 142 Q 332 148 338 148 L 386 148 Q 392 148 392 142 L 392 98 L 452 98 L 452 162 L 272 162 Z" fill="var(--l-gel)" stroke="var(--l-gel-bd)" stroke-width="1.3" stroke-linejoin="round" />
+              <g clip-path="url(#ldb-clip-well)">
+                <path d="M 331 122 Q 362 126 393 122 L 393 150 L 331 150 Z" fill="var(--l-bpb-soft)" />
+                <path d="M 331 122 Q 362 126 393 122" fill="none" stroke="var(--l-bpb)" stroke-width="1.2" />
+                <line x1="343.3" y1="132.7" x2="343.3" y2="135.3" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="346.2" y1="132.7" x2="346.2" y2="135.3" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="351.8" y1="135.3" x2="351.8" y2="132.7" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="354.7" y1="135.3" x2="354.7" y2="132.7" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 340.5,134.0 L 341.9,134.9 L 343.3,135.6 L 344.8,135.8 L 346.2,135.6 L 347.6,134.9 L 349.0,134.0 L 350.4,133.1 L 351.8,132.4 L 353.2,132.2 L 354.7,132.4 L 356.1,133.1 L 357.5,134.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 340.5,134.0 L 341.9,133.1 L 343.3,132.4 L 344.8,132.2 L 346.2,132.4 L 347.6,133.1 L 349.0,134.0 L 350.4,134.9 L 351.8,135.6 L 353.2,135.8 L 354.7,135.6 L 356.1,134.9 L 357.5,134.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+                <line x1="369.3" y1="132.7" x2="369.3" y2="135.3" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="372.2" y1="132.7" x2="372.2" y2="135.3" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="377.8" y1="135.3" x2="377.8" y2="132.7" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="380.7" y1="135.3" x2="380.7" y2="132.7" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 366.5,134.0 L 367.9,134.9 L 369.3,135.6 L 370.8,135.8 L 372.2,135.6 L 373.6,134.9 L 375.0,134.0 L 376.4,133.1 L 377.8,132.4 L 379.2,132.2 L 380.7,132.4 L 382.1,133.1 L 383.5,134.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 366.5,134.0 L 367.9,133.1 L 369.3,132.4 L 370.8,132.2 L 372.2,132.4 L 373.6,133.1 L 375.0,134.0 L 376.4,134.9 L 377.8,135.6 L 379.2,135.8 L 380.7,135.6 L 382.1,134.9 L 383.5,134.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+                <line x1="355.7" y1="140.9" x2="355.7" y2="143.1" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="358.8" y1="140.9" x2="358.8" y2="143.1" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="365.2" y1="143.1" x2="365.2" y2="140.9" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><line x1="368.3" y1="143.1" x2="368.3" y2="140.9" stroke="var(--l-dna)" stroke-width="0.65" opacity="0.65" /><path d="M 352.5,142.0 L 354.1,142.8 L 355.7,143.4 L 357.2,143.6 L 358.8,143.4 L 360.4,142.8 L 362.0,142.0 L 363.6,141.2 L 365.2,140.6 L 366.8,140.4 L 368.3,140.6 L 369.9,141.2 L 371.5,142.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" /><path d="M 352.5,142.0 L 354.1,141.2 L 355.7,140.6 L 357.2,140.4 L 358.8,140.6 L 360.4,141.2 L 362.0,142.0 L 363.6,142.8 L 365.2,143.4 L 366.8,143.6 L 368.3,143.4 L 369.9,142.8 L 371.5,142.0" fill="none" stroke="var(--l-dna)" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+              </g>
+              <path d="M 332 98 L 332 142 Q 332 148 338 148 L 386 148 Q 392 148 392 142 L 392 98" fill="none" stroke="var(--l-gel-bd)" stroke-width="1.3" />
+              <path d="M 356.8 34.0 L 367.2 34.0 L 366.4 48.0 L 363.5 108.0 L 360.5 108.0 L 357.6 48.0 Z" fill="var(--l-card)" stroke="var(--l-tip)" stroke-width="1.15" stroke-linejoin="round" /><line x1="357.4" y1="44.0" x2="366.6" y2="44.0" stroke="var(--l-tip)" stroke-width="0.85" opacity="0.75" /><line x1="355.6" y1="34.0" x2="368.4" y2="34.0" stroke="var(--l-tip)" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M 362 111.5 C 364.4 115.0 364.6 117.8 362 118.4 C 359.4 117.8 359.6 115.0 362 111.5 Z" fill="var(--l-bpb)" opacity="0.9" />
+              <line x1="344.0" y1="107.0" x2="344.0" y2="115.5" stroke="var(--l-bpb)" stroke-width="1.1" stroke-linecap="butt" /><polygon points="344.0,119.0 341.7,115.2 346.3,115.2" fill="var(--l-bpb)" />
+              <line x1="380.0" y1="107.0" x2="380.0" y2="115.5" stroke="var(--l-bpb)" stroke-width="1.1" stroke-linecap="butt" /><polygon points="380.0,119.0 377.7,115.2 382.3,115.2" fill="var(--l-bpb)" />
+              <text class="m" x="302" y="134" text-anchor="middle" font-size="6.5" fill="var(--l-sub)">agarose</text>
+              <text class="m" x="422" y="134" text-anchor="middle" font-size="6.5" fill="var(--l-sub)">agarose</text>
+              <text x="362" y="181" text-anchor="middle" font-size="8.6" font-weight="600" fill="var(--l-ink)">Glycerol sinks sample</text>
+              <text class="m" x="362" y="193" text-anchor="middle" font-size="6.9" fill="var(--l-sub)">stays inside well bottom</text>
+              <line x1="457.0" y1="98.0" x2="482.1" y2="98.0" stroke="var(--l-sub)" stroke-width="1.35" stroke-linecap="butt" /><polygon points="487.0,98.0 481.8,94.9 481.8,101.1" fill="var(--l-sub)" />
+              <!-- Stage 3: Top-down agarose gel electrophoresis with size scale -->
+              <text class="m" x="498" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--l-sub)">−</text>
+              <line x1="498.0" y1="48.0" x2="498.0" y2="143.1" stroke="var(--l-plus)" stroke-width="1.35" stroke-linecap="butt" /><polygon points="498.0,148.0 494.9,142.8 501.1,142.8" fill="var(--l-plus)" />
+              <text class="m" x="498" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--l-plus)">+</text>
+              <text class="m" x="534" y="64.2" text-anchor="end" font-size="5.8" fill="var(--l-sub)">10 kb</text>
+              <text class="m" x="534" y="76.5" text-anchor="end" font-size="5.8" fill="var(--l-sub)">5 kb</text>
+              <text class="m" x="534" y="91.2" text-anchor="end" font-size="5.8" fill="var(--l-sub)">3 kb</text>
+              <text class="m" x="534" y="109.3" text-anchor="end" font-size="5.8" fill="var(--l-sub)">1 kb</text>
+              <text class="m" x="534" y="127.2" text-anchor="end" font-size="5.8" fill="var(--l-sub)">500</text>
+              <text class="m" x="534" y="143.1" text-anchor="end" font-size="5.8" fill="var(--l-sub)">300</text>
+              <rect x="539" y="36" width="124" height="126" rx="6" fill="var(--l-gel)" stroke="var(--l-gel-bd)" stroke-width="1.3" />
+              <rect x="553" y="45" width="38" height="7.5" rx="1.5" fill="var(--l-card)" stroke="var(--l-sub)" stroke-width="0.95" />
+              <rect x="611" y="45" width="38" height="7.5" rx="1.5" fill="var(--l-card)" stroke="var(--l-sub)" stroke-width="0.95" />
+              <text class="m" x="572" y="42.5" text-anchor="middle" font-size="5.9" fill="var(--l-sub)">Ladder</text>
+              <text class="m" x="630" y="42.5" text-anchor="middle" font-size="5.9" fill="var(--l-sub)">6× Dye</text>
+              <rect x="555" y="61.0" width="34" height="2.4" rx="1" fill="var(--l-dna)" />
+              <rect x="555" y="73.0" width="34" height="3.1" rx="1" fill="var(--l-dna)" />
+              <rect x="555" y="88.0" width="34" height="2.3" rx="1" fill="var(--l-dna)" />
+              <rect x="555" y="106.0" width="34" height="2.7" rx="1" fill="var(--l-dna)" />
+              <rect x="555" y="124.0" width="34" height="2.4" rx="1" fill="var(--l-dna)" />
+              <rect x="555" y="140.0" width="34" height="2.1" rx="1" fill="var(--l-dna)" />
+              <rect x="611" y="75.5" width="38" height="6.8" rx="2" fill="var(--l-xcff)" opacity="0.90" />
+              <line x1="652.0" y1="78.9" x2="671.0" y2="78.9" stroke="var(--l-xcff)" stroke-width="1.0" stroke-dasharray="2.32 1.85" stroke-linecap="butt" />
+              <text class="m" x="676" y="76.0" font-size="7.1" font-weight="700" fill="var(--l-xcff)">XCFF (opt.)</text>
+              <text class="m" x="676" y="85.8" font-size="6.4" fill="var(--l-sub)">~3–5 kb · q=−1</text>
+              <rect x="611" y="128.0" width="38" height="6.8" rx="2" fill="var(--l-bpb)" opacity="0.92" />
+              <line x1="652.0" y1="131.4" x2="671.0" y2="131.4" stroke="var(--l-bpb)" stroke-width="1.0" stroke-dasharray="2.32 1.85" stroke-linecap="butt" />
+              <text class="m" x="676" y="128.5" font-size="7.1" font-weight="700" fill="var(--l-bpb)">BPB</text>
+              <text class="m" x="676" y="138.3" font-size="6.4" fill="var(--l-sub)">~300–500 bp · q=−2</text>
+              <text x="601" y="181" text-anchor="middle" font-size="8.6" font-weight="600" fill="var(--l-ink)">Agarose gel dye fronts</text>
+              <text class="m" x="601" y="193" text-anchor="middle" font-size="6.9" fill="var(--l-sub)">approx. dsDNA size (1% TAE)</text>
             </svg>
             <div class="ldb-strip">
               <div class="ldb-chip">
                 <div class="ldb-chip-well"><img src="assets/chem/glycerol.svg" alt="Glycerol structure" /></div>
                 <span class="ldb-chip-title">Glycerol (30% → 5%)</span>
-                <span class="ldb-chip-sub">ρ 1.26 → ~1.012 &gt; H₂O<br/>sinks DNA; liquid at −20 °C</span>
+                <span class="ldb-chip-sub">ρ 1.26 → ~1.013 &gt; H₂O<br/>sinks DNA; liquid at −20 °C</span>
               </div>
               <div class="ldb-chip">
                 <div class="ldb-chip-well two">
@@ -522,7 +541,7 @@
               </div>
             </div>
           </div>
-          <figcaption class="ldb-caption"><strong>Figure 1 | How 6× glycerol-based DNA loading buffer works.</strong> Mixing DNA 5:1 (v/v) gives 5% final glycerol (ρ ≈ 1.012 g/mL &gt; TAE/TBE), sinking the sample cleanly into the well bottom. Under an electric field, negatively charged dyes migrate toward the (+) anode: optional XCFF (q = −1, ~3–5 kb) trails BPB (q = −2, ~300–500 bp). Structures verified via PubChem (CIDs 753, 8272, 44135495, 6049, 6503) and rendered with RDKit.</figcaption>
+          <figcaption class="ldb-caption"><strong>Figure 1 | How 6× glycerol-based DNA loading buffer works.</strong> Mixing DNA 5:1 (v/v) gives 5% final glycerol (ρ ≈ 1.013 g/mL &gt; TAE/TBE), sinking the sample cleanly into the well bottom. Under an electric field, negatively charged dyes migrate toward the (+) anode: optional XCFF (q = −1, ~3–5 kb) trails BPB (q = −2, ~300–500 bp). Structures verified via PubChem (CIDs 753, 8272, 44135495, 6049, 6503) and rendered with RDKit.</figcaption>
         </figure>
       </section>
 
